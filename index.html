@@ -20,6 +20,7 @@
       </div>
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
+      <nav id="extras"><button id="openFamily">⌘　Phả hệ</button></nav>
       <small>CHUYÊN ĐỀ</small>
       <nav id="topics"></nav>
       <a href="circulation.html">↗　Tim & hồng cầu</a>
@@ -118,6 +119,84 @@
         >
       </footer>
     </main>
+    <dialog id="family" aria-labelledby="familyTitle">
+      <form method="dialog" class="bar">
+        <h2 id="familyTitle">Phả hệ & di truyền</h2>
+        <button>Đóng ×</button>
+      </form>
+      <p>
+        Dữ liệu mẫu hư cấu. Thay đổi chỉ ở phiên này. Xuất tệp trước khi rời
+        trang và chỉ dùng bí danh. Tệp JSON không được mã hóa.
+      </p>
+      <div class="actions">
+        <button id="blank">Cây mới</button
+        ><button id="exportTree">Xuất JSON</button
+        ><button id="importTree">Nhập JSON</button
+        ><input
+          hidden
+          id="treeFile"
+          type="file"
+          accept=".json,application/json"
+        />
+      </div>
+      <p role="status" id="treeInfo"></p>
+      <div id="pedigree"></div>
+      <form id="personForm" autocomplete="off">
+        <h3 id="editing">Thêm thành viên</h3>
+        <div class="formGrid">
+          <label>Bí danh<input id="alias" required maxlength="40" /></label>
+          <label
+            >Năm sinh (tùy chọn)<input id="year" type="number" min="1" step="1"
+          /></label>
+          <label>Cha hoặc mẹ 1<select id="parent1"></select></label>
+          <label>Cha hoặc mẹ 2<select id="parent2"></select></label>
+        </div>
+        <div class="actions">
+          <button id="storePerson" class="primary">Thêm vào cây</button
+          ><button type="button" id="cancelEdit" hidden>Hủy sửa</button
+          ><button type="button" id="removePerson" hidden>
+            Xóa thành viên
+          </button>
+        </div>
+        <p id="treeError" role="alert"></p>
+      </form>
+      <details id="alleles">
+        <summary>Bài tập riêng · Di truyền Mendel</summary>
+        <p>
+          Chọn hai kiểu gene giả định tại một locus trên nhiễm sắc thể thường.
+          Mỗi bên truyền ngẫu nhiên một alen. Mô hình giả sử phân ly đều và các
+          lần thụ tinh độc lập.
+        </p>
+        <div class="formGrid">
+          <label
+            >Bên thứ nhất<select id="geneA">
+              <option>AA</option>
+              <option selected>Aa</option>
+              <option>aa</option>
+            </select></label
+          ><label
+            >Bên thứ hai<select id="geneB">
+              <option>AA</option>
+              <option selected>Aa</option>
+              <option>aa</option>
+            </select></label
+          >
+        </div>
+        <table id="punnett" aria-label="Bảng lai hai alen"></table>
+        <p id="outcomes" role="status"></p>
+        <p>
+          Đây là xác suất cho từng lần, không phải tỉ lệ bắt buộc trong một gia
+          đình. Không suy ra kiểu gene hay nguy cơ bệnh của người trong cây.
+          <a
+            href="https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
+            target="_blank"
+            rel="noopener"
+            >OpenStax §28.7 ↗</a
+          >
+        </p>
+      </details>
+    </dialog>
+    <script src="src/family.js"></script>
     <script src="vendor/three.js"></script>
     <script src="src/content.js"></script>
     <script src="src/courses.js"></script>

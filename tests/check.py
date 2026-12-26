@@ -157,6 +157,44 @@ def lessons(page):
     print("OK · 12 courses, 15 diagrams, 45 pins, 36 lessons and quizzes, 55 source slugs, progress and notes", flush=True)
 
 
+def family(page):
+    page.click("#openFamily")
+    assert page.locator("#pedigree button").count() == 5
+    page.fill("#alias","Mai")
+    page.fill("#year","1990")
+    page.select_option("#parent1","5")
+    page.click("#storePerson")
+    assert "sớm hơn" in page.inner_text("#treeError")
+    page.fill("#year","2025")
+    page.click("#storePerson")
+    assert "4 tầng" in page.inner_text("#treeInfo")
+    page.click('#pedigree button[value="1"]')
+    page.select_option("#parent1","6")
+    page.click("#storePerson")
+    assert "vòng lặp" in page.inner_text("#treeError")
+    page.click("#removePerson")
+    assert "gỡ liên kết" in page.inner_text("#treeError")
+    page.click("#cancelEdit")
+    with page.expect_download() as file:
+        page.click("#exportTree")
+    data = file.value.path().read_bytes()
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.click("#blank")
+    assert page.locator("#pedigree button").count()==0
+    for payload, length in [(data, 6), (b'[{}]',6), (b'{',6)]:
+        page.set_input_files("#treeFile",{"name":"test.json","mimeType":"application/json","buffer":payload})
+        page.wait_for_function("!$('treeFile').value")
+        page.wait_for_function("$('pedigree').querySelectorAll('button').length===6")
+        assert page.locator("#pedigree button").count()==length
+    page.click("#alleles summary")
+    assert "Aa 50%" in page.inner_text("#outcomes")
+    page.select_option("#geneA","AA")
+    page.select_option("#geneB","aa")
+    assert "Aa 100%" in page.inner_text("#outcomes")
+    page.keyboard.press("Escape")
+    print("OK · family tree, import/export, cycle and year validation, inheritance", flush=True)
+
+
 def regression(page):
     page.locator("#topics button").nth(3).click()
     page.click("#plus")
@@ -211,6 +249,7 @@ def run():
             ready(page, url)
             atlas(page)
             lessons(page)
+            family(page)
             regression(page)
             page.goto(url + "/credits.html")
             page.add_init_script("""Object.defineProperty(window, 'localStorage', {

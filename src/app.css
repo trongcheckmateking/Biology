@@ -543,3 +543,128 @@ input[type="range"] {
 #simulation output {
   margin: 4px 0;
 }
+dialog {
+  color: inherit;
+  width: min(810px, 94vw);
+  max-height: 90dvh;
+  border: 1px solid #ccdcd7;
+  padding: 0 22px 24px;
+  border-radius: 20px;
+  box-shadow: 0 18px 70px #102e3633;
+}
+dialog::backdrop {
+  background: #09232e77;
+}
+.bar,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.bar {
+  background: white;
+  position: sticky;
+  top: 0;
+  justify-content: space-between;
+  z-index: 1;
+  padding: 15px 0;
+  border-bottom: 1px solid #dae7e4;
+  margin-bottom: 16px;
+}
+.bar h2 {
+  margin: 0;
+  font-size: 20px;
+}
+dialog button,
+dialog select,
+dialog input {
+  border: 1px solid #ccdbd8;
+  font-size: 14px;
+}
+dialog input {
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 0;
+  display: block;
+}
+dialog label {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 7px 0;
+  letter-spacing: 0;
+}
+dialog .primary {
+  background: #146c57;
+  color: white;
+}
+dialog summary {
+  cursor: pointer;
+  color: #0a6a52;
+  font-weight: 650;
+  padding: 10px 0;
+}
+#pedigree {
+  overflow: auto;
+  background: #f1f6f5;
+  max-height: 340px;
+  border-radius: 12px;
+}
+#pedigree button {
+  position: absolute;
+  padding: 7px 9px;
+  background: white;
+  line-height: 1.6;
+  width: 132px;
+  height: 64px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#pedigree .active {
+  background: #d5f2e8;
+  border-color: #17725a;
+}
+#pedigree span {
+  display: block;
+  color: #52736a;
+  font-size: 12px;
+}
+#treeError {
+  color: #a13732;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 2px 12px;
+  margin-bottom: 12px;
+}
+#punnett {
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+#punnett td,
+#punnett th {
+  padding: 8px 20px;
+  border: 1px solid #ccdad6;
+}
+#punnett th {
+  background: #eaf5ee;
+}
+@media (max-width: 540px) {
+  dialog {
+    padding: 0 13px 14px;
+  }
+  .bar h2 {
+    font-size: 17px;
+  }
+  .bar button {
+    padding: 7px;
+  }
+  .bar {
+    padding: 9px 0;
+  }
+}

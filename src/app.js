@@ -336,15 +336,17 @@ document.addEventListener("keydown", (e) => {
 document.querySelector("main").addEventListener("click", (e) => {
   if (e.target !== $("menu")) closeMenu();
 });
-$("save").onclick = () => {
+$("save").onclick = () =>
+  downloadText("BioRoots.txt", document.querySelector("textarea").value);
+function downloadText(filename, text) {
   let a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([document.querySelector("textarea").value]),
+    new Blob([text], { type: "text/plain;charset=utf-8" }),
   );
-  a.download = "BioRoots.txt";
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+}
 canvas.onwheel = (e) => {
   e.preventDefault();
   zoom(Math.exp(-e.deltaY * 0.001));
@@ -412,3 +414,17 @@ Promise.all(keys.map(decode))
     $("hint").textContent = "Lỗi tải dữ liệu. Hãy dùng Chrome hoặc Edge mới.";
     console.error(e);
   });
+
+function connectTool(trigger, id, init) {
+  let ready = false;
+  $(trigger).onclick = () => {
+    if (!ready) {
+      init();
+      ready = true;
+    }
+    closeMenu();
+    study.stop();
+    $(id).showModal();
+  };
+}
+connectTool("openFamily", "family", initFamily);

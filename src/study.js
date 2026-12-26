@@ -314,6 +314,7 @@ const study = (() => {
   }
   return {
     openCourse,
+    stop,
     enter,
     destroy,
     project,
