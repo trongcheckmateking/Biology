@@ -1,0 +1,158 @@
+// Local, extractive study assistant. Index only published learning material.
+// Weighted nearest neighbours over Vietnamese words and adjacent word pairs.
+function initTutor() {
+  const ignored = new Set(
+    "la gi vi sao hay giai thich ve cho toi biet the nao ra co the khong va cua trong khi thi nhu mot lam tai nhung neu".split(
+      " ",
+    ),
+  );
+  function features(text) {
+    const terms = normalizeText(text)
+      .replace(/\bdna\b/g, "adn")
+      .replace(/\bhoc mon\b/g, "hormone")
+      .split(" ");
+    const counts = new Map();
+    function add(token) {
+      counts.set(token, (counts.get(token) || 0) + 1);
+    }
+    terms.forEach((word, i) => {
+      if (!word) return;
+      if (!ignored.has(word)) add(word);
+      if (i > 0 && (!ignored.has(word) || !ignored.has(terms[i - 1])))
+        add(terms[i - 1] + " " + word);
+    });
+    return counts;
+  }
+  const passages = [];
+  function add(title, text, source, open, tag) {
+    passages.push({
+      title,
+      text,
+      source,
+      open,
+      tag,
+      terms: features(title + " " + text),
+    });
+  }
+  courses.forEach((course, i) =>
+    course.steps.forEach((step, j) => {
+      const title = topics[i] + " · " + step.heading;
+      const open = () => study.openCourse(i, j);
+      const tag = i + "-" + j;
+      for (const text of step.paragraphs)
+        add(title, text, step.sources, open, tag);
+      if (j === 2)
+        add(
+          course.connection.prompt,
+          course.connection.explanation,
+          step.sources,
+          open,
+          tag,
+        );
+    }),
+  );
+  for (const [id, [i, name, , structure, role, deep]] of Object.entries(
+    catalog,
+  )) {
+    add(
+      name + " · Atlas",
+      structure + " " + role + " " + deep,
+      null,
+      () => {
+        mode = 0;
+        choose(id, true);
+        window.scrollTo(0, 0);
+      },
+      "atlas/" + id,
+    );
+  }
+  for (const h of herbs) {
+    add(
+      h.name + " · " + h.latin,
+      h.compound + ". " + h.evidence + " " + h.caution,
+      h,
+      () => {
+        $("openHerbs").click();
+        $("herbQuery").value = h.latin;
+        $("compare").value = "";
+        $("herbQuery").oninput();
+      },
+      "herb/" + h.slug,
+    );
+  }
+  const frequency = new Map();
+  for (const p of passages)
+    for (const term of p.terms.keys())
+      frequency.set(term, (frequency.get(term) || 0) + 1);
+  function vectorize(terms) {
+    const weights = new Map();
+    let square = 0;
+    for (const [term, n] of terms) {
+      if (!frequency.has(term)) continue;
+      const idf =
+        Math.log((passages.length + 1) / (frequency.get(term) + 1)) + 1;
+      const weight = (1 + Math.log(n)) * idf * (term.includes(" ") ? 1.6 : 1);
+      weights.set(term, weight);
+      square += weight * weight;
+    }
+    for (const [term, w] of weights) weights.set(term, w / Math.sqrt(square));
+    return weights;
+  }
+  for (const p of passages) p.terms = vectorize(p.terms);
+  function find(question) {
+    const query = vectorize(features(question));
+    const ranked = passages
+      .map((p) => {
+        let score = 0;
+        for (const [term, w] of query) score += w * (p.terms.get(term) || 0);
+        return { p, score };
+      })
+      .sort((a, b) => b.score - a.score);
+    const unique = new Map();
+    for (const { p, score } of ranked) {
+      if (score < 0.045 || score < ranked[0].score * 0.35 || unique.size >= 3)
+        break;
+      if (!unique.has(p.tag)) unique.set(p.tag, p);
+    }
+    return [...unique.values()];
+  }
+  function answer() {
+    const matches = find($("ask").value);
+    $("matchStatus").textContent = matches.length
+      ? "Đoạn học liệu gần nhất với câu hỏi"
+      : "Chưa tìm thấy trong học liệu. Thử tên cơ quan hoặc thuật ngữ cụ thể hơn.";
+    $("matches").replaceChildren();
+    for (const p of matches) {
+      const card = document.createElement("div");
+      card.append(element("h3", p.title), element("p", p.text));
+      if (Array.isArray(p.source)) {
+        for (const ref of p.source) card.append(readingLink(ref));
+      } else if (p.source) card.append(herbSource(p.source));
+      const button = element(
+        "button",
+        p.source && !Array.isArray(p.source)
+          ? "Xem hồ sơ →"
+          : "Mở mô hình 3D →",
+      );
+      button.onclick = () => {
+        $("tutor").close();
+        p.open();
+      };
+      card.append(button);
+      $("matches").append(card);
+    }
+  }
+  buttons(
+    "starters",
+    ["ADH và ống góp", "Cơ hoành khi hít vào", "Tỏi và thuốc chống đông"],
+    () => false,
+    (i) => {
+      $("ask").value = $("starters").children[i].textContent;
+      answer();
+    },
+  );
+  $("askForm").onsubmit = (e) => {
+    e.preventDefault();
+    answer();
+  };
+}

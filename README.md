@@ -45,6 +45,7 @@ Tiến độ chỉ lưu mã các bài đã trả lời đúng trong `localStorag
 - `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
 - `src/content.js` và `src/models.js` chứa mô tả và hình học atlas. Mỗi lưới được nén gzip rồi mã hóa base64. Dữ liệu little endian gồm số đỉnh uint32, tọa độ int16 chia 30000 và chỉ số tam giác uint16 hoặc uint32 từ 65536 đỉnh.
 - `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
+- `src/family.js`, `src/library.js` và `src/tutor.js` quản lý phả hệ, dược liệu và trợ lý. Mỗi công cụ được khởi tạo khi mở lần đầu.
 - `circulation.html` là bài minh họa riêng về bốn buồng tim và hồng cầu.
 
 ## Kiểm thử
@@ -55,7 +56,7 @@ python -m playwright install chromium
 python tests/check.py
 ```
 
-Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, chọn cơ quan, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
+Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, chọn cơ quan, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Các kiểm tra bổ sung bao gồm xuất nhập cây, bài tập di truyền, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
 
 ## Phạm vi và giấy phép
 

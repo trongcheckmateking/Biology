@@ -255,16 +255,7 @@ const study = (() => {
     $("forward").onclick = () =>
       level < 2 ? goLevel(level + 1) : openCourse((topic + 1) % courses.length);
     $("references").textContent = "Đọc thêm · OpenStax ";
-    for (const ref of step.sources) {
-      const link = document.createElement("a");
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "§" + ref;
-      link.href =
-        "https://openstax.org/books/anatomy-and-physiology-2e/pages/" +
-        readings[ref];
-      $("references").append(link);
-    }
+    for (const ref of step.sources) $("references").append(readingLink(ref));
     const related = keys.filter((k) => catalog[k][0] === topic);
     $("atlasLinks").replaceChildren();
     if (related.length) {
@@ -331,3 +322,15 @@ const study = (() => {
     },
   };
 })();
+
+function readingLink(ref) {
+  const link = document.createElement("a");
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "§" + ref;
+  link.title = "OpenStax · Anatomy and Physiology 2e";
+  link.href =
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/" +
+    readings[ref];
+  return link;
+}

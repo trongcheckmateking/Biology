@@ -21,6 +21,7 @@
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
       <nav id="extras">
+        <button id="openTutor">⌕　Trợ lý học tập</button>
         <button id="openFamily">⌘　Phả hệ</button
         ><button id="openHerbs">♧　Dược liệu</button>
       </nav>
@@ -222,6 +223,31 @@
         <div id="herbCards" class="cards"></div>
       </div>
     </dialog>
+    <dialog id="tutor" aria-labelledby="tutorTitle">
+      <form method="dialog" class="bar">
+        <h2 id="tutorTitle">Trợ lý học tập</h2>
+        <button>Đóng ×</button>
+      </form>
+      <p>
+        Trợ lý tìm và trích đoạn từ học liệu trên máy bằng độ tương đồng văn
+        bản. Kết quả có thể chỉ khớp một phần. Không dùng để chẩn đoán hay chọn
+        thuốc.
+      </p>
+      <form id="askForm" autocomplete="off">
+        <label
+          >Đặt câu hỏi về bài học<input
+            id="ask"
+            placeholder="Vì sao van tim mở?"
+            type="search"
+            maxlength="300"
+            required /></label
+        ><button class="primary">Tìm câu trả lời</button>
+      </form>
+      <div id="starters" class="actions"></div>
+      <p id="matchStatus" role="status"></p>
+      <div id="matches" class="cards"></div>
+    </dialog>
+    <script src="src/tutor.js"></script>
     <script src="src/library.js"></script>
     <script src="src/family.js"></script>
     <script src="vendor/three.js"></script>

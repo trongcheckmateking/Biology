@@ -1,8 +1,9 @@
 """End-to-end checks with a temporary loopback server, Chromium and WebGL."""
+
+import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
@@ -28,11 +29,13 @@ def atlas(page):
     })""")
     canvas = page.locator("canvas")
     box = canvas.bounding_box()
-    canvas.click(position={"x": box["width"]*.5, "y": box["height"]*.107})
+    canvas.click(position={"x": box["width"] * 0.5, "y": box["height"] * 0.107})
     assert page.inner_text("#lesson h1") == "Não"
     for i in range(5):
         page.locator("#layers button").nth(i).click()
-        assert page.evaluate("body.children.some(m=>m.visible&&!m.material.transparent)")
+        assert page.evaluate(
+            "body.children.some(m=>m.visible&&!m.material.transparent)"
+        )
     for name in ("plus", "minus", "flip", "reset", "menu", "menu"):
         page.click("#" + name)
     for key in page.evaluate("keys"):
@@ -57,7 +60,9 @@ def atlas(page):
     assert page.inner_text("#courseTitle") == "Bạch huyết và miễn dịch"
     page.click("#atlasLinks button")
     assert page.inner_text("#lesson h1") == "Lách"
-    print("OK · 22 atlas meshes, 5 layers, picking, 66 organ tabs and quizzes", flush=True)
+    print(
+        "OK · 22 atlas meshes, 5 layers, picking, 66 organ tabs and quizzes", flush=True
+    )
 
 
 def diagram(page, data):
@@ -92,21 +97,21 @@ def lessons(page):
         page.locator("#topics button").nth(i).click()
         assert page.inner_text("#diagramName") == course["lab"]
         diagram(page, course)
-        if i in (1,3,4,6,7,9):
+        if i in (1, 3, 4, 6, 7, 9):
             page.locator("#amount").press("Home")
             page.click("#play")
             page.wait_for_function("Number($('amount').value)>0")
             page.click("#play")
-            assert page.get_attribute("#play","aria-pressed")=="false"
+            assert page.get_attribute("#play", "aria-pressed") == "false"
         if "alternate" in course:
             page.locator("#variants button").last.click()
             diagram(page, course["alternate"])
             page.locator("#variants button").first.click()
         for j, step in enumerate(course["steps"]):
             if j and "diagrams" in course:
-                data=course["diagrams"][j-1]
-                assert page.inner_text("#diagramName")==data["lab"]
-                diagram(page,data)
+                data = course["diagrams"][j - 1]
+                assert page.inner_text("#diagramName") == data["lab"]
+                diagram(page, data)
             assert page.inner_text("#reading h1") == step["heading"]
             assert page.locator("#reading p").all_text_contents() == step["paragraphs"]
             assert page.inner_text("#task") == step["task"]
@@ -121,17 +126,20 @@ def lessons(page):
             options = page.locator("#options")
             options.get_by_text(step["answers"][1], exact=True).click()
             assert "Chưa đúng" in page.inner_text("#feedback")
-            assert page.locator("progress").evaluate("o=>o.value") == i*3+j
+            assert page.locator("progress").evaluate("o=>o.value") == i * 3 + j
             options.get_by_text(step["answers"][0], exact=True).click()
             assert step["why"] in page.inner_text("#feedback")
-            assert page.locator("progress").evaluate("o=>o.value") == i*3+j+1
+            assert page.locator("progress").evaluate("o=>o.value") == i * 3 + j + 1
             if j < 2:
                 page.click("#forward")
         assert page.locator("#levels .complete").count() == 3
         page.click("#connection summary")
         assert page.inner_text("#solution") == course["connection"]["explanation"]
         page.click("#linkedTopic")
-        assert page.inner_text("#courseTitle") == courses[course["connection"]["target"]]["title"]
+        assert (
+            page.inner_text("#courseTitle")
+            == courses[course["connection"]["target"]]["title"]
+        )
     assert len(refs) == 55
     assert page.locator("#topics .complete").count() == 12
     page.locator("#topics button").last.click()
@@ -154,22 +162,25 @@ def lessons(page):
     page.reload()
     page.wait_for_selector("#topics button", state="attached")
     assert page.locator("progress").evaluate("o=>o.value") == 36
-    print("OK · 12 courses, 15 diagrams, 45 pins, 36 lessons and quizzes, 55 source slugs, progress and notes", flush=True)
+    print(
+        "OK · 12 courses, 15 diagrams, 45 pins, 36 lessons and quizzes, 55 source slugs, progress and notes",
+        flush=True,
+    )
 
 
 def family(page):
     page.click("#openFamily")
     assert page.locator("#pedigree button").count() == 5
-    page.fill("#alias","Mai")
-    page.fill("#year","1990")
-    page.select_option("#parent1","5")
+    page.fill("#alias", "Mai")
+    page.fill("#year", "1990")
+    page.select_option("#parent1", "5")
     page.click("#storePerson")
     assert "sớm hơn" in page.inner_text("#treeError")
-    page.fill("#year","2025")
+    page.fill("#year", "2025")
     page.click("#storePerson")
     assert "4 tầng" in page.inner_text("#treeInfo")
     page.click('#pedigree button[value="1"]')
-    page.select_option("#parent1","6")
+    page.select_option("#parent1", "6")
     page.click("#storePerson")
     assert "vòng lặp" in page.inner_text("#treeError")
     page.click("#removePerson")
@@ -180,19 +191,25 @@ def family(page):
     data = file.value.path().read_bytes()
     page.on("dialog", lambda dialog: dialog.accept())
     page.click("#blank")
-    assert page.locator("#pedigree button").count()==0
-    for payload, length in [(data, 6), (b'[{}]',6), (b'{',6)]:
-        page.set_input_files("#treeFile",{"name":"test.json","mimeType":"application/json","buffer":payload})
+    assert page.locator("#pedigree button").count() == 0
+    for payload, length in [(data, 6), (b"[{}]", 6), (b"{", 6)]:
+        page.set_input_files(
+            "#treeFile",
+            {"name": "test.json", "mimeType": "application/json", "buffer": payload},
+        )
         page.wait_for_function("!$('treeFile').value")
         page.wait_for_function("$('pedigree').querySelectorAll('button').length===6")
-        assert page.locator("#pedigree button").count()==length
+        assert page.locator("#pedigree button").count() == length
     page.click("#alleles summary")
     assert "Aa 50%" in page.inner_text("#outcomes")
-    page.select_option("#geneA","AA")
-    page.select_option("#geneB","aa")
+    page.select_option("#geneA", "AA")
+    page.select_option("#geneB", "aa")
     assert "Aa 100%" in page.inner_text("#outcomes")
     page.keyboard.press("Escape")
-    print("OK · family tree, import/export, cycle and year validation, inheritance", flush=True)
+    print(
+        "OK · family tree, import/export, cycle and year validation, inheritance",
+        flush=True,
+    )
 
 
 def herbs(page):
@@ -202,17 +219,47 @@ def herbs(page):
     for button in names.all():
         button.click()
         assert page.inner_text("#herbCards h2") == button.inner_text()
-        assert page.get_attribute("#herbCards a","href").startswith("https://www.nccih.nih.gov/health/")
-    page.fill("#herbQuery","curcumin")
+        assert page.get_attribute("#herbCards a", "href").startswith(
+            "https://www.nccih.nih.gov/health/"
+        )
+    page.fill("#herbQuery", "curcumin")
     assert page.inner_text("#herbCards h2") == "Nghệ"
-    page.select_option("#compare","3")
-    assert page.locator("#herbCards h2").all_text_contents()==["Nghệ","Tỏi"]
-    page.fill("#herbQuery","nosuchplant")
+    page.select_option("#compare", "3")
+    assert page.locator("#herbCards h2").all_text_contents() == ["Nghệ", "Tỏi"]
+    page.fill("#herbQuery", "nosuchplant")
     assert not page.is_visible("#herbContent")
-    page.fill("#herbQuery","gung")
+    page.fill("#herbQuery", "gung")
     page.locator("#herbCards button").first.click()
-    assert page.inner_text("#courseTitle")=="Tiêu hóa và hấp thu"
+    assert page.inner_text("#courseTitle") == "Tiêu hóa và hấp thu"
     print("OK · 6 herb profiles, matching, comparison and atlas link", flush=True)
+
+
+def tutor(page):
+    page.click("#openTutor")
+    for query, term in [
+        ("ADH và ống góp", "Thận"),
+        ("Cơ hoành khi hít vào", "Hô hấp"),
+        ("Tỏi và thuốc chống đông", "Tỏi"),
+        ("Vì sao van tim mở?", "Tuần hoàn"),
+        ("DNA", "ADN"),
+    ]:
+        page.fill("#ask", query)
+        page.press("#ask", "Enter")
+        assert term in page.locator("#matches h3").first.inner_text()
+    page.locator("#matches button").first.click()
+    assert page.inner_text("#diagramName") == "ADN xoắn kép"
+    page.click("#openTutor")
+    page.fill("#ask", "zqxvy")
+    page.press("#ask", "Enter")
+    assert not page.locator("#matches button").count()
+    page.locator("#starters button").last.click()
+    page.locator("#matches button").first.click()
+    assert page.inner_text("#herbCards h2") == "Tỏi"
+    page.keyboard.press("Escape")
+    print(
+        "OK · local retrieval, alternate spellings, no match and cross-links",
+        flush=True,
+    )
 
 
 def regression(page):
@@ -238,8 +285,16 @@ def regression(page):
         for i in range(12):
             page.click("#menu")
             page.locator("#topics button").nth(i).click()
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (i, width)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
+                i,
+                width,
+            )
             assert not page.is_visible("aside")
+    for tool in ("openFamily", "openTutor", "openHerbs"):
+        page.click("#menu")
+        page.click("#" + tool)
+        assert page.locator("dialog[open]").evaluate("o=>o.scrollWidth<=o.clientWidth")
+        page.keyboard.press("Escape")
     page.click("#menu")
     page.click("aside a")
     page.click("#cell")
@@ -253,17 +308,27 @@ def regression(page):
 
 def run():
     handler = partial(Handler, directory=str(ROOT))
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
+    with (
+        ThreadingHTTPServer(("127.0.0.1", 0), handler) as server,
+        sync_playwright() as playwright,
+    ):
         Thread(target=server.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{server.server_port}"
         browser = playwright.chromium.launch(
-            executable_path=shutil.which("chromium"), args=["--enable-unsafe-swiftshader"]
+            executable_path=shutil.which("chromium"),
+            args=["--enable-unsafe-swiftshader"],
         )
         errors = []
         page = browser.new_page(viewport={"width": 1360, "height": 860})
+        page.on(
+            "request",
+            lambda r: errors.append(r.url) if not r.url.startswith(url + "/") else None,
+        )
         page.on("pageerror", lambda e: errors.append(e.stack))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on(
+            "console", lambda m: errors.append(m.text) if m.type == "error" else None
+        )
         page.set_default_timeout(12000)
         try:
             ready(page, url)
@@ -271,6 +336,7 @@ def run():
             lessons(page)
             family(page)
             herbs(page)
+            tutor(page)
             regression(page)
             page.goto(url + "/credits.html")
             page.add_init_script("""Object.defineProperty(window, 'localStorage', {
