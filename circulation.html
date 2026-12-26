@@ -151,15 +151,15 @@
   <h1>Hành trình của máu</h1>
   <nav>
     <div>
-      <button id="heart" class="on">01　Tim người</button>
-      <button id="cell">02　Hồng cầu</button>
+      <button id="heart" disabled class="on">01　Tim người</button>
+      <button id="cell" disabled>02　Hồng cầu</button>
     </div>
     <span>Kéo để xoay · Cuộn để thu phóng</span>
   </nav>
   <main>
     <section>
       <canvas></canvas><button id="reset">↺ Góc ban đầu</button>
-      <footer id="legend"></footer>
+      <footer id="legend" role="status">Đang tải mô hình…</footer>
     </section>
     <article id="info"></article>
   </main>
@@ -188,14 +188,16 @@
     nếu chưa tải.
   </details>
   <script src="vendor/three.js"></script>
+  <script src="src/content.js"></script>
+  <script src="src/atlas.js"></script>
+  <script src="src/geometry/heart.js"></script>
   <script>
     const T = THREE,
       c = document.querySelector("canvas"),
       r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true }),
       s = new T.Scene(),
       cam = new T.PerspectiveCamera(36, 1, 0.1, 100),
-      g = new T.Group(),
-      V = T.Vector3;
+      g = new T.Group();
     s.add(g, new T.HemisphereLight(0xfffaff, 0x778899, 1.55));
     for (let [x, y, z] of [
       [4, 6, 5],
@@ -205,14 +207,24 @@
       l.position.set(x, y, z);
       s.add(l);
     }
-    let parts = [],
+    let heartMesh,
+      redCell,
       mode,
       i,
-      zoom,
+      zoom = 10,
       down,
-      drag,
-      blue = 0x4286d8,
-      red = 0xd93e51;
+      drag;
+    function frame(area) {
+      const box = area?.box ?? heartMesh.geometry.boundingBox;
+      const size = box.getSize(new T.Vector3());
+      const scale = 4.75 / Math.max(size.x, size.y, size.z);
+      heartMesh.scale.setScalar(scale);
+      box.getCenter(heartMesh.position).multiplyScalar(-scale);
+      heartMesh.geometry.setDrawRange(
+        area?.start ?? 0,
+        area?.count ?? Infinity,
+      );
+    }
     function draw() {
       cam.position.z = zoom * Math.max(1, 0.94 / cam.aspect);
       r.render(s, cam);
@@ -229,29 +241,6 @@
       r.setSize(c.clientWidth, c.clientHeight, false);
       draw();
     }).observe(c);
-    function mesh(geo, color) {
-      let m = new T.Mesh(
-        geo,
-        new T.MeshStandardMaterial({
-          color,
-          roughness: 0.42,
-          side: T.DoubleSide,
-        }),
-      );
-      g.add(m);
-      return m;
-    }
-    function tube(color, ...a) {
-      mesh(
-        new T.TubeGeometry(
-          new T.CatmullRomCurve3(a.map((p) => new V(...p))),
-          48,
-          0.22,
-          24,
-        ),
-        color,
-      );
-    }
     const data = [
       [
         "Tâm nhĩ phải",
@@ -274,11 +263,21 @@
         "Cơ thể → tĩnh mạch chủ → tâm nhĩ phải",
       ],
     ];
-    function lesson(n) {
+    function lesson(n, orient = true) {
       i = n;
-      parts.forEach((m, j) =>
-        m.material.emissive.setHex(j === i ? 0x764622 : 0),
-      );
+      if (!mode) {
+        const chamber = heartMesh.userData.sections.find(
+          (a) => a.name === data[n][0],
+        );
+        heartMesh.material.userData.partIndex.value = chamber.index;
+        frame();
+        if (orient) {
+          g.rotation.set(0, [0.35, 0, Math.PI, -0.68][n], 0);
+          zoom = 10;
+        }
+        legend.textContent =
+          "Vàng · " + chamber.name + "　 ·　Chạm để chọn buồng tim";
+      }
       draw();
       info.innerHTML = mode
         ? '<small>VI THỂ / 02</small><h2>Hồng cầu</h2><p>Hồng cầu trưởng thành ở người có dạng đĩa lõm hai mặt. Hemoglobin bên trong tế bào gắn oxy ở phổi và giải phóng oxy tại mô.</p><aside>Kéo theo chiều dọc để nhìn cạnh đĩa. So sánh độ dày ở tâm và vành ngoài.</aside><button onclick="quiz()">Tự kiểm tra →</button>'
@@ -303,11 +302,30 @@
                 "</button>",
             )
             .join("") +
-          '</nav><p>Ở góc nhìn ban đầu, bên phải của tim nằm bên trái màn hình.</p><button class=on onclick="' +
+          '</nav><p>Nhĩ trái nằm phía sau nên góc nhìn sẽ đổi khi chuyển buồng. Màu đánh dấu vùng đang học. Mẫu chỉ có một phần lá van và mạch lớn.</p><button id="chamber" aria-pressed="false">Tách buồng</button> <button class=on onclick="' +
           (i === 3 ? "quiz()" : "lesson(i+1)") +
           '">' +
           (i === 3 ? "Tự kiểm tra" : "Bước tiếp") +
           " →</button>";
+      if (!mode) {
+        const toggle = document.getElementById("chamber");
+        toggle.onclick = () => {
+          const split = toggle.getAttribute("aria-pressed") === "false";
+          toggle.setAttribute("aria-pressed", split);
+          toggle.textContent = split ? "Ghép lại" : "Tách buồng";
+          const params = heartMesh.material.userData;
+          const area = heartMesh.userData.sections.find(
+            (a) => a.name === data[i][0],
+          );
+          params.partIndex.value = split ? -1 : area.index;
+          frame(split ? area : null);
+          legend.textContent = split
+            ? "Đã tách · " + area.name
+            : "Vàng · " + area.name;
+          zoom = 10;
+          draw();
+        };
+      }
     }
     function quiz() {
       info.innerHTML =
@@ -338,66 +356,34 @@
       mode = m;
       heart.className = m ? "" : "on";
       cell.className = m ? "on" : "";
-      g.children.forEach((o) => {
-        o.geometry.dispose();
-        o.material.dispose();
-      });
       g.clear();
-      parts = [];
       if (!m) {
-        tube(
-          blue,
-          [-1.35, 2.32, 0],
-          [-1.25, 0.65, 0],
-          [-1.68, -0.4, -0.5],
-          [-1.72, -1.9, -0.5],
-        );
-        tube(
-          red,
-          [0.6, -0.7, -0.2],
-          [0.1, 0.8, -0.4],
-          [0.36, 1.9, -0.45],
-          [1.29, 2, -0.6],
-          [1.62, 1.35, -0.8],
-          [1.6, -1.56, -1],
-        );
-        tube(
-          blue,
-          [-0.58, -0.65, 0.25],
-          [-0.3, 0.28, 0.59],
-          [-0.23, 1.35, 0.56],
-          [-1.9, 1.43, 0.4],
-        );
-        tube(blue, [-0.26, 1.29, 0.56], [0.48, 1.48, 0.62], [1.92, 1.5, 0.35]);
-        tube(red, [0.9, 0.55, 0], [2, 0.73, 0]);
-        for (let j = 0; j < 4; j++) {
-          let a = mesh(new T.SphereGeometry(1, 64, 48), j < 2 ? blue : red);
-          a.position.set(
-            (j < 2 ? -1 : 1) * (j % 2 ? 0.71 : 0.94),
-            j % 2 ? -0.87 : 0.48,
-            0,
-          );
-          a.scale.set(0.67, j % 2 ? 1.05 : 0.63, 0.7);
-          a.rotation.z = j % 2 ? 0.18 : 0;
-          parts.push(a);
-        }
+        g.add(heartMesh);
       } else {
-        let p = [];
-        for (let k = 0; k <= 160; k++) {
-          let t = (Math.PI * k) / 160,
-            x = Math.sin(t);
-          p.push(
-            new T.Vector2(
-              1.94 * x,
-              -Math.cos(t) * (0.19 + 1.37 * x * x - 0.64 * x ** 4),
-            ),
+        if (!redCell) {
+          let p = [];
+          for (let k = 0; k <= 160; k++) {
+            let t = (Math.PI * k) / 160,
+              x = Math.sin(t);
+            p.push(
+              new T.Vector2(
+                1.94 * x,
+                -Math.cos(t) * (0.19 + 1.37 * x * x - 0.64 * x ** 4),
+              ),
+            );
+          }
+          redCell = new T.Mesh(
+            new T.LatheGeometry(p, 128),
+            new T.MeshStandardMaterial({
+              color: 0xc43142,
+              roughness: 0.42,
+              side: T.DoubleSide,
+            }),
           );
         }
-        mesh(new T.LatheGeometry(p, 128), red);
+        g.add(redCell);
+        legend.textContent = "Hồng cầu người · Minh họa phóng đại";
       }
-      legend.innerHTML = m
-        ? "Hồng cầu người · Minh họa phóng đại"
-        : '<span style="color:#92caff">● Nghèo oxy</span><span style="color:#ff9ea6">● Giàu oxy</span>Sơ đồ giản lược · Chọn buồng tim';
       home();
       lesson(0);
     }
@@ -432,8 +418,15 @@
         },
         cam,
       );
-      let h = q.intersectObjects(parts)[0];
-      if (h) lesson(parts.indexOf(h.object));
+      if (mode || !heartMesh) return;
+      const hit = q.intersectObject(heartMesh)[0];
+      if (!hit) return;
+      const region = atlas.regionAt(hit);
+      const index = data.findIndex((d) => d[0] === region.name);
+      if (index >= 0 && index !== i) lesson(index, false);
+      else if (index < 0)
+        legend.textContent =
+          "Đã chạm · " + region.name + "　 ·　Vàng · " + data[i][0];
     };
     c.onwheel = (e) => {
       e.preventDefault();
@@ -449,6 +442,18 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
-    start(0);
+    atlas
+      .mesh("heart")
+      .then((m) => {
+        heartMesh = m;
+        heart.disabled = cell.disabled = false;
+        start(0);
+      })
+      .catch((e) => {
+        cell.disabled = false;
+        legend.textContent =
+          "Không tải được dữ liệu tim. Hãy kiểm tra thư mục src/geometry và tải lại.";
+        console.error(e);
+      });
   </script>
 </html>

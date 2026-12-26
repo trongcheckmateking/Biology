@@ -54,8 +54,21 @@ function initTutor() {
   for (const [id, [i, name, , structure, role, deep]] of Object.entries(
     catalog,
   )) {
+    for (const [region, description] of Object.entries(regionNotes[id] ?? {})) {
+      add(
+        region + " · " + name + " · Atlas",
+        description,
+        null,
+        () => {
+          mode = 0;
+          choose(id, true, region);
+          window.scrollTo(0, 0);
+        },
+        "region/" + id + "/" + region,
+      );
+    }
     add(
-      name + " · Atlas",
+      name + " · " + topics[i] + " · Atlas",
       structure + " " + role + " " + deep,
       null,
       () => {
@@ -101,10 +114,13 @@ function initTutor() {
   for (const p of passages) p.terms = vectorize(p.terms);
   function find(question) {
     const query = vectorize(features(question));
+    const normalized = normalizeText(question);
     const ranked = passages
       .map((p) => {
         let score = 0;
         for (const [term, w] of query) score += w * (p.terms.get(term) || 0);
+        if (normalized && normalizeText(p.title.split(" · ")[0]) === normalized)
+          score += 1;
         return { p, score };
       })
       .sort((a, b) => b.score - a.score);

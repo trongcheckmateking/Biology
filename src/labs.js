@@ -315,53 +315,50 @@ function createLab(topic, alternate = false, level = 0) {
     };
   }
   function lungs() {
-    pipe(0, teal, 0.15, [
-      [0, 2.1, 0],
-      [0, 0.53, 0],
-    ]);
-    for (let i = 0; i < 9; i++)
-      add(0, cream, new T.TorusGeometry(0.154, 0.025, 8, 24), [
-        0,
-        0.76 + 0.15 * i,
-        0,
-      ]).rotation.x = Math.PI / 2;
-    const lobes = [];
-    for (let s of [-1, 1]) {
-      const path = [
-        [0, 0.6, 0],
-        [0.35 * s, 0.33, 0.02],
-        [s * 0.82, -0.2, 0.19],
-      ];
-      pipe(0, teal, 0.098, path);
-      for (let a of [-1, 1])
-        pipe(0, teal, 0.06, [
-          path[2],
-          [1 * s, -0.32, 0.15],
-          [s * (1 + 0.35 * a), -0.58, 0.2],
-        ]);
-      const o = oval(1, rose, [0.93 * s, 0, 0], 1, 1, 1, 0.74);
-      const vertices = (o.geometry = ball.clone()),
-        p = vertices.attributes.position;
-      for (let n = 0; n < p.count; n++) {
-        const y = p.getY(n);
-        p.setX(n, p.getX(n) * (1 - 0.28 * y) - 0.12 * s * y);
-        if (y < -0.55) p.setY(n, -0.55 + (y + 0.55) * 0.34);
-      }
-      vertices.computeVertexNormals();
-      lobes.push(o);
+    // Transform copies of the atlas surfaces about a shared pivot near the lung apices.
+    // Only the lab owns these copies, including its independent draw ranges.
+    function surface(part, key, opacity = 1) {
+      const geo = meshes[key].geometry.clone();
+      geo.setDrawRange(0, Infinity);
+      geo.deleteAttribute("zone");
+      geo.translate(0, -0.575, 0).scale(10, 10, 10);
+      const m = add(part, 0xffffff, geo, [0, 1.72, 0], opacity);
+      m.material.vertexColors = true;
+      m.material.side = T.FrontSide;
+      m.name = key;
+      return m;
     }
-    const dome = add(
-      2,
-      red,
-      new T.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2),
-    );
+    const air = surface(0, "Trachea"),
+      branches = surface(0, "bronchi");
+    const lobes = surface(1, "lung", 0.46),
+      dome = surface(2, "diaphragm");
+    // Qualitative excursion of the diaphragm, with less displacement at the attachments.
+    // Build the two extremes once. Three interpolates positions and normals on the GPU.
+    const geo = dome.geometry,
+      p = geo.attributes.position;
+    const end = p.clone();
+    for (let j = 0; j < p.count; j++) {
+      const y = p.getY(j),
+        shift = 0.17 * T.MathUtils.smoothstep(y, -3.5, -1.75);
+      p.setY(j, y + shift);
+      end.setY(j, y - shift);
+    }
+    geo.setAttribute("position", end);
+    geo.computeVertexNormals();
+    geo.morphAttributes.normal = [geo.attributes.normal.clone()];
+    geo.setAttribute("position", p);
+    geo.computeVertexNormals();
+    geo.morphAttributes.position = [end];
+    geo.computeBoundingBox();
+    geo.computeBoundingSphere();
+    dome.updateMorphTargets();
     return (t) => {
-      lobes.forEach((o) => {
-        o.scale.set(0.72 + 0.11 * t, 1.26 + 0.38 * t, 0.65 + 0.16 * t);
-        o.position.y = 0.15 - 0.38 * t;
-      });
-      dome.position.y = -1.47 - 0.36 * t;
-      dome.scale.set(1.98, 0.74 - 0.4 * t, 1.17);
+      const delta = t - 0.5;
+      const width = 1 + delta * 0.06,
+        height = 1 + delta * 0.14;
+      for (const m of [lobes, branches]) m.scale.set(width, height, width);
+      air.scale.y = height;
+      dome.morphTargetInfluences[0] = t;
       return t < 0.2
         ? "Cuối thì thở ra"
         : t > 0.8
@@ -866,6 +863,9 @@ function createLab(topic, alternate = false, level = 0) {
       const a = geo.attributes.position;
       out.fromBufferAttribute(a, 5 * [4, 15, 26][i] + 2);
     }
+    if (topic === 4 && i === 1) out.set(-0.8, -1.49, 0.87);
+    if (topic === 4 && i === 2)
+      out.set(0.65, -1.95 - 0.3 * (mesh.morphTargetInfluences[0] - 0.5), 0.52);
     if (topic === 5 && i === 0) out.set(-0.75, 1, 0);
     if (topic === 2 && i === 0) out.set(-0.4, -0.83, 0);
     if (topic === 10 && alternate && i === 1) out.set(0.36, -0.77, 0);

@@ -715,3 +715,138 @@ dialog summary {
 #matches button {
   display: block;
 }
+#appearance {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+#appearance select {
+  width: auto;
+  margin: 0;
+  background: #112b39;
+  color: #ecfaf8;
+  font-size: inherit;
+  border-color: #ffffff24;
+}
+.studying #appearance {
+  display: none;
+}
+#loading {
+  position: absolute;
+  inset: 45% 10% auto;
+  text-align: center;
+  border-radius: 14px;
+  background: #0c202aeb;
+  padding: 16px;
+}
+#explore {
+  border-top: 1px solid #d6e1dd;
+  margin-top: 14px;
+}
+#areaInfo,
+#cutInfo,
+#modelNote {
+  font-size: 13px;
+  margin: 6px 0;
+}
+#modelNote {
+  color: #607478;
+}
+#focus:not(:disabled) {
+  color: #146c57;
+  background: #e5f4ed;
+}
+@media (max-width: 740px) {
+  #appearance {
+    right: 8px;
+    top: 9px;
+    font-size: 11px;
+  }
+  #appearance select {
+    padding: 6px 8px;
+    max-width: 125px;
+  }
+}
+
+#layersToggle {
+  display: none;
+}
+#hint {
+  white-space: normal;
+}
+@media (max-width: 740px) {
+  .solo:not(.studying) #layersToggle {
+    display: block;
+    position: absolute;
+    top: 9px;
+    left: 7px;
+    font-size: 11px;
+  }
+  .solo #layers {
+    top: 45px;
+  }
+  .solo #layersToggle[aria-expanded="false"] + #layers {
+    display: none;
+  }
+}
+
+#startDrill,
+#drillNext:not(:disabled) {
+  background: #146753;
+  color: #fff;
+}
+#drillChoices {
+  display: grid;
+  gap: 3px;
+  margin-top: 12px;
+}
+#drillChoices button {
+  text-align: left;
+}
+#drillChoices .right {
+  background: #ddf6e9;
+  color: #0c5433;
+}
+#drillChoices .wrong {
+  background: #fceae6;
+  color: #862b1b;
+  text-decoration: line-through;
+}
+#drillFeedback {
+  font-weight: 500;
+}
+
+@media (max-width: 740px) and (min-height: 600px) {
+  .solo:not(.studying) section {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .solo:not(.studying) canvas {
+    height: clamp(285px, 46dvh, 470px);
+    min-height: 0;
+  }
+  .solo:not(.studying) article :is(button, input, select) {
+    scroll-margin-top: clamp(290px, 47dvh, 480px);
+  }
+  .solo:not(.studying) #controls {
+    bottom: 30px;
+  }
+  .solo:not(.studying) #hint {
+    bottom: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 740px) {
+  .solo:not(.studying) #appearance {
+    display: flex;
+  }
+  .solo #appearance select {
+    max-width: 98px;
+  }
+}

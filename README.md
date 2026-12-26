@@ -4,7 +4,7 @@
 
 ## Chạy trên máy
 
-Từ thư mục chứa `index.html`, dùng Chrome hoặc Edge mới có WebGL và DecompressionStream. Có thể mở trực tiếp `index.html` sau khi giải nén. Để tiến độ có địa chỉ lưu ổn định, nên chạy máy chủ tĩnh rồi mở [localhost](http://127.0.0.1:8000/).
+Từ thư mục chứa `index.html`, dùng Chrome hoặc Edge mới có WebGL 2 và DecompressionStream. Nếu trình duyệt cho phép tệp cục bộ, có thể thử mở trực tiếp `index.html` sau khi giải nén. Cách đã kiểm thử là chạy máy chủ tĩnh rồi mở [localhost](http://127.0.0.1:8000/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -12,13 +12,21 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đọc thêm cần mạng.
 
+## Khám phá atlas
+
+- Chọn **Tim** và **Tách riêng**, sau đó chọn **Tâm thất trái** trong mục **Vùng giải phẫu**. Xoay, bấm **Tách vùng** để chỉ xem phần vừa chọn hoặc **Ghép lại** để xem trong tương quan với các cấu trúc khác. Cũng có thể chạm trực tiếp lên một vùng đang nhìn thấy.
+- Thử **Mặt phẳng cắt → Trán**, thay đổi độ sâu và bấm **Đảo phía giữ lại**. Ba hướng cắt theo trục của cơ thể, giữ nguyên khi xoay. Thao tác chỉ ẩn bề mặt ở một phía, không tái tạo mô bên trong như ảnh CT hay MRI.
+- Chọn **Não**, chuyển sang **Màu phân vùng** và so sánh sáu hướng nhìn. Các màu có thể lặp lại. Đọc tên vùng khi chọn. Trái và phải luôn theo cơ thể của mô hình.
+- Từ **Tự kiểm tra**, chọn **Nhận diện vùng 3D** ở một trong 14 nhóm có phân vùng. Tìm vùng màu vàng, tách riêng nếu bị che, rồi chọn tên. Mỗi vòng đi qua từng vùng một lần, tính số câu đúng ngay lần đầu. Điểm luyện tập này chỉ hiện trong phiên. Có 96 mục có chú thích, gồm cả những mạch xuất hiện trong nhóm tim và nhóm mạch. Các nhóm “Phần còn lại” không dùng làm câu hỏi.
+- Thử tìm “tiểu não” hay “cơ nhị đầu cánh tay” trong **Trợ lý học tập** để mở thẳng vùng đã tách. Trang [Hành trình của máu](circulation.html) cho phép lần theo bốn buồng tim, chuyển góc nhìn và tách từng buồng.
+
 ## Học một chuyên đề
 
 1. Chọn hệ ở thanh bên trái. Dùng nút ☰ trên điện thoại.
 2. Chọn **Cơ bản**, **Cấu tạo** hoặc **Nâng cao**. Mỗi bài có hướng dẫn quan sát, câu hỏi tự luyện, giải thích và liên kết đến mục sách OpenStax tương ứng.
 3. Kéo để xoay, cuộn hoặc nhấn +/− để phóng to và thu nhỏ. Chọn trực tiếp cấu trúc, số trên sơ đồ hoặc tên bên dưới để đọc chú thích. Kéo thanh trượt để đối chiếu các trạng thái.
 4. Trả lời đúng để ghi nhận bài. Ở mức nâng cao, thử tự giải tình huống trước khi mở **Xem phân tích**. Nút bên dưới dẫn sang bài liên quan ở hệ khác.
-5. Dùng **Xem trên atlas** để quay về cơ quan tương ứng nếu có. Atlas có 22 mục, gồm cả nhóm xương, cơ và mạch. Bật hoặc tắt các lớp để quan sát vị trí. Giữ Shift và kéo để dịch chuyển mô hình. **Tự kiểm tra** ở thanh bên là phần nhận diện chức năng của atlas, độc lập với tiến độ 36 bài.
+5. Dùng **Xem trên atlas** để quay về cơ quan tương ứng nếu có. Atlas có 27 mục, gồm cả nhóm xương, cơ và mạch. Bật hoặc tắt các lớp để quan sát vị trí. Giữ Shift và kéo để dịch chuyển mô hình. **Tự kiểm tra** ở thanh bên là phần nhận diện chức năng của atlas, độc lập với tiến độ 36 bài.
 
 | Hệ | Thực hành trên sơ đồ 3D | Ví dụ vận dụng |
 |---|---|---|
@@ -26,7 +34,7 @@ Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đ�
 | Cơ | Điều chỉnh khoảng cách giữa hai đĩa Z | Tiêu thụ ATP khi giữ vật đứng yên |
 | Xương | Tách phần tủy khỏi mô hình xương dài | Cánh tay đòn và lực cơ |
 | Tuần hoàn | Đổi bán kính lòng mạch và tính sức cản tương đối | Quan hệ giữa tưới máu và trao đổi khí |
-| Hô hấp | Quan sát cơ hoành và phổi qua hai thì thở | So sánh thông khí phế nang |
+| Hô hấp | Quan sát chuyển động mô phỏng của cơ hoành và năm thùy phổi quanh cây phế quản | So sánh thông khí phế nang |
 | Tiêu hóa | Mở lát cắt nhung mao ruột non | Đường vận chuyển lipid |
 | Tiết niệu | Lần theo dịch lọc đến ống góp | Điều kiện để ADH giúp cô đặc nước tiểu |
 | Thần kinh | Theo dấu xung trên sợi trục có myelin | Hai vai trò của canxi tại bản vận động và trong cơ |
@@ -62,10 +70,26 @@ Ví dụ file gồm danh sách tối đa 150 người, dung lượng tối đa 1
 
 - `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
 - `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
-- `src/content.js` và `src/models.js` chứa mô tả và hình học atlas. Mỗi lưới được nén gzip rồi mã hóa base64. Dữ liệu little endian gồm số đỉnh uint32, tọa độ int16 chia 30000 và chỉ số tam giác uint16 hoặc uint32 từ 65536 đỉnh.
+- `src/content.js` và `src/regions.js` chứa nội dung atlas. `src/explore.js` quản lý chọn vùng, hướng nhìn, cắt và luyện nhận diện.
+- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/models.js` chứa nhóm cơ bản. Tim ở gói riêng để dùng chung với bài tuần hoàn. Các gói xương, cơ, động mạch và tĩnh mạch trong `src/geometry/` chỉ tải khi cần. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
+- Dữ liệu mỗi lưới gồm bảng vùng (tên, số đỉnh, số chỉ số), khối gzip mã hóa base64 và vị trí bắt đầu nhóm mạch đi kèm nếu có. Khối nhị phân lưu sai phân tọa độ theo từng trục bằng int16 little endian theo đơn vị 1/32000 m, độ sáng môi trường uint8 từng đỉnh và sai phân chỉ số tam giác theo ZigZag/varint. Các mạch đi kèm tim được ẩn khi bật cả lớp mạch.
 - `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
 - `src/family.js`, `src/library.js` và `src/tutor.js` quản lý phả hệ, dược liệu và trợ lý. Mỗi công cụ được khởi tạo khi mở lần đầu.
 - `circulation.html` là bài minh họa riêng về bốn buồng tim và hồng cầu.
+
+## Dựng lại dữ liệu 3D khi thay đổi nguồn
+
+Các tệp đã đóng gói có sẵn. Chỉ cần bước này khi phát triển atlas. Dùng Blender 4.3.2 và `Startup.blend` trong [bản lưu trữ Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy/blob/master/Z-Anatomy.zip). Bản đã dùng có SHA-256 `9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd`. Lưu nguyên liệu và dữ liệu tạm ngoài kho mã. Cờ `-Y` tắt tự chạy mã từ tệp Blender.
+
+```sh
+workdir=$(mktemp -d)
+blender -b -Y /path/to/Startup.blend -P tools/extract.py -- "$workdir/raw"
+python -m venv "$workdir/venv"
+"$workdir/venv/bin/python" -m pip install numpy==2.3.5 fast-simplification==0.2.0 embreex==4.4.0.post1
+"$workdir/venv/bin/python" tools/pack.py "$workdir/raw" src
+```
+
+Bộ xuất chọn bề mặt theo tên và nhóm trong bản nguồn. Bộ đóng gói giảm đa giác theo cơ quan, bỏ tam giác suy biến và tính độ che sáng xung quanh đỉnh trước khi nén. Khi đổi bản Blender hoặc tệp nguồn, cần kiểm tra tên, hướng, phạm vi và chú thích các vùng trước khi phát hành.
 
 ## Kiểm thử
 
@@ -75,10 +99,10 @@ python -m playwright install chromium
 python tests/check.py
 ```
 
-Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, chọn cơ quan, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Các kiểm tra bổ sung bao gồm xuất nhập cây, bài tập di truyền, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
+Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Các kiểm tra bổ sung bao gồm xuất nhập cây, bài tập di truyền, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
 
 ## Phạm vi và giấy phép
 
-Xem [nguồn và ghi công](credits.html). Atlas chọn lọc từ Z-Anatomy 2023, giảm đa giác, dùng màu quy ước và đối xứng hóa một phần não. Sơ đồ bài học do chương trình dựng, không theo tỉ lệ. Hai sơ đồ sinh sản tách biệt khỏi atlas toàn thân. Các thanh điều khiển minh họa xu hướng, không dùng để đo đạc, chẩn đoán hoặc dự đoán chu kỳ cá nhân. Phần sức cản dùng mô hình dòng tầng lý tưởng.
+Xem [nguồn và ghi công](credits.html). Atlas chọn lọc từ Z-Anatomy 2023, giảm đa giác và sử dụng hai bán cầu có trong tệp nguồn. Màu, vân bề mặt và ánh sáng được mô phỏng. Chỉ một số lá van, nhánh mạch và nhánh phế quản có trong mẫu. Sơ đồ học không theo tỉ lệ. Bài hô hấp dùng lưới atlas với chuyển động minh họa, không mô phỏng áp suất hay thể tích phổi thực. Hai sơ đồ sinh sản tách biệt khỏi atlas toàn thân. Các thanh điều khiển minh họa xu hướng, không dùng để đo đạc, chẩn đoán hoặc dự đoán chu kỳ cá nhân. Phần sức cản dùng mô hình dòng tầng lý tưởng.
 
 Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT.

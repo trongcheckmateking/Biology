@@ -20,17 +20,18 @@ const scene = new T.Scene(),
   meshes = {},
   ray = new T.Raycaster();
 camera.position.z = 4;
-scene.add(pivot, new T.HemisphereLight(0xfffaff, 0xaba2be, 1.45));
+scene.add(pivot, new T.HemisphereLight(0xfff7f2, 0xad9bae, 1.18));
 pivot.add(body);
 for (const [x, y, z, p] of [
-  [-3, 5, 4, 2],
-  [2, 1, -3, 3],
+  [-3, 5, 4, 2.28],
+  [2, 1, -3, 2.35],
   [4, 0, 2, 0.65],
 ]) {
   let light = new T.DirectionalLight(0xfff5ee, p);
   light.position.set(x, y, z);
   scene.add(light);
 }
+const explore = createExplorer();
 const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(1.6, devicePixelRatio));
 function draw() {
@@ -60,44 +61,54 @@ function resize() {
   camera.updateProjectionMatrix();
   draw();
 }
-new ResizeObserver(resize).observe(canvas);
-async function decode(k) {
-  const raw = atob(assets[k]);
-  const bytes = new Uint8Array(raw.length);
-  for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
-  const buf = await new Response(
-    new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
-  ).arrayBuffer();
-  const n = new Uint32Array(buf, 0, 1)[0],
-    encoded = new Int16Array(buf, 4, n * 3);
-  const pos = new Float32Array(encoded.length);
-  for (let i = 0; i < pos.length; i++) pos[i] = encoded[i] / 30000;
-  const indices =
-    n >= 65536
-      ? n % 2
-        ? new Uint32Array(buf.slice(4 + n * 6))
-        : new Uint32Array(buf, 4 + n * 6)
-      : new Uint16Array(buf, 4 + n * 6);
-  const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.BufferAttribute(pos, 3));
-  geo.setIndex(new T.BufferAttribute(indices, 1));
-  geo.computeVertexNormals();
-  geo.computeBoundingBox();
-  const obj = new T.Mesh(
-    geo,
-    new T.MeshStandardMaterial({
-      color: catalog[k][2],
-      side: T.DoubleSide,
-      roughness: 0.6,
-    }),
-  );
-  obj.name = k;
-  meshes[k] = obj;
-  body.add(obj);
-  delete assets[k];
+// Maintain the fitted organ size when switching orientation or folding the sidebar.
+new ResizeObserver(() => {
+  const previous = camera.zoom;
+  const before = solo && mode !== 1 && meshes[key] ? fittedZoom() : 0;
+  resize();
+  if (before) {
+    camera.zoom = (previous * fittedZoom()) / before;
+    camera.updateProjectionMatrix();
+  }
+}).observe(canvas);
+async function ensureMesh(k) {
+  if (meshes[k]) return meshes[k];
+  const m = await atlas.mesh(k);
+  if (!meshes[k]) {
+    m.visible = false;
+    meshes[k] = m;
+    body.add(m);
+  }
+  return m;
+}
+let requestId = 0;
+function waitForLayers(missing) {
+  const id = requestId;
+  $("loading").hidden = false;
+  $("loading").textContent =
+    "Đang tải " + missing.map((k) => catalog[k][1]).join(", ") + "…";
+  Promise.all(missing.map(ensureMesh))
+    .then(() => {
+      if (id !== requestId) return;
+      if (solo) fitOrgan();
+      update();
+    })
+    .catch((e) => {
+      if (id !== requestId) return;
+      $("loading").textContent = "Không tải được lớp. Chọn lại để thử lại.";
+      console.error(e);
+    });
 }
 function group(k) {
   return { skin: 0, muscle: 1, bone: 2, artery: 3, vein: 3 }[k] ?? 4;
+}
+function shuffled(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 function buttons(id, labels, on, fn) {
   $(id).replaceChildren(
@@ -115,6 +126,7 @@ function buttons(id, labels, on, fn) {
   );
 }
 function home() {
+  $("view").value = "front";
   pivot.position.set(0, 0, 0);
   pivot.rotation.set(0, 0, 0);
   body.position.set(0, 0.06, 0);
@@ -123,17 +135,25 @@ function home() {
 }
 function isolate() {
   solo = true;
+  document.body.classList.add("solo");
   home();
-  fitOrgan();
+  if (meshes[key]) fitOrgan();
   update();
 }
-function fitOrgan() {
-  const box = meshes[key].geometry.boundingBox;
-  box.getCenter(body.position).negate();
-  let size = box.getSize(new T.Vector3()).length();
-  camera.zoom = (Math.min(camera.right, camera.top) * 1.42) / size;
+function fittedZoom() {
+  const size = explore.bounds().getSize(new T.Vector3());
+  return Math.min(
+    (camera.right * 1.48) / Math.max(size.x, size.z),
+    (camera.top * 1.49) / Math.max(size.y, size.z),
+  );
 }
-function choose(k, focus = false) {
+function fitOrgan() {
+  explore.bounds().getCenter(body.position).negate();
+  camera.zoom = fittedZoom();
+  body.position.y += (0.035 * camera.top) / camera.zoom;
+}
+function choose(k, focus = false, regionName) {
+  explore.reset(regionName);
   level = 0;
   resume = false;
   key = k;
@@ -147,6 +167,11 @@ function closeMenu() {
   if (innerWidth <= 1050) document.body.classList.remove("fold");
 }
 function update() {
+  requestId++;
+  if (mode !== 2) explore.cancelDrill();
+  $("loading").hidden = true;
+  document.body.classList.toggle("solo", solo);
+  $("layersToggle").setAttribute("aria-expanded", "false");
   const studying = mode === 1;
   document.body.classList.toggle("studying", studying);
   for (const id of ["diagram", "instruments", "study"])
@@ -173,6 +198,7 @@ function update() {
       if (studying && i !== 3) {
         const related = keys.find((k) => catalog[k][0] === study.topic);
         if (related) {
+          explore.reset();
           key = related;
           visible = layers.map((_, n) => n === group(key));
           solo = true;
@@ -200,22 +226,35 @@ function update() {
   if (study.model) {
     study.destroy();
     home();
-    if (solo) fitOrgan();
+    if (solo && meshes[key]) fitOrgan();
   }
+  const missing = keys.filter(
+    (k) => !meshes[k] && (solo ? k === key : visible[group(k)]),
+  );
+  $("lesson").hidden = $("explore").hidden = missing.length > 0;
+  $("pick").value = key;
+  body.visible = !missing.length;
+  if (missing.length) {
+    draw();
+    waitForLayers(missing);
+    return;
+  }
+
   for (const [k, m] of Object.entries(meshes)) {
     let ghost = k === "skin" && !solo && !visible[0];
     m.visible = solo ? k === key : visible[group(k)] || ghost;
     m.material.transparent = ghost;
-    m.material.opacity = ghost ? 0.105 : 1;
+    m.material.opacity = ghost ? 0.215 : 1;
     m.material.depthWrite = !ghost;
     m.material.side = ghost ? T.FrontSide : T.DoubleSide;
-    m.material.emissive.setHex(k === key && !ghost ? 0x391607 : 0);
+    m.material.emissive.setHex(k === key && !ghost && !solo ? 0x321509 : 0);
   }
   buttons(
     "layers",
     layers,
     (i) => !solo && visible[i],
     (i) => {
+      explore.reset();
       resume = false;
       level = 0;
       if (solo) {
@@ -229,7 +268,7 @@ function update() {
       update();
     },
   );
-  $("pick").value = key;
+  explore.apply();
 
   const el = $("lesson");
   if (mode === 3) {
@@ -240,7 +279,7 @@ function update() {
     "<h1>" +
     name +
     '</h1><button id="solo" class="active">' +
-    (solo ? "↙ Xem vị trí trên cơ thể" : "⤢ Tách riêng") +
+    (solo ? "Xem vị trí trên cơ thể" : "Tách riêng") +
     '</button><div id="related"></div><div id="tabs"></div><div id="copy"></div>';
   $("solo").onclick = () => (solo ? choose(key) : isolate());
   const related = keys.filter((k) => catalog[k][0] === topic);
@@ -257,15 +296,11 @@ function update() {
       "<h3>Chức năng nào thuộc về " +
       name.toLowerCase() +
       '?</h3><div id="answers"></div><p id="result"></p><button id="next">Câu tiếp →</button>';
-    let a = [
+    const a = shuffled([
       key,
       keys[(keys.indexOf(key) + 5) % keys.length],
       keys[(keys.indexOf(key) + 11) % keys.length],
-    ];
-    for (let i = 2; i > 0; i--) {
-      let j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
+    ]);
     buttons(
       "answers",
       a.map((k) => catalog[k][4]),
@@ -276,6 +311,14 @@ function update() {
             ? "Chính xác! " + deep
             : "Thử lại nhé. Gợi ý về cấu tạo – " + structure),
     );
+    copy.hidden = explore.testing;
+    if (regionNotes[key]) {
+      const start = document.createElement("button");
+      start.id = "startDrill";
+      start.textContent = "Nhận diện vùng 3D";
+      start.onclick = explore.startDrill;
+      copy.prepend(start);
+    }
     $("next").onclick = () =>
       choose(keys[(keys.indexOf(key) + 1) % keys.length], true);
   } else {
@@ -310,12 +353,13 @@ function update() {
   resize();
 }
 function zoom(f) {
-  camera.zoom = Math.min(mode === 1 ? 5 : 75, Math.max(0.7, camera.zoom * f));
+  camera.zoom = Math.min(mode === 1 ? 5 : 560, Math.max(0.7, camera.zoom * f));
   resize();
 }
 $("plus").onclick = () => zoom(1.3);
 $("minus").onclick = () => zoom(1 / 1.3);
 $("flip").onclick = () => {
+  $("view").value = "custom";
   pivot.rotation.y += Math.PI;
   draw();
 };
@@ -325,9 +369,17 @@ $("reset").onclick = () => {
   level = 0;
   solo = false;
   visible = [false, false, false, false, true];
+  explore.reset();
   key = "heart";
   home();
   update();
+};
+$("layersToggle").onclick = () => {
+  const btn = $("layersToggle");
+  btn.setAttribute(
+    "aria-expanded",
+    btn.getAttribute("aria-expanded") !== "true",
+  );
 };
 $("menu").onclick = () => document.body.classList.toggle("fold");
 document.addEventListener("keydown", (e) => {
@@ -368,6 +420,7 @@ canvas.onpointermove = (e) => {
     pivot.position.y -=
       (2 * y * camera.top) / camera.zoom / canvas.clientHeight;
   } else {
+    $("view").value = "custom";
     pivot.rotation.y += x * 0.011;
     pivot.rotation.x += y * 0.009;
   }
@@ -376,7 +429,7 @@ canvas.onpointermove = (e) => {
 canvas.onpointercancel = () => (down = null);
 canvas.onpointerup = (e) => {
   down = null;
-  if (drag > 5) return;
+  if (drag > 5 || !$("loading").hidden) return;
   const b = canvas.getBoundingClientRect();
   ray.setFromCamera(
     {
@@ -391,10 +444,15 @@ canvas.onpointerup = (e) => {
     if (part) study.selectPart(part.object.userData.index);
     return;
   }
-  const hit = ray.intersectObjects(
-    body.children.filter((m) => m.visible && !m.material.transparent),
-  )[0];
+  if (!body.visible || explore.testing) return;
+  const hit = ray
+    .intersectObjects(
+      body.children.filter((m) => m.visible && !m.material.transparent),
+    )
+    .find(explore.pickable);
   if (hit) {
+    explore.pick(hit.object.name, atlas.regionAt(hit));
+    if (mode === 0 && hit.object.name === key) return explore.apply();
     resume = false;
     level = 0;
     key = hit.object.name;
@@ -402,12 +460,11 @@ canvas.onpointerup = (e) => {
     update();
   }
 };
-Promise.all(keys.map(decode))
+Promise.all(keys.filter((k) => k === "skin" || group(k) === 4).map(ensureMesh))
   .then(() => {
     for (let k of keys) $("pick").add(new Option(catalog[k][1], k));
     $("pick").onchange = (e) => choose(e.target.value, true);
-    $("hint").textContent =
-      "Kéo để xoay · Chạm để học · Shift + kéo để di chuyển";
+
     $("reset").click();
   })
   .catch((e) => {

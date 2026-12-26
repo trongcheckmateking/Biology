@@ -44,7 +44,29 @@
           <div id="stage">
             <canvas aria-label="Mô hình 3D tương tác"></canvas>
             <div id="pins"></div>
+            <button
+              id="layersToggle"
+              aria-controls="layers"
+              aria-expanded="false"
+            >
+              Các lớp
+            </button>
             <div id="layers"></div>
+            <div id="appearance">
+              <button id="styleSwitch" aria-pressed="false">
+                Màu phân vùng
+              </button>
+              <select id="view" aria-label="Góc nhìn">
+                <option value="front">Mặt trước</option>
+                <option value="back">Mặt sau</option>
+                <option value="left">Bên trái</option>
+                <option value="right">Bên phải</option>
+                <option value="top">Từ trên</option>
+                <option value="bottom">Từ dưới</option>
+                <option value="custom" disabled>Tự do</option>
+              </select>
+            </div>
+            <div id="loading" hidden role="status"></div>
             <div id="controls">
               <button id="minus" aria-label="Thu nhỏ">−</button
               ><button id="plus" aria-label="Phóng to">+</button
@@ -100,6 +122,47 @@
             <label for="pick">TRA CỨU CẤU TRÚC</label
             ><select id="pick"></select>
             <div id="lesson"></div>
+            <div id="drill" hidden>
+              <small id="drillCount"></small>
+              <h3>Vùng màu vàng là cấu trúc nào?</h3>
+              <p>Thử xoay mô hình hoặc tách vùng nếu cấu trúc nằm sâu.</p>
+              <button id="drillFocus"></button>
+              <div id="drillChoices"></div>
+              <p id="drillFeedback" role="status"></p>
+              <button id="drillNext" disabled></button>
+              <button id="drillStop">Về câu hỏi chức năng</button>
+            </div>
+            <div id="explore">
+              <div id="areaControls">
+                <label for="area">VÙNG GIẢI PHẪU</label
+                ><select id="area"></select>
+                <button id="focus" disabled>Tách vùng</button>
+                <p id="areaInfo" role="status"></p>
+              </div>
+              <label for="slice">MẶT PHẲNG CẮT</label
+              ><select id="slice">
+                <option value="none">Không cắt</option>
+                <option value="z">Trán · từ trước</option>
+                <option value="x">Dọc · từ trái cơ thể</option>
+                <option value="y">Ngang · từ trên</option>
+              </select>
+              <div id="cutTools" hidden>
+                <input
+                  type="range"
+                  id="depth"
+                  min="1"
+                  max="99"
+                  value="50"
+                  aria-label="Độ sâu mặt cắt"
+                />
+                <p id="cutInfo"></p>
+                <button id="reverse">Đảo phía giữ lại</button>
+              </div>
+              <p id="modelNote">
+                Trái và phải theo cơ thể. Màu và bề mặt minh họa. Mặt cắt chỉ ẩn
+                một phần lưới, không thể hiện mô bên trong.
+              </p>
+            </div>
           </div>
           <div id="notes" hidden>
             <h2>Sổ nghiên cứu</h2>
@@ -255,7 +318,10 @@
     <script src="src/courses.js"></script>
     <script src="src/labs.js"></script>
     <script src="src/study.js"></script>
+    <script src="src/atlas.js"></script>
     <script src="src/models.js"></script>
+    <script src="src/regions.js"></script>
+    <script src="src/explore.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

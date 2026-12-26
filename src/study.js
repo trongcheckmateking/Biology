@@ -184,11 +184,7 @@ const study = (() => {
     $("feedback").textContent = done.has(id)
       ? "Đã trả lời đúng · Có thể làm lại để ôn tập."
       : "";
-    const choices = answers.slice();
-    for (let i = choices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [choices[j], choices[i]] = [choices[i], choices[j]];
-    }
+    const choices = shuffled(answers);
     buttons(
       "options",
       choices,

@@ -22,11 +22,53 @@ def ready(page, url):
 
 
 def atlas(page):
-    assert page.evaluate("""keys.length===22 && keys.every(k=>{
-      const g=meshes[k].geometry
-      return g.attributes.position.count>0 && g.index.count%3===0 &&
-             g.index.array.every(i=>i<g.attributes.position.count)
+    assert page.evaluate("""keys.length===27 && ['bone','muscle','artery','vein'].every(k=>
+      !meshes[k] && !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+k+'.js')))""")
+    # A slow layer resolving after the user chose another organ must stay hidden.
+    page.evaluate("() => {choose('bone',true);choose('brain',true)}")
+    page.wait_for_function("meshes.bone && !dirty")
+    assert page.evaluate("key==='brain' && !meshes.bone.visible && $('loading').hidden")
+    for k in ("muscle", "artery", "vein"):
+        page.select_option("#pick", k)
+        page.wait_for_function("!dirty && $('loading').hidden && meshes[key]?.visible")
+    page.click("#reset")
+    assert page.evaluate("""keys.every(k=>{
+      const m=meshes[k],g=m.geometry,attr=g.attributes,sections=m.userData.sections
+      let next=0
+      for(const s of sections){
+        if(s.start!==next||s.count%3||s.count===0||s.box.isEmpty())return false
+        next+=s.count
+        for(let j=s.start;j<next;j++){
+          const id=g.index.array[j]
+          if(id>=attr.position.count||attr.zone.array[4*id+3]!==s.index)return false
+        }
+      }
+      return next===g.index.count && attr.position.count>0 &&
+        [attr.position,attr.normal].every(a=>a.array.every(Number.isFinite))
     })""")
+    assert page.evaluate("""() => {
+      const notes=Object.values(regionNotes).flatMap(Object.keys)
+      const groups=keys.flatMap(k=>meshes[k].userData.sections
+        .filter(s=>s.name && s.name!=="Phần còn lại").map(s=>[k,s.name]))
+      return notes.length===96 && groups.length===notes.length &&
+        groups.every(([k,n])=>regionNotes[k]?.[n]?.length>25)
+    }""")
+    assert page.evaluate("""() => {
+      const parts=k=>meshes[k].userData.sections
+      const center=(k,n)=>parts(k).find(s=>s.name===n).box.getCenter(new T.Vector3())
+      const lungs=parts('lung')
+      return lungs.length===5 && lungs.filter(s=>s.name.endsWith('phải')).length===3 &&
+        ['lung','brain','Kidney','adrenal','Ureter','bronchi','bone'].every(k=>parts(k).every(s=>{
+          const x=s.box.getCenter(new T.Vector3()).x
+          return s.name.endsWith('phải')?x<0:s.name.endsWith('trái')?x>0:true
+        })) &&
+        center('Kidney','Thận phải').y<center('Kidney','Thận trái').y &&
+        center('brain','Tiểu não').z<center('brain','Thân não').z &&
+        meshes.brain.geometry.boundingBox.min.y>.63 &&
+        center('heart','Tâm nhĩ trái').z<center('heart','Tâm thất phải').z &&
+        center('heart','Tâm thất trái').x>center('heart','Tâm thất phải').x &&
+        parts('heart').filter(s=>s.name.startsWith('Tâm ')).length===4
+    }""")
     canvas = page.locator("canvas")
     box = canvas.bounding_box()
     canvas.click(position={"x": box["width"] * 0.5, "y": box["height"] * 0.107})
@@ -61,7 +103,113 @@ def atlas(page):
     page.click("#atlasLinks button")
     assert page.inner_text("#lesson h1") == "Lách"
     print(
-        "OK · 22 atlas meshes, 5 layers, picking, 66 organ tabs and quizzes", flush=True
+        "OK · 27 atlas meshes, deferred loading, 5 layers, picking, 81 organ tabs and quizzes",
+        flush=True,
+    )
+
+
+def regions(page):
+    page.select_option("#pick", "lung")
+    page.wait_for_function("!dirty")
+    box = page.locator("canvas").bounding_box()
+    page.locator("canvas").click(
+        position={"x": box["width"] * 0.32, "y": box["height"] * 0.35}
+    )
+    assert page.locator("#area option:checked").inner_text() == "Thùy trên phải"
+    page.click("#styleSwitch")
+    assert page.evaluate("meshes.lung.material.userData.mapMode.value===1")
+    page.click("#styleSwitch")
+    for view in ("back", "left", "right", "top", "bottom", "front"):
+        page.select_option("#view", view)
+        assert page.evaluate(
+            "pivot.rotation.toArray().slice(0,3).every(Number.isFinite)"
+        )
+    page.select_option("#pick", "heart")
+    page.select_option("#area", label="Tâm thất trái")
+    assert "mỏm tim" in page.inner_text("#areaInfo")
+    page.click("#focus")
+    assert page.evaluate("""() => {
+      const m=meshes.heart,r=m.geometry.drawRange
+      const s=m.userData.sections.find(s=>s.name==='Tâm thất trái')
+      return r.start===s.start && r.count===s.count && s.count<m.geometry.index.count
+    }""")
+    for axis in "xyz":
+        page.select_option("#slice", axis)
+        page.locator("#depth").press("ArrowRight")
+        assert "51%" in page.inner_text("#cutInfo")
+        assert page.evaluate(
+            """axis=>{
+          const m=meshes.heart,b=explore.bounds()
+          const h=point=>explore.pickable({object:m,point:m.localToWorld(point.clone())})
+          return m.material.userData.sectionPlane.value[axis]===1 && h(b.min) && !h(b.max)
+        }""",
+            axis,
+        )
+        page.click("#reverse")
+        assert page.evaluate(
+            """axis=>meshes.heart.material.userData.sectionPlane.value[axis]===-1""",
+            axis,
+        )
+    page.click("#focus")
+    assert page.evaluate("""meshes.heart.geometry.drawRange.count===Infinity &&
+      meshes.heart.material.userData.sectionPlane.value.w===-1""")
+    page.click("#reset")
+    page.locator("#layers button").nth(3).click()
+    assert page.evaluate(
+        "meshes.heart.geometry.drawRange.count===meshes.heart.userData.vesselOffset && meshes.artery.visible && meshes.vein.visible"
+    )
+    page.click("#reset")
+    print(
+        "OK · anatomical sides, region picking, isolation, six views, three clipping axes, vessel overlap",
+        flush=True,
+    )
+
+
+def recognition(page):
+    page.locator("#modes button").nth(2).click()
+    page.select_option("#pick", "brain")
+    page.click("#startDrill")
+    assert page.is_visible("#drill") and not page.is_visible("#areaControls")
+    page.select_option("#slice", "z")
+    page.click("#drillFocus")
+    assert page.evaluate("meshes.brain.geometry.drawRange.count!==Infinity")
+    page.click("#drillFocus")
+    page.click("#drillStop")
+    assert page.is_visible("#answers")
+    count = page.evaluate("""()=>{
+       let total=0
+       for(const [k,notes] of Object.entries(regionNotes)){
+         choose(k,true)
+         $('startDrill').click()
+         const names=new Set(Object.keys(notes))
+         while(names.size){
+           const m=meshes[key]
+           const region=m.userData.sections[m.material.userData.partIndex.value]
+           if(!names.delete(region.name)||$('hint').textContent.includes(region.name))throw Error('Invalid round for '+k)
+           const options=[...$('drillChoices').children]
+           if(!names.size){
+             options.find(b=>b.textContent!==region.name).click()
+             if(!$('drillNext').disabled)throw Error('Error not recorded')
+           }
+           options.find(b=>b.textContent===region.name).click()
+           if(!$('drillFeedback').textContent.includes(notes[region.name]))throw Error('Invalid note')
+           $('drillNext').click()
+           total++
+         }
+         const n=Object.keys(notes).length
+         if(!$('drillFeedback').textContent.includes((n-1)+' / '+n+'.'))throw Error('Wrong score')
+         $('drillNext').click()
+         if(!$('drillNext').disabled)throw Error('Invalid restart')
+         $('drillStop').click()
+       }
+       return total
+    }""")
+    assert count == 96
+    page.locator("#modes button").first.click()
+    page.click("#reset")
+    print(
+        "OK · 96 labelled structures, drill scoring and restart across 14 groups",
+        flush=True,
     )
 
 
@@ -78,6 +226,11 @@ def diagram(page, data):
     slider.press("End")
     high = page.inner_text("#readout")
     assert low != high, (low, high)
+    if data.get("lab") == "Cơ học hô hấp":
+        assert page.evaluate("""['Trachea','bronchi','lung','diaphragm'].every(k=>{
+          const o=study.model.getObjectByName(k)
+          return o.geometry!==meshes[k].geometry && o.geometry.index.count===meshes[k].geometry.index.count
+        })""")
     if data.get("lab") == "Tiểu động mạch":
         assert low.endswith("×16") and high.endswith("×1")
     assert page.evaluate("""() => {
@@ -245,9 +398,20 @@ def tutor(page):
     ]:
         page.fill("#ask", query)
         page.press("#ask", "Enter")
-        assert term in page.locator("#matches h3").first.inner_text()
+        assert term in page.locator("#matches h3").first.inner_text(), query
     page.locator("#matches button").first.click()
     assert page.inner_text("#diagramName") == "ADN xoắn kép"
+    for text, organ in [("Tiểu não", "brain"), ("Cơ nhị đầu cánh tay", "muscle")]:
+        page.click("#openTutor")
+        page.fill("#ask", text)
+        page.press("#ask", "Enter")
+        page.locator("#matches button").first.click()
+        page.wait_for_function("!dirty && $('loading').hidden")
+        assert page.evaluate(
+            "k=>key===k && meshes[key].geometry.drawRange.count!==Infinity", organ
+        )
+        assert text in page.inner_text("#hint")
+        page.click("#focus")
     page.click("#openTutor")
     page.fill("#ask", "zqxvy")
     page.press("#ask", "Enter")
@@ -280,6 +444,21 @@ def regression(page):
     page.wait_for_function("!dirty")
     assert page.evaluate("renderer.info.memory.geometries") == baseline
     assert page.evaluate("pivot.children.length===1 && body.visible")
+    page.set_viewport_size({"width": 320, "height": 720})
+    page.select_option("#pick", "lung")
+    assert not page.is_visible("#layers")
+    page.click("#layersToggle")
+    assert page.is_visible("#layers")
+    page.click("#layersToggle")
+    page.select_option("#area", label="Thùy giữa phải")
+    page.locator("#slice").evaluate("o=>o.scrollIntoView({block:'end'})")
+    assert page.evaluate("""() => {
+        const b=canvas.getBoundingClientRect()
+        return b.top>=0 && b.bottom<=$('slice').getBoundingClientRect().top &&
+          document.documentElement.scrollWidth<=innerWidth
+    }""")
+    page.click("#reset")
+    page.evaluate("scrollTo(0,0)")
     for width in (1024, 375, 320):
         page.set_viewport_size({"width": width, "height": 760})
         for i in range(12):
@@ -297,6 +476,19 @@ def regression(page):
         page.keyboard.press("Escape")
     page.click("#menu")
     page.click("aside a")
+    page.wait_for_selector("#chamber")
+    for n in range(4):
+        page.locator("article nav button").nth(n).click()
+        assert page.evaluate(
+            "i=>heartMesh.userData.sections[heartMesh.material.userData.partIndex.value].name===data[i][0]",
+            n,
+        )
+        page.click("#chamber")
+        assert page.evaluate(
+            "heartMesh.geometry.drawRange.count<heartMesh.geometry.index.count"
+        )
+        page.click("#chamber")
+        assert page.evaluate("heartMesh.geometry.drawRange.count===Infinity")
     page.click("#cell")
     page.click("article button")
     page.get_by_text("Vùng tâm", exact=True).click()
@@ -333,6 +525,8 @@ def run():
         try:
             ready(page, url)
             atlas(page)
+            regions(page)
+            recognition(page)
             lessons(page)
             family(page)
             herbs(page)
