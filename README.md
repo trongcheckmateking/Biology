@@ -39,6 +39,25 @@ Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đ�
 
 Tiến độ chỉ lưu mã các bài đã trả lời đúng trong `localStorage` của trình duyệt. Nếu lưu trữ bị chặn, tiến độ chỉ còn trong phiên. Ghi chú không được lưu tự động. Dùng **Tải ghi chú** trước khi đóng hoặc đổi trang. Không nhập hồ sơ sức khỏe nhận dạng cá nhân.
 
+## Công cụ học tập cục bộ
+
+- **Phả hệ** mở cây minh họa hư cấu. Chọn **Cây mới** để bắt đầu từ đầu. Thêm người theo thứ tự từ cha mẹ tới con. Chọn tên để chỉnh sửa. Một người có tối đa hai liên kết cha mẹ. Các tầng chỉ thể hiện độ sâu của chuỗi tổ tiên đã khai báo. Với cây lớn, các đường nối có thể chồng lên nhau. Chọn nút để kiểm tra chính xác hai liên kết. Bài tập bảng lai hai alen độc lập với cây và không suy luận rủi ro sức khỏe.
+- **Dược liệu** cho phép tìm bằng tên thường gọi, tên khoa học hoặc từ khóa rồi đối chiếu hai hồ sơ. Sáu mục đầu là gừng, nghệ, bạc hà cay, tỏi, trà xanh và nhân sâm châu Á. Mỗi mục dẫn tới tài liệu của [NCCIH](https://www.nccih.nih.gov/health/herbsataglance). Đây là tóm lược giáo dục, không phải công cụ xác định loài, kiểm tra tương tác đầy đủ hay kê đơn.
+- **Trợ lý học tập** xếp hạng các đoạn có sẵn trong bài học, atlas và thư viện dược liệu. Thử nhập “ADH và ống góp”, “DNA” hoặc “tỏi và thuốc chống đông”. Trợ lý dùng TF-IDF và độ tương đồng cosine, không gọi mô hình sinh văn bản. Kết quả có thể chỉ khớp từ khóa. Luôn kiểm tra ngữ cảnh và nguồn.
+
+### Dữ liệu phả hệ
+
+Cây ở trong bộ nhớ của trang. Tải lại, đóng hoặc đổi trang có thể làm mất chỉnh sửa. **Xuất JSON** để lưu bản sao và **Nhập JSON** để phục hồi. File chứa văn bản rõ, không mã hóa. Chỉ dùng dữ liệu hư cấu hoặc bí danh có sự đồng ý, không đưa file chứa thông tin cá nhân vào Git. Không có đồng bộ tài khoản. Trợ lý không lập chỉ mục phả hệ hay ghi chú.
+
+Ví dụ file gồm danh sách tối đa 150 người, dung lượng tối đa 150 KB. Mã phải khác nhau. Trình nhập kiểm tra liên kết, năm sinh, đồ thị không có chu trình và cấu trúc dữ liệu trước khi thay cây.
+
+```json
+[
+  {"id": 1, "name": "An", "year": 1970, "parents": []},
+  {"id": 2, "name": "Bình", "year": null, "parents": [1]}
+]
+```
+
 ## Cấu trúc dự án
 
 - `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
