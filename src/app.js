@@ -10,8 +10,6 @@ let mode = 0,
   resume = false,
   solo = false,
   visible = [false, false, false, false, true],
-  down,
-  drag,
   dirty = false;
 const scene = new T.Scene(),
   camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10),
@@ -20,17 +18,12 @@ const scene = new T.Scene(),
   meshes = {},
   ray = new T.Raycaster();
 camera.position.z = 4;
-scene.add(pivot, new T.HemisphereLight(0xfff7f2, 0xad9bae, 1.18));
+scene.add(pivot);
 pivot.add(body);
-for (const [x, y, z, p] of [
-  [-3, 5, 4, 2.28],
-  [2, 1, -3, 2.35],
-  [4, 0, 2, 0.65],
-]) {
-  let light = new T.DirectionalLight(0xfff5ee, p);
-  light.position.set(x, y, z);
-  scene.add(light);
-}
+lightScene(scene);
+const motion = createPlayback($("cycle"), draw, () => {
+  if (!solo) isolate();
+});
 const explore = createExplorer();
 const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(1.6, devicePixelRatio));
@@ -116,6 +109,12 @@ function buttons(id, labels, on, fn) {
       let b = document.createElement("button");
       b.textContent = text;
       b.className = on(i) ? "active" : "";
+      if (id === "modes")
+        icon(
+          b,
+          ["box", "book-open", "clipboard-check", "notebook-pen"][i],
+          text,
+        );
       if (
         ["levels", "topics", "modes", "layers", "variants", "tabs"].includes(id)
       )
@@ -126,6 +125,7 @@ function buttons(id, labels, on, fn) {
   );
 }
 function home() {
+  stopView();
   $("view").value = "front";
   pivot.position.set(0, 0, 0);
   pivot.rotation.set(0, 0, 0);
@@ -142,15 +142,17 @@ function isolate() {
 }
 function fittedZoom() {
   const size = explore.bounds().getSize(new T.Vector3());
+  const height = canvas.clientHeight;
   return Math.min(
     (camera.right * 1.48) / Math.max(size.x, size.z),
-    (camera.top * 1.49) / Math.max(size.y, size.z),
+    (camera.top * Math.min(1.49, 2 * (1 - 123 / height))) /
+      Math.max(size.y, size.z),
   );
 }
 function fitOrgan() {
   explore.bounds().getCenter(body.position).negate();
   camera.zoom = fittedZoom();
-  body.position.y += (0.035 * camera.top) / camera.zoom;
+  body.position.y += (0.045 * camera.top) / camera.zoom;
 }
 function choose(k, focus = false, regionName) {
   explore.reset(regionName);
@@ -178,12 +180,13 @@ function update() {
     $(id).hidden = !studying;
   $("lookup").hidden = studying || mode === 3;
   $("notes").hidden = mode !== 3;
-  $("reset").textContent = studying ? "↺ Góc đầu" : "↺ Toàn thân";
+  icon($("reset"), "rotate-ccw", studying ? "Góc đầu" : "Toàn thân");
+  motion.show(mode === 0 ? meshes[key] : null);
   const [atlasTopic, name, , structure, role, deep] = catalog[key];
   const topic = studying ? study.topic : atlasTopic;
   buttons(
     "modes",
-    ["◈　Atlas 3D", "▤　Bài học", "◎　Tự kiểm tra", "✎　Ghi chú"],
+    names,
     (i) => mode === i,
     (i) => {
       closeMenu();
@@ -281,6 +284,7 @@ function update() {
     '</h1><button id="solo" class="active">' +
     (solo ? "Xem vị trí trên cơ thể" : "Tách riêng") +
     '</button><div id="related"></div><div id="tabs"></div><div id="copy"></div>';
+  icon($("solo"), solo ? "minimize-2" : "maximize-2");
   $("solo").onclick = () => (solo ? choose(key) : isolate());
   const related = keys.filter((k) => catalog[k][0] === topic);
   if (related.length > 1)
@@ -339,7 +343,7 @@ function update() {
     copy.innerHTML = parts[level];
     const open = document.createElement("button");
     open.id = "more";
-    open.textContent = "Học chuyên đề · " + topics[topic] + " →";
+    icon(open, "arrow-right", "Học chuyên đề · " + topics[topic], true);
     open.onclick = () => study.openCourse(topic);
     copy.append(open);
     const quiz = document.createElement("button");
@@ -360,11 +364,11 @@ $("plus").onclick = () => zoom(1.3);
 $("minus").onclick = () => zoom(1 / 1.3);
 $("flip").onclick = () => {
   $("view").value = "custom";
-  pivot.rotation.y += Math.PI;
-  draw();
+  turnTo(pivot, pivot.rotation.x, pivot.rotation.y + Math.PI, draw);
 };
 $("reset").onclick = () => {
   if (mode === 1) return home();
+  motion.show(null);
   resume = false;
   level = 0;
   solo = false;
@@ -399,67 +403,77 @@ function downloadText(filename, text) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-canvas.onwheel = (e) => {
-  e.preventDefault();
-  zoom(Math.exp(-e.deltaY * 0.001));
-};
-canvas.onpointerdown = (e) => {
-  canvas.setPointerCapture(e.pointerId);
-  down = [e.clientX, e.clientY];
-  drag = 0;
-};
-canvas.onpointermove = (e) => {
-  if (!down) return;
-  let x = e.clientX - down[0],
-    y = e.clientY - down[1];
-  drag += Math.abs(x) + Math.abs(y);
-  down = [e.clientX, e.clientY];
-  if (e.shiftKey || e.buttons === 4) {
-    pivot.position.x +=
-      (2 * x * camera.right) / camera.zoom / canvas.clientWidth;
-    pivot.position.y -=
-      (2 * y * camera.top) / camera.zoom / canvas.clientHeight;
-  } else {
+attachGestures(canvas, {
+  reset: () => $("reset").click(),
+  rotate(x, y) {
+    stopView();
     $("view").value = "custom";
     pivot.rotation.y += x * 0.011;
     pivot.rotation.x += y * 0.009;
-  }
-  draw();
-};
-canvas.onpointercancel = () => (down = null);
-canvas.onpointerup = (e) => {
-  down = null;
-  if (drag > 5 || !$("loading").hidden) return;
-  const b = canvas.getBoundingClientRect();
-  ray.setFromCamera(
-    {
-      x: (2 * (e.clientX - b.left)) / b.width - 1,
-      y: 1 - (2 * (e.clientY - b.top)) / b.height,
-    },
-    camera,
-  );
-  if (mode === 1) {
-    const hits = ray.intersectObject(study.model, true);
-    const part = hits.find((h) => !h.object.material.transparent) || hits[0];
-    if (part) study.selectPart(part.object.userData.index);
-    return;
-  }
-  if (!body.visible || explore.testing) return;
-  const hit = ray
-    .intersectObjects(
-      body.children.filter((m) => m.visible && !m.material.transparent),
-    )
-    .find(explore.pickable);
-  if (hit) {
-    explore.pick(hit.object.name, atlas.regionAt(hit));
-    if (mode === 0 && hit.object.name === key) return explore.apply();
-    resume = false;
-    level = 0;
-    key = hit.object.name;
-    if (mode > 1) mode = 0;
-    update();
-  }
-};
+    draw();
+  },
+  transform(factor, dx, dy, x, y) {
+    const old = camera.zoom;
+    if (factor !== 1) zoom(factor);
+    offsetAtPointer(
+      canvas,
+      pivot.position,
+      (2 * camera.top) / camera.zoom / canvas.clientHeight,
+      camera.zoom / old,
+      dx,
+      dy,
+      x,
+      y,
+    );
+    draw();
+  },
+  tap(e, twice) {
+    if (!$("loading").hidden) return;
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      {
+        x: (2 * (e.clientX - b.left)) / b.width - 1,
+        y: 1 - (2 * (e.clientY - b.top)) / b.height,
+      },
+      camera,
+    );
+    if (mode === 1) {
+      const hits = ray
+        .intersectObject(study.model, true)
+        .filter((h) => h.object.visible);
+      const part = hits.find((h) => !h.object.material.transparent) || hits[0];
+      if (part) {
+        study.selectPart(part.object.userData.index);
+        if (twice) study.togglePart(part.object.userData.index);
+      } else if (twice) home();
+      return;
+    }
+    if (!body.visible || explore.testing) return;
+    const hit = ray
+      .intersectObjects(
+        body.children.filter((m) => m.visible && !m.material.transparent),
+      )
+      .find(explore.pickable);
+    if (hit) {
+      explore.pick(hit.object.name, atlas.regionAt(hit));
+      if (twice) {
+        key = hit.object.name;
+        mode = 0;
+        resume = false;
+        return explore.drillDown();
+      }
+      if (mode === 0 && hit.object.name === key) return explore.apply();
+      resume = false;
+      level = 0;
+      key = hit.object.name;
+      if (mode > 1) mode = 0;
+      update();
+    } else if (twice) {
+      if (solo) isolate();
+      else home();
+    }
+  },
+});
 Promise.all(keys.filter((k) => k === "skin" || group(k) === 4).map(ensureMesh))
   .then(() => {
     for (let k of keys) $("pick").add(new Option(catalog[k][1], k));
@@ -480,6 +494,7 @@ function connectTool(trigger, id, init) {
       ready = true;
     }
     closeMenu();
+    motion.pause();
     study.stop();
     $(id).showModal();
   };

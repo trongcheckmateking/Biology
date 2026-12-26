@@ -14,7 +14,11 @@
       padding: 0 4%;
       background: #f5f7f3;
       color: #163731;
-      font: 16px/1.55 system-ui;
+      font:
+        17px/1.5 "Times New Roman",
+        "Liberation Serif",
+        Times,
+        serif;
     }
     header,
     nav,
@@ -144,8 +148,9 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="src/ui.css" />
   <header>
-    <a href="index.html">← Atlas BioRoots</a
+    <a data-icon="arrow-left" href="index.html">Atlas BioRoots</a
     ><small>PHÒNG HỌC Y SINH / 01</small>
   </header>
   <h1>Hành trình của máu</h1>
@@ -154,11 +159,13 @@
       <button id="heart" disabled class="on">01　Tim người</button>
       <button id="cell" disabled>02　Hồng cầu</button>
     </div>
-    <span>Kéo để xoay · Cuộn để thu phóng</span>
+    <span>Kéo xoay · Chụm để thu phóng · Chạm đúp tách buồng</span>
   </nav>
   <main>
     <section>
-      <canvas></canvas><button id="reset">↺ Góc ban đầu</button>
+      <canvas aria-label="Tim và hồng cầu 3D"></canvas
+      ><button id="reset" data-icon="rotate-ccw">Góc ban đầu</button>
+      <div class="cycle" id="cycle" hidden></div>
       <footer id="legend" role="status">Đang tải mô hình…</footer>
     </section>
     <article id="info"></article>
@@ -184,11 +191,16 @@
       id="notes"
       placeholder="Quan sát, giả thuyết, nguồn tham khảo…"
     ></textarea
-    ><button id="save">Tải ghi chú (.txt)</button> Ghi chú sẽ mất khi đóng trang
-    nếu chưa tải.
+    ><button id="save" data-icon="download">Tải ghi chú (.txt)</button> Ghi chú
+    sẽ mất khi đóng trang nếu chưa tải.
   </details>
   <script src="vendor/three.js"></script>
   <script src="src/content.js"></script>
+  <script src="vendor/lucide.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/physiology.js"></script>
+  <script src="src/gestures.js"></script>
+  <script src="src/tissue.js"></script>
   <script src="src/atlas.js"></script>
   <script src="src/geometry/heart.js"></script>
   <script>
@@ -198,22 +210,13 @@
       s = new T.Scene(),
       cam = new T.PerspectiveCamera(36, 1, 0.1, 100),
       g = new T.Group();
-    s.add(g, new T.HemisphereLight(0xfffaff, 0x778899, 1.55));
-    for (let [x, y, z] of [
-      [4, 6, 5],
-      [-3, 2, -4],
-    ]) {
-      let l = new T.DirectionalLight(0xffffff, 2);
-      l.position.set(x, y, z);
-      s.add(l);
-    }
+    s.add(g);
+    lightScene(s);
     let heartMesh,
       redCell,
       mode,
       i,
-      zoom = 10,
-      down,
-      drag;
+      zoom = 10;
     function frame(area) {
       const box = area?.box ?? heartMesh.geometry.boundingBox;
       const size = box.getSize(new T.Vector3());
@@ -229,8 +232,10 @@
       cam.position.z = zoom * Math.max(1, 0.94 / cam.aspect);
       r.render(s, cam);
     }
+    const motion = createPlayback(document.getElementById("cycle"), draw);
     function home() {
       zoom = 10;
+      g.position.set(0, 0, 0);
       g.rotation.set(mode ? 0.38 : 0, 0, 0);
       draw();
     }
@@ -272,6 +277,7 @@
         heartMesh.material.userData.partIndex.value = chamber.index;
         frame();
         if (orient) {
+          g.position.set(0, 0, 0);
           g.rotation.set(0, [0.35, 0, Math.PI, -0.68][n], 0);
           zoom = 10;
         }
@@ -318,6 +324,7 @@
             (a) => a.name === data[i][0],
           );
           params.partIndex.value = split ? -1 : area.index;
+          g.position.set(0, 0, 0);
           frame(split ? area : null);
           legend.textContent = split
             ? "Đã tách · " + area.name
@@ -354,6 +361,7 @@
     }
     function start(m) {
       mode = m;
+      motion.show(m ? null : heartMesh);
       heart.className = m ? "" : "on";
       cell.className = m ? "on" : "";
       g.clear();
@@ -361,24 +369,17 @@
         g.add(heartMesh);
       } else {
         if (!redCell) {
-          let p = [];
-          for (let k = 0; k <= 160; k++) {
-            let t = (Math.PI * k) / 160,
-              x = Math.sin(t);
-            p.push(
-              new T.Vector2(
-                1.94 * x,
-                -Math.cos(t) * (0.19 + 1.37 * x * x - 0.64 * x ** 4),
-              ),
-            );
-          }
           redCell = new T.Mesh(
-            new T.LatheGeometry(p, 128),
-            new T.MeshStandardMaterial({
-              color: 0xc43142,
-              roughness: 0.42,
-              side: T.DoubleSide,
-            }),
+            redCellGeometry(),
+            tissue.coat(
+              new T.MeshStandardMaterial({
+                color: 0xb42236,
+                roughness: 0.37,
+                side: T.DoubleSide,
+              }),
+              "blood",
+              0.016,
+            ),
           );
         }
         g.add(redCell);
@@ -390,49 +391,53 @@
     heart.onclick = () => start(0);
     cell.onclick = () => start(1);
     reset.onclick = home;
-    c.onpointerdown = (e) => {
-      c.setPointerCapture(e.pointerId);
-      down = [e.clientX, e.clientY];
-      drag = 0;
-    };
-    c.onpointermove = (e) => {
-      if (!down) return;
-      let x = e.clientX - down[0],
-        y = e.clientY - down[1];
-      drag += Math.abs(x) + Math.abs(y);
-      g.rotation.y += x * 0.01;
-      g.rotation.x += y * 0.01;
-      down = [e.clientX, e.clientY];
-      draw();
-    };
-    c.onpointercancel = () => (down = null);
-    c.onpointerup = (e) => {
-      down = null;
-      if (drag > 5) return;
-      let b = c.getBoundingClientRect(),
-        q = new T.Raycaster();
-      q.setFromCamera(
-        {
-          x: (2 * (e.clientX - b.left)) / b.width - 1,
-          y: 1 - (2 * (e.clientY - b.top)) / b.height,
-        },
-        cam,
-      );
-      if (mode || !heartMesh) return;
-      const hit = q.intersectObject(heartMesh)[0];
-      if (!hit) return;
-      const region = atlas.regionAt(hit);
-      const index = data.findIndex((d) => d[0] === region.name);
-      if (index >= 0 && index !== i) lesson(index, false);
-      else if (index < 0)
-        legend.textContent =
-          "Đã chạm · " + region.name + "　 ·　Vàng · " + data[i][0];
-    };
-    c.onwheel = (e) => {
-      e.preventDefault();
-      zoom = Math.min(16, Math.max(6, zoom + e.deltaY * 0.008));
-      draw();
-    };
+    attachGestures(c, {
+      reset: home,
+      rotate(x, y) {
+        g.rotation.y += x * 0.01;
+        g.rotation.x += y * 0.01;
+        draw();
+      },
+      transform(factor, dx, dy, x, y) {
+        const old = zoom;
+        zoom = Math.min(22, Math.max(3.8, zoom / factor));
+        const units =
+          (2 *
+            zoom *
+            Math.max(1, 0.94 / cam.aspect) *
+            Math.tan((cam.fov * Math.PI) / 360)) /
+          c.clientHeight;
+        offsetAtPointer(c, g.position, units, old / zoom, dx, dy, x, y);
+        draw();
+      },
+      tap(e, twice) {
+        let b = c.getBoundingClientRect(),
+          q = new T.Raycaster();
+        q.setFromCamera(
+          {
+            x: (2 * (e.clientX - b.left)) / b.width - 1,
+            y: 1 - (2 * (e.clientY - b.top)) / b.height,
+          },
+          cam,
+        );
+        if (mode || !heartMesh) {
+          if (twice) home();
+          return;
+        }
+        const hit = q.intersectObject(heartMesh)[0];
+        if (!hit) {
+          if (twice) home();
+          return;
+        }
+        const region = atlas.regionAt(hit);
+        const index = data.findIndex((d) => d[0] === region.name);
+        if (index >= 0 && index !== i) lesson(index, false);
+        else if (index < 0)
+          legend.textContent =
+            "Đã chạm · " + region.name + "　 ·　Vàng · " + data[i][0];
+        if (twice && index >= 0) document.getElementById("chamber")?.click();
+      },
+    });
     save.onclick = () => {
       let a = document.createElement("a");
       a.href = URL.createObjectURL(

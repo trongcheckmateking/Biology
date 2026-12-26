@@ -12,6 +12,31 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đọc thêm cần mạng.
 
+Để mang theo một tệp HTML duy nhất, chạy `python tools/standalone.py ../BioRoots-Interactive.html`. Gói này nhúng cả các lớp tải sau, tài liệu ghi công và trang tuần hoàn. Tệp lớn hơn lần mở đầu của bản nhiều tệp. Có thể thử bằng cách mở tệp đã tải trong trình duyệt cho phép WebGL 2 và JavaScript cục bộ.
+
+## Điều khiển mô hình
+
+| Thao tác | Cảm ứng | Chuột hoặc bàn phím |
+|---|---|---|
+| Xoay | Kéo một ngón | Kéo hoặc dùng phím mũi tên |
+| Thu phóng | Chụm hoặc mở hai ngón | Cuộn tại điểm cần xem hoặc dùng +/− |
+| Dịch chuyển | Kéo hai ngón | Shift + kéo hoặc Shift + mũi tên |
+| Chọn cấu trúc | Chạm | Nhấp |
+| Tách hoặc ghép | Chạm đúp | Nhấp đúp hoặc dùng nút tách |
+| Về góc ban đầu | Nút đặt lại | Home khi mô hình có tiêu điểm |
+
+Các cử chỉ hoạt động trong khung vẽ. Để dùng phím, đưa tiêu điểm vào mô hình. Trên atlas, chọn **Ẩn vùng** để lần lượt bỏ các phần che khuất, **Hoàn tác** để phục hồi lớp vừa ẩn hoặc **Hiện tất cả** để lắp lại. Chọn lại tên trong danh sách cũng phục hồi riêng vùng đó. Trong bài học, dùng **Tách phần đã chọn** để quan sát một phần và **Ghép lại** để xem trong tổng thể.
+
+## Quan sát sinh lý
+
+Chọn **Tim** và nhấn **Phát**. Nhịp mẫu kéo dài 0,8 giây, phát ở tốc độ mặc định 0,5×. Kéo để dừng tại pha tống máu, ẩn tâm thất phải rồi xoay quan sát bên trong. Thanh thời gian hỗ trợ 0,25×, 0,5×, 1× và 2×. Không có tự phát khi vào bài. Chuyển góc nhìn tôn trọng cài đặt giảm chuyển động của hệ điều hành.
+
+- **Tim** minh họa co nhĩ, co thất, xoắn và thư giãn cơ tim. Các giai đoạn đẳng tích được đánh dấu theo thời gian, không tính thể tích buồng tim hoặc giải chuyển động từng lá van.
+- **Phổi, phế quản và cơ hoành** minh họa chu kỳ thở 5 giây. Dùng bài Hô hấp để xem đồng thời ba cấu trúc và khí quản.
+- **Thực quản, dạ dày và niệu quản** minh họa sóng co lan dọc đường ống. **Bàng quang** minh họa tích trữ và tống xuất. Thời gian các quá trình này đã được rút gọn. Đây là chuyển động hình học, không mô phỏng dòng dịch hay áp suất thực.
+
+Trong mỗi hệ, xem mục **Quan sát chuyển động** của bài học. Với da, xương, nhung mao ruột, trục nội tiết và tế bào, thanh trượt điều chỉnh cấu trúc hoặc mức tín hiệu, còn nút **Mô phỏng** phát chuyển động riêng. Ví dụ, mở lát cắt nhung mao trước khi phát để so sánh đường hấp thu vào máu và bạch huyết.
+
 ## Khám phá atlas
 
 - Chọn **Tim** và **Tách riêng**, sau đó chọn **Tâm thất trái** trong mục **Vùng giải phẫu**. Xoay, bấm **Tách vùng** để chỉ xem phần vừa chọn hoặc **Ghép lại** để xem trong tương quan với các cấu trúc khác. Cũng có thể chạm trực tiếp lên một vùng đang nhìn thấy.
@@ -71,8 +96,9 @@ Ví dụ file gồm danh sách tối đa 150 người, dung lượng tối đa 1
 - `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
 - `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
 - `src/content.js` và `src/regions.js` chứa nội dung atlas. `src/explore.js` quản lý chọn vùng, hướng nhìn, cắt và luyện nhận diện.
-- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/models.js` chứa nhóm cơ bản. Tim ở gói riêng để dùng chung với bài tuần hoàn. Các gói xương, cơ, động mạch và tĩnh mạch trong `src/geometry/` chỉ tải khi cần. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
+- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. `src/models.js` chứa nhóm cơ bản. Tim ở gói riêng để dùng chung với bài tuần hoàn. Các gói xương, cơ, động mạch và tĩnh mạch trong `src/geometry/` chỉ tải khi cần. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
 - Dữ liệu mỗi lưới gồm bảng vùng (tên, số đỉnh, số chỉ số), khối gzip mã hóa base64 và vị trí bắt đầu nhóm mạch đi kèm nếu có. Khối nhị phân lưu sai phân tọa độ theo từng trục bằng int16 little endian theo đơn vị 1/32000 m, độ sáng môi trường uint8 từng đỉnh và sai phân chỉ số tam giác theo ZigZag/varint. Các mạch đi kèm tim được ẩn khi bật cả lớp mạch.
+- `src/physiology.js` tạo các trạng thái hình học của mô hình khi cần. GPU nội suy đỉnh và pháp tuyến, Three.js dùng cùng trọng số để nhận diện điểm chạm. `src/gestures.js` xử lý con trỏ và bàn phím. `src/ui.js` quản lý góc nhìn, biểu tượng và chiếu sáng.
 - `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
 - `src/family.js`, `src/library.js` và `src/tutor.js` quản lý phả hệ, dược liệu và trợ lý. Mỗi công cụ được khởi tạo khi mở lần đầu.
 - `circulation.html` là bài minh họa riêng về bốn buồng tim và hồng cầu.
@@ -99,10 +125,10 @@ python -m playwright install chromium
 python tests/check.py
 ```
 
-Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Các kiểm tra bổ sung bao gồm xuất nhập cây, bài tập di truyền, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
+Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm thao tác hai ngón giả lập bằng Chromium, nhấp đúp, phím tắt, ẩn vùng, nội suy tám mô hình, tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Các kiểm tra bổ sung bao gồm xuất nhập cây, bài tập di truyền, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
 
 ## Phạm vi và giấy phép
 
 Xem [nguồn và ghi công](credits.html). Atlas chọn lọc từ Z-Anatomy 2023, giảm đa giác và sử dụng hai bán cầu có trong tệp nguồn. Màu, vân bề mặt và ánh sáng được mô phỏng. Chỉ một số lá van, nhánh mạch và nhánh phế quản có trong mẫu. Sơ đồ học không theo tỉ lệ. Bài hô hấp dùng lưới atlas với chuyển động minh họa, không mô phỏng áp suất hay thể tích phổi thực. Hai sơ đồ sinh sản tách biệt khỏi atlas toàn thân. Các thanh điều khiển minh họa xu hướng, không dùng để đo đạc, chẩn đoán hoặc dự đoán chu kỳ cá nhân. Phần sức cản dùng mô hình dòng tầng lý tưởng.
 
-Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT.
+Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT. Các biểu tượng Lucide 0.468.0 được nhúng cục bộ theo [giấy phép của Lucide](vendor/LUCIDE-LICENSE). Giao diện ưu tiên Times New Roman đã cài trên máy, sau đó dùng Liberation Serif, Times hoặc phông serif mặc định. Không phân phối tệp phông chữ.

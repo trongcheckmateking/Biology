@@ -6,10 +6,11 @@
     <link rel="icon" href="data:," />
     <title>BioRoots | Atlas giải phẫu</title>
     <link rel="stylesheet" href="src/app.css" />
+    <link rel="stylesheet" href="src/ui.css" />
   </head>
   <body>
     <aside id="sidebar">
-      <h2>✳　BioRoots</h2>
+      <h2 data-icon="dna">BioRoots</h2>
       <div id="progress">
         <span id="count"></span
         ><progress
@@ -21,19 +22,23 @@
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
       <nav id="extras">
-        <button id="openTutor">⌕　Trợ lý học tập</button>
-        <button id="openFamily">⌘　Phả hệ</button
-        ><button id="openHerbs">♧　Dược liệu</button>
+        <button id="openTutor" data-icon="search">Trợ lý học tập</button>
+        <button id="openFamily" data-icon="git-fork">Phả hệ</button
+        ><button id="openHerbs" data-icon="leaf">Dược liệu</button>
       </nav>
       <small>CHUYÊN ĐỀ</small>
       <nav id="topics"></nav>
-      <a href="circulation.html">↗　Tim & hồng cầu</a>
+      <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
     </aside>
     <main>
       <header>
-        <button id="menu" aria-label="Thanh bên">☰</button> BioRoots　/　<span
-          id="title"
-        ></span>
+        <button
+          id="menu"
+          data-icon="panel-left"
+          aria-label="Thanh bên"
+        ></button>
+        <strong>BioRoots</strong><i data-icon="chevron-right"></i
+        ><span id="title"></span>
       </header>
       <div class="layout">
         <section>
@@ -46,6 +51,7 @@
             <div id="pins"></div>
             <button
               id="layersToggle"
+              data-icon="layers"
               aria-controls="layers"
               aria-expanded="false"
             >
@@ -68,10 +74,10 @@
             </div>
             <div id="loading" hidden role="status"></div>
             <div id="controls">
-              <button id="minus" aria-label="Thu nhỏ">−</button
-              ><button id="plus" aria-label="Phóng to">+</button
-              ><button id="reset">↺ Toàn thân</button
-              ><button id="flip">Xoay 180°</button>
+              <button id="minus" data-icon="minus" aria-label="Thu nhỏ"></button
+              ><button id="plus" data-icon="plus" aria-label="Phóng to"></button
+              ><button id="reset">Toàn thân</button
+              ><button id="flip" data-icon="rotate-3d">Xoay 180°</button>
             </div>
             <div id="hint">Đang dựng mô hình…</div>
           </div>
@@ -79,9 +85,10 @@
             <div id="variants"></div>
             <div id="parts"></div>
             <div id="labelInfo" role="status"></div>
+            <button id="partFocus">Tách phần đã chọn</button>
             <div id="simulation">
               <output id="readout" for="amount"></output
-              ><button id="play" hidden>▶ Mô phỏng</button>
+              ><button id="play" hidden>Mô phỏng</button>
             </div>
             <input type="range" id="amount" min="0" max="100" value="50" />
             <div id="rangeLabels"><span></span><span></span></div>
@@ -95,7 +102,11 @@
             <div id="practice">
               <b>Thực hành 3D</b>
               <p id="task"></p>
-              <button id="look">↑ Xem mô hình</button>
+              <details id="observation">
+                <summary>Quan sát chuyển động</summary>
+                <p></p>
+              </details>
+              <button id="look" data-icon="scan">Xem mô hình</button>
             </div>
             <div id="challenge">
               <h3 id="question"></h3>
@@ -112,7 +123,7 @@
               </details>
             </div>
             <div id="navigation">
-              <button id="previous">← Trước</button
+              <button id="previous" data-icon="arrow-left">Trước</button
               ><button id="forward"></button>
             </div>
             <div id="references"></div>
@@ -121,6 +132,7 @@
           <div id="lookup">
             <label for="pick">TRA CỨU CẤU TRÚC</label
             ><select id="pick"></select>
+            <div class="cycle" id="cycle" hidden></div>
             <div id="lesson"></div>
             <div id="drill" hidden>
               <small id="drillCount"></small>
@@ -137,6 +149,13 @@
                 <label for="area">VÙNG GIẢI PHẪU</label
                 ><select id="area"></select>
                 <button id="focus" disabled>Tách vùng</button>
+                <button id="hideArea" data-icon="eye-off" disabled>
+                  Ẩn vùng
+                </button>
+                <button id="undoHide" data-icon="undo-2" hidden>
+                  Hoàn tác
+                </button>
+                <button id="showAll" hidden>Hiện tất cả</button>
                 <p id="areaInfo" role="status"></p>
               </div>
               <label for="slice">MẶT PHẲNG CẮT</label
@@ -164,12 +183,28 @@
               </p>
             </div>
           </div>
+          <details id="gestures">
+            <summary>Cử chỉ và phím tắt</summary>
+            <p>
+              Kéo một ngón để xoay. Chụm hoặc mở hai ngón để thu phóng quanh
+              điểm chạm. Kéo hai ngón để dịch chuyển.
+            </p>
+            <p>
+              Chạm để chọn. Chạm đúp để tách vùng hoặc ghép lại. Dùng nút Ẩn
+              vùng trên atlas để bóc từng phần bên ngoài.
+            </p>
+            <p>
+              Cuộn để phóng to hoặc thu nhỏ. Shift + kéo để dịch chuyển. Khi mô
+              hình có tiêu điểm, dùng phím mũi tên để xoay, Shift + mũi tên để
+              dịch, +/− để thu phóng và Home để đặt lại.
+            </p>
+          </details>
           <div id="notes" hidden>
             <h2>Sổ nghiên cứu</h2>
             <textarea
               placeholder="Ghi quan sát, giả thuyết và nguồn…"
             ></textarea
-            ><button id="save">Tải ghi chú</button>
+            ><button id="save" data-icon="download">Tải ghi chú</button>
             <p>
               Tải trước khi đóng trang. Ghi chú chỉ tồn tại trong phiên này.
             </p>
@@ -318,6 +353,11 @@
     <script src="src/courses.js"></script>
     <script src="src/labs.js"></script>
     <script src="src/study.js"></script>
+    <script src="vendor/lucide.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/physiology.js"></script>
+    <script src="src/gestures.js"></script>
+    <script src="src/tissue.js"></script>
     <script src="src/atlas.js"></script>
     <script src="src/models.js"></script>
     <script src="src/regions.js"></script>

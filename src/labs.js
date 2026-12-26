@@ -8,27 +8,54 @@ function createLab(topic, alternate = false, level = 0) {
     });
   const v = (xyz) => new T.Vector3(...xyz);
   const mat = new Map(),
-    ball = new T.SphereGeometry(1, 24, 16);
-  const red = 0xe75854,
-    rose = 0xf79988,
-    blue = 0x538fe5,
-    teal = 0x47d7be,
-    yellow = 0xffc669,
+    ball = new T.SphereGeometry(1, topic === 1 ? 12 : 24, topic === 1 ? 8 : 16);
+  let animate = null,
+    advance = null;
+  const profile = [
+    "dermis",
+    "muscle",
+    "bone",
+    "artery",
+    "lung",
+    "Jejunum",
+    "Kidney",
+    "brain",
+    "adrenal",
+    "Spleen",
+    "Stomach",
+    "cell",
+  ][topic];
+  const red = 0xc83e40,
+    rose = 0xd98176,
+    blue = 0x546ea7,
+    teal = 0x4ab5a2,
+    yellow = 0xf1b04d,
     cream = 0xffe2b5,
-    lilac = 0xbc96ed;
-  function add(i, color, shape, xyz = [0, 0, 0], opacity = 1) {
-    const id = i + ":" + color + ":" + opacity;
+    lilac = 0xae85c2;
+  function add(
+    i,
+    color,
+    shape,
+    xyz = [0, 0, 0],
+    opacity = 1,
+    surface = profile,
+  ) {
+    const id = i + ":" + color + ":" + opacity + ":" + surface;
     if (!mat.has(id))
       mat.set(
         id,
-        new T.MeshStandardMaterial({
-          color,
-          roughness: 0.5,
-          side: T.DoubleSide,
-          transparent: opacity < 1,
-          opacity,
-          depthWrite: opacity === 1,
-        }),
+        tissue.coat(
+          new T.MeshStandardMaterial({
+            color,
+            roughness: topic === 2 ? 0.66 : 0.43,
+            side: T.DoubleSide,
+            transparent: opacity < 1,
+            opacity,
+            depthWrite: opacity === 1,
+          }),
+          surface,
+          topic === 4 ? 0.1 : 0.042,
+        ),
       );
     const obj = new T.Mesh(shape, mat.get(id));
     obj.position.copy(v(xyz));
@@ -73,6 +100,7 @@ function createLab(topic, alternate = false, level = 0) {
       instances.setMatrixAt(i, template.matrix);
     });
     parent.add(instances);
+    return instances;
   }
   function tracker(i, points) {
     const path = curve(points),
@@ -89,6 +117,13 @@ function createLab(topic, alternate = false, level = 0) {
       path.getPoint(u, dot.position);
       return u * (points.length - 1);
     };
+  }
+  function tracer(i, color, radius, points) {
+    const line = curve(points),
+      marker = oval(i, color, points[0], radius);
+    marker.material.emissive.setHex(0x472409);
+    marker.raycast = () => {};
+    return (t) => line.getPointAt(t, marker.position);
   }
   function skin() {
     root.rotation.set(0.32, -0.45, 0);
@@ -145,7 +180,28 @@ function createLab(topic, alternate = false, level = 0) {
         [x - 0.11, 1.36, 0],
         [x - 0.32, 1.57, 0],
       ]);
+    let opening = 0;
+    const drop = oval(
+      1,
+      0x8fdbeb,
+      [0.85, 1.07, 1.1],
+      0.095,
+      0.115,
+      0.095,
+      0.82,
+    );
+    const pulse = oval(1, 0x8fdbeb, [0.86, 0.35, 1.14], 0.065);
+    animate = (t) => {
+      const distance = Math.min(t / 0.68, 1);
+      pulse.position.y = 0.34 + distance * (0.7 + 0.57 * opening);
+      drop.position.y = 1.06 + 0.57 * opening;
+      drop.scale.setScalar(
+        0.12 * Math.sin(Math.PI * T.MathUtils.smoothstep(t, 0.58, 1)),
+      );
+      return t < 0.64 ? "Dịch đi lên ống tuyến" : "Giọt mồ hôi trên bề mặt";
+    };
     return (t) => {
+      opening = t;
       parts[0].position.y = 0.57 * t;
       parts[2].position.y = -0.61 * t;
       duct.scale.y = 1 + 0.826 * t;
@@ -154,6 +210,7 @@ function createLab(topic, alternate = false, level = 0) {
     };
   }
   function muscle() {
+    const levers = [];
     const ends = [],
       stride = 0.57;
     root.rotation.set(0.2, -0.23, 0);
@@ -190,7 +247,7 @@ function createLab(topic, alternate = false, level = 0) {
         const hooks = rows.flatMap(([, y, z]) =>
           Array.from({ length: 5 }, (_, i) => [s * (0.32 + i * 0.17), y, z]),
         );
-        repeat(
+        const head = repeat(
           pipe(2, cream, 0.032, [
             [0, 0, 0],
             [s * 0.06, t * 0.135, 0],
@@ -198,8 +255,19 @@ function createLab(topic, alternate = false, level = 0) {
           ]),
           hooks,
         );
+        levers.push({ head, hooks, s, t });
       }
+    const joint = new T.Object3D();
     return (t) => {
+      for (const { head, hooks, s, t: side } of levers) {
+        hooks.forEach((xyz, i) => {
+          joint.position.fromArray(xyz);
+          joint.rotation.z = s * side * 0.36 * Math.sin(t * 9 - i * 0.87);
+          joint.updateMatrix();
+          head.setMatrixAt(i, joint.matrix);
+        });
+        head.instanceMatrix.needsUpdate = true;
+      }
       for (const [side, obj] of ends) obj.position.x = side * (2.24 - 0.7 * t);
       return (
         "Khoảng Z–Z còn " +
@@ -241,22 +309,69 @@ function createLab(topic, alternate = false, level = 0) {
     );
     for (let s of [-1, 1]) {
       oval(0, 0xffeccf, [0, s * 2, 0], 0.86, 0.17, 0.86);
-      const points = [];
-      for (let j = 0; j < 4; j++)
-        for (let k = -2; k <= 2; k++)
-          points.push([k * 0.18, s * (1.19 + j * 0.17), 0.32]);
-      for (let m of [-1, 1])
-        repeat(
-          pipe(1, 0xd59c62, 0.032, [
-            [0, 0, 0],
-            [m * 0.19, s * 0.18, -0.02],
-          ]),
-          points,
-        );
+      // An irregular three-dimensional network of trabeculae, in one draw call per end.
+      const links = [],
+        points = new Map();
+      for (let j = 0; j < 5; j++)
+        for (let k = -3; k <= 3; k++)
+          for (let depth = 0; depth < 4; depth++) {
+            const x = k * 0.185,
+              z = depth * 0.18 - 0.08;
+            if (Math.hypot(x, z) > 0.48 + Math.min(j, 3) * 0.098) continue;
+            const seed = 12 * k + 4 * j + depth;
+            const here = new T.Vector3(
+              x + 0.067 * Math.sin(seed * 7),
+              s * (1.18 + j * 0.19 + 0.053 * Math.sin(seed * 3)),
+              z + 0.065 * Math.cos(seed * 9),
+            );
+            points.set([j, k, depth].join(), here);
+            for (const prev of [
+              [j - 1, k, depth],
+              [j, k - 1, depth],
+              [j, k, depth - 1],
+              [j - 1, k + s, depth],
+            ]) {
+              const there = points.get(prev.join());
+              if (there) links.push([here, there]);
+            }
+          }
+      const proto = add(
+        1,
+        0xd8a575,
+        new T.CylinderGeometry(0.015, 0.023, 1, 6),
+      );
+      const beams = repeat(
+        proto,
+        links.map(() => [0, 0, 0]),
+      );
+      const up = new T.Vector3(0, 1, 0),
+        dir = new T.Vector3(),
+        pose = new T.Object3D();
+      links.forEach(([a, b], i) => {
+        pose.position.lerpVectors(a, b, 0.5);
+        pose.scale.y = dir.subVectors(b, a).length();
+        pose.quaternion.setFromUnitVectors(up, dir.normalize());
+        pose.updateMatrix();
+        beams.setMatrixAt(i, pose.matrix);
+      });
     }
     oval(2, yellow, [0, 0, 0], 0.31, 1.38, 0.31);
     for (const s of [-1, 1])
       oval(2, 0xae4f46, [0, s * 1.55, -0.14], 0.58, 0.42, 0.37);
+    const patch = oval(0, 0xffddb5, [-0.39, 0.02, 0.14], 0.12, 0.35, 0.1);
+    const osteoclast = oval(0, 0x944c6b, [-0.41, 0.02, 0.2], 0.1, 0.13, 0.08);
+    const builders = [-1, 0, 1].map((i) =>
+      oval(0, 0x6fc6be, [-0.43, 0.02 + i * 0.18, 0.2], 0.075),
+    );
+    animate = (t) => {
+      const active = T.MathUtils.smoothstep(t, 0.35, 0.56);
+      patch.scale.y = 0.35 * (1 - 0.88 * Math.sin(Math.PI * t));
+      osteoclast.scale.setScalar(0.12 * (1 - active));
+      for (const b of builders) b.scale.setScalar(0.072 * active);
+      return t < 0.46
+        ? "Hủy cốt bào lấy đi mô cũ"
+        : "Tạo cốt bào bồi đắp chất nền";
+    };
     return (t) => {
       parts[2].position.x = 1.4 * t;
       parts[2].position.z = 1.25 * t;
@@ -286,7 +401,38 @@ function createLab(topic, alternate = false, level = 0) {
       o.rotation.x = Math.PI / 2;
       return o;
     });
+    const corpuscle = add(0, 0xaf1723, redCellGeometry(16, 20));
+    const blood = repeat(
+      corpuscle,
+      Array.from({ length: 18 }, () => [0, 0, 0]),
+    );
+    const pose = new T.Object3D();
+    // Streamlines are faster near the centre. Radius is controlled independently.
+    let flow = 0;
+    advance = (dt) => {
+      flow = (flow + 0.00037 * dt) % 1000;
+    };
+    function perfuse(t) {
+      const r = 0.5 + 0.5 * t;
+      for (let j = 0; j < 18; j++) {
+        const a = 2.39996 * j,
+          dist = 0.7 * (((j * 13) % 18) / 18) ** 0.5;
+        const depth = (j * 0.347 + flow * (1 - dist ** 2)) % 1;
+        pose.position.set(
+          Math.sin(a) * dist * r,
+          Math.cos(a) * dist * r,
+          1.41 - depth * 2.62,
+        );
+        pose.rotation.set(a + depth, depth * 2, a * 0.71);
+        pose.scale.setScalar(0.069);
+        pose.updateMatrix();
+        blood.setMatrixAt(j, pose.matrix);
+      }
+      blood.instanceMatrix.needsUpdate = true;
+      blood.boundingSphere = null;
+    }
     return (t) => {
+      perfuse(t);
       const r = 0.5 + 0.5 * t,
         bounds = [
           r,
@@ -318,47 +464,25 @@ function createLab(topic, alternate = false, level = 0) {
     // Transform copies of the atlas surfaces about a shared pivot near the lung apices.
     // Only the lab owns these copies, including its independent draw ranges.
     function surface(part, key, opacity = 1) {
-      const geo = meshes[key].geometry.clone();
-      geo.setDrawRange(0, Infinity);
-      geo.deleteAttribute("zone");
-      geo.translate(0, -0.575, 0).scale(10, 10, 10);
-      const m = add(part, 0xffffff, geo, [0, 1.72, 0], opacity);
+      const original = meshes[key].geometry;
+      const geo = new T.BufferGeometry();
+      geo.setIndex(original.index.clone());
+      for (const attr of ["position", "normal", "color"])
+        geo.setAttribute(attr, original.attributes[attr].clone());
+      const m = add(part, 0xffffff, geo, [0, -4.03, 0], opacity, key);
+      m.scale.setScalar(10);
       m.material.vertexColors = true;
       m.material.side = T.FrontSide;
       m.name = key;
       return m;
     }
-    const air = surface(0, "Trachea"),
-      branches = surface(0, "bronchi");
-    const lobes = surface(1, "lung", 0.46),
+    surface(0, "Trachea");
+    const branches = surface(0, "bronchi");
+    const lobes = surface(1, "lung", 0.47),
       dome = surface(2, "diaphragm");
-    // Qualitative excursion of the diaphragm, with less displacement at the attachments.
-    // Build the two extremes once. Three interpolates positions and normals on the GPU.
-    const geo = dome.geometry,
-      p = geo.attributes.position;
-    const end = p.clone();
-    for (let j = 0; j < p.count; j++) {
-      const y = p.getY(j),
-        shift = 0.17 * T.MathUtils.smoothstep(y, -3.5, -1.75);
-      p.setY(j, y + shift);
-      end.setY(j, y - shift);
-    }
-    geo.setAttribute("position", end);
-    geo.computeVertexNormals();
-    geo.morphAttributes.normal = [geo.attributes.normal.clone()];
-    geo.setAttribute("position", p);
-    geo.computeVertexNormals();
-    geo.morphAttributes.position = [end];
-    geo.computeBoundingBox();
-    geo.computeBoundingSphere();
-    dome.updateMorphTargets();
+    for (const m of [branches, lobes, dome]) physiology.prepare(m);
     return (t) => {
-      const delta = t - 0.5;
-      const width = 1 + delta * 0.06,
-        height = 1 + delta * 0.14;
-      for (const m of [lobes, branches]) m.scale.set(width, height, width);
-      air.scale.y = height;
-      dome.morphTargetInfluences[0] = t;
+      for (const m of [branches, lobes, dome]) m.morphTargetInfluences[0] = t;
       return t < 0.2
         ? "Cuối thì thở ra"
         : t > 0.8
@@ -412,6 +536,25 @@ function createLab(topic, alternate = false, level = 0) {
       [0, 1.1, 0],
     ]);
     oval(2, teal, [0, 1.1, 0], 0.19);
+    const sugar = tracer(1, 0xffe994, 0.083, [
+      [0.46, 1.51, 0.51],
+      [0.45, 1.23, 0.33],
+      [0.48, 0.92, 0.28],
+      [0.48, 0.22, 0.28],
+      [0.5, -1.89, 0.29],
+    ]);
+    const fat = tracer(2, 0xe5fff9, 0.081, [
+      [-0.47, 1.51, 0.51],
+      [-0.25, 1.22, 0.36],
+      [0, 1.05, 0.19],
+      [0, 0.2, 0.19],
+      [0, -1.89, 0.19],
+    ]);
+    animate = (t) => {
+      sugar(t);
+      fat(t);
+      return "Vàng · đường vào máu  /  Trắng · chylomicron vào bạch huyết";
+    };
     return (t) => {
       for (let i = 0; i < a.count; i++) {
         const theta =
@@ -475,8 +618,14 @@ function createLab(topic, alternate = false, level = 0) {
         [1.44 + 0.31 * s, 0.97, 0],
         [1.44 + 0.4 * s, 1.2, 0],
       ]);
-    const move = tracker(1, [...p, [1.44, -2, 0]]);
+    const move = tracker(1, [...p, [1.44, 0.02, 0], [1.44, -2, 0]]);
+    const water = tracer(2, 0x84ddee, 0.083, [
+      [1.44, -0.59, 0.11],
+      [1.66, -0.76, 0.15],
+      [2.09, -0.86, 0.19],
+    ]);
     return (t) => {
+      water(T.MathUtils.smoothstep(t, 0.83, 1));
       const pos = move(t);
       return pos < 0.25
         ? "Bao Bowman"
@@ -519,28 +668,75 @@ function createLab(topic, alternate = false, level = 0) {
       pipe(2, rose, 0.051, [[1.44, 0, 0], [1.75, 0.22 * i, 0], end]);
       oval(2, rose, end, 0.13);
     }
-    const move = tracker(1, [
-      [-1.11, 0, 0.16],
-      [1.53, 0, 0.16],
+    const nodes = Array.from({ length: 6 }, (_, i) =>
+      oval(1, 0xffde80, [-1.075 + 0.49 * i, 0, 0], 0.06, 0.103, 0.103),
+    );
+    const terminal = parts[2].children.filter((o) => o.geometry === ball);
+    const terminalSignal = tracer(2, 0xffde80, 0.12, [
+      [1.39, 0, 0.16],
+      [1.75, 0, 0.15],
       [2.15, 0, 0.16],
     ]);
     return (t) => {
-      return move(t) < 1
+      terminalSignal(T.MathUtils.smoothstep(t, 0.75, 1));
+      nodes.forEach((o, i) => {
+        const hit = Math.exp(-(((t - i * 0.15) / 0.066) ** 2));
+        o.scale.set(
+          0.044 + 0.035 * hit,
+          0.104 + 0.16 * hit,
+          0.104 + 0.16 * hit,
+        );
+      });
+      const release = T.MathUtils.smoothstep(t, 0.77, 0.96);
+      for (const o of terminal) o.scale.setScalar(0.13 + release * 0.038);
+      return t < 0.98
         ? "Dẫn truyền trên sợi trục"
         : "Tín hiệu tới cúc tận cùng";
     };
   }
   function axis() {
-    oval(0, lilac, [0, 1.65, 0], 0.84, 0.36, 0.62);
-    pipe(0, lilac, 0.12, [
-      [0, 1.52, 0],
-      [0, 0.84, 0],
+    // Use the same surfaces as the atlas, scaled independently to show the feedback loop.
+    function gland(part, key, y, width, region) {
+      const atlasMesh = meshes[key],
+        source = atlasMesh.geometry;
+      const g = new T.BufferGeometry();
+      const area = atlasMesh.userData.sections.find((s) => s.name === region);
+      const first = area?.first ?? 0;
+      const end = area ? first + area.size : source.attributes.position.count;
+      for (const name of ["position", "normal", "color"]) {
+        const a = source.attributes[name];
+        g.setAttribute(
+          name,
+          new T.BufferAttribute(
+            a.array.slice(3 * first, 3 * end),
+            3,
+            a.normalized,
+          ),
+        );
+      }
+      g.setIndex(
+        area
+          ? Array.from(
+              source.index.array.subarray(area.start, area.start + area.count),
+              (j) => j - first,
+            )
+          : source.index.clone(),
+      );
+      g.center();
+      const size = g.boundingBox.getSize(new T.Vector3());
+      const obj = add(part, 0xffffff, g, [0, y, 0], 1, key);
+      obj.scale.setScalar(width / Math.max(size.x, size.y, size.z));
+      obj.material.vertexColors = true;
+      obj.name = key;
+      return obj;
+    }
+    gland(0, "brain", 1.65, 1.04, "Vùng hạ đồi");
+    pipe(0, lilac, 0.064, [
+      [0, 1.53, 0],
+      [0, 0.89, 0],
     ]);
-    oval(1, yellow, [0, 0.64, 0], 0.48, 0.33, 0.42);
-    for (let s of [-1, 1])
-      oval(2, rose, [s * 0.61, -1.26, 0], 0.43, 0.77, 0.44).rotation.z =
-        -s * 0.26;
-    box(2, rose, [0, -1.45, 0], 1.08, 0.24, 0.29);
+    gland(1, "pituitary", 0.64, 0.87);
+    gland(2, "Thyroid gland", -1.28, 1.97);
     const control = pipe(1, teal, 0.06, [
       [0, 0.39, 0.2],
       [0, -0.32, 0.21],
@@ -550,15 +746,32 @@ function createLab(topic, alternate = false, level = 0) {
       [0.86, -1.36, 0],
       [1.62, -1.1, 0],
       [1.62, 1.36, 0],
-      [1, 1.64, 0],
+      [0.68, 1.64, 0],
     ]);
-    box(2, blue, [0.96, 1.64, 0], 0.08, 0.48, 0.12);
+    box(2, blue, [0.64, 1.64, 0], 0.08, 0.48, 0.12);
     add(
       1,
       teal,
       new T.ConeGeometry(0.16, 0.27, 20),
       [0, -1.11, 0.37],
     ).rotation.z = Math.PI;
+    control.material.userData.signal = feedback.material.userData.signal = true;
+    const tsh = tracer(1, 0x9cfae6, 0.087, [
+      [0, 0.39, 0.24],
+      [0, -0.32, 0.24],
+      [0, -1.2, 0.41],
+    ]);
+    const negative = tracer(2, 0xaac6ff, 0.087, [
+      [0.86, -1.36, 0],
+      [1.62, -1.1, 0],
+      [1.62, 1.36, 0],
+      [0.68, 1.64, 0],
+    ]);
+    animate = (t) => {
+      tsh(t);
+      negative(t);
+      return "Xanh ngọc · TSH  /  Xanh lam · phản hồi T3/T4";
+    };
     return (t) => {
       control.material.emissive.setRGB(0, 1 - t, 1 - t);
       feedback.material.emissive.setRGB(0.1 * t, 0.65 * t, t);
@@ -599,6 +812,15 @@ function createLab(topic, alternate = false, level = 0) {
       [1.14, 0, 0],
       [2.26, 0, 0],
     ]);
+    const lymph = tracer(2, 0xb5eddf, 0.064, [
+      [-2.22, -1.54, 0.09],
+      [-1.87, -1.24, 0.08],
+      [-1.19, -0.85, 0.09],
+      [-0.62, -0.65, 0.46],
+      [0.26, -0.23, 0.27],
+      [1.25, 0, 0.1],
+      [2.26, 0, 0.11],
+    ]);
     const move = tracker(2, [
       [-2.22, 0, 0.08],
       [-1.52, 0, 0.08],
@@ -609,6 +831,7 @@ function createLab(topic, alternate = false, level = 0) {
       [2.26, 0, 0.1],
     ]);
     return (t) => {
+      lymph(t);
       const pos = move(t);
       return pos < 1
         ? "Mạch đến"
@@ -655,7 +878,17 @@ function createLab(topic, alternate = false, level = 0) {
       ),
     );
     const lining = oval(2, red, [0, 0.23, 0.23], 0.49, 0.64, 0.26);
+    const follicle = oval(0, 0x8aa6c5, [1.76, 0.2, 0.196], 0.09);
+    const luteum = oval(0, 0xe09224, [1.76, 0.2, 0.196], 0.09);
     return (t) => {
+      follicle.scale.setScalar(
+        (0.064 + 0.11 * t) * (1 - T.MathUtils.smoothstep(t, 0.45, 0.52)),
+      );
+      luteum.scale.setScalar(
+        0.138 *
+          T.MathUtils.smoothstep(t, 0.5, 0.62) *
+          (1 - T.MathUtils.smoothstep(t, 0.86, 1)),
+      );
       lining.scale.x =
         0.31 + 0.22 * (t < 0.17 ? 1 - t / 0.17 : Math.min(1, (t - 0.17) * 1.7));
       return t < 0.17
@@ -700,6 +933,7 @@ function createLab(topic, alternate = false, level = 0) {
     const membrane = oval(0, teal, [0, 0, 0], 2.18, 1.67, 1.69, 0.24);
     oval(1, lilac, [-0.5, 0.25, 0], 0.77, 0.78, 0.73);
     oval(1, 0x915ea2, [-0.52, 0.29, 0.58], 0.3);
+    const mitochondria = [];
     for (const [x, y, z, angle] of [
       [1, 0.22, 0.5, 0.47],
       [-0.1, -1, 0.28, -0.19],
@@ -710,6 +944,7 @@ function createLab(topic, alternate = false, level = 0) {
       root.add(group);
       group.position.set(x, y, z);
       group.rotation.z = angle;
+      mitochondria.push({ group, x, y, angle });
       group.add(oval(2, rose, [0, 0, 0], 0.51, 0.26, 0.26));
       group.add(
         pipe(
@@ -724,6 +959,18 @@ function createLab(topic, alternate = false, level = 0) {
         ),
       );
     }
+    animate = (t) => {
+      mitochondria.forEach(({ group, x, y, angle }, i) => {
+        const a = i + t * 2 * Math.PI;
+        group.position.set(
+          x + 0.055 * Math.sin(a),
+          y + 0.035 * Math.cos(a),
+          group.position.z,
+        );
+        group.rotation.z = angle + 0.095 * Math.cos(a);
+      });
+      return "Chuyển động của ty thể trong tế bào";
+    };
     return (t) => {
       membrane.material.opacity = 0.55 - 0.48 * t;
       return t > 0.6 ? "Quan sát bào quan" : "Ranh giới của tế bào";
@@ -815,7 +1062,7 @@ function createLab(topic, alternate = false, level = 0) {
   const anchorIndices = [
     [0, 0, 0],
     [0, 0, 0],
-    [0, 3, 0],
+    [0, 0, 0],
     [0, 1, 2],
     [0, 0, 0],
     [0, 2, 0],
@@ -843,8 +1090,9 @@ function createLab(topic, alternate = false, level = 0) {
     materials.forEach((set, i) =>
       set.forEach((m) => {
         if (!tints.has(m)) tints.set(m, m.emissive.clone());
-        if (topic !== 8 || i === 0) m.emissive.copy(tints.get(m));
-        if (i === index && (topic !== 8 || i === 0)) m.emissive.add(accent);
+        if (m.userData.signal) return;
+        m.emissive.copy(tints.get(m));
+        if (i === index) m.emissive.add(accent);
       }),
     );
   }
@@ -863,9 +1111,9 @@ function createLab(topic, alternate = false, level = 0) {
       const a = geo.attributes.position;
       out.fromBufferAttribute(a, 5 * [4, 15, 26][i] + 2);
     }
-    if (topic === 4 && i === 1) out.set(-0.8, -1.49, 0.87);
+    if (topic === 4 && i === 1) out.set(-0.08, 0.426, 0.087);
     if (topic === 4 && i === 2)
-      out.set(0.65, -1.95 - 0.3 * (mesh.morphTargetInfluences[0] - 0.5), 0.52);
+      out.set(0.065, 0.392 - 0.021 * mesh.morphTargetInfluences[0], 0.052);
     if (topic === 5 && i === 0) out.set(-0.75, 1, 0);
     if (topic === 2 && i === 0) out.set(-0.4, -0.83, 0);
     if (topic === 10 && alternate && i === 1) out.set(0.36, -0.77, 0);
@@ -876,12 +1124,33 @@ function createLab(topic, alternate = false, level = 0) {
     if (topic === 10 && !alternate && i === 2) out.set(0.43, 0.22, 0.35);
     return out.applyMatrix4(mesh.matrixWorld);
   }
+  function applyFocus(index) {
+    targets.forEach((set, i) =>
+      set.forEach((m) => {
+        m.visible = index === null || index === i;
+      }),
+    );
+  }
+  let focus = null,
+    lastT = 0;
   return {
     root,
     anchors,
-    adjust,
+    adjust(t, dt = 0) {
+      lastT = t;
+      advance?.(dt);
+      const label = adjust(t);
+      if (topic === 11 && level === 1 && focus !== null) applyFocus(focus);
+      return label;
+    },
+    animate,
     anchor,
     highlight,
+    isolate(index) {
+      focus = index;
+      applyFocus(index);
+      if (index === null && topic === 11 && level === 1) adjust(lastT);
+    },
     dispose() {
       const geometries = new Set([ball]);
       root.traverse((o) => {

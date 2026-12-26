@@ -4,7 +4,11 @@
 body {
   margin: 0;
   color: #192e32;
-  font: 15px/1.55 system-ui;
+  font:
+    17px/1.47 "Times New Roman",
+    "Liberation Serif",
+    Times,
+    serif;
   display: flex;
 }
 aside {

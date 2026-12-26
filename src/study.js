@@ -48,39 +48,62 @@ const study = (() => {
   function stop() {
     cancelAnimationFrame(animation);
     animation = null;
-    $("play").textContent = "▶ Mô phỏng";
+    icon($("play"), "play", "Mô phỏng");
     $("play").setAttribute("aria-pressed", "false");
   }
+  let clock = 0;
   function play() {
     if (animation !== null) return stop();
-    const slider = $("amount"),
-      cycle = [1, 3, 4].includes(topic);
-    const period = topic === 4 ? 5000 : 6500;
-    const start = performance.now();
-    const initial = Number(slider.value) / 100;
-    const offset = cycle
-      ? Math.acos(1 - 2 * initial) / (2 * Math.PI)
-      : initial === 1
-        ? 0
-        : initial;
-    $("play").textContent = "Ⅱ Tạm dừng";
+    const cycle = [1, 3, 4].includes(topic);
+    const period =
+      topic === 4 ? 5000 : topic === 10 && !alternate ? 12000 : 6500;
+    let last = performance.now();
+    if (clock >= 1) clock = 0;
+    icon($("play"), "pause", "Tạm dừng");
     $("play").setAttribute("aria-pressed", "true");
     function frame(time) {
-      const phase = offset + Math.max(time - start, 0) / period;
-      const next = Math.round(
-        100 *
-          (cycle
-            ? (1 - Math.cos(phase * 2 * Math.PI)) / 2
-            : Math.min(1, phase)),
-      );
-      if (Number(slider.value) !== next) {
-        slider.value = next;
-        adjust();
+      const elapsed = time - last;
+      if (elapsed >= 1000 / 36) {
+        last = time;
+        clock += elapsed / period;
+        if (lab.animate) {
+          clock %= 1;
+          const label = lab.animate(clock);
+          if ($("readout").textContent !== label)
+            $("readout").textContent = label;
+          draw();
+        } else {
+          clock = cycle ? clock % 1 : Math.min(1, clock);
+          const value =
+            topic === 4
+              ? physiology.breath(clock)
+              : cycle
+                ? (1 - Math.cos(2 * Math.PI * clock)) / 2
+                : clock;
+          $("amount").value = Math.round(value * 100);
+          adjust(elapsed);
+          if (!cycle && clock === 1) return stop();
+        }
       }
-      if (!cycle && phase >= 1) return stop();
       animation = requestAnimationFrame(frame);
     }
     animation = requestAnimationFrame(frame);
+  }
+  function syncClock() {
+    const t = Number($("amount").value) / 100;
+    if (lab.animate) return;
+    if (topic === 4) {
+      // Invert the inhalation curve so that playback resumes at the chosen lung volume.
+      let a = 0,
+        b = 0.4;
+      for (let i = 0; i < 14; i++) {
+        const middle = (a + b) * 0.5;
+        if (physiology.breath(middle) < t) a = middle;
+        else b = middle;
+      }
+      clock = (a + b) / 2;
+    } else
+      clock = [1, 3].includes(topic) ? Math.acos(1 - 2 * t) / (2 * Math.PI) : t;
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
@@ -98,7 +121,24 @@ const study = (() => {
     $("pins").replaceChildren();
     body.visible = true;
   }
+  let isolatedPart = null;
+  function showPart(i) {
+    isolatedPart = i;
+    lab.isolate(i);
+    icon(
+      $("partFocus"),
+      i === null ? "focus" : "layers",
+      i === null ? "Tách phần đã chọn" : "Ghép lại",
+    );
+    $("partFocus").setAttribute("aria-pressed", i !== null);
+    draw();
+  }
+  function togglePart(i) {
+    showPart(isolatedPart === i ? null : i);
+  }
+  document.getElementById("partFocus").onclick = () => togglePart(selected);
   function selectPart(i) {
+    if (isolatedPart !== null && isolatedPart !== i) showPart(null);
     selected = i;
     $("labelInfo").textContent = diagramForLevel().labels[i];
     for (const id of ["pins", "parts"])
@@ -122,13 +162,19 @@ const study = (() => {
         if (Math.hypot(point.x - x, point.y - y) < 29) y = point.y + 31;
       placed.push({ x, y });
       const el = $("pins").children[i];
-      el.hidden = x < 11 || x > w - 11 || y < 11 || y > h - 11;
+      el.hidden =
+        (isolatedPart !== null && i !== isolatedPart) ||
+        x < 11 ||
+        x > w - 11 ||
+        y < 11 ||
+        y > h - 11;
       el.style.transform =
         "translate(" + Math.round(x - 13) + "px," + Math.round(y - 13) + "px)";
     });
   }
-  function adjust() {
-    $("readout").textContent = lab.adjust(Number($("amount").value) / 100);
+  function adjust(dt = 0) {
+    const label = lab.adjust(Number($("amount").value) / 100, dt);
+    if ($("readout").textContent !== label) $("readout").textContent = label;
     lab.highlight(selected);
     draw();
   }
@@ -139,8 +185,10 @@ const study = (() => {
       diagram = diagramForLevel();
     lab = createLab(topic, alternate, level);
     pivot.add(lab.root);
+    showPart(null);
     $("diagramName").textContent = diagram.lab ?? lesson.lab;
-    $("play").hidden = ![1, 3, 4, 6, 7, 9].includes(topic) && !alternate;
+    $("play").hidden = topic === 11 && level > 0;
+    clock = 0;
     $("play").onclick = play;
     $("variants").replaceChildren();
     if (topic === 10)
@@ -169,12 +217,21 @@ const study = (() => {
     );
     $("amount").setAttribute("aria-label", diagram.control.join(" → "));
     $("amount").value = [50, 40, 10, 75, 55, 93, 5, 20, 50, 5, 30, 50][topic];
+    syncClock();
+    lab.animate?.(0);
     $("amount").oninput = () => {
       stop();
+      syncClock();
       adjust();
     };
     selectPart(level);
     adjust();
+    const observation = $("observation");
+    observation.open = false;
+    observation.hidden = $("play").hidden;
+    observation.querySelector("p").textContent = alternate
+      ? "Mốc sáng chỉ đường từ mào tinh tới ống dẫn tinh. Đây là đường đi được rút gọn, không phải vận tốc bơi của một tinh trùng."
+      : observations[topic];
     home();
   }
   function quiz(step) {
@@ -272,7 +329,7 @@ const study = (() => {
     if (topic === 3) {
       const link = document.createElement("a");
       link.href = "circulation.html";
-      link.textContent = "Tim & hồng cầu ↗";
+      icon(link, "arrow-up-right", "Tim & hồng cầu", true);
       $("atlasLinks").append(link);
     }
   }
@@ -307,6 +364,7 @@ const study = (() => {
     project,
     progress,
     selectPart,
+    togglePart,
     get topic() {
       return topic;
     },

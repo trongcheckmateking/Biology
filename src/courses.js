@@ -495,7 +495,7 @@ const courses = [
           "Khi khử cực đạt ngưỡng ở đoạn đầu sợi trục, nhiều kênh Na⁺ phụ thuộc điện thế mở nhanh. Na⁺ đi vào gây khử cực thêm. Kênh Na⁺ bất hoạt và dòng K⁺ đi ra góp phần tái cực.",
           "Myelin cách điện từng đoạn. Dòng điện cục bộ lan dưới bao và điện thế hoạt động tái sinh ở các eo Ranvier, nơi tập trung kênh ion. Đây là dẫn truyền nhảy cóc.",
         ],
-        task: "Di chuyển dấu sáng dọc sợi trục. Nhận ra các khe giữa bao myelin. Dấu sáng chỉ vị trí tín hiệu, không phải một ion chạy hết sợi.",
+        task: "Kéo chậm để thấy từng eo Ranvier nổi bật giữa hai bao myelin. Mỗi eo tái sinh điện thế hoạt động tại chỗ.",
         question:
           "Ở sợi trục có myelin, nơi nào tái sinh điện thế hoạt động dọc đường?",
         answers: ["Eo Ranvier", "Giữa lớp lipid của myelin", "Nhân neuron"],
@@ -508,7 +508,7 @@ const courses = [
           "Ở synapse hóa học, điện thế hoạt động tới cúc tận cùng làm mở kênh Ca²⁺. Dòng Ca²⁺ vào thúc đẩy túi synapse hòa màng và phóng thích chất dẫn truyền. Chất này khuếch tán qua khe rồi gắn thụ thể ở tế bào sau synapse.",
           "Các điện thế sau synapse có thể cộng theo thời gian hoặc không gian. Tác động kích thích hay ức chế phụ thuộc thụ thể và gradient ion, chứ không chỉ tên chất dẫn truyền.",
         ],
-        task: "Đưa dấu sáng tới chỗ phân nhánh cuối. Phân biệt sự dẫn truyền trên sợi với sự truyền qua khe giữa hai tế bào.",
+        task: "Đưa thanh trượt qua eo cuối rồi theo dõi dấu sáng đến cúc tận cùng. Phân biệt sự dẫn truyền trên sợi với sự truyền qua khe giữa hai tế bào.",
         question:
           "Xung điện vẫn tới tận cùng nhưng Ca²⁺ đi vào ít hơn. Điều gì thường giảm?",
         answers: [
@@ -877,3 +877,18 @@ const readings = {
   6.7: "6-7-calcium-homeostasis-interactions-of-the-skeletal-system-and-other-organ-systems",
   9.4: "9-4-synovial-joints",
 };
+
+const observations = [
+  "Để liền lớp rồi nhấn Mô phỏng. Dịch đi từ phần cuộn của tuyến mồ hôi lên bề mặt. Nhiệt được lấy đi khi nước bay hơi. Vì sao cùng một lượng mồ hôi lại làm mát kém hơn trong không khí ẩm?",
+  "Quan sát các đầu myosin đổi góc khi hai đĩa Z lại gần nhau. So sánh chiều dài sợi với phần chồng lên nhau. Chuyển động chỉ minh họa nhiều chu kỳ cầu nối, không mô tả từng phản ứng với ATP.",
+  "Tìm vùng nhỏ ở thành bên thân xương. Tế bào tím minh họa giai đoạn tiêu xương. Các tế bào xanh minh họa giai đoạn tạo chất nền mới. Quá trình tái cấu trúc thực tế dài hơn nhiều so với hoạt ảnh.",
+  "Nhìn dọc lòng mạch. Các hồng cầu ở giữa di chuyển nhanh hơn gần thành trong minh họa dòng tầng. Thanh trượt thay đổi bán kính, không đo tốc độ dòng máu của người thật.",
+  "Khi hít vào, vòm cơ hoành hạ xuống và đáy phổi di chuyển nhiều hơn đỉnh phổi. Nhấn Tách phần đã chọn để theo dõi riêng một cấu trúc, sau đó ghép lại và so sánh.",
+  "Mở lát cắt rồi nhấn Mô phỏng. Điểm vàng theo đường của đường đơn vào mao mạch máu. Điểm trắng theo đường của chylomicron mang lipid vào mạch bạch huyết trung tâm.",
+  "Dõi theo dấu vàng trong lòng ống. Ở đoạn ống góp, điểm xanh minh họa nước ra mô kẽ khi biểu mô thấm nước và có chênh lệch thẩm thấu. Dòng dịch còn lại tiếp tục xuống dưới.",
+  "Chú ý thứ tự hoạt hóa các eo Ranvier, rồi theo dõi tín hiệu tới nhánh tận cùng. Các eo được phóng đại để đánh dấu hoạt hóa điện, không phải thay đổi đường kính thật.",
+  "Dùng thanh trượt thay đổi mức T3/T4 rồi chạy mô phỏng. Đường xanh ngọc chỉ TSH đi tới tuyến giáp. Đường xanh lam chỉ phản hồi âm. Độ sáng mã hóa cường độ, không phải nồng độ đo được.",
+  "So sánh hai đường vào hạch ở mặt lồi. Dịch qua các xoang và hội tụ về phía rốn hạch. Dấu sáng minh họa hướng lưu thông, không mô tả đường đi của từng tế bào miễn dịch.",
+  "Theo dõi một nang trứng màu xanh và thể vàng ở cùng bên, rồi so với biến đổi nội mạc. Các mốc chỉ minh họa thứ tự thường gặp trong chu kỳ có phóng noãn, không dự báo ngày rụng trứng.",
+  "Giảm độ đục của màng rồi theo dõi các ty thể. Bào quan có thể đổi vị trí trong tế bào. Quỹ đạo ở đây được giản lược để thấy chuyển động tương đối so với nhân.",
+];

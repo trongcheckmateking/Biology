@@ -14,11 +14,13 @@ function createExplorer() {
     bottom: [-Math.PI / 2, 0],
   };
   let target, drill;
+  const peeled = [];
   function cancelDrill() {
     drill = null;
     $("drill").hidden = true;
   }
   function startDrill() {
+    peeled.length = 0;
     const sections = meshes[key].userData.sections.filter(
       (s) => regionNotes[key][s.name],
     );
@@ -88,6 +90,7 @@ function createExplorer() {
   }
   function reset(regionName) {
     cancelDrill();
+    peeled.length = 0;
     target = regionName;
     area = null;
     isolated = false;
@@ -98,7 +101,7 @@ function createExplorer() {
   }
   function orient(name) {
     const [x, y] = views[name];
-    pivot.rotation.set(x, y, 0);
+    turnTo(pivot, x, y, draw);
     $("view").value = name;
     draw();
   }
@@ -139,6 +142,15 @@ function createExplorer() {
       for (const s of sections)
         if (s.name) $("area").add(new Option(s.name, s.index));
     }
+    for (const s of sections) {
+      if (s.name)
+        $("area").options[s.index + 1].textContent =
+          (peeled.includes(s.index) ? "Đã ẩn · " : "") + s.name;
+    }
+    $("hideArea").disabled =
+      !area || isolated || peeled.length >= sections.length - 1;
+    $("undoHide").hidden = $("showAll").hidden = !peeled.length;
+    $("showAll").textContent = "Hiện tất cả (" + peeled.length + ")";
     $("areaControls").hidden = Boolean(drill) || sections.length < 2;
     $("drill").hidden = !drill;
     $("drillFocus").textContent = isolated ? "Ghép lại" : "Tách vùng";
@@ -153,9 +165,15 @@ function createExplorer() {
       ? "Nhận diện 3D · Tìm vùng màu vàng"
       : area
         ? catalog[key][1] + " · " + area.name + (isolated ? " · Đã tách" : "")
-        : "Kéo để xoay · Chạm để học · Shift + kéo để di chuyển";
+        : peeled.length
+          ? "Đã ẩn " + peeled.length + " vùng · Chạm để chọn lớp tiếp theo"
+          : "Kéo xoay · Chụm thu phóng · Chạm đúp để tách";
     $("focus").disabled = !area;
-    $("focus").textContent = isolated ? "Ghép lại" : "Tách vùng";
+    icon(
+      $("focus"),
+      isolated ? "layers" : "focus",
+      isolated ? "Ghép lại" : "Tách vùng",
+    );
     $("styleSwitch").textContent = studyColors ? "Màu mô" : "Màu phân vùng";
     $("styleSwitch").setAttribute("aria-pressed", studyColors);
     for (const obj of Object.values(meshes)) {
@@ -163,12 +181,14 @@ function createExplorer() {
       params.sectionPlane.value.set(0, 0, 0, -1);
       params.mapMode.value = Number(studyColors);
       params.partIndex.value = -1;
+      params.hiddenZones.value.fill(0);
       obj.geometry.setDrawRange(0, Infinity);
     }
     // Heart companions are already included in the full-body vascular layers.
     if (!solo && visible[3]) {
       meshes.heart.geometry.setDrawRange(0, meshes.heart.userData.vesselOffset);
     }
+    for (const i of peeled) m.material.userData.hiddenZones.value[i] = 1;
     if (isolated) m.geometry.setDrawRange(area.start, area.count);
     if (area && (!isolated || drill))
       m.material.userData.partIndex.value = area.index;
@@ -192,11 +212,32 @@ function createExplorer() {
     $("slice").value = "none";
     const i = e.target.value;
     area = i === "" ? null : meshes[key].userData.sections[Number(i)];
+    if (area && peeled.includes(area.index))
+      peeled.splice(peeled.indexOf(area.index), 1);
     if (!solo || isolated) {
       isolated = false;
       isolate();
     } else apply();
   };
+  $("hideArea").onclick = () => {
+    peeled.push(area.index);
+    area = null;
+    if (solo) apply();
+    else isolate();
+  };
+  $("undoHide").onclick = () => {
+    peeled.pop();
+    apply();
+  };
+  $("showAll").onclick = () => {
+    peeled.length = 0;
+    apply();
+  };
+  function drillDown() {
+    if (area) $("focus").click();
+    else if (!solo) isolate();
+    else choose(key);
+  }
   $("focus").onclick = () => {
     isolated = !isolated;
     $("slice").value = "none";
@@ -214,6 +255,13 @@ function createExplorer() {
   };
   $("depth").oninput = cut;
   function pickable(hit) {
+    if (
+      peeled.length &&
+      hit.object.name === key &&
+      hit.faceIndex !== undefined &&
+      peeled.includes(atlas.regionAt(hit)?.index)
+    )
+      return false;
     const p = hit.object.worldToLocal(hit.point.clone()),
       v = hit.object.material.userData.sectionPlane.value;
     return v.x * p.x + v.y * p.y + v.z * p.z + v.w <= 0;
@@ -225,6 +273,7 @@ function createExplorer() {
     pick,
     pickable,
     startDrill,
+    drillDown,
     cancelDrill,
     get testing() {
       return Boolean(drill);

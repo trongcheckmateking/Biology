@@ -213,6 +213,134 @@ def recognition(page):
     )
 
 
+def active_surfaces(page):
+    # Check individual curves, motion range, ray hits on a deformed mesh and reset.
+    assert page.evaluate("""() => {
+      const entries=Object.keys(physiology.cycles)
+      for(const name of entries){
+        const obj=meshes[name], g=obj.geometry
+        choose(name,true)
+        if($('cycle').hidden)throw Error(name)
+        const slider=$('cycle').querySelector('input')
+        const move=t=>{slider.value=t;slider.dispatchEvent(new Event('input'))}
+        move(410)
+        if(!obj.morphTargetInfluences.some(v=>v>0))throw Error('No motion '+name)
+        for (const k of ['position','normal']){
+          if(!g.morphAttributes[k].every(a=>a.count===g.attributes.position.count && a.array.every(Number.isFinite)))throw Error(name+' '+k)
+        }
+        const original=g.attributes.position, x=new T.Vector3(),y=new T.Vector3()
+        let displacement=0
+        for(let j=0;j<original.count;j+=5){
+          x.fromBufferAttribute(original,j)
+          obj.getVertexPosition(j,y)
+          displacement=Math.max(displacement,x.distanceTo(y))
+        }
+        if(!(displacement>.0004 && displacement<.048))throw Error(name+' displacement '+displacement)
+        move(1000)
+        if(obj.morphTargetInfluences.some(v=>Math.abs(v)>.000001))throw Error('Open seam')
+        if(name==='heart'){
+          move(100)
+          if(obj.morphTargetInfluences[1]!==0)throw Error('Ventricle before atrium')
+          move(430)
+          if(obj.morphTargetInfluences[0]!==0)throw Error('Delayed atrium')
+        }
+        if(name==='diaphragm'&&g.morphAttributes.position[0].array.some((f,j)=>j%3===1&&f>0))throw Error('Wrong inspiratory direction')
+      }
+      return entries.length===8
+    }""")
+    page.select_option("#pick", "heart")
+    page.select_option("#cycle select", ".25")
+    page.click("#cycle .run")
+    page.wait_for_function("Number($('cycle').querySelector('input').value)>0")
+    page.click("#cycle .run")
+    assert page.get_attribute("#cycle .run", "aria-pressed") == "false"
+    page.click("#cycle .rewind")
+    page.select_option("#area", label="Tâm thất phải")
+    page.click("#hideArea")
+    page.select_option("#area", label="Tâm nhĩ trái")
+    page.click("#hideArea")
+    assert page.evaluate("""()=>{
+      const obj=meshes.heart,chosen=obj.userData.sections.find(s=>s.name==='Tâm thất phải')
+      return obj.material.userData.hiddenZones.value.reduce((a,b)=>a+b)===2 &&
+      !explore.pickable({object:obj,faceIndex:chosen.start/3})
+    }""")
+    page.click("#undoHide")
+    assert page.evaluate(
+        "meshes.heart.material.userData.hiddenZones.value.reduce((a,b)=>a+b)===1"
+    )
+    page.click("#showAll")
+    assert not page.is_visible("#showAll")
+    page.click("#cycle .run")
+    page.select_option("#pick", "brain")
+    assert not page.is_visible("#cycle")
+    assert page.evaluate("meshes.heart.morphTargetInfluences.every(x=>!x)")
+    page.click("#reset")
+    print(
+        "OK · eight physiological models, direction, phases, playback, hiding and undo",
+        flush=True,
+    )
+
+
+def gestures(page):
+    page.select_option("#pick", "lung")
+    page.wait_for_function("!dirty")
+    c = page.locator("canvas")
+    bounds = c.bounding_box()
+    w, h = bounds["width"], bounds["height"]
+    c.dblclick(position={"x": w * 0.32, "y": h * 0.35})
+    assert page.evaluate("meshes.lung.geometry.drawRange.count!==Infinity")
+    page.click("#focus")
+    c.press("ArrowLeft")
+    assert page.evaluate("pivot.rotation.y<0")
+    c.press("Shift+ArrowRight")
+    assert page.evaluate("pivot.position.x>0")
+    page.select_option("#view", "back")
+    page.wait_for_function("turning===null && pivot.rotation.y>3")
+    page.select_option("#view", "front")
+    page.wait_for_function("turning===null && pivot.rotation.y===0")
+    page.select_option("#pick", "lung")
+    page.wait_for_function("!dirty")
+    b = c.bounding_box()
+    x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+    session = page.context.new_cdp_session(page)
+    session.send(
+        "Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5}
+    )
+
+    def touch(kind, points):
+        session.send(
+            "Input.dispatchTouchEvent",
+            {
+                "type": "touch" + kind,
+                "touchPoints": [
+                    {"id": i, "x": x + u, "y": y + v} for i, (u, v) in enumerate(points)
+                ],
+            },
+        )
+
+    try:
+        start = page.evaluate("camera.zoom")
+        touch("Start", [(-50, 0), (50, 0)])
+        touch("Move", [(-72, 18), (108, 18)])
+        touch("End", [])
+        page.wait_for_function("z=>camera.zoom>z*1.6", arg=start)
+        assert page.evaluate(
+            "pivot.position.x>0 && pivot.position.y<0 && pivot.rotation.y===0 && !$('area').value"
+        )
+        touch("Start", [(0, 0)])
+        touch("Move", [(40, 8)])
+        touch("End", [])
+        page.wait_for_function("pivot.rotation.y>0")
+    finally:
+        session.send("Emulation.setTouchEmulationEnabled", {"enabled": False})
+        session.detach()
+    page.click("#reset")
+    print(
+        "OK · real two-touch pinch/pan, one-touch rotation, double-click, keyboard and camera presets",
+        flush=True,
+    )
+
+
 def diagram(page, data):
     assert page.locator("#pins button").count() == 3
     for i, label in enumerate(data["labels"]):
@@ -250,7 +378,21 @@ def lessons(page):
         page.locator("#topics button").nth(i).click()
         assert page.inner_text("#diagramName") == course["lab"]
         diagram(page, course)
-        if i in (1, 3, 4, 6, 7, 9):
+        page.click("#partFocus")
+        page.wait_for_function("!dirty")
+        assert page.evaluate("""()=>{
+          let only=true
+          study.model.traverse(m=>{if(m.isMesh && m.visible && m.userData.index!==0)only=false})
+          return only && $('pins').querySelectorAll('button:not([hidden])').length<=1
+        }""")
+        page.click("#partFocus")
+        assert page.inner_text("#observation summary") == "Quan sát chuyển động"
+        if i in (0, 2, 5, 8, 11):
+            old = page.inner_text("#readout")
+            page.click("#play")
+            page.wait_for_function("v=>$('readout').textContent!==v", arg=old)
+            page.click("#play")
+        else:
             page.locator("#amount").press("Home")
             page.click("#play")
             page.wait_for_function("Number($('amount').value)>0")
@@ -431,7 +573,7 @@ def regression(page):
     page.click("#plus")
     assert page.evaluate("camera.zoom>1")
     page.click("#flip")
-    assert page.evaluate("pivot.rotation.y>3")
+    page.wait_for_function("turning===null && pivot.rotation.y>3")
     page.click("#reset")
     assert page.evaluate("pivot.rotation.y===0 && camera.zoom===1")
     page.locator("#modes button").first.click()
@@ -477,6 +619,12 @@ def regression(page):
     page.click("#menu")
     page.click("aside a")
     page.wait_for_selector("#chamber")
+    page.click("#cycle .run")
+    page.wait_for_function("heartMesh.morphTargetInfluences?.some(x=>x>0)")
+    page.click("#cycle .run")
+    assert page.evaluate(
+        "getComputedStyle(document.body).fontFamily.includes('Times New Roman')"
+    )
     for n in range(4):
         page.locator("article nav button").nth(n).click()
         assert page.evaluate(
@@ -490,6 +638,7 @@ def regression(page):
         page.click("#chamber")
         assert page.evaluate("heartMesh.geometry.drawRange.count===Infinity")
     page.click("#cell")
+    assert not page.is_visible("#cycle")
     page.click("article button")
     page.get_by_text("Vùng tâm", exact=True).click()
     assert "Đúng" in page.inner_text("#result")
@@ -527,6 +676,8 @@ def run():
             atlas(page)
             regions(page)
             recognition(page)
+            active_surfaces(page)
+            gestures(page)
             lessons(page)
             family(page)
             herbs(page)
