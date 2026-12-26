@@ -428,3 +428,4 @@ function connectTool(trigger, id, init) {
   };
 }
 connectTool("openFamily", "family", initFamily);
+connectTool("openHerbs", "herbDialog", initHerbs);

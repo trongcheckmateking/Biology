@@ -195,6 +195,26 @@ def family(page):
     print("OK · family tree, import/export, cycle and year validation, inheritance", flush=True)
 
 
+def herbs(page):
+    page.click("#openHerbs")
+    names = page.locator("#herbNames button")
+    assert names.count() == 6
+    for button in names.all():
+        button.click()
+        assert page.inner_text("#herbCards h2") == button.inner_text()
+        assert page.get_attribute("#herbCards a","href").startswith("https://www.nccih.nih.gov/health/")
+    page.fill("#herbQuery","curcumin")
+    assert page.inner_text("#herbCards h2") == "Nghệ"
+    page.select_option("#compare","3")
+    assert page.locator("#herbCards h2").all_text_contents()==["Nghệ","Tỏi"]
+    page.fill("#herbQuery","nosuchplant")
+    assert not page.is_visible("#herbContent")
+    page.fill("#herbQuery","gung")
+    page.locator("#herbCards button").first.click()
+    assert page.inner_text("#courseTitle")=="Tiêu hóa và hấp thu"
+    print("OK · 6 herb profiles, matching, comparison and atlas link", flush=True)
+
+
 def regression(page):
     page.locator("#topics button").nth(3).click()
     page.click("#plus")
@@ -250,6 +270,7 @@ def run():
             atlas(page)
             lessons(page)
             family(page)
+            herbs(page)
             regression(page)
             page.goto(url + "/credits.html")
             page.add_init_script("""Object.defineProperty(window, 'localStorage', {

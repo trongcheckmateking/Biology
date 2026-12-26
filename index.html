@@ -20,7 +20,10 @@
       </div>
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
-      <nav id="extras"><button id="openFamily">⌘　Phả hệ</button></nav>
+      <nav id="extras">
+        <button id="openFamily">⌘　Phả hệ</button
+        ><button id="openHerbs">♧　Dược liệu</button>
+      </nav>
       <small>CHUYÊN ĐỀ</small>
       <nav id="topics"></nav>
       <a href="circulation.html">↗　Tim & hồng cầu</a>
@@ -196,6 +199,30 @@
         </p>
       </details>
     </dialog>
+    <dialog id="herbDialog" aria-labelledby="herbTitle">
+      <form method="dialog" class="bar">
+        <h2 id="herbTitle">Thư viện dược liệu</h2>
+        <button>Đóng ×</button>
+      </form>
+      <p>
+        So sánh bằng chứng theo dạng chế phẩm. Thành phần tiêu biểu không chứng
+        minh hiệu quả điều trị. Tham khảo bác sĩ hoặc dược sĩ về tương tác cá
+        nhân.
+      </p>
+      <label
+        >Tìm trong thư viện<input
+          type="search"
+          id="herbQuery"
+          placeholder="Tên Việt, tên khoa học, hợp chất hoặc tương tác…"
+          autocomplete="off"
+      /></label>
+      <div id="herbNames" class="actions"></div>
+      <div id="herbContent">
+        <label>Đối chiếu với<select id="compare"></select></label>
+        <div id="herbCards" class="cards"></div>
+      </div>
+    </dialog>
+    <script src="src/library.js"></script>
     <script src="src/family.js"></script>
     <script src="vendor/three.js"></script>
     <script src="src/content.js"></script>
