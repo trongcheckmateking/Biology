@@ -13,14 +13,14 @@
       <div id="progress">
         <span id="count"></span
         ><progress
-          max="33"
+          max="36"
           value="0"
           aria-label="Tiến độ tự kiểm tra"
         ></progress>
       </div>
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
-      <small>11 HỆ CƠ QUAN</small>
+      <small>CHUYÊN ĐỀ</small>
       <nav id="topics"></nav>
       <a href="circulation.html">↗　Tim & hồng cầu</a>
     </aside>
@@ -52,7 +52,10 @@
             <div id="variants"></div>
             <div id="parts"></div>
             <div id="labelInfo" role="status"></div>
-            <output id="readout" for="amount"></output>
+            <div id="simulation">
+              <output id="readout" for="amount"></output
+              ><button id="play" hidden>▶ Mô phỏng</button>
+            </div>
             <input type="range" id="amount" min="0" max="100" value="50" />
             <div id="rangeLabels"><span></span><span></span></div>
           </div>

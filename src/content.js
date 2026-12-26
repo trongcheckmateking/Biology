@@ -10,6 +10,7 @@ const topics = [
   "Nội tiết",
   "Bạch huyết & miễn dịch",
   "Sinh sản",
+  "Tế bào & phân tử",
 ];
 const catalog = {
   skin: [

@@ -731,8 +731,99 @@ const courses = [
         "Tế bào nang giáp và tế bào ở tuyến sinh dục biểu hiện những thụ thể khác nhau. Tác động sinh lý phụ thuộc khả năng nhận tín hiệu và bộ máy đáp ứng tại mô. So sánh tuyến giáp với tế bào Leydig hoặc các tế bào của nang trứng.",
     },
   },
+  {
+    title: "Từ tế bào đến phân tử",
+    lab: "Tế bào động vật",
+    parts: ["Màng sinh chất", "Nhân", "Ty thể"],
+    control: ["Hiện màng", "Nhìn xuyên màng"],
+    labels: [
+      "Lớp kép phospholipid và protein kiểm soát trao đổi giữa môi trường ngoài và bào tương.",
+      "Nhân chứa phần lớn ADN ở tế bào có nhân. Vùng đậm trong hình biểu diễn nhân con.",
+      "Nếp gấp của màng trong ty thể tạo diện tích cho hệ thống sản xuất ATP.",
+    ],
+    diagrams: [
+      {
+        lab: "ADN xoắn kép",
+        parts: ["Khung đường – phosphate", "Cặp A–T", "Cặp G–C"],
+        control: ["Chỉ A–T", "Chỉ G–C"],
+        labels: [
+          "Hai khung chạy ngược chiều nhau. Hình chỉ minh họa nguyên tắc xoắn, không biểu diễn trình tự của một gene.",
+          "Adenine bắt cặp với thymine qua hai liên kết hydro. Một thanh đại diện cả cặp base.",
+          "Guanine bắt cặp với cytosine qua ba liên kết hydro. Màu tím phân biệt với A–T.",
+        ],
+      },
+      {
+        lab: "Hai phân tử nước",
+        parts: ["Oxy", "Hydro", "Liên kết hydro"],
+        control: ["Gần", "Xa"],
+        labels: [
+          "Oxy hút electron liên kết mạnh hơn hydro, tạo điện tích âm một phần.",
+          "Hai liên kết cộng hóa trị O–H tạo góc xấp xỉ 104,5° ở phân tử tự do.",
+          "Các chấm đánh dấu tương tác giữa H của phân tử này và O của phân tử khác. Khoảng cách và màu chỉ mang tính minh họa.",
+        ],
+      },
+    ],
+    steps: [
+      {
+        heading: "Tế bào tổ chức công việc ra sao?",
+        paragraphs: [
+          "Màng sinh chất ngăn cách tế bào với môi trường nhưng vẫn cho phép trao đổi chọn lọc. Chất nhỏ không phân cực có thể khuếch tán qua lớp lipid. Nhiều ion cần kênh hoặc chất mang.",
+          "Trong tế bào có nhân, thông tin di truyền được lưu chủ yếu trong nhân. Ribosome dịch mã tạo protein. Ty thể tham gia tạo ATP phục vụ các hoạt động như bơm ion và co cơ. Hình lược bớt những bào quan khác để so sánh ba cấu trúc.",
+        ],
+        task: "Tăng độ trong của màng rồi chạm vào các cấu trúc màu cam. So sánh kích thước của chúng với nhân.",
+        question:
+          "Cấu trúc nào chứa màng trong gấp nếp và tham gia hô hấp tế bào?",
+        answers: ["Ty thể", "Nhân con", "Màng sinh chất"],
+        why: "Màng trong ty thể mang các phức hợp của chuỗi truyền electron và ATP synthase.",
+        sources: ["3.1", "3.2"],
+      },
+      {
+        heading: "Cấu trúc bổ sung của ADN",
+        paragraphs: [
+          "Mỗi nucleotide có đường deoxyribose, phosphate và một base. Dọc một mạch, các nucleotide nối bằng liên kết cộng hóa trị. Giữa hai mạch, các cặp base bổ sung hình thành liên kết hydro.",
+          "Hai mạch ngược chiều xoắn quanh một trục. Sự bắt cặp A–T và G–C cho phép thông tin trên một mạch quy định base tương ứng trên mạch kia. Sơ đồ không hiển thị từng nguyên tử.",
+        ],
+        task: "Đặt thanh trượt ở giữa để quan sát cả hai loại cặp, sau đó lọc từng loại. Xoay để thấy hai khung ngoài.",
+        question: "Đặc điểm nào phân biệt cặp G–C với A–T ở ADN dạng chuẩn?",
+        answers: [
+          "Ba liên kết hydro thay vì hai",
+          "Hai khung đường cùng chiều",
+          "Không chứa base nitơ",
+        ],
+        why: "G và C tạo ba liên kết hydro theo kiểu bắt cặp chuẩn, trong khi A và T tạo hai.",
+        sources: ["3.3"],
+      },
+      {
+        heading: "Độ phân cực và chuyển động của nước",
+        paragraphs: [
+          "Liên kết O–H có phân bố điện tích không đều. Do hình gấp khúc, các moment lưỡng cực liên kết không triệt tiêu nhau. Các phân tử nước có thể tạo mạng liên kết hydro liên tục tái sắp xếp.",
+          "Qua màng thấm nước nhưng không thấm chất tan đang xét, ở cùng áp suất thủy tĩnh, nước có xu hướng dịch chuyển ròng về phía có nồng độ chất tan hiệu dụng cao hơn. Kênh aquaporin làm tăng tính thấm, không tự cung cấp năng lượng để bơm nước.",
+        ],
+        task: "Thay đổi khoảng cách giữa hai phân tử. Phân biệt liên kết cộng hóa trị trong từng phân tử với nét chấm giữa chúng.",
+        question:
+          "Khi hai phân tử nước tách xa nhau, tương tác nào suy yếu trước mà vẫn giữ nguyên từng phân tử?",
+        answers: [
+          "Liên kết hydro giữa hai phân tử",
+          "Liên kết cộng hóa trị O–H",
+          "Liên kết giữa proton trong cùng hạt nhân",
+        ],
+        why: "Tách hai phân tử nước không đòi hỏi phá liên kết O–H bên trong chúng.",
+        sources: ["2.4", "3.1", "25.8"],
+      },
+    ],
+    connection: {
+      target: 6,
+      prompt:
+        "Ống góp có nhiều aquaporin nhưng hai phía màng có cùng áp suất thẩm thấu và thủy tĩnh. Nước có ngừng chuyển động không?",
+      explanation:
+        "Phân tử vẫn di chuyển ngẫu nhiên theo hai chiều. Khi không có chênh lệch thế hóa học của nước, dòng ròng bằng không. Hãy đối chiếu với vai trò của ADH trong bài về thận.",
+    },
+  },
 ];
 const readings = {
+  2.4: "2-4-inorganic-compounds-essential-to-human-functioning",
+  3.2: "3-2-the-cytoplasm-and-cellular-organelles",
+  3.3: "3-3-the-nucleus-and-dna-replication",
   10.2: "10-2-skeletal-muscle",
   10.3: "10-3-muscle-fiber-contraction-and-relaxation",
   10.4: "10-4-nervous-system-control-of-muscle-tension",

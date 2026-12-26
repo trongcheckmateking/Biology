@@ -44,7 +44,55 @@ const study = (() => {
     progress();
     $("levels").children[level].classList.add("complete");
   }
+  let animation = null;
+  function stop() {
+    cancelAnimationFrame(animation);
+    animation = null;
+    $("play").textContent = "▶ Mô phỏng";
+    $("play").setAttribute("aria-pressed", "false");
+  }
+  function play() {
+    if (animation !== null) return stop();
+    const slider = $("amount"),
+      cycle = [1, 3, 4].includes(topic);
+    const period = topic === 4 ? 5000 : 6500;
+    const start = performance.now();
+    const initial = Number(slider.value) / 100;
+    const offset = cycle
+      ? Math.acos(1 - 2 * initial) / (2 * Math.PI)
+      : initial === 1
+        ? 0
+        : initial;
+    $("play").textContent = "Ⅱ Tạm dừng";
+    $("play").setAttribute("aria-pressed", "true");
+    function frame(time) {
+      const phase = offset + Math.max(time - start, 0) / period;
+      const next = Math.round(
+        100 *
+          (cycle
+            ? (1 - Math.cos(phase * 2 * Math.PI)) / 2
+            : Math.min(1, phase)),
+      );
+      if (Number(slider.value) !== next) {
+        slider.value = next;
+        adjust();
+      }
+      if (!cycle && phase >= 1) return stop();
+      animation = requestAnimationFrame(frame);
+    }
+    animation = requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
+  function diagramForLevel() {
+    const course = courses[topic];
+    return alternate
+      ? course.alternate
+      : (course.diagrams?.[level - 1] ?? course);
+  }
   function destroy() {
+    stop();
     lab?.dispose();
     lab = null;
     $("pins").replaceChildren();
@@ -52,10 +100,7 @@ const study = (() => {
   }
   function selectPart(i) {
     selected = i;
-    const lesson = courses[topic];
-    $("labelInfo").textContent = (alternate ? lesson.alternate : lesson).labels[
-      i
-    ];
+    $("labelInfo").textContent = diagramForLevel().labels[i];
     for (const id of ["pins", "parts"])
       Array.from($(id).children).forEach((b, j) => {
         b.classList.toggle("active", j === i);
@@ -91,10 +136,12 @@ const study = (() => {
     destroy();
     body.visible = false;
     const lesson = courses[topic],
-      diagram = alternate ? lesson.alternate : lesson;
-    lab = createLab(topic, alternate);
+      diagram = diagramForLevel();
+    lab = createLab(topic, alternate, level);
     pivot.add(lab.root);
-    $("diagramName").textContent = lesson.lab;
+    $("diagramName").textContent = diagram.lab ?? lesson.lab;
+    $("play").hidden = ![1, 3, 4, 6, 7, 9].includes(topic) && !alternate;
+    $("play").onclick = play;
     $("variants").replaceChildren();
     if (topic === 10)
       buttons(
@@ -121,8 +168,11 @@ const study = (() => {
       (text, i) => ($("rangeLabels").children[i].textContent = text),
     );
     $("amount").setAttribute("aria-label", diagram.control.join(" → "));
-    $("amount").value = [50, 40, 10, 75, 55, 93, 5, 20, 50, 5, 30][topic];
-    $("amount").oninput = adjust;
+    $("amount").value = [50, 40, 10, 75, 55, 93, 5, 20, 50, 5, 30, 50][topic];
+    $("amount").oninput = () => {
+      stop();
+      adjust();
+    };
     selectPart(level);
     adjust();
     home();
@@ -241,7 +291,7 @@ const study = (() => {
   }
   function goLevel(i) {
     level = i;
-    if (alternate && i === 1) {
+    if (courses[topic].diagrams || (alternate && i === 1)) {
       alternate = false;
       build();
     }

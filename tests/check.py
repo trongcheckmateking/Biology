@@ -86,17 +86,27 @@ def diagram(page, data):
 
 def lessons(page):
     courses = page.evaluate("courses")
-    assert len(courses) == 11
+    assert len(courses) == 12
     refs = set()
     for i, course in enumerate(courses):
         page.locator("#topics button").nth(i).click()
         assert page.inner_text("#diagramName") == course["lab"]
         diagram(page, course)
+        if i in (1,3,4,6,7,9):
+            page.locator("#amount").press("Home")
+            page.click("#play")
+            page.wait_for_function("Number($('amount').value)>0")
+            page.click("#play")
+            assert page.get_attribute("#play","aria-pressed")=="false"
         if "alternate" in course:
             page.locator("#variants button").last.click()
             diagram(page, course["alternate"])
             page.locator("#variants button").first.click()
         for j, step in enumerate(course["steps"]):
+            if j and "diagrams" in course:
+                data=course["diagrams"][j-1]
+                assert page.inner_text("#diagramName")==data["lab"]
+                diagram(page,data)
             assert page.inner_text("#reading h1") == step["heading"]
             assert page.locator("#reading p").all_text_contents() == step["paragraphs"]
             assert page.inner_text("#task") == step["task"]
@@ -122,8 +132,8 @@ def lessons(page):
         assert page.inner_text("#solution") == course["connection"]["explanation"]
         page.click("#linkedTopic")
         assert page.inner_text("#courseTitle") == courses[course["connection"]["target"]]["title"]
-    assert len(refs) == 52
-    assert page.locator("#topics .complete").count() == 11
+    assert len(refs) == 55
+    assert page.locator("#topics .complete").count() == 12
     page.locator("#topics button").last.click()
     page.locator("#levels button").last.click()
     page.click("#forward")
@@ -143,8 +153,8 @@ def lessons(page):
     assert page.inner_text("#reading h1") == courses[1]["steps"][2]["heading"]
     page.reload()
     page.wait_for_selector("#topics button", state="attached")
-    assert page.locator("progress").evaluate("o=>o.value") == 33
-    print("OK · 11 systems, 12 diagrams, 36 pins, 33 lessons and quizzes, 52 source slugs, progress and notes", flush=True)
+    assert page.locator("progress").evaluate("o=>o.value") == 36
+    print("OK · 12 courses, 15 diagrams, 45 pins, 36 lessons and quizzes, 55 source slugs, progress and notes", flush=True)
 
 
 def regression(page):
@@ -158,7 +168,7 @@ def regression(page):
     page.locator("#modes button").first.click()
     page.wait_for_function("!dirty")
     baseline = page.evaluate("renderer.info.memory.geometries")
-    for i in range(11):
+    for i in range(12):
         page.locator("#topics button").nth(i).click()
         page.wait_for_function("!dirty")
     page.locator("#modes button").first.click()
@@ -167,7 +177,7 @@ def regression(page):
     assert page.evaluate("pivot.children.length===1 && body.visible")
     for width in (1024, 375, 320):
         page.set_viewport_size({"width": width, "height": 760})
-        for i in range(11):
+        for i in range(12):
             page.click("#menu")
             page.locator("#topics button").nth(i).click()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (i, width)

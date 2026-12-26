@@ -531,3 +531,15 @@ input[type="range"] {
     flex: none;
   }
 }
+#simulation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+#play {
+  flex-shrink: 0;
+}
+#simulation output {
+  margin: 4px 0;
+}

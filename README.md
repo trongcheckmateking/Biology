@@ -1,6 +1,6 @@
 # BioRoots · Học giải phẫu và sinh lý bằng 3D
 
-Ứng dụng web tiếng Việt gồm atlas toàn thân, 11 chuyên đề, 33 bài học và 12 sơ đồ tương tác. Mã chạy trực tiếp trên trình duyệt. Không cần máy chủ ứng dụng, tài khoản hay khóa API.
+Ứng dụng web tiếng Việt gồm atlas toàn thân, 11 hệ cơ quan và một chuyên đề vi mô, 36 bài học và 15 sơ đồ tương tác. Mã chạy trực tiếp trên trình duyệt. Không cần máy chủ ứng dụng, tài khoản hay khóa API.
 
 ## Chạy trên máy
 
@@ -18,7 +18,7 @@ Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đ�
 2. Chọn **Cơ bản**, **Cấu tạo** hoặc **Nâng cao**. Mỗi bài có hướng dẫn quan sát, câu hỏi tự luyện, giải thích và liên kết đến mục sách OpenStax tương ứng.
 3. Kéo để xoay, cuộn hoặc nhấn +/− để phóng to và thu nhỏ. Chọn trực tiếp cấu trúc, số trên sơ đồ hoặc tên bên dưới để đọc chú thích. Kéo thanh trượt để đối chiếu các trạng thái.
 4. Trả lời đúng để ghi nhận bài. Ở mức nâng cao, thử tự giải tình huống trước khi mở **Xem phân tích**. Nút bên dưới dẫn sang bài liên quan ở hệ khác.
-5. Dùng **Xem trên atlas** để quay về cơ quan tương ứng nếu có. Atlas có 22 mục, gồm cả nhóm xương, cơ và mạch. Bật hoặc tắt các lớp để quan sát vị trí. Giữ Shift và kéo để dịch chuyển mô hình. **Tự kiểm tra** ở thanh bên là phần nhận diện chức năng của atlas, độc lập với tiến độ 33 bài.
+5. Dùng **Xem trên atlas** để quay về cơ quan tương ứng nếu có. Atlas có 22 mục, gồm cả nhóm xương, cơ và mạch. Bật hoặc tắt các lớp để quan sát vị trí. Giữ Shift và kéo để dịch chuyển mô hình. **Tự kiểm tra** ở thanh bên là phần nhận diện chức năng của atlas, độc lập với tiến độ 36 bài.
 
 | Hệ | Thực hành trên sơ đồ 3D | Ví dụ vận dụng |
 |---|---|---|
@@ -33,6 +33,9 @@ Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đ�
 | Nội tiết | Thay đổi tín hiệu T3/T4 | Phân biệt phản hồi âm với phản hồi dương |
 | Bạch huyết và miễn dịch | Theo dõi đường bạch huyết qua hạch | Liên hệ hàng rào da với miễn dịch thích ứng |
 | Sinh sản | Chuyển giữa hai sơ đồ cơ quan bên trong | So sánh cơ quan đích của LH và TSH |
+| Tế bào & phân tử | Đổi độ trong của màng, lọc cặp base ADN, tách hai phân tử nước | Áp suất thẩm thấu và aquaporin |
+
+Ở những bài có nút **Mô phỏng**, nhấn để chạy hoặc tạm dừng. Kéo thanh trượt sẽ chuyển sang điều khiển thủ công. Thời gian, vị trí dấu sáng và biên độ chỉ để minh họa.
 
 Tiến độ chỉ lưu mã các bài đã trả lời đúng trong `localStorage` của trình duyệt. Nếu lưu trữ bị chặn, tiến độ chỉ còn trong phiên. Ghi chú không được lưu tự động. Dùng **Tải ghi chú** trước khi đóng hoặc đổi trang. Không nhập hồ sơ sức khỏe nhận dạng cá nhân.
 
