@@ -1,6 +1,6 @@
 const topics = [
-  "Bề mặt",
-  "Cơ xương",
+  "Da và phần phụ",
+  "Hệ cơ",
   "Bộ xương",
   "Tuần hoàn",
   "Hô hấp",
@@ -8,7 +8,8 @@ const topics = [
   "Tiết niệu",
   "Thần kinh",
   "Nội tiết",
-  "Miễn dịch",
+  "Bạch huyết & miễn dịch",
+  "Sinh sản",
 ];
 const catalog = {
   skin: [

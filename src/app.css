@@ -82,11 +82,13 @@ header span {
 }
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(305px, 33%);
+  grid-template-columns: minmax(0, 1fr) minmax(345px, 36%);
+  align-items: start;
   gap: 25px;
 }
 section {
-  position: relative;
+  position: sticky;
+  top: 16px;
   background: radial-gradient(ellipse at center, #345260, #142633 85%);
   border-radius: 20px;
   color: white;
@@ -221,5 +223,311 @@ footer {
   }
   article {
     padding: 0 6px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+#progress {
+  font-size: 12px;
+  padding: 0 10px;
+  color: #47655e;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  display: block;
+  margin: 7px 0;
+  accent-color: #0a8067;
+}
+#topics button {
+  font-size: 14px;
+  padding: 8px 9px;
+}
+.complete::after {
+  content: " ✓";
+  color: #097658;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #39bca2;
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+}
+button:disabled:not(.right, .wrong) {
+  opacity: 0.62;
+}
+#stage {
+  position: relative;
+  overflow: hidden;
+}
+#diagram {
+  padding: 17px 20px 0;
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+#diagram span {
+  color: #c4d9df;
+  font-size: 12px;
+}
+.studying #layers,
+.studying #hint {
+  display: none;
+}
+.studying canvas {
+  height: clamp(235px, calc(100dvh - 440px), 740px);
+  min-height: 0;
+}
+.studying #controls {
+  left: auto;
+  right: 12px;
+  bottom: 8px;
+}
+.studying #controls button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#pins button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  font-weight: 650;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  text-align: center;
+  line-height: 22px;
+  color: white;
+  background: #142832df;
+  border: 1px solid #ffffffbc;
+  font-size: 13px;
+  box-shadow: 0 0 0 3px #10243133;
+}
+#pins button.active,
+#pins button:hover {
+  color: #12352e;
+  background: #aaf6db;
+  box-shadow: 0 0 0 4px #92e9cc52;
+}
+#labelInfo {
+  font-size: 13px;
+  color: #e0eeef;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+#instruments {
+  padding: 12px 18px 16px;
+  border-top: 1px solid #ffffff21;
+  background: #0c202a9c;
+}
+#parts,
+#variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#variants:not(:empty) {
+  margin-bottom: 8px;
+}
+#instruments button {
+  font-size: 13px;
+  padding: 6px 9px;
+}
+output {
+  font-size: 14px;
+  color: #c3f5df;
+  display: block;
+  margin: 11px 0 4px;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 3px 0;
+  accent-color: #9aedcf;
+  cursor: pointer;
+}
+#rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c2d4d9;
+  gap: 10px;
+}
+#courseTitle {
+  font-size: 13px;
+  color: #166759;
+  font-weight: 650;
+  margin-bottom: 8px;
+  scroll-margin-top: 16px;
+}
+#levels,
+#tabs {
+  display: flex;
+  gap: 3px;
+}
+#levels button,
+#tabs button {
+  font-size: 13px;
+  flex: 1;
+  padding: 8px 2px;
+  margin: 0;
+}
+#reading h1 {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.23;
+  margin: 22px 0 14px;
+}
+#reading p {
+  line-height: 1.68;
+  color: #31474b;
+}
+#practice {
+  background: #eaf6ef;
+  color: #125846;
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 18px 0;
+}
+#practice p {
+  margin: 5px 0;
+  color: #24574c;
+}
+#look {
+  display: none;
+}
+#challenge {
+  border-top: 1px solid #d9e4df;
+  margin-top: 22px;
+}
+#answers button,
+#options button {
+  text-align: left;
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 7px 0;
+}
+.right {
+  background: #e2f7e8;
+  color: #086347;
+  border-color: #4db68b;
+}
+.wrong {
+  background: #faecec;
+  color: #8f2f24;
+  border-color: #df8d82;
+}
+#feedback {
+  font-size: 14px;
+}
+#connection {
+  border-top: 1px solid #d9e4df;
+  margin: 18px 0;
+}
+#connection summary {
+  cursor: pointer;
+  color: #176453;
+  font-weight: 600;
+}
+#navigation {
+  display: flex;
+  justify-content: space-between;
+}
+#forward,
+#more {
+  background: #146c57;
+  color: white;
+}
+#references,
+#atlasLinks {
+  font-size: 13px;
+  margin: 16px 0;
+}
+#references a,
+#atlasLinks a {
+  display: inline-block;
+  padding: 4px;
+}
+#related {
+  margin: 15px 0;
+}
+#related button {
+  padding: 6px 8px;
+}
+#atlasLinks h3 {
+  font-size: 14px;
+  margin-top: 8px;
+}
+@media (max-height: 715px) {
+  section {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .layout {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 40%);
+  }
+}
+@media (max-width: 740px) {
+  section {
+    position: relative;
+    top: 0;
+  }
+  .studying canvas {
+    height: clamp(230px, 38dvh, 410px);
+  }
+  #instruments {
+    padding: 10px 12px;
+  }
+  #diagram {
+    padding: 12px 14px 0;
+    font-size: 14px;
+  }
+  #instruments button,
+  .studying #controls button {
+    font-size: 11.5px;
+    padding: 6px 7px;
+  }
+  #labelInfo {
+    font-size: 12px;
+  }
+  #diagram span,
+  #rangeLabels {
+    font-size: 11px;
+  }
+  #look {
+    display: inline-block;
+    padding: 2px 0;
+    background: none;
+    border: none;
+    text-decoration: underline;
+  }
+  #study {
+    padding-top: 16px;
+  }
+  #title {
+    font-size: 13px;
+  }
+  #hint {
+    max-width: 95%;
+  }
+  #controls {
+    bottom: 46px;
+  }
+  header {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #menu {
+    flex: none;
   }
 }

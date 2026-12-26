@@ -1,40 +1,61 @@
-# Biology · BioRoots
+# BioRoots · Học giải phẫu và sinh lý bằng 3D
 
-Atlas giải phẫu 3D bằng tiếng Việt. Mở index.html bằng Chrome hoặc Edge mới có WebGL và DecompressionStream, hoặc chạy `python -m http.server 8000 --bind 127.0.0.1` rồi truy cập http://127.0.0.1:8000. Dữ liệu và Three.js nằm trong dự án, không cần khóa API.
+Ứng dụng web tiếng Việt gồm atlas toàn thân, 11 chuyên đề, 33 bài học và 12 sơ đồ tương tác. Mã chạy trực tiếp trên trình duyệt. Không cần máy chủ ứng dụng, tài khoản hay khóa API.
 
-## Cách học
+## Chạy trên máy
 
-- Chọn lớp bề mặt, cơ, xương, mạch và nội tạng để bật hoặc tắt. Atlas giữ một lớp hiển thị. Bóng bề mặt mờ chỉ giúp định vị.
-- Chạm cơ quan hoặc dùng danh sách để tách riêng cấu trúc bị che. Kéo để xoay, cuộn để phóng to, Shift + kéo để di chuyển. Dùng Toàn thân để đặt lại.
-- Chọn chủ đề ở thanh trái để học chức năng, cấu tạo rồi cơ chế. Tự kiểm tra dùng câu hỏi nhận diện chức năng. Tải ghi chú trước khi đóng.
-- Tim và hồng cầu là bài minh họa độc lập.
+Từ thư mục chứa `index.html`, dùng Chrome hoặc Edge mới có WebGL và DecompressionStream. Có thể mở trực tiếp `index.html` sau khi giải nén. Để tiến độ có địa chỉ lưu ổn định, nên chạy máy chủ tĩnh rồi mở [localhost](http://127.0.0.1:8000/).
 
-## Mã nguồn
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-- src/content.js lưu 22 mục theo chủ đề. Mỗi mục gồm mã chủ đề, tên, màu, cấu tạo, chức năng và cơ chế.
-- src/models.js lưu từng lưới đã gộp và nén gzip dưới dạng base64. Dữ liệu little endian gồm số đỉnh uint32, tọa độ int16 chia 30000 và chỉ số tam giác uint16 hoặc uint32 từ 65536 đỉnh. Giải nén một lần, dùng lại khi chuyển bài.
-- src/app.js quản lý camera trực giao, raycasting, các lớp và trạng thái học. Chỉ vẽ lại khi có thay đổi, giới hạn mật độ điểm ảnh. src/app.css điều chỉnh giao diện cho màn hình hẹp.
-- Chạy `python -m pip install playwright`, `python -m playwright install chromium` và `python tests/check.py`. Kiểm thử giao diện không thay thế đánh giá y khoa hay thử nghiệm trên thiết bị thật.
+Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đọc thêm cần mạng.
 
-## Kế hoạch chuyên sâu
+## Học một chuyên đề
 
-Mỗi chủ đề đã có bài tóm lược ba mức. Các công việc dưới đây là bước tiếp theo, chưa triển khai.
+1. Chọn hệ ở thanh bên trái. Dùng nút ☰ trên điện thoại.
+2. Chọn **Cơ bản**, **Cấu tạo** hoặc **Nâng cao**. Mỗi bài có hướng dẫn quan sát, câu hỏi tự luyện, giải thích và liên kết đến mục sách OpenStax tương ứng.
+3. Kéo để xoay, cuộn hoặc nhấn +/− để phóng to và thu nhỏ. Chọn trực tiếp cấu trúc, số trên sơ đồ hoặc tên bên dưới để đọc chú thích. Kéo thanh trượt để đối chiếu các trạng thái.
+4. Trả lời đúng để ghi nhận bài. Ở mức nâng cao, thử tự giải tình huống trước khi mở **Xem phân tích**. Nút bên dưới dẫn sang bài liên quan ở hệ khác.
+5. Dùng **Xem trên atlas** để quay về cơ quan tương ứng nếu có. Atlas có 22 mục, gồm cả nhóm xương, cơ và mạch. Bật hoặc tắt các lớp để quan sát vị trí. Giữ Shift và kéo để dịch chuyển mô hình. **Tự kiểm tra** ở thanh bên là phần nhận diện chức năng của atlas, độc lập với tiến độ 33 bài.
 
-| Chủ đề | Bài thực hành cần phát triển |
-|---|---|
-| Bề mặt | So sánh biểu bì và lớp bì bằng lát cắt |
-| Cơ xương | Tách từng nhóm cơ, quan sát cặp cơ đối vận khi gấp khuỷu |
-| Bộ xương | Nhận diện từng xương, đối chiếu các loại khớp |
-| Tuần hoàn | Theo dõi dòng máu qua van trong chu kỳ tim |
-| Hô hấp | Liên kết chuyển động cơ hoành với thay đổi thể tích phổi |
-| Tiêu hóa | Theo dõi đường đi của thức ăn và dịch tiêu hóa |
-| Tiết niệu | Chuyển từ thận sang sơ đồ nephron |
-| Thần kinh | Bổ sung tủy sống và cung phản xạ |
-| Nội tiết | Minh họa phản hồi âm của trục tuyến giáp |
-| Miễn dịch | Đối chiếu cấu trúc lách và hạch bạch huyết |
+| Hệ | Thực hành trên sơ đồ 3D | Ví dụ vận dụng |
+|---|---|---|
+| Da | Tách biểu bì, lớp bì và mô dưới da | Đáp ứng của thận khi mất mồ hôi |
+| Cơ | Điều chỉnh khoảng cách giữa hai đĩa Z | Tiêu thụ ATP khi giữ vật đứng yên |
+| Xương | Tách phần tủy khỏi mô hình xương dài | Cánh tay đòn và lực cơ |
+| Tuần hoàn | Đổi bán kính lòng mạch và tính sức cản tương đối | Quan hệ giữa tưới máu và trao đổi khí |
+| Hô hấp | Quan sát cơ hoành và phổi qua hai thì thở | So sánh thông khí phế nang |
+| Tiêu hóa | Mở lát cắt nhung mao ruột non | Đường vận chuyển lipid |
+| Tiết niệu | Lần theo dịch lọc đến ống góp | Điều kiện để ADH giúp cô đặc nước tiểu |
+| Thần kinh | Theo dấu xung trên sợi trục có myelin | Hai vai trò của canxi tại bản vận động và trong cơ |
+| Nội tiết | Thay đổi tín hiệu T3/T4 | Phân biệt phản hồi âm với phản hồi dương |
+| Bạch huyết và miễn dịch | Theo dõi đường bạch huyết qua hạch | Liên hệ hàng rào da với miễn dịch thích ứng |
+| Sinh sản | Chuyển giữa hai sơ đồ cơ quan bên trong | So sánh cơ quan đích của LH và TSH |
 
-Mỗi bài cần nguồn theo từng nhận định, phản biện chuyên môn, câu hỏi vận dụng và kiểm thử trực quan trên thiết bị thật. Phả hệ, di truyền và dược liệu là các nhánh dự kiến sau atlas.
+Tiến độ chỉ lưu mã các bài đã trả lời đúng trong `localStorage` của trình duyệt. Nếu lưu trữ bị chặn, tiến độ chỉ còn trong phiên. Ghi chú không được lưu tự động. Dùng **Tải ghi chú** trước khi đóng hoặc đổi trang. Không nhập hồ sơ sức khỏe nhận dạng cá nhân.
 
-## Giới hạn và giấy phép
+## Cấu trúc dự án
 
-Xem [nguồn và ghi công](credits.html). Mô hình toàn thân chọn lọc từ Z-Anatomy 2023, giảm chi tiết, dùng màu quy ước. Các xương, cơ và mạch được chọn theo nhóm. Hình dạng, đặc biệt phần não đối xứng hóa, có thể khác giải phẫu thực tế. Không dùng cho chẩn đoán. Bản ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Xem xét các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT.
+- `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
+- `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
+- `src/content.js` và `src/models.js` chứa mô tả và hình học atlas. Mỗi lưới được nén gzip rồi mã hóa base64. Dữ liệu little endian gồm số đỉnh uint32, tọa độ int16 chia 30000 và chỉ số tam giác uint16 hoặc uint32 từ 65536 đỉnh.
+- `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
+- `circulation.html` là bài minh họa riêng về bốn buồng tim và hồng cầu.
+
+## Kiểm thử
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/check.py
+```
+
+Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm tính hợp lệ của chỉ số lưới, chọn cơ quan, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
+
+## Phạm vi và giấy phép
+
+Xem [nguồn và ghi công](credits.html). Atlas chọn lọc từ Z-Anatomy 2023, giảm đa giác, dùng màu quy ước và đối xứng hóa một phần não. Sơ đồ bài học do chương trình dựng, không theo tỉ lệ. Hai sơ đồ sinh sản tách biệt khỏi atlas toàn thân. Các thanh điều khiển minh họa xu hướng, không dùng để đo đạc, chẩn đoán hoặc dự đoán chu kỳ cá nhân. Phần sức cản dùng mô hình dòng tầng lý tưởng.
+
+Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT.

@@ -8,11 +8,19 @@
     <link rel="stylesheet" href="src/app.css" />
   </head>
   <body>
-    <aside>
+    <aside id="sidebar">
       <h2>✳　BioRoots</h2>
+      <div id="progress">
+        <span id="count"></span
+        ><progress
+          max="33"
+          value="0"
+          aria-label="Tiến độ tự kiểm tra"
+        ></progress>
+      </div>
       <small>KHÔNG GIAN HỌC</small>
       <nav id="modes"></nav>
-      <small>CHỦ ĐỀ</small>
+      <small>11 HỆ CƠ QUAN</small>
       <nav id="topics"></nav>
       <a href="circulation.html">↗　Tim & hồng cầu</a>
     </aside>
@@ -24,19 +32,67 @@
       </header>
       <div class="layout">
         <section>
-          <canvas></canvas>
-          <div id="layers"></div>
-          <div id="controls">
-            <button id="minus">−</button><button id="plus">+</button
-            ><button id="reset">↺ Toàn thân</button
-            ><button id="flip">Xoay 180°</button>
+          <div id="diagram" hidden>
+            <strong id="diagramName"></strong
+            ><span>Sơ đồ 3D · Không theo tỉ lệ</span>
           </div>
-          <div id="hint">Đang dựng mô hình…</div>
+          <div id="stage">
+            <canvas aria-label="Mô hình 3D tương tác"></canvas>
+            <div id="pins"></div>
+            <div id="layers"></div>
+            <div id="controls">
+              <button id="minus" aria-label="Thu nhỏ">−</button
+              ><button id="plus" aria-label="Phóng to">+</button
+              ><button id="reset">↺ Toàn thân</button
+              ><button id="flip">Xoay 180°</button>
+            </div>
+            <div id="hint">Đang dựng mô hình…</div>
+          </div>
+          <div id="instruments" hidden>
+            <div id="variants"></div>
+            <div id="parts"></div>
+            <div id="labelInfo" role="status"></div>
+            <output id="readout" for="amount"></output>
+            <input type="range" id="amount" min="0" max="100" value="50" />
+            <div id="rangeLabels"><span></span><span></span></div>
+          </div>
         </section>
         <article>
-          <label for="pick">TRA CỨU CẤU TRÚC</label
-          ><select id="pick"></select>
-          <div id="lesson"></div>
+          <div id="study" hidden>
+            <div id="courseTitle"></div>
+            <div id="levels"></div>
+            <div id="reading"></div>
+            <div id="practice">
+              <b>Thực hành 3D</b>
+              <p id="task"></p>
+              <button id="look">↑ Xem mô hình</button>
+            </div>
+            <div id="challenge">
+              <h3 id="question"></h3>
+              <div id="options"></div>
+              <p id="feedback" role="status"></p>
+            </div>
+            <div id="connection" hidden>
+              <h3>Bài tập liên hệ các hệ cơ quan</h3>
+              <p id="scenario"></p>
+              <details>
+                <summary>Xem phân tích</summary>
+                <p id="solution"></p>
+                <button id="linkedTopic"></button>
+              </details>
+            </div>
+            <div id="navigation">
+              <button id="previous">← Trước</button
+              ><button id="forward"></button>
+            </div>
+            <div id="references"></div>
+            <div id="atlasLinks"></div>
+          </div>
+          <div id="lookup">
+            <label for="pick">TRA CỨU CẤU TRÚC</label
+            ><select id="pick"></select>
+            <div id="lesson"></div>
+          </div>
           <div id="notes" hidden>
             <h2>Sổ nghiên cứu</h2>
             <textarea
@@ -61,6 +117,9 @@
     </main>
     <script src="vendor/three.js"></script>
     <script src="src/content.js"></script>
+    <script src="src/courses.js"></script>
+    <script src="src/labs.js"></script>
+    <script src="src/study.js"></script>
     <script src="src/models.js"></script>
     <script src="src/app.js"></script>
   </body>

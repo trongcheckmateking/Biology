@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id),
 let mode = 0,
   key = "heart",
   level = 0,
+  resume = false,
   solo = false,
   visible = [false, false, false, false, true],
   down,
@@ -38,9 +39,11 @@ function draw() {
   requestAnimationFrame(() => {
     dirty = false;
     renderer.render(scene, camera);
+    study.project();
   });
 }
 function resize() {
+  if (!canvas.clientWidth || !canvas.clientHeight) return;
   let w = canvas.clientWidth,
     h = canvas.clientHeight,
     ratio = w / h;
@@ -49,7 +52,8 @@ function resize() {
     canvas.height !== Math.floor(h * renderer.getPixelRatio())
   )
     renderer.setSize(w, h, false);
-  camera.top = Math.max(1.06, 0.44 / ratio);
+  camera.top =
+    mode === 1 ? Math.max(2.65, 2.72 / ratio) : Math.max(1.06, 0.44 / ratio);
   camera.bottom = -camera.top;
   camera.right = ratio * camera.top;
   camera.left = -camera.right;
@@ -58,15 +62,21 @@ function resize() {
 }
 new ResizeObserver(resize).observe(canvas);
 async function decode(k) {
-  const bytes = Uint8Array.from(atob(assets[k]), (x) => x.charCodeAt(0));
+  const raw = atob(assets[k]);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i);
   const buf = await new Response(
     new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
   ).arrayBuffer();
   const n = new Uint32Array(buf, 0, 1)[0],
-    pos = Float32Array.from(new Int16Array(buf, 4, n * 3), (x) => x / 30000);
+    encoded = new Int16Array(buf, 4, n * 3);
+  const pos = new Float32Array(encoded.length);
+  for (let i = 0; i < pos.length; i++) pos[i] = encoded[i] / 30000;
   const indices =
     n >= 65536
-      ? new Uint32Array(buf.slice(4 + n * 6))
+      ? n % 2
+        ? new Uint32Array(buf.slice(4 + n * 6))
+        : new Uint32Array(buf, 4 + n * 6)
       : new Uint16Array(buf, 4 + n * 6);
   const geo = new T.BufferGeometry();
   geo.setAttribute("position", new T.BufferAttribute(pos, 3));
@@ -95,6 +105,10 @@ function buttons(id, labels, on, fn) {
       let b = document.createElement("button");
       b.textContent = text;
       b.className = on(i) ? "active" : "";
+      if (
+        ["levels", "topics", "modes", "layers", "variants", "tabs"].includes(id)
+      )
+        b.setAttribute("aria-pressed", on(i));
       b.onclick = () => fn(i);
       return b;
     }),
@@ -110,13 +124,18 @@ function home() {
 function isolate() {
   solo = true;
   home();
+  fitOrgan();
+  update();
+}
+function fitOrgan() {
   const box = meshes[key].geometry.boundingBox;
   box.getCenter(body.position).negate();
   let size = box.getSize(new T.Vector3()).length();
   camera.zoom = (Math.min(camera.right, camera.top) * 1.42) / size;
-  update();
 }
 function choose(k, focus = false) {
+  level = 0;
+  resume = false;
   key = k;
   solo = false;
   visible = layers.map((_, i) => i === group(k));
@@ -128,6 +147,61 @@ function closeMenu() {
   if (innerWidth <= 1050) document.body.classList.remove("fold");
 }
 function update() {
+  const studying = mode === 1;
+  document.body.classList.toggle("studying", studying);
+  for (const id of ["diagram", "instruments", "study"])
+    $(id).hidden = !studying;
+  $("lookup").hidden = studying || mode === 3;
+  $("notes").hidden = mode !== 3;
+  $("reset").textContent = studying ? "↺ Góc đầu" : "↺ Toàn thân";
+  const [atlasTopic, name, , structure, role, deep] = catalog[key];
+  const topic = studying ? study.topic : atlasTopic;
+  buttons(
+    "modes",
+    ["◈　Atlas 3D", "▤　Bài học", "◎　Tự kiểm tra", "✎　Ghi chú"],
+    (i) => mode === i,
+    (i) => {
+      closeMenu();
+      if (i === mode) {
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (i === 1)
+        return resume
+          ? study.openCourse(study.topic, study.level)
+          : study.openCourse(atlasTopic);
+      if (studying && i !== 3) {
+        const related = keys.find((k) => catalog[k][0] === study.topic);
+        if (related) {
+          key = related;
+          visible = layers.map((_, n) => n === group(key));
+          solo = true;
+          level = 0;
+        }
+      }
+      mode = i;
+      update();
+      window.scrollTo(0, 0);
+    },
+  );
+  buttons(
+    "topics",
+    topics.map((t, i) => String(i + 1).padStart(2, "0") + "　" + t),
+    (i) => topic === i,
+    (i) => study.openCourse(i),
+  );
+  study.progress();
+  $("title").textContent = names[mode] + " / " + topics[topic];
+  if (studying) {
+    resume = true;
+    study.enter();
+    return;
+  }
+  if (study.model) {
+    study.destroy();
+    home();
+    if (solo) fitOrgan();
+  }
   for (const [k, m] of Object.entries(meshes)) {
     let ghost = k === "skin" && !solo && !visible[0];
     m.visible = solo ? k === key : visible[group(k)] || ghost;
@@ -142,6 +216,8 @@ function update() {
     layers,
     (i) => !solo && visible[i],
     (i) => {
+      resume = false;
+      level = 0;
       if (solo) {
         home();
         solo = false;
@@ -153,36 +229,13 @@ function update() {
       update();
     },
   );
-  buttons(
-    "modes",
-    ["◈　Atlas 3D", "▤　Bài học", "◎　Tự kiểm tra", "✎　Ghi chú"],
-    (i) => mode === i,
-    (i) => {
-      mode = i;
-      closeMenu();
-      update();
-    },
-  );
-  const [topic, name, color, structure, role, deep] = catalog[key];
-  buttons(
-    "topics",
-    topics.map((t, i) => String(i + 1).padStart(2, "0") + "　" + t),
-    (i) => topic === i,
-    (i) => {
-      mode = 1;
-      level = 0;
-      closeMenu();
-      choose(
-        keys.find((k) => catalog[k][0] === i),
-        true,
-      );
-    },
-  );
-  $("title").textContent = names[mode] + "　/　" + topics[topic];
   $("pick").value = key;
-  $("notes").hidden = mode !== 3;
+
   const el = $("lesson");
-  el.hidden = mode === 3;
+  if (mode === 3) {
+    resize();
+    return;
+  }
   el.innerHTML =
     "<h1>" +
     name +
@@ -231,38 +284,33 @@ function update() {
       "<h3>Cấu tạo</h3><p>" + structure + "</p>",
       "<h3>Cơ chế sinh lý</h3><p>" + deep + "</p>",
     ];
-    if (mode === 1)
-      buttons(
-        "tabs",
-        ["Cơ bản", "Cấu tạo", "Nâng cao"],
-        (i) => level === i,
-        (i) => {
-          level = i;
-          update();
-        },
-      );
-    copy.innerHTML = mode === 1 ? parts[level] : parts[1] + parts[0];
-    copy.innerHTML +=
-      '<button id="more">' +
-      (mode === 1
-        ? level === 2
-          ? "Tự kiểm tra"
-          : "Học tiếp →"
-        : "Mở bài học →") +
-      "</button>";
-    $("more").onclick = () => {
-      if (mode !== 1) {
-        mode = 1;
-        level = 0;
-      } else if (level < 2) level++;
-      else mode = 2;
+    buttons(
+      "tabs",
+      ["Cơ bản", "Cấu tạo", "Nâng cao"],
+      (i) => level === i,
+      (i) => {
+        level = i;
+        update();
+      },
+    );
+    copy.innerHTML = parts[level];
+    const open = document.createElement("button");
+    open.id = "more";
+    open.textContent = "Học chuyên đề · " + topics[topic] + " →";
+    open.onclick = () => study.openCourse(topic);
+    copy.append(open);
+    const quiz = document.createElement("button");
+    quiz.textContent = "Tự kiểm tra cơ quan";
+    quiz.onclick = () => {
+      mode = 2;
       update();
     };
+    copy.append(quiz);
   }
   resize();
 }
 function zoom(f) {
-  camera.zoom = Math.min(55, Math.max(0.7, camera.zoom * f));
+  camera.zoom = Math.min(mode === 1 ? 5 : 75, Math.max(0.7, camera.zoom * f));
   resize();
 }
 $("plus").onclick = () => zoom(1.3);
@@ -272,6 +320,9 @@ $("flip").onclick = () => {
   draw();
 };
 $("reset").onclick = () => {
+  if (mode === 1) return home();
+  resume = false;
+  level = 0;
   solo = false;
   visible = [false, false, false, false, true];
   key = "heart";
@@ -279,6 +330,12 @@ $("reset").onclick = () => {
   update();
 };
 $("menu").onclick = () => document.body.classList.toggle("fold");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+});
+document.querySelector("main").addEventListener("click", (e) => {
+  if (e.target !== $("menu")) closeMenu();
+});
 $("save").onclick = () => {
   let a = document.createElement("a");
   a.href = URL.createObjectURL(
@@ -326,10 +383,18 @@ canvas.onpointerup = (e) => {
     },
     camera,
   );
+  if (mode === 1) {
+    const hits = ray.intersectObject(study.model, true);
+    const part = hits.find((h) => !h.object.material.transparent) || hits[0];
+    if (part) study.selectPart(part.object.userData.index);
+    return;
+  }
   const hit = ray.intersectObjects(
     body.children.filter((m) => m.visible && !m.material.transparent),
   )[0];
   if (hit) {
+    resume = false;
+    level = 0;
     key = hit.object.name;
     if (mode > 1) mode = 0;
     update();
