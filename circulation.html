@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>BioRoots • Tuần hoàn</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1260px;
+      padding: 0 4%;
+      background: #f5f7f3;
+      color: #163731;
+      font: 16px/1.55 system-ui;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #ccd8d1;
+    }
+    b {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    small,
+    strong {
+      color: #27745f;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -1.6px;
+      margin: 24px 0 14px;
+    }
+    button,
+    a {
+      cursor: pointer;
+      color: inherit;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      background: white;
+      border: 1px solid #d7e1db;
+      padding: 10px 15px;
+      border-radius: 24px;
+    }
+    button:hover,
+    .on {
+      background: #186956;
+      color: white;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      margin: 18px 0;
+      gap: 18px;
+    }
+    section,
+    article,
+    details {
+      border-radius: 22px;
+      background: white;
+      padding: 25px;
+    }
+    section {
+      position: relative;
+      background: radial-gradient(#21494e, #0b222b);
+      padding: 0;
+      color: white;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(410px, 56vh, 610px);
+      touch-action: none;
+      cursor: grab;
+    }
+    footer {
+      padding: 12px 20px;
+      font-size: 13px;
+      background: #081c24;
+    }
+    #reset {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: #ffffff15;
+      color: white;
+      border-color: #ffffff40;
+    }
+    h2 {
+      font-size: 30px;
+      margin: 12px 0;
+    }
+    p {
+      color: #445e59;
+    }
+    aside {
+      padding: 16px;
+      background: #edf5f0;
+      border-radius: 14px;
+      margin: 18px 0;
+    }
+    article nav {
+      justify-content: start;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      font: inherit;
+      margin: 10px 0;
+    }
+    details {
+      margin-bottom: 24px;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section,
+      article {
+        min-width: 0;
+      }
+    }
+  </style>
+  <header>
+    <a href="index.html">← Atlas BioRoots</a
+    ><small>PHÒNG HỌC Y SINH / 01</small>
+  </header>
+  <h1>Hành trình của máu</h1>
+  <nav>
+    <div>
+      <button id="heart" class="on">01　Tim người</button>
+      <button id="cell">02　Hồng cầu</button>
+    </div>
+    <span>Kéo để xoay · Cuộn để thu phóng</span>
+  </nav>
+  <main>
+    <section>
+      <canvas></canvas><button id="reset">↺ Góc ban đầu</button>
+      <footer id="legend"></footer>
+    </section>
+    <article id="info"></article>
+  </main>
+  <details>
+    <summary>Sổ nghiên cứu · Từ quan sát đến giả thuyết</summary>
+    <p>
+      So sánh hồng cầu với một hình cầu cùng thể tích. Hình dạng ảnh hưởng thế
+      nào đến diện tích bề mặt và quãng đường khuếch tán oxy? Ghi lại điều quan
+      sát được, giả thuyết và cách kiểm tra bằng dữ liệu. Mô hình minh họa không
+      dùng để đo đạc.
+    </p>
+    <a
+      href="https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"
+      target="_blank"
+      >OpenStax · Hồng cầu</a
+    >　<a
+      href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+      target="_blank"
+      >OpenStax · Giải phẫu tim</a
+    >
+    <textarea
+      id="notes"
+      placeholder="Quan sát, giả thuyết, nguồn tham khảo…"
+    ></textarea
+    ><button id="save">Tải ghi chú (.txt)</button> Ghi chú sẽ mất khi đóng trang
+    nếu chưa tải.
+  </details>
+  <script src="vendor/three.js"></script>
+  <script>
+    const T = THREE,
+      c = document.querySelector("canvas"),
+      r = new T.WebGLRenderer({ canvas: c, antialias: true, alpha: true }),
+      s = new T.Scene(),
+      cam = new T.PerspectiveCamera(36, 1, 0.1, 100),
+      g = new T.Group(),
+      V = T.Vector3;
+    s.add(g, new T.HemisphereLight(0xfffaff, 0x778899, 1.55));
+    for (let [x, y, z] of [
+      [4, 6, 5],
+      [-3, 2, -4],
+    ]) {
+      let l = new T.DirectionalLight(0xffffff, 2);
+      l.position.set(x, y, z);
+      s.add(l);
+    }
+    let parts = [],
+      mode,
+      i,
+      zoom,
+      down,
+      drag,
+      blue = 0x4286d8,
+      red = 0xd93e51;
+    function draw() {
+      cam.position.z = zoom * Math.max(1, 0.94 / cam.aspect);
+      r.render(s, cam);
+    }
+    function home() {
+      zoom = 10;
+      g.rotation.set(mode ? 0.38 : 0, 0, 0);
+      draw();
+    }
+    new ResizeObserver(() => {
+      cam.aspect = c.clientWidth / c.clientHeight;
+      cam.updateProjectionMatrix();
+      r.setPixelRatio(Math.min(devicePixelRatio, 2));
+      r.setSize(c.clientWidth, c.clientHeight, false);
+      draw();
+    }).observe(c);
+    function mesh(geo, color) {
+      let m = new T.Mesh(
+        geo,
+        new T.MeshStandardMaterial({
+          color,
+          roughness: 0.42,
+          side: T.DoubleSide,
+        }),
+      );
+      g.add(m);
+      return m;
+    }
+    function tube(color, ...a) {
+      mesh(
+        new T.TubeGeometry(
+          new T.CatmullRomCurve3(a.map((p) => new V(...p))),
+          48,
+          0.22,
+          24,
+        ),
+        color,
+      );
+    }
+    const data = [
+      [
+        "Tâm nhĩ phải",
+        "Máu nghèo oxy từ cơ thể theo các tĩnh mạch chủ về đây.",
+        "Qua van ba lá → tâm thất phải",
+      ],
+      [
+        "Tâm thất phải",
+        "Buồng này bơm máu qua van động mạch phổi đến phổi. Tại phổi, máu nhận oxy và thải CO₂.",
+        "Phổi → tĩnh mạch phổi → tâm nhĩ trái",
+      ],
+      [
+        "Tâm nhĩ trái",
+        "Các tĩnh mạch phổi đưa máu giàu oxy từ phổi về buồng này.",
+        "Qua van hai lá → tâm thất trái",
+      ],
+      [
+        "Tâm thất trái",
+        "Thành cơ dày giúp tạo áp lực để đẩy máu qua van động mạch chủ đi nuôi cơ thể.",
+        "Cơ thể → tĩnh mạch chủ → tâm nhĩ phải",
+      ],
+    ];
+    function lesson(n) {
+      i = n;
+      parts.forEach((m, j) =>
+        m.material.emissive.setHex(j === i ? 0x764622 : 0),
+      );
+      draw();
+      info.innerHTML = mode
+        ? '<small>VI THỂ / 02</small><h2>Hồng cầu</h2><p>Hồng cầu trưởng thành ở người có dạng đĩa lõm hai mặt. Hemoglobin bên trong tế bào gắn oxy ở phổi và giải phóng oxy tại mô.</p><aside>Kéo theo chiều dọc để nhìn cạnh đĩa. So sánh độ dày ở tâm và vành ngoài.</aside><button onclick="quiz()">Tự kiểm tra →</button>'
+        : "<small>BUỒNG TIM　0" +
+          (i + 1) +
+          " / 04</small><h2>" +
+          data[i][0] +
+          "</h2><p>" +
+          data[i][1] +
+          "</p><aside><strong>ĐƯỜNG ĐI TIẾP THEO</strong><br>" +
+          data[i][2] +
+          "</aside><nav>" +
+          data
+            .map(
+              (d, j) =>
+                '<button class="' +
+                (j === i ? "on" : "") +
+                '" onclick="lesson(' +
+                j +
+                ')">' +
+                d[0] +
+                "</button>",
+            )
+            .join("") +
+          '</nav><p>Ở góc nhìn ban đầu, bên phải của tim nằm bên trái màn hình.</p><button class=on onclick="' +
+          (i === 3 ? "quiz()" : "lesson(i+1)") +
+          '">' +
+          (i === 3 ? "Tự kiểm tra" : "Bước tiếp") +
+          " →</button>";
+    }
+    function quiz() {
+      info.innerHTML =
+        "<small>TỰ KIỂM TRA</small><h2>" +
+        (mode
+          ? "Phần nào của hồng cầu mỏng hơn?"
+          : "Buồng nào bơm máu đến phổi?") +
+        "</h2>" +
+        (mode ? ["Vành ngoài", "Vùng tâm"] : data.map((d) => d[0]))
+          .map(
+            (d, j) => '<button onclick="answer(' + j + ')">' + d + "</button> ",
+          )
+          .join("") +
+        '<p id=result></p><button onclick="lesson(i)">← Xem lại</button>';
+    }
+    function answer(j) {
+      result.textContent =
+        j === 1
+          ? mode
+            ? "Đúng! Hai mặt lõm khiến vùng tâm mỏng hơn vành."
+            : "Đúng! Tâm thất phải bơm máu vào động mạch phổi."
+          : "Thử lại nhé. " +
+            (mode
+              ? "Quan sát chỗ lõm ở giữa."
+              : "Hãy tìm tâm thất chứa máu nghèo oxy.");
+    }
+    function start(m) {
+      mode = m;
+      heart.className = m ? "" : "on";
+      cell.className = m ? "on" : "";
+      g.children.forEach((o) => {
+        o.geometry.dispose();
+        o.material.dispose();
+      });
+      g.clear();
+      parts = [];
+      if (!m) {
+        tube(
+          blue,
+          [-1.35, 2.32, 0],
+          [-1.25, 0.65, 0],
+          [-1.68, -0.4, -0.5],
+          [-1.72, -1.9, -0.5],
+        );
+        tube(
+          red,
+          [0.6, -0.7, -0.2],
+          [0.1, 0.8, -0.4],
+          [0.36, 1.9, -0.45],
+          [1.29, 2, -0.6],
+          [1.62, 1.35, -0.8],
+          [1.6, -1.56, -1],
+        );
+        tube(
+          blue,
+          [-0.58, -0.65, 0.25],
+          [-0.3, 0.28, 0.59],
+          [-0.23, 1.35, 0.56],
+          [-1.9, 1.43, 0.4],
+        );
+        tube(blue, [-0.26, 1.29, 0.56], [0.48, 1.48, 0.62], [1.92, 1.5, 0.35]);
+        tube(red, [0.9, 0.55, 0], [2, 0.73, 0]);
+        for (let j = 0; j < 4; j++) {
+          let a = mesh(new T.SphereGeometry(1, 64, 48), j < 2 ? blue : red);
+          a.position.set(
+            (j < 2 ? -1 : 1) * (j % 2 ? 0.71 : 0.94),
+            j % 2 ? -0.87 : 0.48,
+            0,
+          );
+          a.scale.set(0.67, j % 2 ? 1.05 : 0.63, 0.7);
+          a.rotation.z = j % 2 ? 0.18 : 0;
+          parts.push(a);
+        }
+      } else {
+        let p = [];
+        for (let k = 0; k <= 160; k++) {
+          let t = (Math.PI * k) / 160,
+            x = Math.sin(t);
+          p.push(
+            new T.Vector2(
+              1.94 * x,
+              -Math.cos(t) * (0.19 + 1.37 * x * x - 0.64 * x ** 4),
+            ),
+          );
+        }
+        mesh(new T.LatheGeometry(p, 128), red);
+      }
+      legend.innerHTML = m
+        ? "Hồng cầu người · Minh họa phóng đại"
+        : '<span style="color:#92caff">● Nghèo oxy</span><span style="color:#ff9ea6">● Giàu oxy</span>Sơ đồ giản lược · Chọn buồng tim';
+      home();
+      lesson(0);
+    }
+    heart.onclick = () => start(0);
+    cell.onclick = () => start(1);
+    reset.onclick = home;
+    c.onpointerdown = (e) => {
+      c.setPointerCapture(e.pointerId);
+      down = [e.clientX, e.clientY];
+      drag = 0;
+    };
+    c.onpointermove = (e) => {
+      if (!down) return;
+      let x = e.clientX - down[0],
+        y = e.clientY - down[1];
+      drag += Math.abs(x) + Math.abs(y);
+      g.rotation.y += x * 0.01;
+      g.rotation.x += y * 0.01;
+      down = [e.clientX, e.clientY];
+      draw();
+    };
+    c.onpointercancel = () => (down = null);
+    c.onpointerup = (e) => {
+      down = null;
+      if (drag > 5) return;
+      let b = c.getBoundingClientRect(),
+        q = new T.Raycaster();
+      q.setFromCamera(
+        {
+          x: (2 * (e.clientX - b.left)) / b.width - 1,
+          y: 1 - (2 * (e.clientY - b.top)) / b.height,
+        },
+        cam,
+      );
+      let h = q.intersectObjects(parts)[0];
+      if (h) lesson(parts.indexOf(h.object));
+    };
+    c.onwheel = (e) => {
+      e.preventDefault();
+      zoom = Math.min(16, Math.max(6, zoom + e.deltaY * 0.008));
+      draw();
+    };
+    save.onclick = () => {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([notes.value], { type: "text/plain" }),
+      );
+      a.download = "BioRoots.txt";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    start(0);
+  </script>
+</html>

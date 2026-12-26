@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>BioRoots | Atlas giải phẫu</title>
+    <link rel="stylesheet" href="src/app.css" />
+  </head>
+  <body>
+    <aside>
+      <h2>✳　BioRoots</h2>
+      <small>KHÔNG GIAN HỌC</small>
+      <nav id="modes"></nav>
+      <small>CHỦ ĐỀ</small>
+      <nav id="topics"></nav>
+      <a href="circulation.html">↗　Tim & hồng cầu</a>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" aria-label="Thanh bên">☰</button> BioRoots　/　<span
+          id="title"
+        ></span>
+      </header>
+      <div class="layout">
+        <section>
+          <canvas></canvas>
+          <div id="layers"></div>
+          <div id="controls">
+            <button id="minus">−</button><button id="plus">+</button
+            ><button id="reset">↺ Toàn thân</button
+            ><button id="flip">Xoay 180°</button>
+          </div>
+          <div id="hint">Đang dựng mô hình…</div>
+        </section>
+        <article>
+          <label for="pick">TRA CỨU CẤU TRÚC</label
+          ><select id="pick"></select>
+          <div id="lesson"></div>
+          <div id="notes" hidden>
+            <h2>Sổ nghiên cứu</h2>
+            <textarea
+              placeholder="Ghi quan sát, giả thuyết và nguồn…"
+            ></textarea
+            ><button id="save">Tải ghi chú</button>
+            <p>
+              Tải trước khi đóng trang. Ghi chú chỉ tồn tại trong phiên này.
+            </p>
+          </div>
+        </article>
+      </div>
+      <footer>
+        Minh họa học tập · Màu quy ước, cấu trúc giản lược ·
+        <a href="credits.html">Nguồn & giấy phép</a> ·
+        <a
+          href="https://openstax.org/details/books/anatomy-and-physiology-2e"
+          target="_blank"
+          >Đọc OpenStax ↗</a
+        >
+      </footer>
+    </main>
+    <script src="vendor/three.js"></script>
+    <script src="src/content.js"></script>
+    <script src="src/models.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

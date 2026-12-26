@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #192e32;
+  font: 15px/1.55 system-ui;
+  display: flex;
+}
+aside {
+  background: #f5f6f6;
+  padding: 14px;
+  width: 232px;
+  flex: none;
+  height: 100dvh;
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+h2 {
+  letter-spacing: -0.6px;
+  margin: 8px 0 20px;
+}
+aside h2 {
+  padding-left: 10px;
+}
+small,
+label {
+  display: block;
+  color: #607379;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin: 19px 10px 8px;
+}
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+aside button,
+aside a {
+  display: block;
+  text-align: left;
+  width: 100%;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+}
+a {
+  color: #166759;
+}
+button:hover,
+aside a:hover {
+  background: #e2eaea;
+}
+.active {
+  background: #dceee9;
+  color: #086151;
+  font-weight: 600;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 22px;
+}
+header {
+  height: 66px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+header span {
+  color: #55706b;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 33%);
+  gap: 25px;
+}
+section {
+  position: relative;
+  background: radial-gradient(ellipse at center, #345260, #142633 85%);
+  border-radius: 20px;
+  color: white;
+  overflow: hidden;
+}
+canvas {
+  width: 100%;
+  height: calc(100dvh - 124px);
+  min-height: 600px;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#layers,
+#controls,
+#hint {
+  position: absolute;
+  left: 14px;
+  font-size: 13px;
+}
+#layers {
+  top: 16px;
+  display: grid;
+  gap: 5px;
+}
+section button {
+  background: #0d202bc9;
+  border: 1px solid #ffffff24;
+  text-align: left;
+}
+section button:hover,
+section .active {
+  background: #c3f5df;
+  color: #103d36;
+}
+#controls {
+  bottom: 40px;
+  display: flex;
+  gap: 4px;
+}
+#hint {
+  bottom: 12px;
+  color: #dbebed;
+  pointer-events: none;
+}
+article {
+  padding: 4px 8px;
+}
+article button,
+select,
+textarea {
+  border: 1px solid #dae2e2;
+  margin: 3px 3px 4px 0;
+  font-size: 14px;
+}
+select,
+textarea {
+  width: 100%;
+  background: white;
+}
+textarea {
+  height: 210px;
+  cursor: text;
+}
+article label {
+  margin-left: 0;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 21px 0;
+}
+h3 {
+  font-size: 16px;
+  margin: 22px 0 5px;
+}
+p {
+  margin: 6px 0 16px;
+  color: #465d61;
+}
+footer {
+  padding: 12px;
+  color: #627477;
+  font-size: 12px;
+}
+.fold aside {
+  display: none;
+}
+@media (max-width: 1050px) {
+  aside {
+    display: none;
+  }
+  .fold aside {
+    display: block;
+    position: fixed;
+    z-index: 4;
+    box-shadow: 0 0 0 100vw #0003;
+  }
+  .fold #menu {
+    position: fixed;
+    left: 236px;
+    z-index: 5;
+    background: white;
+  }
+}
+@media (max-width: 740px) {
+  .layout {
+    display: block;
+  }
+  main {
+    padding: 0 10px;
+  }
+  header {
+    height: 50px;
+  }
+  canvas {
+    height: 61dvh;
+    min-height: 430px;
+  }
+  section button {
+    padding: 6px 8px;
+  }
+  #layers,
+  #controls,
+  #hint {
+    left: 7px;
+    font-size: 11px;
+  }
+  #layers {
+    top: 9px;
+  }
+  article {
+    padding: 0 6px;
+  }
+}
