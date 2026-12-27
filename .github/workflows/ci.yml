@@ -32,6 +32,7 @@ jobs:
       - run: npm run test:e2e
       - run: npm run standalone -- "$RUNNER_TEMP/BioRoots.html"
       - run: npm run build
+      - run: python -B tests/published.py
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
