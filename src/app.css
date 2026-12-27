@@ -611,53 +611,6 @@ dialog summary {
   font-weight: 650;
   padding: 10px 0;
 }
-#pedigree {
-  overflow: auto;
-  background: #f1f6f5;
-  max-height: 340px;
-  border-radius: 12px;
-}
-#pedigree button {
-  position: absolute;
-  padding: 7px 9px;
-  background: white;
-  line-height: 1.6;
-  width: 132px;
-  height: 64px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-#pedigree .active {
-  background: #d5f2e8;
-  border-color: #17725a;
-}
-#pedigree span {
-  display: block;
-  color: #52736a;
-  font-size: 12px;
-}
-#treeError {
-  color: #a13732;
-}
-.formGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 2px 12px;
-  margin-bottom: 12px;
-}
-#punnett {
-  border-collapse: collapse;
-  margin-bottom: 14px;
-}
-#punnett td,
-#punnett th {
-  padding: 8px 20px;
-  border: 1px solid #ccdad6;
-}
-#punnett th {
-  background: #eaf5ee;
-}
 @media (max-width: 540px) {
   dialog {
     padding: 0 13px 14px;

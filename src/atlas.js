@@ -154,8 +154,9 @@ const atlas = (() => {
   async function decode(key) {
     const [groups, encoded, companionStart] = atlasData[key];
     const bytes = unpackBytes(encoded);
+    // Keep the stream in memory. WebKit can block Blob reads in offline frames.
     const buffer = await new Response(
-      new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
+      new Response(bytes).body.pipeThrough(new DecompressionStream("gzip")),
     ).arrayBuffer();
     const n = groups.reduce((sum, g) => sum + g[1], 0),
       m = groups.reduce((sum, g) => sum + g[2], 0);

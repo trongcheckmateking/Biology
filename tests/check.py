@@ -1,5 +1,6 @@
 """End-to-end checks with a temporary loopback server, Chromium and WebGL."""
 
+import json
 import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,7 +25,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def ready(page, url):
-    page.goto(url + "/")
+    page.goto(url + "/atlas.html")
     page.wait_for_selector("#inside")
     page.wait_for_function("!dirty && meshes.heart?.visible")
 
@@ -648,46 +649,168 @@ def lessons(page):
     )
 
 
+def encyclopedia(page, url):
+    page.goto(url + "/")
+    assert page.evaluate("""() => {
+      if (groups.length!==10 || allTopics.length!==60 ||
+        Object.keys(byId).length!==60 || allTopics.flatMap(t=>t.notes).length!==300) return false;
+      return allTopics.every(t=>t.related.every(id=>byId[id]) &&
+        (t.g===9 || referenceIds[t.id].every(id=>backgroundLinks[id])) &&
+        t.notes.every(([, , ref])=>{
+          if(!ref) return t.g!==7 && t.g!==9 && t.id!=="caythuoc"
+          const sources=t.g===9 ? inheritanceLinks : backgroundLinks
+          return [ref].flat().every(key=>sources[key]?.[1].startsWith('https://'))
+        }) && reading(t).includes(t.title))
+    }""")
+    assert not page.evaluate("typeof THREE !== 'undefined'")
+    for term, target in [
+        ("gia pha", "gia-pha.html"),
+        ("tam that trai", "atlas.html?organ=heart"),
+        ("gung", "atlas.html?herb="),
+        ("thalassemia", "#t/thalassemia"),
+    ]:
+        page.fill("#q", term)
+        page.wait_for_selector(f'.more a[href^="{target}"]')
+    page.locator('.more a[href^="#t/thalassemia"]').first.click()
+    page.wait_for_selector('.citation a[href*="vienhuyethoc.vn"]')
+    assert page.locator(".citation a").count() == 5
+    page.goto(url + "/#t/kham")
+    page.wait_for_selector('.citation a[href*="vienhuyethoc.vn"]')
+    assert page.locator(".citation").count() == 5
+    page.fill("#q", "tam that trai")
+    page.locator('.more a[href^="atlas.html?organ=heart"]').first.click()
+    page.wait_for_selector("#selection")
+    assert page.locator("#area option:checked").inner_text() == "Tâm thất trái"
+    page.goto(url + "/atlas.html?herb=gung")
+    page.wait_for_selector("#herbCards h2")
+    assert page.inner_text("#herbCards h2") == "Gừng"
+    page.goto(url + "/atlas.html?part=11&view=1")
+    page.wait_for_selector("#diagramName")
+    assert page.inner_text("#diagramName") == "ADN xoắn kép"
+    page.goto(url + "/atlas.html?sheet=Kidney")
+    page.wait_for_selector("#peel")
+    assert page.input_value("#specimen") == "Kidney"
+    print(
+        "OK · encyclopedia, 60 topics, 300 notes, citations and deep links", flush=True
+    )
+
+
 def family(page):
     page.click("#openFamily")
-    assert page.locator("#pedigree button").count() == 5
+    page.wait_for_selector(".node")
+    assert page.evaluate("""() => {
+        const member=(id,gender,year,parents=[],partner=null)=>({id,name:String(id),gender,year,parents,partner})
+        const family=[
+          member(1,'m',1939),member(2,'f',1942),
+          member(3,'m',1964,[1,2],4),member(4,'f',1966,[12],3),
+          member(5,'f',1969,[1,2],6),member(6,'m',1968,[],5),
+          member(7,'m',1961,[1,2]),member(8,'m',1970,[1,2]),
+          member(9,'f',1991,[3,4]),member(10,'m',1990,[5,6]),
+          member(11,'m',1994,[3]),member(12,'f',1937),member(13,'',null)
+        ]
+        const tree=kinship.validate(family)
+        for(const [from,to,call] of [
+          [9,1,'ông nội'],[9,12,'bà ngoại'],[9,5,'cô'],[9,6,'dượng'],
+          [9,7,'bác'],[9,8,'chú'],[9,10,'em họ'],[10,9,'chị họ'],
+          [9,11,'em'],[11,9,'chị'],[2,9,'cháu nội'],[1,10,'cháu ngoại'],
+          [4,1,'bố chồng'],[3,12,'mẹ vợ'],[12,1,'ông thông gia'],[4,3,'chồng']
+        ]){
+          const got=kinship.relation(tree,from,to)?.call
+          if(got!==call)throw Error([from,to,call,got].join('/'))
+        }
+        tree.region='south'
+        if(kinship.relation(tree,10,3).call!=='cậu'||kinship.relation(tree,9,13))return false
+        for(const invalid of [
+          [member(1,'m',1940,[2])],
+          [member(1,'m',1940,[1])],
+          [member(1,'m',1940,[],2),member(2,'f',1944)],
+          [member(1,'m',1940),member(1,'f',1944)]
+        ]){
+          let failed=false;try{kinship.validate(invalid)}catch{failed=true}
+          if(!failed)return false
+        }
+        const deep = kinship.validate(Array.from({length:1000},(_,i)=>
+          member(i+1,'',null,i?[i]:[])).reverse())
+        return deep.depth.get(1000)===1000 && kinship.relation(deep,1000,1).path.length===1000
+    }""")
+    page.wait_for_selector("#profile h2")
+    assert page.locator(".node").count() == 9
+    assert page.inner_text("#address strong") == "ông ngoại"
+    assert page.inner_text("#address span") == "Xưng cháu"
+    page.click('.node[value="6"]')
+    assert page.inner_text("#address strong") == "ông nội"
+    page.click('.node[value="8"]')
+    assert page.inner_text("#address strong") == "cậu"
+    page.fill("#findPerson", "duong")
+    page.click("#peopleList button")
+    assert page.inner_text("#address strong") == "bố"
+    page.select_option("#region", "south")
+    assert page.inner_text("#address strong") == "ba"
+    page.click("#setTerms")
+    page.fill("#call", "tía")
+    page.fill("#self", "con")
+    page.click("#termsForm button[type=submit]")
+    assert page.inner_text("#address strong") == "tía"
+    page.click("#newPerson")
     page.fill("#alias", "Mai")
     page.fill("#year", "1990")
+    page.fill("#bio", "Kỷ niệm <b>ở Huế</b>")
+    page.fill("#place", "Huế")
     page.select_option("#parent1", "5")
     page.click("#storePerson")
-    assert "sớm hơn" in page.inner_text("#treeError")
+    assert "sớm hơn" in page.inner_text("#formError")
     page.fill("#year", "2025")
     page.click("#storePerson")
-    assert "4 tầng" in page.inner_text("#treeInfo")
-    page.click('#pedigree button[value="1"]')
-    page.select_option("#parent1", "6")
+    assert "4 tầng" in page.text_content("#treeInfo"), page.inner_text("#formError")
+    assert "Kỷ niệm <b>ở Huế</b>" in page.inner_text("#personal")
+    assert not page.locator("#personal b").count()
+    assert page.inner_text("#address strong") == "con"
+    page.click("#fit")
+    page.click('.node[value="1"]')
+    page.click("#editPerson")
+    page.select_option("#parent1", "10")
     page.click("#storePerson")
-    assert "vòng lặp" in page.inner_text("#treeError")
+    assert "vòng lặp" in page.inner_text("#formError")
     page.click("#removePerson")
-    assert "gỡ liên kết" in page.inner_text("#treeError")
+    assert "gỡ liên kết" in page.inner_text("#formError")
     page.click("#cancelEdit")
+    assert not page.evaluate('localStorage.getItem("bioroots.family.v2")')
     with page.expect_download() as file:
         page.click("#exportTree")
     data = file.value.path().read_bytes()
+    assert json.loads(data)["terms"][0]["call"] == "tía"
     page.on("dialog", lambda dialog: dialog.accept())
     page.click("#blank")
-    assert page.locator("#pedigree button").count() == 0
-    for payload, length in [(data, 6), (b"[{}]", 6), (b"{", 6)]:
+    assert page.locator(".node").count() == 0
+    for payload, length in [
+        (data, 10),
+        (b"[{}]", 10),
+        (b"{", 10),
+        (b'[{"id":1,"name":"An","parents":[],"year":1999}]', 1),
+    ]:
         page.set_input_files(
             "#treeFile",
             {"name": "test.json", "mimeType": "application/json", "buffer": payload},
         )
-        page.wait_for_function("!$('treeFile').value")
-        page.wait_for_function("$('pedigree').querySelectorAll('button').length===6")
-        assert page.locator("#pedigree button").count() == length
+        if payload in [b"[{}]", b"{"]:
+            page.wait_for_function("!!document.querySelector('#treeError').textContent")
+        page.wait_for_function(
+            "n=>document.querySelectorAll('.node').length===n", arg=length
+        )
+        assert page.locator(".node").count() == length
+    page.check("#remember")
+    page.reload()
+    page.wait_for_selector(".node")
+    assert page.locator(".node").count() == 1
+    page.uncheck("#remember")
+    assert not page.evaluate('localStorage.getItem("bioroots.family.v2")')
     page.click("#alleles summary")
     assert "Aa 50%" in page.inner_text("#outcomes")
     page.select_option("#geneA", "AA")
     page.select_option("#geneB", "aa")
     assert "Aa 100%" in page.inner_text("#outcomes")
-    page.keyboard.press("Escape")
     print(
-        "OK · family tree, import/export, cycle and year validation, inheritance",
+        "OK · profiles, kinship, optional local storage, JSON versions, validation and Mendelian inheritance",
         flush=True,
     )
 
@@ -796,13 +919,13 @@ def regression(page):
                 width,
             )
             assert not page.is_visible("aside")
-    for tool in ("openFamily", "openTutor", "openHerbs"):
+    for tool in ("openTutor", "openHerbs"):
         page.click("#menu")
         page.click("#" + tool)
         assert page.locator("dialog[open]").evaluate("o=>o.scrollWidth<=o.clientWidth")
         page.keyboard.press("Escape")
     page.click("#menu")
-    page.click("aside a")
+    page.click('aside a[href="circulation.html"]')
     page.wait_for_selector("#chamber")
     page.click("#cycle .run")
     page.wait_for_function("heartMesh.morphTargetInfluences?.some(x=>x>0)")
@@ -839,6 +962,45 @@ def mobile(browser, url):
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack))
     page.set_default_timeout(12000)
+    page.goto(url + "/")
+    page.tap(".familyNav")
+    page.wait_for_selector(".node")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.tap('.node[value="8"]')
+    assert "Khánh · cậu" in page.inner_text("#quickProfile")
+    page.tap("#quickProfile")
+    assert page.evaluate("document.activeElement.id==='profile'")
+    page.tap("#editPerson")
+    assert page.input_value("#alias") == "Khánh"
+    assert page.eval_on_selector("#editor", "el=>el.scrollWidth<=el.clientWidth")
+    page.tap("#cancelEdit")
+    # After moving the tree, a tap on the empty-tree button must still work.
+    page.locator("#pedigree").scroll_into_view_if_needed()
+    bounds = page.locator("#pedigree").bounding_box()
+    x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
+    start = int(page.inner_text("#scale").strip("%"))
+    session = page.context.new_cdp_session(page)
+    for kind, offsets in [("Start", [-36, 36]), ("Move", [-70, 70]), ("End", [])]:
+        session.send(
+            "Input.dispatchTouchEvent",
+            {
+                "type": "touch" + kind,
+                "touchPoints": [
+                    {"id": i, "x": x + dx, "y": y} for i, dx in enumerate(offsets)
+                ],
+            },
+        )
+    session.detach()
+    page.wait_for_function(
+        "start=>parseInt(document.querySelector('#scale').textContent)>start*1.5",
+        arg=start,
+    )
+    page.once("dialog", lambda d: d.accept())
+    page.tap("#blank")
+    page.tap("#startTree")
+    page.wait_for_selector("#editor")
+    page.tap("#cancelEdit")
+    page.once("dialog", lambda d: d.accept())
     # Older browsers still need the atob fallback for geometry payloads.
     page.add_init_script("Uint8Array.fromBase64 = undefined")
     ready(page, url)
@@ -898,6 +1060,8 @@ def run():
         )
         page.set_default_timeout(12000)
         try:
+            encyclopedia(page, url)
+            family(page)
             mobile(browser, url)
             ready(page, url)
             atlas(page)
@@ -907,7 +1071,6 @@ def run():
             gestures(page)
             sections(page)
             lessons(page)
-            family(page)
             herbs(page)
             tutor(page)
             regression(page)

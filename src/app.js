@@ -518,7 +518,6 @@ attachGestures(canvas, {
 });
 for (const k of keys) $("pick").add(new Option(catalog[k][1], k));
 $("pick").onchange = (e) => choose(e.target.value, true);
-discover.start();
 
 function connectTool(trigger, id, init) {
   let ready = false;
@@ -534,6 +533,35 @@ function connectTool(trigger, id, init) {
     $(id).showModal();
   };
 }
-connectTool("openFamily", "family", initFamily);
+
 connectTool("openHerbs", "herbDialog", initHerbs);
 connectTool("openTutor", "tutor", initTutor);
+
+// Accept only known atlas identifiers. A deep link can skip downloading a
+// second mesh and still uses the same loader and history as the atlas controls.
+function openAtlas(params) {
+  const organ = params.get("organ");
+  const region = params.get("region");
+  const part = params.get("part");
+  if (keys.includes(organ)) {
+    const area = Object.hasOwn(regionNotes[organ] ?? {}, region)
+      ? region
+      : undefined;
+    return choose(organ, true, area);
+  }
+  if (specimens.has(params.get("sheet")))
+    return sheets.open(params.get("sheet"));
+  if (part && /^\d+$/.test(part) && Number(part) < courses.length) {
+    const view = Number(params.get("view"));
+    return study.openCourse(Number(part), [1, 2].includes(view) ? view : 0);
+  }
+  if (params.has("body")) return $("reset").click();
+  discover.start();
+  if (params.has("herb")) {
+    $("openHerbs").click();
+    const herb = params.get("herb");
+    $("herbQuery").value = herbs.find((h) => h.slug === herb)?.name ?? herb;
+    $("herbQuery").oninput();
+  }
+}
+openAtlas(new URLSearchParams(location.search));

@@ -1,6 +1,7 @@
 """Bundle BioRoots and its local resources into one portable HTML file."""
 
 import argparse
+import base64
 import html
 import json
 import re
@@ -17,7 +18,7 @@ def inline(name):
     def script(match):
         path = match[1]
         source = read(path)
-        if name == "index.html" and path == "src/geometry/heart.js":
+        if name == "atlas.html" and path == "src/geometry/heart.js":
             # Embed compressed scripts, retaining lazy geometry decoding.
             source = "".join(
                 p.read_text(encoding="utf-8")
@@ -33,36 +34,69 @@ def inline(name):
     )
 
 
-# The article stays in a separate document, so returning to the atlas preserves
-# the user's local family tree and notes. Never load external content in the frame.
+# Keep one local frame per tool so opening another page preserves the family and notes.
+# Only documents bundled below may be loaded in the viewer.
 VIEWER = """
+<style>
+#bundle {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0}
+#bundle iframe {display:block;border:0;width:100%;height:100%}
+#bundle iframe[hidden] {display:none}
+</style>
+<dialog id="bundle" aria-label="Công cụ BioRoots"></dialog>
 <script>
 (()=>{
- const pages=__PAGES__
- document.addEventListener('click',event=>{
-   const path=event.target.closest('a')?.getAttribute('href')
+ const pages=__PAGES__, frames=new Map(), dialog=document.getElementById("bundle")
+ let active
+ function hide(){
+   if(!active)return
+   active.contentDocument?.dispatchEvent(new Event("bioroots-hide"))
+   active.hidden=true
+   active=null
+ }
+ dialog.onclose=hide
+ function follow(event){
+   const raw=event.target.closest("a")?.getAttribute("href")
+   if(!raw || raw.startsWith("#"))return
+   const [name,hash]=raw.split("#"),[path,query=""]=name.split("?")
+   if(path==="index.html"){
+     event.preventDefault()
+     dialog.close()
+     location.hash=hash||"home"
+     return
+   }
    if(!Object.hasOwn(pages,path))return
    event.preventDefault()
-   closeMenu()
-   motion.pause()
-   study.stop()
-   sheets.pause()
-   const dialog=document.createElement('dialog')
-   dialog.style.cssText="padding:0;width:min(1220px,96vw);height:94dvh;max-height:94dvh"
-   const frame=document.createElement('iframe')
-   frame.title=path==="credits.html"?"Nguồn và giấy phép":"Hành trình của máu"
-   frame.style.cssText="display:block;width:100%;height:100%;border:none"
-   frame.srcdoc=pages[path]
-   frame.onload=()=>{
-     const doc=frame.contentDocument
-     doc.querySelector('a[href="index.html"]').onclick=e=>{e.preventDefault();dialog.close()}
-     doc.addEventListener("keydown",e=>{if(e.key==="Escape")dialog.close()})
+   hide()
+   if(!dialog.open)dialog.showModal()
+   let frame=frames.get(path)
+   if(!frame){
+     frame=document.createElement("iframe")
+     frames.set(path,frame)
+     frame.title=path
+     frame.onload=()=>{
+       const doc=frame.contentDocument
+       frame.title=doc.title
+       doc.addEventListener("click",follow)
+       doc.addEventListener("keydown",e=>{if(e.key==="Escape"&&!doc.querySelector("dialog[open]"))dialog.close()})
+       if(frame.dataset.hash==="bang-lai"){
+         doc.getElementById("alleles").open=true
+         doc.getElementById("alleles").scrollIntoView()
+       }
+     }
+     frame.dataset.hash=hash||""
+     frame.dataset.search=query
+     frame.srcdoc=pages[path]
+     dialog.append(frame)
    }
-   dialog.append(frame)
-   dialog.onclose=()=>dialog.remove()
-   document.body.append(dialog)
-   dialog.showModal()
- })
+   active=frame
+   frame.hidden=false
+   if(query)frame.contentDocument?.dispatchEvent(new CustomEvent("bioroots-visit",{detail:query}))
+   if(hash==="bang-lai"){
+     const panel=frame.contentDocument?.getElementById("alleles")
+     if(panel){panel.open=true; panel.scrollIntoView()}
+   }
+ }
+ document.addEventListener("click",follow)
 })()
 </script>
 """
@@ -76,10 +110,32 @@ def build():
             "</body>",
             f'<pre id="{path}" style="white-space:pre-wrap">{html.escape(read(path))}</pre></body>',
         )
-    pages = {"credits.html": credits, "circulation.html": inline("circulation.html")}
+    atlas = inline("atlas.html").replace(
+        "openAtlas(new URLSearchParams(location.search));",
+        """openAtlas(new URLSearchParams(frameElement.dataset.search));
+        document.addEventListener('bioroots-hide',()=>{motion.pause();study.stop();sheets.pause()});
+        document.addEventListener('bioroots-visit',e=>{
+            document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+            mode=0;openAtlas(new URLSearchParams(e.detail))
+        });""",
+    )
+    pages = {
+        "credits.html": credits,
+        "circulation.html": inline("circulation.html").replace(
+            "</body>",
+            """<script>document.addEventListener('bioroots-hide',()=>{
+              document.querySelector('.run[aria-pressed="true"]')?.click()
+            })</script></body>""",
+        ),
+        "atlas.html": atlas,
+        "gia-pha.html": inline("gia-pha.html"),
+    }
     encoded = json.dumps(pages, ensure_ascii=False).replace("<", r"\u003c")
-    return inline("index.html").replace(
-        "</body>", VIEWER.replace("__PAGES__", encoded) + "</body>"
+    lotus = base64.b64encode((ROOT / "sen.svg").read_bytes()).decode("ascii")
+    return (
+        inline("index.html")
+        .replace("sen.svg", "data:image/svg+xml;base64," + lotus)
+        .replace("</body>", VIEWER.replace("__PAGES__", encoded) + "</body>")
     )
 
 

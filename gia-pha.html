@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#155947" />
+    <title>Gia phả · BioRoots</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="src/family.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="index.html"
+          ><svg
+            width="39"
+            height="43"
+            viewBox="0 0 39 43"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 30C21 13 7 19 5 6C19 6 21 14 20 20C20 8 30 3 36 3C35 13 32 19 20 21M20 19L12 12M20 19L30 10M19 25C11 24 13 33 4 32M19 29C17 36 12 36 10 39M20 25C29 25 27 33 35 32M20 29C23 36 27 35 29 39M20 29V40"
+            /></svg
+          >BioRoots</a
+        >
+        <a class="home" href="index.html" data-icon="arrow-left">Bách khoa</a>
+        <nav>
+          <a href="index.html#t/pha-he" data-icon="book-open">Phả hệ y học</a>
+          <a class="atlas" data-icon="box" href="atlas.html">Atlas 3D</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div id="treeInfo"></div>
+          <div class="titleRow">
+            <h1 id="treeTitle"></h1>
+            <button id="rename">Đổi tên</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="blank">Cây mới</button
+          ><button id="importTree">Nhập JSON</button
+          ><input
+            id="treeFile"
+            type="file"
+            accept=".json,application/json"
+            hidden
+          />
+          <button id="exportTree" data-icon="download">Xuất JSON</button>
+          <button id="newPerson" class="primary" data-icon="plus">
+            Thêm người
+          </button>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="canvasPanel">
+          <div class="toolbar">
+            <label for="anchor">Xưng hô từ</label
+            ><select id="anchor"></select>
+            <div class="lookup">
+              <span data-icon="search"></span
+              ><input
+                id="findPerson"
+                type="search"
+                placeholder="Tìm người…"
+                aria-label="Tìm người trong cây"
+                autocomplete="off"
+                aria-controls="peopleList"
+              />
+              <div id="peopleList" hidden></div>
+            </div>
+          </div>
+          <div
+            id="pedigree"
+            tabindex="0"
+            role="region"
+            aria-label="Cây gia phả, kéo để di chuyển, phím cộng trừ để thu phóng"
+          >
+            <div class="landscape" aria-hidden="true">
+              <svg viewBox="0 0 900 210" preserveAspectRatio="none">
+                <path
+                  d="M0 60Q87 24 207 116T474 135T725 113T900 57V210H0"
+                  fill="#e0ebd8"
+                />
+                <path
+                  d="M0 103Q186 171 289 153T595 154T900 102V210H0"
+                  fill="#d1e4ca"
+                />
+                <path d="M0 148Q212 201 419 180T900 152V210H0" fill="#c4dcc0" />
+              </svg>
+              <svg class="plants" viewBox="0 0 145 145">
+                <g
+                  fill="none"
+                  stroke="#79a287"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M32 145Q56 124 45 45M47 115Q57 91 84 83M48 91Q41 76 16 71M90 145Q90 118 130 105"
+                  />
+                </g>
+                <g fill="#84ac8b">
+                  <path
+                    d="M46 74Q20 51 45 19Q64 53 46 74M42 83Q16 87 4 57Q38 60 42 83M51 106Q59 71 101 70Q87 100 51 106M101 121Q106 95 142 99Q128 125 101 121"
+                  />
+                </g>
+                <g fill="#efac58">
+                  <circle cx="75" cy="119" r="5" />
+                  <circle cx="82" cy="108" r="4" />
+                  <circle cx="93" cy="118" r="3" />
+                </g>
+              </svg>
+            </div>
+            <div id="treeSpace"></div>
+            <button id="startTree" class="primary" hidden>
+              Thêm người đầu tiên
+            </button>
+          </div>
+          <button
+            type="button"
+            id="quickProfile"
+            aria-controls="profile"
+            hidden
+          >
+            <strong></strong><span>Hồ sơ ↓</span>
+          </button>
+          <div class="viewbar">
+            <span class="hint"
+              >Kéo để di chuyển · Chọn một chân dung để xem hồ sơ</span
+            >
+            <button id="zoomOut" aria-label="Thu nhỏ" data-icon="minus"></button
+            ><output id="scale"></output
+            ><button id="zoomIn" data-icon="plus" aria-label="Phóng to"></button
+            ><button id="fit" data-icon="scan">Vừa khung</button>
+          </div>
+        </div>
+        <aside aria-label="Hồ sơ và cách xưng hô">
+          <div id="profile" tabindex="-1"></div>
+          <div id="noProfile" hidden>
+            <h2>Bắt đầu từ một người</h2>
+            <p>
+              Thêm bạn, cha mẹ hoặc một người thân. Khi có thêm thành viên, chọn
+              lại cha mẹ trong hồ sơ để nối các nhánh.
+            </p>
+          </div>
+          <div id="addressPane">
+            <div id="address" aria-live="polite"></div>
+            <div id="trail"></div>
+            <label class="compact"
+              >Cách gọi gợi ý<select id="region">
+                <option value="north">Miền Bắc</option>
+                <option value="south">Miền Nam</option>
+              </select></label
+            >
+            <p id="explain"></p>
+            <button id="setTerms">Đặt cách gọi riêng</button>
+            <form id="termsForm" autocomplete="off" hidden>
+              <div class="pair">
+                <label>Gọi là<input id="call" maxlength="50" required /></label
+                ><label
+                  >Xưng là<input id="self" maxlength="50" required
+                /></label>
+              </div>
+              <div class="actions">
+                <button type="submit" class="primary">Lưu cách gọi</button
+                ><button type="button" id="autoTerms">Dùng gợi ý</button>
+              </div>
+            </form>
+          </div>
+          <div id="personal"></div>
+        </aside>
+      </div>
+      <div class="storage">
+        <label
+          ><input id="remember" type="checkbox" /> Lưu tự động trên máy
+          này</label
+        ><span id="saveState" role="status"></span>
+      </div>
+      <p class="privacy">
+        Mặc định chỉ giữ trong trang đang mở. Tệp JSON và bản lưu trên trình
+        duyệt không mã hóa. Hãy hỏi ý kiến trước khi ghi thông tin của người
+        khác, ưu tiên bí danh và tránh ghi hồ sơ bệnh án. Các trang cùng tên
+        miền có thể đọc bản lưu. Trên thiết bị dùng chung, hãy tắt lưu tự động.
+      </p>
+      <p role="alert" id="treeError"></p>
+      <details class="help">
+        <summary>Nhập gia phả và đọc các nhánh</summary>
+        <p>
+          Chọn <b>Cây mới</b> để thay dữ liệu mẫu. Thêm một người rồi chọn
+          <b>Thêm con</b> trên hồ sơ, hoặc thêm tổ tiên và sửa hai ô cha mẹ của
+          con. Có thể chọn một bạn đời. Liên kết bạn đời và quan hệ cha mẹ được
+          ghi riêng.
+        </p>
+        <p>
+          Đường liền đi từ cha mẹ xuống con. Nét đứt nối bạn đời. Đường màu cam
+          làm nổi quan hệ đang xét. Các nhánh cùng tầng có thể khác vai vế. Chọn
+          từng tên trên đường nối để kiểm tra.
+        </p>
+        <p>
+          Xưng hô dựa vào các liên kết đã nhập và năm sinh. Với anh chị em họ,
+          cây ưu tiên thứ bậc của nhánh. Có thể sửa cách gọi theo từng chiều.
+          Cây không xác nhận huyết thống hay dự đoán nguy cơ bệnh.
+        </p>
+        <p>
+          Dùng <b>Xuất JSON</b> để sao lưu, <b>Nhập JSON</b> để mở lại. Hỗ trợ
+          cả tệp BioRoots cũ. Bản lưu trên trình duyệt chỉ dùng được ở cùng
+          trình duyệt và địa chỉ web. Nhớ sao lưu trước khi xóa dữ liệu trình
+          duyệt.
+        </p>
+      </details>
+      <section id="genetics">
+        <div>
+          <small>Di truyền y học</small>
+          <h2>Khi nào một gia phả trở thành phả hệ y học?</h2>
+          <p>
+            Cùng xem một gia đình hư cấu qua ba thế hệ. Tìm hiểu cách đọc ký
+            hiệu, ý nghĩa của khoảng trống trong thông tin và ví dụ tan máu bẩm
+            sinh ở Việt Nam.
+          </p>
+        </div>
+        <div>
+          <a href="index.html#t/pha-he" data-icon="book-open"
+            >Đọc phả hệ ba thế hệ</a
+          ><a href="index.html#t/thalassemia" data-icon="heart-pulse"
+            >Tan máu bẩm sinh</a
+          ><a href="index.html#t/tu-van" data-icon="message-circle-question"
+            >Tư vấn di truyền</a
+          >
+        </div>
+      </section>
+      <details id="alleles">
+        <summary id="bang-lai">
+          Thử bảng lai Mendel với hai alen giả định
+        </summary>
+        <p>
+          Chọn hai kiểu gen tại một vị trí trên nhiễm sắc thể thường. Mỗi bên
+          truyền ngẫu nhiên một alen. Bảng minh họa sự phân ly đều, độc lập cho
+          từng lần thụ tinh và không sử dụng dữ liệu trong cây.
+        </p>
+        <div class="cross">
+          <label
+            >Bên thứ nhất<select id="geneA">
+              <option>AA</option>
+              <option selected>Aa</option>
+              <option>aa</option>
+            </select></label
+          >
+          <label
+            >Bên thứ hai<select id="geneB">
+              <option>AA</option>
+              <option selected>Aa</option>
+              <option>aa</option>
+            </select></label
+          >
+          <table id="punnett" aria-label="Bảng lai hai alen"></table>
+          <strong id="outcomes" role="status"></strong>
+        </div>
+        <p>
+          Đây là xác suất của các kiểu gen trong một lần. Số con thực tế trong
+          gia đình không nhất thiết theo đúng tỉ lệ đó.
+          <a
+            href="https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OpenStax · Các kiểu di truyền ↗</a
+          >
+        </p>
+      </details>
+    </main>
+    <dialog id="editor" aria-labelledby="editing">
+      <form id="personForm" autocomplete="off">
+        <div class="titleRow">
+          <h2 id="editing">Thêm thành viên</h2>
+          <button type="button" id="cancelEdit">Đóng ×</button>
+        </div>
+        <div id="looks" aria-label="Chọn ảnh minh họa"></div>
+        <div class="pair">
+          <label
+            >Họ tên hoặc bí danh<input id="alias" required maxlength="80"
+          /></label>
+          <label
+            >Danh xưng<select id="gender">
+              <option value="">Chưa xác định</option>
+              <option value="f">Nữ</option>
+              <option value="m">Nam</option>
+            </select></label
+          >
+          <label
+            >Năm sinh<input id="year" type="number" min="1" step="1"
+          /></label>
+          <label
+            >Năm mất (nếu có)<input id="died" type="number" min="1" step="1"
+          /></label>
+          <label>Cha hoặc mẹ 1<select id="parent1"></select></label>
+          <label>Cha hoặc mẹ 2<select id="parent2"></select></label>
+          <label>Bạn đời<select id="partner"></select></label>
+          <label>Quê quán<input id="place" maxlength="120" /></label>
+        </div>
+        <label>Nghề nghiệp<input id="job" maxlength="120" /></label>
+        <label
+          >Tiểu sử và kỷ niệm<textarea
+            rows="3"
+            id="bio"
+            maxlength="1200"
+            placeholder="Một chuyện nhỏ bạn muốn thế hệ sau nhớ…"
+          ></textarea>
+        </label>
+        <p id="formError" role="alert"></p>
+        <div class="actions">
+          <button id="storePerson" class="primary">Thêm vào cây</button
+          ><button type="button" id="removePerson">Xóa thành viên</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="vendor/lucide.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/portraits.js"></script>
+    <script src="src/kinship.js"></script>
+    <script src="src/tree.js"></script>
+    <script src="src/family.js"></script>
+  </body>
+</html>
