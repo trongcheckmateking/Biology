@@ -40,3 +40,15 @@ CI chạy `npm run validate`. AJV kiểm tra lược đồ, sau đó kiểm tra 
 `src/core/*.ts` quản lý phân tích đường dẫn, tìm kiếm, chuẩn hóa tiếng Việt và truy cập dữ liệu lưu trên máy. `family/records.ts` nhận dữ liệu chưa tin cậy, kiểm tra kiểu và liên kết rồi tạo cây. `ancestry.ts` tìm tổ tiên chung gần nhất. `kinship.ts` áp dụng vai vế, vùng miền và cách gọi riêng từng chiều. Cả ba tệp đều độc lập với DOM.
 
 `npm run check` kiểm tra dữ liệu, TypeScript strict, ESLint, định dạng và Vitest. Các tệp JS cũ vẫn có thể dùng cùng module TS. `npm run test:e2e` tạo bản kiểm thử và chạy `tests/check.py`. Mỗi nhóm nằm trong `tests/e2e` theo tính năng và dùng chung máy chủ loopback. Chuỗi kiểm thử giữ thứ tự vì một số thao tác tiếp tục trên cùng cảnh atlas.
+
+## Bản đọc, tra cứu và ngoại tuyến
+
+Năm đường dẫn gốc vẫn hoạt động. Trang thứ sáu `giao-vien.html` dùng dữ liệu bài học hiện có để tạo liên kết đến atlas theo `part` và `view`. Trang chủ và bộ sưu tập chỉ lấy các tiêu đề từ JSON qua truy vấn `?brief`. Bộ đọc và tra cứu nạp dữ liệu chi tiết khi cần. Bộ điều phối bỏ qua kết quả nạp cũ nếu người dùng đã chuyển trang hoặc nhập từ khác. Kiểm thử bách khoa gọi `loadReader` qua cổng thử để kiểm tra đủ nội dung sau khi chuyển sang nạp theo yêu cầu.
+
+Sau khi Vite chạy, `tools/build-pages.mjs` sinh HTML có thể đọc không cần JavaScript cho từng chủ đề, `sitemap.xml` và `sw.js`. Mỗi bản đọc có địa chỉ chuẩn, nguồn, ảnh và đường dẫn về mô hình 3D. Dùng `SITE_URL` để chỉ định thư mục gốc HTTPS nếu cần thay đổi địa chỉ chuẩn.
+
+Chỉ bản sản xuất đăng ký service worker. Bộ nhớ đệm được phân biệt theo phạm vi và phiên bản. Worker chỉ xử lý GET cho tệp trong danh sách bản build, bỏ tham số truy vấn và phần sau dấu thăng khi đặt khóa. Các tham số vẫn được trang xử lý tại chỗ. Lần mở đầu, trang thông báo đường dẫn tài nguyên đã tải trước khi worker kiểm soát trang. Khi người dùng lưu thư viện, tối đa bốn yêu cầu tải chạy cùng lúc, loại trừ `geometry/`. Lưới được lưu khi mở. Phiên bản mới dọn bộ nhớ đệm cũ trong cùng phạm vi khi kích hoạt. Dữ liệu gia đình và ghi chú nằm riêng trong trình duyệt.
+
+Bản sản xuất được kiểm tra bằng `python -B tests/published.py`. Ngân sách dùng byte thập phân, gzip mức 9 từng tệp văn bản tải đồng bộ. Tính thêm ảnh sen và cả năm WebP gợi ý cho trang chủ, lưới tim cho atlas. Không tính tiêu đề HTTP, tệp trình duyệt tùy chọn, worker nền hoặc lần người dùng chủ động tải thư viện.
+
+Xem [quyết định về trang tĩnh](adr/0001-static.md).

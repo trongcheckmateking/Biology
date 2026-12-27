@@ -44,6 +44,12 @@ Các phần trong một mẫu có thể là lớp mô, khoang, nhánh mạch, nh
 
 Trang bách khoa và gia phả vẫn đọc được khi thiếu WebGL. Bộ sưu tập chỉ tải Three.js và mã dựng hình khi bạn chọn mở 3D. Nếu tải thất bại, ảnh xem trước cùng phần giải thích vẫn dùng được. Atlas 3D dùng WebGL 2 và DecompressionStream. Trên điện thoại, dùng trình duyệt mới và mở trực tiếp liên kết trên nếu trình duyệt tích hợp trong ứng dụng nhắn tin không hiển thị 3D. Trang chủ không tải lưới 3D. Khi mở atlas theo đường dẫn mặc định, mô hình đầu tiên là tim. Khi chuyển sang cơ quan khác hoặc xem toàn thân, hãy giữ kết nối để tải thêm các mô hình tương ứng. Nếu mất mạng giữa chừng, nhấn **Thử lại** sau khi có kết nối.
 
+Trong bản mới, chọn **Bản đọc** để mở mục có ảnh và nguồn ở địa chỉ riêng, chẳng hạn `chu-de/hoa/`. Nút **Báo lỗi** mở bản nháp trên GitHub với tên và mã chủ đề. Người đọc tự quyết định có gửi hay không. Không điền thông tin cá nhân vào báo cáo công khai.
+
+Trên HTTPS hoặc localhost, chọn **Lưu để đọc ngoại tuyến** ở cuối trang chủ và đợi xác nhận. Bộ nhớ đệm lưu thư viện và mô hình minh họa. Muốn dùng một cơ quan của atlas khi mất mạng, mở cơ quan đó khi còn kết nối và chờ tải xong. Trình duyệt có thể thu hồi bộ nhớ đệm. Sau khi phiên bản mới được kích hoạt, hãy lưu lại thư viện và mở lại cơ quan cần dùng. Việc này độc lập với bản sao lưu gia phả.
+
+Mục **Giáo viên** mở `giao-vien.html`. Chọn chuyên đề và bài để xem trước, mở thử hoặc sao chép liên kết có câu hỏi. Đường dẫn chỉ mang chỉ số chuyên đề và bài. Khi gửi cho người khác hãy lấy liên kết trên tên miền công khai. Bản HTML độc lập dùng tên miền GitHub Pages của dự án để tạo đường dẫn chia sẻ.
+
 Bản triển khai mới dùng GitHub Actions. Sau khi duyệt thay đổi, chủ kho chọn **Settings → Pages → Build and deployment → Source → GitHub Actions**. Khi có thay đổi ở `main`, CI kiểm thử rồi tạo lại `dist/` ở chế độ sản xuất và triển khai. Có thể chạy thủ công workflow trên `main`. Các nhánh làm việc chỉ kiểm thử. Không đưa mã nguồn chưa build lên Pages.
 
 ## Chạy trên máy
@@ -55,9 +61,9 @@ npm ci
 npm run dev
 ```
 
-Để kiểm tra đúng bản đã đóng gói, chạy `npm run build` rồi `npm run preview`. Khi triển khai trên máy chủ tĩnh, sao chép nội dung của `dist/`. Năm trang gốc dùng liên kết tương đối. Chỉ các liên kết đến nguồn đọc thêm cần mở trang bên ngoài.
+Để kiểm tra đúng bản đã đóng gói, chạy `npm run build` rồi `npm run preview`. Khi triển khai trên máy chủ tĩnh, sao chép nội dung của `dist/`. Các trang dùng liên kết tương đối. Liên kết đến tài liệu và nút báo lỗi chỉ mở trang bên ngoài khi được chọn. Khi đổi tên miền, đặt biến môi trường `SITE_URL` thành đường dẫn HTTPS kết thúc bằng dấu gạch chéo trước khi build để cập nhật địa chỉ chuẩn và sitemap.
 
-Để mang theo một tệp HTML duy nhất, chạy `npm run standalone -- ../BioRoots.html`. Gói này nhúng cả bách khoa, 60 hình và mô hình, gia phả, atlas, các lớp tải sau, ghi công và trang tuần hoàn. Mở bằng trình duyệt cho phép JavaScript cục bộ và WebGL 2.
+Để mang theo một tệp HTML duy nhất, chạy `npm run standalone -- ../BioRoots.html`. Gói này nhúng cả bách khoa, 60 hình và mô hình, gia phả, atlas, các lớp tải sau, ghi công, trang giáo viên và trang tuần hoàn. Mở bằng trình duyệt cho phép JavaScript cục bộ và WebGL 2.
 
 ## Điều khiển mô hình trong atlas
 
@@ -152,21 +158,12 @@ Trình nhập chấp nhận danh sách cũ hoặc tệp phiên bản 2, tối đ
 
 ## Cấu trúc dự án
 
-- `index.html` là trang tra cứu. `src/encyclopedia/` chứa danh mục, phần di truyền y học, nguồn tham khảo, tìm kiếm và giao diện. `sen.svg` là tranh minh họa lá sen.
-- Trong `src/encyclopedia/`, mỗi mục ở `catalog.js` hoặc `genetics.js` có khóa tài liệu. `exhibits.js` ánh xạ từng phần của mô hình tới một mục theo chỉ số từ 0 đến 4. `gallery.js` kết nối hình ảnh, nội dung và chế độ 3D.
-- `models.js` dựng từng mẫu khi được yêu cầu và gom các hình lặp bằng InstancedMesh. `studio.js` dùng chung một bộ kết xuất, chỉ vẽ khi thay đổi và giải phóng tài nguyên khi chuyển bài. Khi thay đổi mô hình hoặc góc nhìn mặc định, chạy `python tools/posters.py` sau khi cài Playwright và Chromium theo mục kiểm thử. Công cụ dựng lại ảnh WebP 960 × 540 trong `public/previews/` từ chính các mô hình. Chạy thêm `python tools/posters.py --small` để tạo ảnh gợi ý trang chủ.
-- `gia-pha.html` dùng `src/family.js` cho hồ sơ và sao lưu, `src/kinship.js` cho kiểm tra dữ liệu và xưng hô, `src/tree.js` cho bố cục và cử chỉ. `src/portraits.js` vẽ chân dung dùng chung với trang chủ.
-- `atlas.html` mở trình xem cơ thể 3D, có thể nhận đường dẫn trực tiếp từ kết quả tìm kiếm.
-- `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
-- `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
-- `src/discover.js` xử lý điều hướng, danh sách câu hỏi và tìm kiếm. `src/sections.js` quản lý chọn lớp, dựng và thu hồi hình học. Các mẫu nằm trong `src/walls.js`, `src/organs.js` và `src/microanatomy.js`. Mẫu dùng chung bộ kết xuất với atlas. Các tế bào lặp lại được vẽ bằng InstancedMesh.
-- `src/content.js` và `src/regions.js` chứa nội dung atlas. `src/explore.js` quản lý chọn vùng, hướng nhìn, cắt và luyện nhận diện.
-- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. Mỗi lưới có một tệp riêng trong `public/geometry/`. Atlas, bài tuần hoàn và các sơ đồ dùng lại cùng nguồn hình học. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
-- Dữ liệu mỗi lưới gồm bảng vùng (tên, số đỉnh, số chỉ số), khối gzip mã hóa base64 và vị trí bắt đầu nhóm mạch đi kèm nếu có. Khối nhị phân lưu sai phân tọa độ theo từng trục bằng int16 little endian theo đơn vị 1/32000 m, độ sáng môi trường uint8 từng đỉnh và sai phân chỉ số tam giác theo ZigZag/varint. Các mạch đi kèm tim được ẩn khi bật cả lớp mạch.
-- `src/physiology.js` tạo các trạng thái hình học của mô hình khi cần. GPU nội suy đỉnh và pháp tuyến, Three.js dùng cùng trọng số để nhận diện điểm chạm. `src/gestures.js` xử lý con trỏ và bàn phím. `src/ui.js` quản lý góc nhìn, biểu tượng và chiếu sáng.
-- `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
-- `src/library.js` và `src/tutor.js` quản lý dược liệu và trợ lý. Mỗi công cụ được khởi tạo khi mở lần đầu.
-- `circulation.html` là bài minh họa riêng về bốn buồng tim và hồng cầu.
+- `src/pages/` khởi động sáu trang. `src/core/` và `src/ui/` chứa tìm kiếm, định tuyến, lưu cục bộ, bộ điều khiển và tiện ích dùng chung.
+- `src/features/encyclopedia/` có trang chủ, bộ đọc, tra cứu, thư viện ảnh và các hàm dựng mô hình. `tools/headings.mjs` chỉ lấy tiêu đề cho danh mục. Dữ liệu chi tiết và chỉ mục tra cứu được tải khi cần.
+- `src/features/family/` tách hồ sơ, bảng xưng hô và truy tìm tổ tiên chung khỏi giao diện cây. `src/features/atlas/` quản lý lưới, góc nhìn, các lớp và tuần hoàn. Lưới lưu trong `public/geometry/`.
+- `src/features/learning/`, `herbs/`, `tutor/` và `teacher/` lần lượt phụ trách bài học, dược liệu, tra cứu cục bộ và chia sẻ bài.
+- `content/` chứa nội dung JSON và thư mục `schema/`. `tools/validate.mjs` kiểm tra tính nhất quán. `tools/build-pages.mjs` sinh bản đọc, sơ đồ trang và danh sách tài nguyên dùng ngoại tuyến.
+- Xem [kiến trúc](docs/architecture.md), [cách đóng góp](CONTRIBUTING.md), [hướng dẫn biên tập](docs/content-guide.md) và [thay đổi](CHANGELOG.md).
 
 ## Dựng lại dữ liệu 3D khi thay đổi nguồn
 
@@ -187,8 +184,13 @@ Bộ xuất chọn bề mặt theo tên và nhóm trong bản nguồn. Bộ đó
 ```sh
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
+npm run check
 npm run test:e2e
+npm run build
+python -B tests/published.py
 ```
+
+Lệnh cuối kiểm tra bản phát hành, gồm dung lượng, liên kết tĩnh, trang giáo viên và việc truy cập ngoại tuyến sau khi ngắt mạng trong trình duyệt. Bản phát hành phải được dựng lại sau `test:e2e`.
 
 Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Với bách khoa, bộ kiểm thử kiểm tra nguồn của 300 mục, hình học và ảnh của 60 mẫu, 180 phần quan sát, thao tác tách và ghép, và khả năng đọc khi tải 3D thất bại. Các kiểm tra khác gồm thao tác hai ngón giả lập bằng Chromium, nhấp đúp, phím tắt, ẩn vùng, tìm kiếm không dấu, kiểm tra liên kết tới tài liệu theo mẫu, 32 mẫu bóc lớp, 148 mục có thể chọn, nội suy 12 mô hình, tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Bộ kiểm thử cũng kiểm tra số mục, ánh xạ tài liệu, tìm kiếm chéo, đường dẫn sâu tới atlas, xưng hô nội ngoại và thông gia, chuỗi 1.000 người, xuất nhập cả hai phiên bản, lưu trên máy, bảng lai, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
 
