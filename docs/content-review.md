@@ -3,3 +3,18 @@
 Khi cần chuyên gia đối chiếu, ghi mã chủ đề hoặc cấu trúc, đường dẫn, phát biểu cần xem và nguồn liên quan. Để trống người rà soát và ngày cho đến khi có xác nhận thực tế. Mục chưa có thông tin rà soát vẫn mang trạng thái chưa thẩm định độc lập.
 
 Không ghi thông tin nhận dạng, triệu chứng của người dùng hay dữ liệu gia đình tại đây.
+
+## Đối chiếu biên tập có hỗ trợ bằng AI
+
+Đợt này kiểm tra có chọn lọc. Bảng ghi rõ nội dung đã sửa và tài liệu dùng để đối chiếu. Chưa có xác nhận của bác sĩ hoặc chuyên gia độc lập. Cả 60 chủ đề vẫn để trống hai trường `reviewer` và `date`.
+
+| Phạm vi | Điểm đã sửa hoặc giới hạn diễn giải | Nguồn đã đối chiếu |
+|---|---|---|
+| Tim | Van mở và đóng theo chênh lệch áp suất. Định nghĩa động mạch theo hướng dòng máu, kèm ví dụ tuần hoàn phổi. | [OpenStax §19.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle), [NHLBI](https://www.nhlbi.nih.gov/health/heart/blood-flow) |
+| Hô hấp | Tách cơ chế thông khí khi nghỉ khỏi khuếch tán theo chênh lệch áp suất riêng phần. Chuyển động 3D minh họa chiều di chuyển của cơ hoành. | [OpenStax §22.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing), [§22.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange) |
+| Thận | Phân biệt lọc ở cầu thận với tái hấp thu và bài tiết ở ống thận. | [NIDDK](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work) |
+| Beta-thalassemia | Đề cập ngoại lệ di truyền trội. Nghiên cứu 696 người bệnh và người mang gen tại miền Nam không cho phép ước tính tỷ lệ toàn dân. | [Viện Huyết học – Truyền máu Trung ương](https://vienhuyethoc.vn/co-the-ban-chua-biet-ve-tan-mau-bam-sinh-thalassemia/), [MedlinePlus Genetics](https://medlineplus.gov/genetics/condition/beta-thalassemia/), [tóm tắt của Xinh và cộng sự](https://europepmc.org/article/MED/35023007) |
+| Dược liệu | Cảnh báo menthol ở trẻ nhỏ. Giới hạn giải thích về gừng và sen theo thành phần, bộ phận được phân tích. | [NCCIH](https://www.nccih.nih.gov/health/peppermint-oil), [Sang và cộng sự](https://doi.org/10.1021/acs.jafc.0c03888), [Wang và cộng sự](https://doi.org/10.1016/j.ijbiomac.2022.12.072) |
+| Nhật ký | Phân nhóm BMI theo CDC cho người từ 20 tuổi, dùng kết quả trước khi làm tròn. Ghi lại số đo huyết áp, không tự đánh giá tình trạng bệnh. | [CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html), [AHA](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home) |
+
+Khi thẩm định tiếp, ưu tiên đối chiếu mốc giải phẫu và pha chuyển động với chuyên gia giải phẫu, nhờ chuyên gia di truyền kiểm tra các ví dụ phả hệ và đối chiếu tên vị thuốc với chuyên luận Dược điển Việt Nam. Kiểm tra tự động chỉ xác nhận sự hiện diện và cấu trúc của trích dẫn. Bản tin tự động là danh mục đọc thêm, tách khỏi nội dung đã biên tập.

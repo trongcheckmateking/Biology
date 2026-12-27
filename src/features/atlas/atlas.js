@@ -31,8 +31,6 @@ const atlas = (() => {
     Stomach: [0xce7965, 0.34],
     colon: [0xbf7360, 0.38],
     Jejunum: [0xc78670, 0.36],
-    bronchi: [0xeabf93, 0.5],
-    Trachea: [0xe5bf9f, 0.5],
     cord: [0xe8d1a3, 0.55],
     vein: [0x59485e, 0.4],
     artery: [0xc03f35, 0.38],
