@@ -18,3 +18,11 @@ Bản trước khi chuyển đổi chạy JavaScript theo thứ tự các thẻ 
 - `sections.js` cung cấp `specimen` và `specimens`. Các tệp walls, organs và microanatomy đăng ký mẫu. `sheets` dùng chúng để hiển thị, bóc lớp và phát chuyển động. `study` gọi `createLab` với lưới có sẵn và chia sẻ bộ kết xuất với atlas. Mỗi lần chuyển chế độ phải dừng chuyển động cũ.
 - `discover`, `study`, `sheets` và `explore` đọc ngược trạng thái từ app. `sourcePanel` dùng `readingLink` từ study. `initTutor` dùng nội dung bài, ghi chú vùng và dữ liệu dược liệu. `normalizeText` được cả trang chủ, atlas và tra cứu dược liệu dùng chung.
 - Kiểm thử cũ truy cập trực tiếp các biến này. Tách điểm quan sát trước khi chuyển sang module để vẫn kiểm tra lưới, hiệu năng, hướng giải phẫu và lưu trữ. Xem [mốc kiểm thử](baseline.md).
+
+## Bản ES modules
+
+Năm trang khai báo điểm khởi chạy trong `src/pages/`. Vite đóng gói chúng với đường dẫn tương đối. Mã atlas cung cấp ngữ cảnh cho các chế độ thay vì yêu cầu mỗi chế độ đọc biến toàn trang. Bộ tải lưới chỉ đọc phần JSON theo định dạng của `tools/pack.py`, không thực thi tệp lưới. Bộ sưu tập nhập động một entry riêng, có thể thử tải lại sau lỗi mạng.
+
+Bộ kiểm thử khởi chạy máy chủ tại `/Biology/` từ `dist/` sau `npm run build:test`. Chỉ chế độ test có `window.__test`. Các getter trả về trạng thái hiện tại ở mỗi lần đọc. Kiểm thử chặn yêu cầu của entry 3D đã đóng gói thay vì đường dẫn mã nguồn cũ. Sau khi kiểm thử, CI tạo mới bản sản xuất trước khi đưa lên Pages.
+
+Bản di động một tệp dùng Vite để tạo gói khép kín cho từng trang. HTML nhúng dữ liệu mô hình và ảnh, giữ một iframe cho mỗi công cụ đã mở. Khi chuyển trang, sự kiện ẩn tạm dừng chuyển động. Liên kết truy vấn mới chỉ cập nhật công cụ tương ứng.

@@ -1,5 +1,9 @@
+import { portableAsset } from "./portable.js";
+import { tissue } from "./tissue.js";
+import { catalog } from "./content.js";
+import * as THREE from "three";
 // Shared by the body atlas and the cardiac lesson. All positions are in metres.
-const atlasData = Object.create(null);
+
 const atlas = (() => {
   const T = THREE;
   const materials = {
@@ -151,8 +155,7 @@ const atlas = (() => {
     for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
     return bytes;
   }
-  async function decode(key) {
-    const [groups, encoded, companionStart] = atlasData[key];
+  async function decode(key, [groups, encoded, companionStart]) {
     const bytes = unpackBytes(encoded);
     // Keep the stream in memory. WebKit can block Blob reads in offline frames.
     const buffer = await new Response(
@@ -230,27 +233,25 @@ const atlas = (() => {
     obj.name = key;
     obj.userData.sections = sections;
     obj.userData.vesselOffset = sections[companionStart]?.start;
-    delete atlasData[key];
+
     return obj;
   }
   const loaded = new Map();
   async function load(key) {
-    if (!atlasData[key]) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "src/geometry/" + key.replaceAll(" ", "_") + ".js";
-        script.onload = () => {
-          script.remove();
-          resolve();
-        };
-        script.onerror = () => {
-          script.remove();
-          reject(Error("Missing layer " + key));
-        };
-        document.head.append(script);
-      });
+    if (!Object.hasOwn(catalog, key)) throw Error("Unknown layer " + key);
+    const asset = "geometry/" + key.replaceAll(" ", "_") + ".js";
+    let raw;
+    if (import.meta.env.MODE === "portable") raw = portableAsset(asset);
+    else {
+      const response = await fetch(asset);
+      if (!response.ok) throw Error("Missing layer " + key);
+      raw = await response.text();
     }
-    return decode(key);
+    // Keep the legacy packer format as data only. No injected scripts or eval.
+    const prefix = "atlasData[" + JSON.stringify(key) + "]=";
+    if (!raw.startsWith(prefix) || !raw.trimEnd().endsWith(";"))
+      throw Error("Invalid layer " + key);
+    return decode(key, JSON.parse(raw.trimEnd().slice(prefix.length, -1)));
   }
   function mesh(key) {
     if (!loaded.has(key))
@@ -271,3 +272,5 @@ const atlas = (() => {
   }
   return { mesh, regionAt };
 })();
+
+export { atlas };

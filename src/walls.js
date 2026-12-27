@@ -1,3 +1,6 @@
+import { specimen } from "./specimens.js";
+import { redCellGeometry } from "./physiology.js";
+import * as T from "three";
 // A longitudinal window through a tube. Each tunic has its own outer and
 // inner surfaces, two cut edges and annular ends. No alpha sorting or masks.
 function wallShell(x0, x1, inner, outer, gap, relief, segments = 40, arc = 72) {
@@ -528,3 +531,5 @@ for (const bladder of [false, true]) {
     hollow,
   );
 }
+
+export { wallShell };

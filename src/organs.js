@@ -1,3 +1,4 @@
+import { specimen } from "./specimens.js";
 // Cross sections of solid organs. Outlines are drawn in the plane of the
 // section. Positive z is towards the observer, not the anatomical anterior.
 function contour(rx, ry, profile = () => 1, n = 96) {
@@ -885,3 +886,5 @@ specimen(
     );
   },
 );
+
+export { sliceStack, contour, radial };

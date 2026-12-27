@@ -1,3 +1,4 @@
+import * as THREE from "three";
 // All material detail is synthetic. Sample in undeformed object space, not screen space.
 const tissue = (() => {
   const T = THREE;
@@ -191,3 +192,5 @@ const tissue = (() => {
   }
   return { coat };
 })();
+
+export { tissue };

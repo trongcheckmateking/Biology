@@ -2,12 +2,15 @@
 
 import base64
 import shutil
+import json
+import subprocess
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR = ROOT / "src" / "encyclopedia"
+DIR = ROOT / "public"
 
 
 def run():
@@ -18,20 +21,22 @@ def run():
         )
         page = browser.new_page()
         page.on("pageerror", lambda e: print(str(e)[:240]))
-        for path in [
-            ROOT / "vendor/three.js",
-            DIR / "exhibits.js",
-            DIR / "models.js",
-            DIR / "studio.js",
-        ]:
-            page.add_script_tag(path=path)
+        code = json.loads(
+            subprocess.check_output(["node", "tools/bundle.mjs", "posters"], cwd=ROOT)
+        )["posters"]
+        page.add_script_tag(content=code)
+        small = "--small" in sys.argv
         ids = page.evaluate(
-            "() => {window.studio=createStudio();return Object.keys(exhibits)}"
+            "BioRootsOffline.highlights" if small else "BioRootsOffline.ids"
         )
         out = DIR / "previews"
+        if small:
+            out = out / "small"
         out.mkdir(exist_ok=True)
         for k in ids:
-            src = page.evaluate("id=>studio.poster(id)", k)
+            src = page.evaluate(
+                "([id,small])=>BioRootsOffline.studio.poster(id,small)", [k, small]
+            )
             prefix, encoded = src.split(",", 1)
             assert prefix == "data:image/webp;base64"
             blob = base64.b64decode(encoded, validate=True)

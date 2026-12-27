@@ -1303,3 +1303,5 @@ const referenceIds = {
   nghien: ["p2.2", "p2.3", "p2.4"],
   thucte: ["citizen", "b44.2"],
 };
+
+export { referenceIds, backgroundLinks };

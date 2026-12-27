@@ -1,3 +1,21 @@
+import { evidenceByOrgan, healthGuides, reviews } from "./sources.js";
+import { herbs } from "./herbs.js";
+import { courses, readings } from "./courses.js";
+import { specimens } from "./specimens.js";
+import { initTutor } from "./tutor.js";
+import { initHerbs } from "./library.js";
+import { attachGestures, offsetAtPointer } from "./gestures.js";
+import { regionNotes } from "./regions.js";
+import { icon } from "./icons.js";
+import { atlas } from "./atlas.js";
+import { createDiscovery, curiosities } from "./discover.js";
+import { createSections } from "./sections.js";
+import { createExplorer } from "./explore.js";
+import { createStudy } from "./study.js";
+import { createPlayback, physiology } from "./physiology.js";
+import { lightScene, stopView, turnTo, turning } from "./ui.js";
+import { catalog, topics } from "./content.js";
+import * as THREE from "three";
 const $ = (id) => document.getElementById(id),
   canvas = document.querySelector("canvas"),
   T = THREE,
@@ -24,9 +42,60 @@ lightScene(scene);
 const motion = createPlayback($("cycle"), draw, () => {
   if (!solo) isolate();
 });
-const explore = createExplorer();
-const sheets = createSections();
-const discover = createDiscovery();
+const ctx = {
+  get study() {
+    return study;
+  },
+  $,
+  buttons,
+  get mode() {
+    return mode;
+  },
+  set mode(value) {
+    mode = value;
+  },
+  choose,
+  meshes,
+  draw,
+  body,
+  canvas,
+  camera,
+  pivot,
+  home,
+  shuffled,
+  get sheets() {
+    return sheets;
+  },
+  keys,
+  closeMenu,
+  update,
+  get key() {
+    return key;
+  },
+  isolate,
+  get solo() {
+    return solo;
+  },
+  get visible() {
+    return visible;
+  },
+  get resume() {
+    return resume;
+  },
+  set resume(value) {
+    resume = value;
+  },
+  get level() {
+    return level;
+  },
+  set level(value) {
+    level = value;
+  },
+};
+const study = createStudy(ctx);
+const explore = createExplorer(ctx);
+const sheets = createSections(ctx);
+const discover = createDiscovery(ctx);
 function createRenderer() {
   try {
     if (!window.DecompressionStream) throw Error("Missing DecompressionStream");
@@ -523,7 +592,7 @@ function connectTool(trigger, id, init) {
   let ready = false;
   $(trigger).onclick = () => {
     if (!ready) {
-      init();
+      init(ctx);
       ready = true;
     }
     closeMenu();
@@ -564,6 +633,52 @@ function openAtlas(params) {
     $("herbQuery").oninput();
   }
 }
-openAtlas(new URLSearchParams(location.search));
+openAtlas(
+  new URLSearchParams(
+    import.meta.env.MODE === "portable"
+      ? frameElement.dataset.search
+      : location.search,
+  ),
+);
+document.addEventListener("bioroots-hide", () => {
+  motion.pause();
+  study.stop();
+  sheets.pause();
+});
+document.addEventListener("bioroots-visit", (e) => {
+  document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  mode = 0;
+  openAtlas(new URLSearchParams(e.detail));
+});
 
-if(window.__test) Object.defineProperties(window.__test,{dirty:{get:()=>dirty},meshes:{get:()=>meshes},specimens:{get:()=>specimens},evidenceByOrgan:{get:()=>evidenceByOrgan},readings:{get:()=>readings},healthGuides:{get:()=>healthGuides},reviews:{get:()=>reviews},mode:{get:()=>mode},solo:{get:()=>solo},curiosities:{get:()=>curiosities},keys:{get:()=>keys},choose:{get:()=>choose},key:{get:()=>key},$:{get:()=>$},regionNotes:{get:()=>regionNotes},T:{get:()=>T},physiology:{get:()=>physiology},explore:{get:()=>explore},renderer:{get:()=>renderer},sheets:{get:()=>sheets},pivot:{get:()=>pivot},body:{get:()=>body},study:{get:()=>study},turning:{get:()=>turning},courses:{get:()=>courses},camera:{get:()=>camera},canvas:{get:()=>canvas},catalog:{get:()=>catalog}});
+if (import.meta.env.MODE === "test")
+  Object.defineProperties((window.__test ??= {}), {
+    dirty: { get: () => dirty },
+    meshes: { get: () => meshes },
+    specimens: { get: () => specimens },
+    evidenceByOrgan: { get: () => evidenceByOrgan },
+    readings: { get: () => readings },
+    healthGuides: { get: () => healthGuides },
+    reviews: { get: () => reviews },
+    mode: { get: () => mode },
+    solo: { get: () => solo },
+    curiosities: { get: () => curiosities },
+    keys: { get: () => keys },
+    choose: { get: () => choose },
+    key: { get: () => key },
+    $: { get: () => $ },
+    regionNotes: { get: () => regionNotes },
+    T: { get: () => T },
+    physiology: { get: () => physiology },
+    explore: { get: () => explore },
+    renderer: { get: () => renderer },
+    sheets: { get: () => sheets },
+    pivot: { get: () => pivot },
+    body: { get: () => body },
+    study: { get: () => study },
+    turning: { get: () => turning },
+    courses: { get: () => courses },
+    camera: { get: () => camera },
+    canvas: { get: () => canvas },
+    catalog: { get: () => catalog },
+  });

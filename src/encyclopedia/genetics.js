@@ -1,3 +1,4 @@
+import { groups } from "./catalog.js";
 // Keys in the last column of a note refer to a specific reading below.
 const inheritanceLinks = {
   vietnam: [
@@ -283,3 +284,5 @@ groups.push({
     },
   ],
 });
+
+export { inheritanceLinks };

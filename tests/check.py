@@ -9,7 +9,7 @@ from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "dist"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -27,7 +27,9 @@ class Handler(SimpleHTTPRequestHandler):
 def ready(page, url):
     page.goto(url + "/atlas.html")
     page.wait_for_selector("#inside")
-    page.wait_for_function("!window.__test.dirty && window.__test.meshes.heart?.visible")
+    page.wait_for_function(
+        "!window.__test.dirty && window.__test.meshes.heart?.visible"
+    )
 
 
 def evidence(page):
@@ -68,12 +70,20 @@ def discovery(page):
     assert "khi chạy" in page.inner_text("#copy")
     evidence(page)
     # A slow layer resolving after the user chose another organ must stay hidden.
-    page.evaluate("() => {window.__test.choose('bone',true);window.__test.choose('brain',true)}")
-    page.wait_for_function("window.__test.meshes.bone && window.__test.meshes.brain?.visible && !window.__test.dirty")
-    assert page.evaluate("window.__test.key==='brain' && !window.__test.meshes.bone.visible && window.__test.$('loading').hidden")
+    page.evaluate(
+        "() => {window.__test.choose('bone',true);window.__test.choose('brain',true)}"
+    )
+    page.wait_for_function(
+        "window.__test.meshes.bone && window.__test.meshes.brain?.visible && !window.__test.dirty"
+    )
+    assert page.evaluate(
+        "window.__test.key==='brain' && !window.__test.meshes.bone.visible && window.__test.$('loading').hidden"
+    )
     page.fill("#findPart", "da day")
     page.press("#findPart", "Enter")
-    page.wait_for_function("window.__test.meshes.Stomach?.visible && !window.__test.dirty")
+    page.wait_for_function(
+        "window.__test.meshes.Stomach?.visible && !window.__test.dirty"
+    )
     assert page.inner_text("#lesson h1") == "Dạ dày"
     page.fill("#findPart", "tam that trai")
     page.press("#findPart", "Enter")
@@ -89,9 +99,12 @@ def discovery(page):
     page.click("#discover")
     for i in range(12):
         page.locator("#systems button").nth(i).click()
-        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+        page.wait_for_function(
+            "!window.__test.dirty && window.__test.$('loading').hidden"
+        )
         assert page.evaluate(
-            "i=>window.__test.mode===4?window.__test.sheets.topic===i:window.__test.mode===0&&window.__test.catalog[window.__test.key][0]===i", arg=i
+            "i=>window.__test.mode===4?window.__test.sheets.topic===i:window.__test.mode===0&&window.__test.catalog[window.__test.key][0]===i",
+            arg=i,
         )
     page.locator("#systems button").nth(3).click()
     page.click("#randomPart")
@@ -100,7 +113,9 @@ def discovery(page):
     page.click("#discover")
     page.click("#reset")
     page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
-    assert page.evaluate("window.__test.meshes.skin.visible && window.__test.meshes.skin.material.transparent")
+    assert page.evaluate(
+        "window.__test.meshes.skin.visible && window.__test.meshes.skin.material.transparent"
+    )
     print(
         "OK · discovery landing, everyday questions, accentless organ, region and section search, all categories",
         flush=True,
@@ -113,7 +128,9 @@ def atlas(page):
     discovery(page)
     for k in ("muscle", "artery", "vein"):
         page.select_option("#pick", k)
-        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden && window.__test.meshes[window.__test.key]?.visible")
+        page.wait_for_function(
+            "!window.__test.dirty && window.__test.$('loading').hidden && window.__test.meshes[window.__test.key]?.visible"
+        )
     page.click("#reset")
     assert page.evaluate("""window.__test.keys.every(k=>{
       const m=window.__test.meshes[k],g=m.geometry,attr=g.attributes,sections=m.userData.sections
@@ -165,9 +182,14 @@ def atlas(page):
         page.click("#" + name)
     for key in page.evaluate("window.__test.keys"):
         page.select_option("#pick", key)
-        assert page.evaluate("k=>window.__test.key===k&&window.__test.solo&&window.__test.meshes[k].visible", key)
+        assert page.evaluate(
+            "k=>window.__test.key===k&&window.__test.solo&&window.__test.meshes[k].visible",
+            key,
+        )
         page.click("#solo")
-        assert page.evaluate("!window.__test.solo&&window.__test.meshes[window.__test.key].visible")
+        assert page.evaluate(
+            "!window.__test.solo&&window.__test.meshes[window.__test.key].visible"
+        )
         page.evaluate("""() => {
           for (let n=0;n<3;n++) {
             window.__test.$('tabs').children[n].click()
@@ -201,7 +223,9 @@ def regions(page):
     )
     assert page.locator("#area option:checked").inner_text() == "Thùy trên phải"
     page.click("#styleSwitch")
-    assert page.evaluate("window.__test.meshes.lung.material.userData.mapMode.value===1")
+    assert page.evaluate(
+        "window.__test.meshes.lung.material.userData.mapMode.value===1"
+    )
     page.click("#styleSwitch")
     for view in ("back", "left", "right", "top", "bottom", "front"):
         page.select_option("#view", view)
@@ -256,7 +280,9 @@ def recognition(page):
     assert page.is_visible("#drill") and not page.is_visible("#areaControls")
     page.select_option("#slice", "z")
     page.click("#drillFocus")
-    assert page.evaluate("window.__test.meshes.brain.geometry.drawRange.count!==Infinity")
+    assert page.evaluate(
+        "window.__test.meshes.brain.geometry.drawRange.count!==Infinity"
+    )
     page.click("#drillFocus")
     page.click("#drillStop")
     assert page.is_visible("#answers")
@@ -335,7 +361,9 @@ def active_surfaces(page):
     page.select_option("#pick", "heart")
     page.select_option("#cycle select", ".25")
     page.click("#cycle .run")
-    page.wait_for_function("Number(window.__test.$('cycle').querySelector('input').value)>0")
+    page.wait_for_function(
+        "Number(window.__test.$('cycle').querySelector('input').value)>0"
+    )
     page.click("#cycle .run")
     assert page.get_attribute("#cycle .run", "aria-pressed") == "false"
     page.click("#cycle .rewind")
@@ -357,7 +385,9 @@ def active_surfaces(page):
     page.click("#cycle .run")
     page.select_option("#pick", "brain")
     assert not page.is_visible("#cycle")
-    assert page.evaluate("window.__test.meshes.heart.morphTargetInfluences.every(x=>!x)")
+    assert page.evaluate(
+        "window.__test.meshes.heart.morphTargetInfluences.every(x=>!x)"
+    )
     page.click("#reset")
     print(
         "OK · twelve physiological models, direction, phases, playback, hiding and undo",
@@ -440,7 +470,9 @@ def sections(page):
     page.click("#toOrgan")
     page.wait_for_function("!window.__test.dirty")
     assert page.input_value("#pick") == "Kidney"
-    assert page.evaluate("!window.__test.sheets.model && window.__test.pivot.children.length===1 && window.__test.body.visible")
+    assert page.evaluate(
+        "!window.__test.sheets.model && window.__test.pivot.children.length===1 && window.__test.body.visible"
+    )
     assert page.get_attribute("#sectionCycle .run", "aria-pressed") == "false"
     assert page.evaluate("window.__test.renderer.info.memory.geometries") == baseline
     if not page.is_visible("#topics button"):
@@ -458,7 +490,9 @@ def sections(page):
         assert page.evaluate("window.__test.canvas.getBoundingClientRect().top>=0")
     page.set_viewport_size({"width": 1360, "height": 860})
     page.click("#toCourse")
-    assert page.evaluate("window.__test.study.topic===3 && window.__test.mode===1 && !window.__test.sheets.model")
+    assert page.evaluate(
+        "window.__test.study.topic===3 && window.__test.mode===1 && !window.__test.sheets.model"
+    )
     page.locator("#modes button").first.click()
     page.click("#reset")
     print(
@@ -474,16 +508,22 @@ def gestures(page):
     bounds = c.bounding_box()
     w, h = bounds["width"], bounds["height"]
     c.dblclick(position={"x": w * 0.32, "y": h * 0.35})
-    assert page.evaluate("window.__test.meshes.lung.geometry.drawRange.count!==Infinity")
+    assert page.evaluate(
+        "window.__test.meshes.lung.geometry.drawRange.count!==Infinity"
+    )
     page.click("#focus")
     c.press("ArrowLeft")
     assert page.evaluate("window.__test.pivot.rotation.y<0")
     c.press("Shift+ArrowRight")
     assert page.evaluate("window.__test.pivot.position.x>0")
     page.select_option("#view", "back")
-    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y>3")
+    page.wait_for_function(
+        "window.__test.turning===null && window.__test.pivot.rotation.y>3"
+    )
     page.select_option("#view", "front")
-    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y===0")
+    page.wait_for_function(
+        "window.__test.turning===null && window.__test.pivot.rotation.y===0"
+    )
     page.select_option("#pick", "lung")
     page.wait_for_function("!window.__test.dirty")
     b = c.bounding_box()
@@ -576,7 +616,9 @@ def lessons(page):
         if i in (0, 2, 5, 8, 11):
             old = page.inner_text("#readout")
             page.click("#play")
-            page.wait_for_function("v=>window.__test.$('readout').textContent!==v", arg=old)
+            page.wait_for_function(
+                "v=>window.__test.$('readout').textContent!==v", arg=old
+            )
             page.click("#play")
         else:
             page.locator("#amount").press("Home")
@@ -707,7 +749,7 @@ def encyclopedia(page, url):
     assert page.evaluate("""async()=>{
       for (const t of window.__test.allTopics) {
         const img = new Image()
-        img.src='src/encyclopedia/previews/'+t.id+'.webp'
+        img.src='previews/'+t.id+'.webp'
         await img.decode()
         if(img.naturalWidth!==960||img.naturalHeight!==540)return false
       }
@@ -966,9 +1008,12 @@ def tutor(page):
         page.fill("#ask", text)
         page.press("#ask", "Enter")
         page.locator("#matches button").first.click()
-        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+        page.wait_for_function(
+            "!window.__test.dirty && window.__test.$('loading').hidden"
+        )
         assert page.evaluate(
-            "k=>window.__test.key===k && window.__test.meshes[window.__test.key].geometry.drawRange.count!==Infinity", organ
+            "k=>window.__test.key===k && window.__test.meshes[window.__test.key].geometry.drawRange.count!==Infinity",
+            organ,
         )
         assert text in page.inner_text("#hint")
         page.click("#focus")
@@ -991,19 +1036,27 @@ def regression(page):
     page.click("#plus")
     assert page.evaluate("window.__test.camera.zoom>1")
     page.click("#flip")
-    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y>3")
+    page.wait_for_function(
+        "window.__test.turning===null && window.__test.pivot.rotation.y>3"
+    )
     page.click("#reset")
-    assert page.evaluate("window.__test.pivot.rotation.y===0 && window.__test.camera.zoom===1")
+    assert page.evaluate(
+        "window.__test.pivot.rotation.y===0 && window.__test.camera.zoom===1"
+    )
     page.locator("#modes button").first.click()
     page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
     baseline = page.evaluate("window.__test.renderer.info.memory.geometries")
     for i in range(12):
         page.locator("#topics button").nth(i).click()
-        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+        page.wait_for_function(
+            "!window.__test.dirty && window.__test.$('loading').hidden"
+        )
     page.locator("#modes button").first.click()
     page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
     assert page.evaluate("window.__test.renderer.info.memory.geometries") == baseline
-    assert page.evaluate("window.__test.pivot.children.length===1 && window.__test.body.visible")
+    assert page.evaluate(
+        "window.__test.pivot.children.length===1 && window.__test.body.visible"
+    )
     page.set_viewport_size({"width": 320, "height": 720})
     page.select_option("#pick", "lung")
     assert not page.is_visible("#layers")
@@ -1038,7 +1091,9 @@ def regression(page):
     page.click('aside a[href="circulation.html"]')
     page.wait_for_selector("#chamber")
     page.click("#cycle .run")
-    page.wait_for_function("window.__test.heartMesh.morphTargetInfluences?.some(x=>x>0)")
+    page.wait_for_function(
+        "window.__test.heartMesh.morphTargetInfluences?.some(x=>x>0)"
+    )
     page.click("#cycle .run")
     assert page.evaluate(
         "getComputedStyle(document.body).fontFamily.includes('Times New Roman')"
@@ -1054,7 +1109,9 @@ def regression(page):
             "window.__test.heartMesh.geometry.drawRange.count<window.__test.heartMesh.geometry.index.count"
         )
         page.click("#chamber")
-        assert page.evaluate("window.__test.heartMesh.geometry.drawRange.count===Infinity")
+        assert page.evaluate(
+            "window.__test.heartMesh.geometry.drawRange.count===Infinity"
+        )
     page.click("#cell")
     assert not page.is_visible("#cycle")
     page.click("article button")
@@ -1074,7 +1131,7 @@ def mobile(browser, url):
     page.on("pageerror", lambda e: errors.append(e.stack))
     page.set_default_timeout(12000)
     # The poster, text and sources must survive a failed 3D request.
-    page.route("**/encyclopedia/models.js", lambda route: route.abort(), times=1)
+    page.route("**/assets/exhibit.js", lambda route: route.abort(), times=1)
     page.goto(url + "/#t/hoa")
     page.tap(".exOpen")
     page.wait_for_selector(".exOpen:has-text('Thử lại')")
@@ -1139,7 +1196,9 @@ def mobile(browser, url):
     page.tap("#menu")
     page.locator("#systems button").nth(4).tap()
     page.tap("#loading button")
-    page.wait_for_function("window.__test.meshes.lung?.visible && !window.__test.dirty && window.__test.$('loading').hidden")
+    page.wait_for_function(
+        "window.__test.meshes.lung?.visible && !window.__test.dirty && window.__test.$('loading').hidden"
+    )
     assert page.evaluate("Object.keys(window.__test.meshes).length===2")
     page.set_viewport_size({"width": 851, "height": 393})
     page.tap("#inside")
@@ -1151,8 +1210,12 @@ def mobile(browser, url):
     }""")
     page.tap("#unpeel")
     page.tap("#toCourse")
-    page.wait_for_function("window.__test.study.model && !window.__test.dirty && window.__test.$('loading').hidden")
-    assert page.evaluate("window.__test.study.topic===4 && window.__test.study.requiredMeshes.every(k=>window.__test.meshes[k])")
+    page.wait_for_function(
+        "window.__test.study.model && !window.__test.dirty && window.__test.$('loading').hidden"
+    )
+    assert page.evaluate(
+        "window.__test.study.topic===4 && window.__test.study.requiredMeshes.every(k=>window.__test.meshes[k])"
+    )
     assert not errors, errors
     page.close()
     print(

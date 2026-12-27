@@ -1,3 +1,4 @@
+import * as THREE from "three";
 // Three selectable layers per exhibit. Coordinates and proportions are illustrative.
 function buildExhibit(id) {
   const T = THREE,
@@ -2093,3 +2094,5 @@ function buildExhibit(id) {
   root.rotation.set(pitch, yaw, 0, "YXZ");
   return root;
 }
+
+export { buildExhibit };

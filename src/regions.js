@@ -222,3 +222,5 @@ const regionNotes = {
       "Thường có dạng tháp. Tủy của cả hai tuyến tiết catecholamine khi hệ giao cảm hoạt động.",
   },
 };
+
+export { regionNotes };

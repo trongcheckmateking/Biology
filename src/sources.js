@@ -1,3 +1,5 @@
+import { readingLink } from "./reading.js";
+import { element } from "./element.js";
 // Bibliographic metadata from Europe PMC. Keys are PubMed identifiers.
 // Each review records scope, title, author, journal, year and DOI.
 const reviews = {
@@ -468,3 +470,5 @@ function sourcePanel(id) {
   };
   return box;
 }
+
+export { sourcePanel, evidenceByOrgan, healthGuides, reviews };

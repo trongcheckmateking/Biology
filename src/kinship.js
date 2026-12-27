@@ -349,3 +349,5 @@ const kinship = (() => {
   }
   return { validate, serialize, relation };
 })();
+
+export { kinship };

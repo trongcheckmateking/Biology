@@ -1,19 +1,11 @@
-// Each system opens on an approachable landmark, including the two systems
-// whose models live only in the collection of enlarged sections.
-const featured = [
-  "skin",
-  "muscle",
-  "bone",
-  "heart",
-  "lung",
-  "Stomach",
-  "Kidney",
-  "brain",
-  "Thyroid gland",
-  "Spleen",
-  "ovary",
-  "mitochondrion",
-];
+import { sourcePanel } from "./sources.js";
+import { icon } from "./icons.js";
+import { element } from "./element.js";
+import { regionNotes } from "./regions.js";
+import { specimens } from "./specimens.js";
+import { featured } from "./featured.js";
+import { catalog, topics } from "./content.js";
+import { normalizeText } from "./normalize.js";
 const curiosities = {
   heart: [
     "Vì sao tim đập nhanh hơn khi chạy?",
@@ -124,9 +116,9 @@ const curiosities = {
     "Hồng cầu già kém mềm dẻo nên dễ bị giữ lại khi đi qua các khe nhỏ trong lách. Các tế bào miễn dịch dọn chúng và cơ thể có thể tái sử dụng sắt.",
   ],
 };
-function createDiscovery() {
-  const input = $("findPart"),
-    list = $("suggestions");
+function createDiscovery(ctx) {
+  const input = ctx.$("findPart"),
+    list = ctx.$("suggestions");
   const records = [];
   function add(label, subtitle, go, aliases = "") {
     records.push({
@@ -138,11 +130,11 @@ function createDiscovery() {
   }
   function visit(id, area) {
     dismiss();
-    closeMenu();
-    $("desk").open = false;
-    if (!catalog[id]) return sheets.open(id);
-    mode = 0;
-    choose(id, true, area);
+    ctx.closeMenu();
+    ctx.$("desk").open = false;
+    if (!catalog[id]) return ctx.sheets.open(id);
+    ctx.mode = 0;
+    ctx.choose(id, true, area);
     window.scrollTo(0, 0);
   }
   const aliases = {
@@ -155,7 +147,7 @@ function createDiscovery() {
     heart: "trai tim",
     Liver: "la gan",
   };
-  for (const k of keys) {
+  for (const k of ctx.keys) {
     const [i, name] = catalog[k];
     add(name, topics[i], () => visit(k), aliases[k]);
   }
@@ -163,11 +155,11 @@ function createDiscovery() {
     add(topic, "Hệ cơ quan", () => visit(featured[i])),
   );
   for (const [id, def] of specimens) {
-    add(def.title, "Bóc lớp 3D", () => sheets.open(id));
+    add(def.title, "Bóc lớp 3D", () => ctx.sheets.open(id));
     def.layers.forEach(([layer], i) =>
       add(layer, def.title, () => {
-        sheets.open(id);
-        $("sheetList").children[i].click();
+        ctx.sheets.open(id);
+        ctx.$("sheetList").children[i].click();
       }),
     );
   }
@@ -189,7 +181,7 @@ function createDiscovery() {
           .sort((a, b) => scores(a) - scores(b))
           .slice(0, 8)
       : ["heart", "brain", "lung", "Kidney", "Liver"].map(
-          (k) => records[keys.indexOf(k)],
+          (k) => records[ctx.keys.indexOf(k)],
         );
     list.replaceChildren();
     list.hidden = false;
@@ -243,43 +235,43 @@ function createDiscovery() {
   });
   for (const name of ["focusin", "pointerdown"])
     document.addEventListener(name, (e) => {
-      if (!list.hidden && !$("findBody").contains(e.target)) dismiss();
+      if (!list.hidden && !ctx.$("findBody").contains(e.target)) dismiss();
     });
-  $("discover").onclick = () =>
+  ctx.$("discover").onclick = () =>
     visit(
-      mode === 4 && catalog[sheets.id]
-        ? sheets.id
-        : mode === 1
-          ? featured[study.topic]
-          : key,
+      ctx.mode === 4 && catalog[ctx.sheets.id]
+        ? ctx.sheets.id
+        : ctx.mode === 1
+          ? featured[ctx.study.topic]
+          : ctx.key,
     );
-  buttons(
+  ctx.buttons(
     "systems",
     topics,
     () => false,
     (i) => visit(featured[i]),
   );
   function refresh(topic) {
-    document.body.classList.toggle("browsing", mode === 0);
-    $("discover").classList.toggle("active", mode === 0);
-    $("discover").setAttribute("aria-pressed", mode === 0);
-    if (mode !== 4 && mode !== 0) $("desk").open = true;
-    for (const [i, b] of [...$("systems").children].entries()) {
+    document.body.classList.toggle("browsing", ctx.mode === 0);
+    ctx.$("discover").classList.toggle("active", ctx.mode === 0);
+    ctx.$("discover").setAttribute("aria-pressed", ctx.mode === 0);
+    if (ctx.mode !== 4 && ctx.mode !== 0) ctx.$("desk").open = true;
+    for (const [i, b] of [...ctx.$("systems").children].entries()) {
       b.classList.toggle("current", i === topic);
       b.setAttribute("aria-pressed", i === topic);
     }
-    if (mode === 2) $("advanced").open = true;
+    if (ctx.mode === 2) ctx.$("advanced").open = true;
   }
   function describe(id) {
     const open = element("button", "");
     open.id = "inside";
     icon(open, "layers", "Xem bên trong");
-    open.onclick = () => sheets.open(id);
-    $("solo").before(open);
-    if (solo) icon($("solo"), "map-pin", "Vị trí trên cơ thể");
+    open.onclick = () => ctx.sheets.open(id);
+    ctx.$("solo").before(open);
+    if (ctx.solo) icon(ctx.$("solo"), "map-pin", "Vị trí trên cơ thể");
     const lead = element("p", catalog[id][4]);
     lead.id = "purpose";
-    $("actions").before(lead);
+    ctx.$("actions").before(lead);
   }
   function explain(id, copy) {
     const [topic, name, , structure, , deep] = catalog[id];
@@ -289,18 +281,18 @@ function createDiscovery() {
       ["Cấu tạo của " + name.toLowerCase(), structure],
       ["Cơ chế hoạt động", deep],
     ];
-    buttons(
+    ctx.buttons(
       "tabs",
       ["Bạn có biết?", "Cấu tạo", "Cơ chế"],
-      (i) => level === i,
+      (i) => ctx.level === i,
       (i) => {
-        level = i;
-        update();
+        ctx.level = i;
+        ctx.update();
       },
     );
     copy.append(
-      element("h3", contents[level][0]),
-      element("p", contents[level][1]),
+      element("h3", contents[ctx.level][0]),
+      element("p", contents[ctx.level][1]),
     );
     const more = element("button", "");
     more.id = "more";
@@ -310,21 +302,23 @@ function createDiscovery() {
       "Đọc thêm về " + topics[topic].toLowerCase(),
       true,
     );
-    more.onclick = () => study.openCourse(topic);
+    more.onclick = () => ctx.study.openCourse(topic);
     const next = element("button", "");
     next.id = "randomPart";
     icon(next, "shuffle", "Khám phá ngẫu nhiên");
     next.onclick = () =>
       visit(
-        keys[
-          (keys.indexOf(id) +
+        ctx.keys[
+          (ctx.keys.indexOf(id) +
             1 +
-            Math.floor(Math.random() * (keys.length - 1))) %
-            keys.length
+            Math.floor(Math.random() * (ctx.keys.length - 1))) %
+            ctx.keys.length
         ],
       );
     copy.append(more, sourcePanel(id));
-    $("related").after(next);
+    ctx.$("related").after(next);
   }
   return { refresh, describe, explain, start: () => visit("heart") };
 }
+
+export { createDiscovery, curiosities };

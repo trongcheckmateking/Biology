@@ -230,3 +230,5 @@ const catalog = {
     "Đại thực bào ở tủy đỏ loại bỏ hồng cầu già kém biến dạng. Tủy trắng nhận diện kháng nguyên trong máu.",
   ],
 };
+
+export { topics, catalog };

@@ -5,6 +5,7 @@ import base64
 import html
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,42 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
-
-
-def inline(name):
-    def script(match):
-        path = match[1]
-        source = read(path)
-        if path == "src/encyclopedia/gallery.js":
-            # Include all preview images and the optional renderer without fetching files.
-            previews = {
-                p.stem: "data:image/webp;base64,"
-                + base64.b64encode(p.read_bytes()).decode("ascii")
-                for p in sorted((ROOT / "src/encyclopedia/previews").glob("*.webp"))
-            }
-            source = "\n".join(
-                [
-                    "window.bioPosters=" + json.dumps(previews) + ";",
-                    read("vendor/three.js"),
-                    read("src/encyclopedia/models.js"),
-                    read("src/encyclopedia/studio.js"),
-                    source,
-                ]
-            )
-        if name == "atlas.html" and path == "src/geometry/heart.js":
-            # Embed compressed scripts, retaining lazy geometry decoding.
-            source = "".join(
-                p.read_text(encoding="utf-8")
-                for p in sorted((ROOT / "src/geometry").glob("*.js"))
-            )
-        return "<script>" + source.replace("</script", r"<\/script") + "</script>"
-
-    page = re.sub(r'<script src="([^"]+)"></script>', script, read(name))
-    return re.sub(
-        r'<link rel="stylesheet" href="([^"]+)"\s*/?>',
-        lambda m: "<style>" + read(m[1]) + "</style>",
-        page,
-    )
 
 
 # Keep one local frame per tool so opening another page preserves the family and notes.
@@ -118,40 +83,69 @@ VIEWER = """
 """
 
 
+def image(path, mime):
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    return "data:" + mime + ";base64," + data
+
+
 def build():
-    credits = inline("credits.html")
-    for path in ("vendor/LICENSE", "vendor/LUCIDE-LICENSE"):
-        credits = credits.replace(f'href="{path}"', f'href="#{path}"')
-        credits = credits.replace(
-            "</body>",
-            f'<pre id="{path}" style="white-space:pre-wrap">{html.escape(read(path))}</pre></body>',
-        )
-    atlas = inline("atlas.html").replace(
-        "openAtlas(new URLSearchParams(location.search));",
-        """openAtlas(new URLSearchParams(frameElement.dataset.search));
-        document.addEventListener('bioroots-hide',()=>{motion.pause();study.stop();sheets.pause()});
-        document.addEventListener('bioroots-visit',e=>{
-            document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-            mode=0;openAtlas(new URLSearchParams(e.detail))
-        });""",
+    pages = ["index", "atlas", "gia-pha", "circulation", "credits"]
+    compiled = json.loads(
+        subprocess.check_output(["node", "tools/bundle.mjs", *pages], cwd=ROOT)
     )
-    pages = {
-        "credits.html": credits,
-        "circulation.html": inline("circulation.html").replace(
-            "</body>",
-            """<script>document.addEventListener('bioroots-hide',()=>{
-              document.querySelector('.run[aria-pressed="true"]')?.click()
-            })</script></body>""",
-        ),
-        "atlas.html": atlas,
-        "gia-pha.html": inline("gia-pha.html"),
+    public = ROOT / "public"
+    geometry = {
+        f"geometry/{p.name}": p.read_text(encoding="utf8")
+        for p in (public / "geometry").glob("*.js")
     }
-    encoded = json.dumps(pages, ensure_ascii=False).replace("<", r"\u003c")
-    lotus = base64.b64encode((ROOT / "sen.svg").read_bytes()).decode("ascii")
-    return (
-        inline("index.html")
-        .replace("sen.svg", "data:image/svg+xml;base64," + lotus)
-        .replace("</body>", VIEWER.replace("__PAGES__", encoded) + "</body>")
+    assets = {
+        "index": {
+            "sen": image(public / "sen.svg", "image/svg+xml"),
+            **{
+                p.stem: image(p, "image/webp")
+                for p in (public / "previews").glob("*.webp")
+            },
+        },
+        "atlas": geometry,
+        "circulation": {"geometry/heart.js": geometry["geometry/heart.js"]},
+    }
+
+    def embed(name):
+        source = read(name + ".html")
+        source = re.sub(
+            r'<link rel="stylesheet" href="([^"]+)"\s*/?>',
+            lambda m: "<style>" + read(m[1]) + "</style>",
+            source,
+        )
+        payload = json.dumps(assets.get(name, {}), ensure_ascii=False).replace(
+            "<", r"\u003c"
+        )
+        inline = (
+            '<script type="application/json" id="bioroots-assets">'
+            + payload
+            + "</script>"
+        )
+        inline += (
+            "<script>" + compiled[name].replace("</script", r"<\/script") + "</script>"
+        )
+        source, count = re.subn(
+            r'<script type="module" src="[^"]+"></script>', lambda _: inline, source
+        )
+        if count != 1:
+            raise ValueError("Missing module entry for " + name)
+        return source
+
+    docs = {name + ".html": embed(name) for name in pages[1:]}
+    credits = docs["credits.html"]
+    for path in ("vendor/LICENSE", "vendor/LUCIDE-LICENSE"):
+        credits = credits.replace(f'href="{path}"', f'href="#{path}"').replace(
+            "</body>",
+            f'<pre id="{path}" style="white-space:pre-wrap">{html.escape(read("public/" + path))}</pre></body>',
+        )
+    docs["credits.html"] = credits
+    encoded = json.dumps(docs, ensure_ascii=False).replace("<", r"\u003c")
+    return embed("index").replace(
+        "</body>", VIEWER.replace("__PAGES__", encoded) + "</body>"
     )
 
 

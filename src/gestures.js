@@ -106,3 +106,5 @@ function offsetAtPointer(surface, position, units, ratio, dx, dy, x, y) {
   position.x += units * (dx + (1 - ratio) * px);
   position.y -= units * (dy + (1 - ratio) * py);
 }
+
+export { attachGestures, offsetAtPointer };

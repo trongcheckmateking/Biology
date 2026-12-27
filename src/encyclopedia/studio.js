@@ -1,5 +1,8 @@
+import { exhibits } from "./exhibits.js";
+import { buildExhibit } from "./models.js";
+import * as THREE from "three";
 // A single demand-driven renderer is reused when switching topics.
-function createStudio() {
+export function createStudio() {
   const T = THREE,
     scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
@@ -214,10 +217,10 @@ function createStudio() {
     resize(el.clientWidth, el.clientHeight, Math.min(1.75, devicePixelRatio));
   }
   // Render printable, local previews with the exact same camera and geometry.
-  function poster(id) {
+  function poster(id, small = false) {
     load(id);
-    resize(960, 540);
-    return canvas.toDataURL("image/webp", 0.91);
+    resize(small ? 288 : 960, small ? 162 : 540);
+    return canvas.toDataURL("image/webp", small ? 0.72 : 0.91);
   }
   return { mount, clear, show, reset, magnify, rotate, poster };
 }

@@ -1,3 +1,5 @@
+import { portrait } from "./portraits.js";
+import { $, label, dates } from "./family-elements.js";
 // Generation order is independent of import order. Align shorter branches
 // with their children, then keep co-parents together where possible.
 function familyLayout({ byId, children, depth }) {
@@ -261,3 +263,5 @@ function familyCanvas(select) {
   new ResizeObserver(() => fit(false)).observe(view);
   return { show, highlight, center, fit };
 }
+
+export { familyCanvas };

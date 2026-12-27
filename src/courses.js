@@ -903,3 +903,5 @@ const observations = [
   "Theo dõi một nang trứng màu xanh và thể vàng ở cùng bên, rồi so với biến đổi nội mạc. Các mốc chỉ minh họa thứ tự thường gặp trong chu kỳ có phóng noãn, không dự báo ngày rụng trứng.",
   "Giảm độ đục của màng rồi theo dõi các ty thể. Bào quan có thể đổi vị trí trong tế bào. Quỹ đạo ở đây được giản lược để thấy chuyển động tương đối so với nhân.",
 ];
+
+export { courses, observations, readings };

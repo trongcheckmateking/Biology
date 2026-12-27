@@ -1,5 +1,8 @@
+import { redCellGeometry, physiology } from "./physiology.js";
+import { tissue } from "./tissue.js";
+import * as T from "three";
 // Stylized teaching diagrams. Coordinates are local to each model, not anatomical units.
-function createLab(topic, alternate = false, level = 0) {
+function createLab(ctx, topic, alternate = false, level = 0) {
   const root = new T.Group(),
     parts = [0, 1, 2].map((i) => {
       const part = new T.Group();
@@ -464,7 +467,7 @@ function createLab(topic, alternate = false, level = 0) {
     // Transform copies of the atlas surfaces about a shared pivot near the lung apices.
     // Only the lab owns these copies, including its independent draw ranges.
     function surface(part, key, opacity = 1) {
-      const original = meshes[key].geometry;
+      const original = ctx.meshes[key].geometry;
       const geo = new T.BufferGeometry();
       geo.setIndex(original.index.clone());
       for (const attr of ["position", "normal", "color"])
@@ -697,7 +700,7 @@ function createLab(topic, alternate = false, level = 0) {
   function axis() {
     // Use the same surfaces as the atlas, scaled independently to show the feedback loop.
     function gland(part, key, y, width, region) {
-      const atlasMesh = meshes[key],
+      const atlasMesh = ctx.meshes[key],
         source = atlasMesh.geometry;
       const g = new T.BufferGeometry();
       const area = atlasMesh.userData.sections.find((s) => s.name === region);
@@ -1163,3 +1166,5 @@ function createLab(topic, alternate = false, level = 0) {
     },
   };
 }
+
+export { createLab };

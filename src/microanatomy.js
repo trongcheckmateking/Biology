@@ -1,3 +1,7 @@
+import { sliceStack, contour, radial } from "./organs.js";
+import { wallShell } from "./walls.js";
+import { specimen } from "./specimens.js";
+import * as T from "three";
 // Blocks with shared interfaces: the base of a stratum follows the ridges
 // of the next one. Cut surfaces are closed along the full depth of the block.
 function stratify(s, heights, wave, width = 2.12, depth = 1.86) {

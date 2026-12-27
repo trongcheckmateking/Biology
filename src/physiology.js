@@ -1,3 +1,5 @@
+import { icon } from "./icons.js";
+import * as THREE from "three";
 // Relative morph targets live in atlas metres. They are generated on first use,
 // allowing Three to interpolate on the GPU and raycast the same deformed surface.
 const physiology = (() => {
@@ -493,3 +495,5 @@ function redCellGeometry(samples = 128, sides = 96) {
   }
   return new THREE.LatheGeometry(points, sides);
 }
+
+export { redCellGeometry, physiology, createPlayback };

@@ -1,4 +1,17 @@
-"use strict";
+import { portableAsset } from "../portable.js";
+const lotusImage =
+  import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
+import { exhibits } from "./exhibits.js";
+import { herbs } from "../herbs.js";
+import { regionNotes } from "../regions.js";
+import { catalog } from "../content.js";
+import { inheritanceLinks } from "./genetics.js";
+import { referenceIds, backgroundLinks } from "./references.js";
+import { portrait } from "../portraits.js";
+import { createGallery } from "./gallery.js";
+import { normalizeText } from "../normalize.js";
+import { groups } from "./catalog.js";
+("use strict");
 const page = document.getElementById("page");
 const search = document.getElementById("q");
 const titles = [
@@ -125,6 +138,7 @@ const crumb = (label, i) =>
     : '<a href="#g/' + i + '">' + groups[i].name + "</a> <b>›</b> ") +
   label +
   "</div>";
+const gallery = createGallery({ allTopics, arrow, byId, crumb });
 const sources = (i) =>
   '<div class="source">Tra cứu thêm theo lĩnh vực<br>' +
   groups[i].sources
@@ -280,7 +294,9 @@ function home() {
   return (
     '<div class="exhibits"><div class="hero"><div class="herocopy"><div class="eyebrow">Bách khoa sự sống</div><h1>Vì sao giọt nước lăn tròn trên lá sen?</h1><p>Một lớp sáp mỏng và những cấu trúc nhỏ hơn sợi tóc giúp lá sen tự làm sạch sau cơn mưa.</p><a class="go" href="#sen">Đọc câu chuyện ' +
     arrow +
-    '</a></div><img src="sen.svg" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>' +
+    '</a></div><img src="' +
+    lotusImage +
+    '" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>' +
     familyPanel() +
     "</div>" +
     gallery.strip() +
@@ -411,7 +427,9 @@ function lotus() {
   return (
     crumb("Chuyện lá sen", 0) +
     '<div class="readlayout"><article class="article"><div class="eyebrow">Cây cỏ Việt Nam</div><h1>Vì sao giọt nước lăn tròn trên lá sen?</h1><p class="intro">Sau cơn mưa, thử nhìn hai vật ở cạnh nhau trong ao. Một hòn đá có thể ướt sẫm, còn trên lá sen, nước tụ thành những hạt tròn như thủy tinh.</p>' +
-    '<figure><img src="sen.svg" alt="Minh họa cây sen và giọt nước trên lá"><figcaption>Sen · <i>Nelumbo nucifera</i>　/　Minh họa BioRoots</figcaption></figure>' +
+    '<figure><img src="' +
+    lotusImage +
+    '" alt="Minh họa cây sen và giọt nước trên lá"><figcaption>Sen · <i>Nelumbo nucifera</i>　/　Minh họa BioRoots</figcaption></figure>' +
     "<section><h2>Mặt lá nhìn gần</h2><p>Bằng mắt thường, phiến lá trông khá nhẵn. Dưới kính hiển vi, bề mặt lại gồ lên thành vô số nhú nhỏ. Trên các nhú ấy là những tinh thể sáp nhỏ hơn nữa. Xen giữa các điểm nhô cao có những khoảng trũng chứa không khí.</p></section>" +
     "<section><h2>Giọt nước chỉ chạm vài điểm</h2><p>Khi một giọt nước đậu trên chiếc lá còn nguyên lớp sáp, một phần đáy giọt tựa lên các đỉnh nhú, phần còn lại tiếp xúc với không khí. Lớp sáp vốn khó thấm ướt, còn địa hình gồ ghề làm diện tích tiếp xúc thật sự giữa nước và lá càng nhỏ.</p><p>Sức căng bề mặt khiến giọt nước có xu hướng thu gọn. Vì ít bám vào lá, giọt dễ lăn đi khi phiến lá nghiêng nhẹ.</p></section>" +
     "<section><h2>Một cơn mưa cuốn bụi</h2><p>Khi lăn, giọt nước có thể kéo theo những hạt bụi bám lỏng lẻo trên đầu nhú. Bụi rời khỏi lá cùng giọt nước. Nếu bề mặt bị trầy hoặc mất sáp, nước có thể bám lại nhiều hơn tại vùng đó.</p><p>Hiện tượng tự làm sạch này được gọi là hiệu ứng lá sen. Nó gợi ý cho các nhà nghiên cứu cách kết hợp hóa học bề mặt với cấu trúc rất nhỏ khi thiết kế vật liệu ít bám bẩn.</p></section>" +
@@ -650,4 +668,14 @@ document.getElementById("random").onclick = () => {
 window.addEventListener("hashchange", () => render());
 render();
 
-if(window.__test) Object.defineProperties(window.__test,{groups:{get:()=>groups},allTopics:{get:()=>allTopics},byId:{get:()=>byId},referenceIds:{get:()=>referenceIds},backgroundLinks:{get:()=>backgroundLinks},inheritanceLinks:{get:()=>inheritanceLinks},reading:{get:()=>reading},exhibits:{get:()=>exhibits}});
+if (import.meta.env.MODE === "test")
+  Object.defineProperties((window.__test ??= {}), {
+    groups: { get: () => groups },
+    allTopics: { get: () => allTopics },
+    byId: { get: () => byId },
+    referenceIds: { get: () => referenceIds },
+    backgroundLinks: { get: () => backgroundLinks },
+    inheritanceLinks: { get: () => inheritanceLinks },
+    reading: { get: () => reading },
+    exhibits: { get: () => exhibits },
+  });

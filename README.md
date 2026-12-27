@@ -44,19 +44,20 @@ Các phần trong một mẫu có thể là lớp mô, khoang, nhánh mạch, nh
 
 Trang bách khoa và gia phả vẫn đọc được khi thiếu WebGL. Bộ sưu tập chỉ tải Three.js và mã dựng hình khi bạn chọn mở 3D. Nếu tải thất bại, ảnh xem trước cùng phần giải thích vẫn dùng được. Atlas 3D dùng WebGL 2 và DecompressionStream. Trên điện thoại, dùng trình duyệt mới và mở trực tiếp liên kết trên nếu trình duyệt tích hợp trong ứng dụng nhắn tin không hiển thị 3D. Trang chủ không tải lưới 3D. Khi mở atlas theo đường dẫn mặc định, mô hình đầu tiên là tim. Khi chuyển sang cơ quan khác hoặc xem toàn thân, hãy giữ kết nối để tải thêm các mô hình tương ứng. Nếu mất mạng giữa chừng, nhấn **Thử lại** sau khi có kết nối.
 
-GitHub Pages phục vụ thư mục gốc của nhánh `gh-pages` với `.nojekyll`. Sau khi kiểm thử xong bản mới trên `main`, có thể cập nhật cả hai nhánh bằng `git push origin main main:gh-pages`. Giữ đường dẫn tài nguyên tương đối để trang chạy được dưới `/Biology/`.
+Bản triển khai mới dùng GitHub Actions. Sau khi duyệt thay đổi, chủ kho chọn **Settings → Pages → Build and deployment → Source → GitHub Actions**. Khi có thay đổi ở `main`, CI kiểm thử rồi tạo lại `dist/` ở chế độ sản xuất và triển khai. Có thể chạy thủ công workflow trên `main`. Các nhánh làm việc chỉ kiểm thử. Không đưa mã nguồn chưa build lên Pages.
 
 ## Chạy trên máy
 
-Từ thư mục chứa `index.html`, dùng Chrome hoặc Edge mới có WebGL 2 và DecompressionStream. Nếu trình duyệt cho phép tệp cục bộ, có thể thử mở trực tiếp `index.html` sau khi giải nén. Cách đã kiểm thử là chạy máy chủ tĩnh rồi mở [localhost](http://127.0.0.1:8000/).
+Dùng Node.js 22.13+ (CI dùng Node.js 24), Python 3.12 và trình duyệt mới. Từ gốc dự án chạy
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run dev
 ```
 
-Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đọc thêm cần mạng.
+Để kiểm tra đúng bản đã đóng gói, chạy `npm run build` rồi `npm run preview`. Khi triển khai trên máy chủ tĩnh, sao chép nội dung của `dist/`. Năm trang gốc dùng liên kết tương đối. Chỉ các liên kết đến nguồn đọc thêm cần mở trang bên ngoài.
 
-Để mang theo một tệp HTML duy nhất, chạy `python tools/standalone.py ../BioRoots-3D-BachKhoa.html`. Gói này nhúng cả bách khoa, 60 hình và mô hình, gia phả, atlas, các lớp tải sau, tài liệu ghi công và trang tuần hoàn. Tệp lớn hơn lần mở đầu của bản nhiều tệp. Có thể thử bằng cách mở tệp đã tải trong trình duyệt cho phép WebGL 2 và JavaScript cục bộ.
+Để mang theo một tệp HTML duy nhất, chạy `npm run standalone -- ../BioRoots.html`. Gói này nhúng cả bách khoa, 60 hình và mô hình, gia phả, atlas, các lớp tải sau, ghi công và trang tuần hoàn. Mở bằng trình duyệt cho phép JavaScript cục bộ và WebGL 2.
 
 ## Điều khiển mô hình trong atlas
 
@@ -153,14 +154,14 @@ Trình nhập chấp nhận danh sách cũ hoặc tệp phiên bản 2, tối đ
 
 - `index.html` là trang tra cứu. `src/encyclopedia/` chứa danh mục, phần di truyền y học, nguồn tham khảo, tìm kiếm và giao diện. `sen.svg` là tranh minh họa lá sen.
 - Trong `src/encyclopedia/`, mỗi mục ở `catalog.js` hoặc `genetics.js` có khóa tài liệu. `exhibits.js` ánh xạ từng phần của mô hình tới một mục theo chỉ số từ 0 đến 4. `gallery.js` kết nối hình ảnh, nội dung và chế độ 3D.
-- `models.js` dựng từng mẫu khi được yêu cầu và gom các hình lặp bằng InstancedMesh. `studio.js` dùng chung một bộ kết xuất, chỉ vẽ khi thay đổi và giải phóng tài nguyên khi chuyển bài. Khi thay đổi mô hình hoặc góc nhìn mặc định, chạy `python tools/posters.py` sau khi cài Playwright và Chromium theo mục kiểm thử. Công cụ dựng lại ảnh WebP 960 × 540 trong `src/encyclopedia/previews/` từ chính các mô hình.
+- `models.js` dựng từng mẫu khi được yêu cầu và gom các hình lặp bằng InstancedMesh. `studio.js` dùng chung một bộ kết xuất, chỉ vẽ khi thay đổi và giải phóng tài nguyên khi chuyển bài. Khi thay đổi mô hình hoặc góc nhìn mặc định, chạy `python tools/posters.py` sau khi cài Playwright và Chromium theo mục kiểm thử. Công cụ dựng lại ảnh WebP 960 × 540 trong `public/previews/` từ chính các mô hình. Chạy thêm `python tools/posters.py --small` để tạo ảnh gợi ý trang chủ.
 - `gia-pha.html` dùng `src/family.js` cho hồ sơ và sao lưu, `src/kinship.js` cho kiểm tra dữ liệu và xưng hô, `src/tree.js` cho bố cục và cử chỉ. `src/portraits.js` vẽ chân dung dùng chung với trang chủ.
 - `atlas.html` mở trình xem cơ thể 3D, có thể nhận đường dẫn trực tiếp từ kết quả tìm kiếm.
 - `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
 - `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
 - `src/discover.js` xử lý điều hướng, danh sách câu hỏi và tìm kiếm. `src/sections.js` quản lý chọn lớp, dựng và thu hồi hình học. Các mẫu nằm trong `src/walls.js`, `src/organs.js` và `src/microanatomy.js`. Mẫu dùng chung bộ kết xuất với atlas. Các tế bào lặp lại được vẽ bằng InstancedMesh.
 - `src/content.js` và `src/regions.js` chứa nội dung atlas. `src/explore.js` quản lý chọn vùng, hướng nhìn, cắt và luyện nhận diện.
-- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. Mỗi lưới có một tệp riêng trong `src/geometry/`. Atlas, bài tuần hoàn và các sơ đồ dùng lại cùng nguồn hình học. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
+- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. Mỗi lưới có một tệp riêng trong `public/geometry/`. Atlas, bài tuần hoàn và các sơ đồ dùng lại cùng nguồn hình học. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
 - Dữ liệu mỗi lưới gồm bảng vùng (tên, số đỉnh, số chỉ số), khối gzip mã hóa base64 và vị trí bắt đầu nhóm mạch đi kèm nếu có. Khối nhị phân lưu sai phân tọa độ theo từng trục bằng int16 little endian theo đơn vị 1/32000 m, độ sáng môi trường uint8 từng đỉnh và sai phân chỉ số tam giác theo ZigZag/varint. Các mạch đi kèm tim được ẩn khi bật cả lớp mạch.
 - `src/physiology.js` tạo các trạng thái hình học của mô hình khi cần. GPU nội suy đỉnh và pháp tuyến, Three.js dùng cùng trọng số để nhận diện điểm chạm. `src/gestures.js` xử lý con trỏ và bàn phím. `src/ui.js` quản lý góc nhìn, biểu tượng và chiếu sáng.
 - `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.
@@ -176,7 +177,7 @@ workdir=$(mktemp -d)
 blender -b -Y /path/to/Startup.blend -P tools/extract.py -- "$workdir/raw"
 python -m venv "$workdir/venv"
 "$workdir/venv/bin/python" -m pip install numpy==2.3.5 fast-simplification==0.2.0 embreex==4.4.0.post1
-"$workdir/venv/bin/python" tools/pack.py "$workdir/raw" src
+"$workdir/venv/bin/python" tools/pack.py "$workdir/raw" public
 ```
 
 Bộ xuất chọn bề mặt theo tên và nhóm trong bản nguồn. Bộ đóng gói giảm đa giác theo cơ quan, bỏ tam giác suy biến và tính độ che sáng xung quanh đỉnh trước khi nén. Khi đổi bản Blender hoặc tệp nguồn, cần kiểm tra tên, hướng, phạm vi và chú thích các vùng trước khi phát hành.
@@ -184,9 +185,9 @@ Bộ xuất chọn bề mặt theo tên và nhóm trong bản nguồn. Bộ đó
 ## Kiểm thử
 
 ```sh
-python -m pip install playwright
+python -m pip install playwright==1.62.0
 python -m playwright install chromium
-python tests/check.py
+npm run test:e2e
 ```
 
 Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Với bách khoa, bộ kiểm thử kiểm tra nguồn của 300 mục, hình học và ảnh của 60 mẫu, 180 phần quan sát, thao tác tách và ghép, và khả năng đọc khi tải 3D thất bại. Các kiểm tra khác gồm thao tác hai ngón giả lập bằng Chromium, nhấp đúp, phím tắt, ẩn vùng, tìm kiếm không dấu, kiểm tra liên kết tới tài liệu theo mẫu, 32 mẫu bóc lớp, 148 mục có thể chọn, nội suy 12 mô hình, tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Bộ kiểm thử cũng kiểm tra số mục, ánh xạ tài liệu, tìm kiếm chéo, đường dẫn sâu tới atlas, xưng hô nội ngoại và thông gia, chuỗi 1.000 người, xuất nhập cả hai phiên bản, lưu trên máy, bảng lai, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
@@ -195,4 +196,4 @@ Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. 
 
 Xem [nguồn và ghi công](credits.html). Atlas chọn lọc từ Z-Anatomy 2023, giảm đa giác và sử dụng hai bán cầu có trong tệp nguồn. Màu, vân bề mặt và ánh sáng được mô phỏng. Chỉ một số lá van, nhánh mạch và nhánh phế quản có trong mẫu. Sơ đồ học không theo tỉ lệ. Bài hô hấp dùng lưới atlas với chuyển động minh họa, không mô phỏng áp suất hay thể tích phổi thực. Hai sơ đồ sinh sản tách biệt khỏi atlas toàn thân. Các thanh điều khiển minh họa xu hướng, không dùng để đo đạc, chẩn đoán hoặc dự đoán chu kỳ cá nhân. Phần sức cản dùng mô hình dòng tầng lý tưởng.
 
-Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT. Các biểu tượng Lucide 0.468.0 được nhúng cục bộ theo [giấy phép của Lucide](vendor/LUCIDE-LICENSE). Giao diện ưu tiên Times New Roman đã cài trên máy, sau đó dùng Liberation Serif, Times hoặc phông serif mặc định. Không phân phối tệp phông chữ.
+Nội dung học chưa được thẩm định chuyên môn độc lập. Ứng dụng và mô hình chuyển thể được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), trừ thành phần có giấy phép riêng. Rà soát các nguồn tham chiếu có điều khoản NC trước khi sử dụng thương mại. Three.js dùng MIT. Các biểu tượng Lucide 0.468.0 được nhúng cục bộ theo [giấy phép của Lucide](public/vendor/LUCIDE-LICENSE). Giao diện ưu tiên Times New Roman đã cài trên máy, sau đó dùng Liberation Serif, Times hoặc phông serif mặc định. Không phân phối tệp phông chữ.

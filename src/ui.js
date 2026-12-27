@@ -1,26 +1,4 @@
-function icon(target, name, text = target.textContent.trim(), after = false) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  for (const [key, value] of Object.entries({
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    "stroke-width": 1.7,
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round",
-    "aria-hidden": true,
-  }))
-    svg.setAttribute(key, value);
-  svg.innerHTML = lucidePaths[name];
-  target.classList.add("iconLabel");
-  target.replaceChildren(
-    ...(text ? (after ? [text, svg] : [svg, text]) : [svg]),
-  );
-}
-document
-  .querySelectorAll("[data-icon]")
-  .forEach((el) => icon(el, el.dataset.icon));
+import * as THREE from "three";
 let turning = null;
 function stopView() {
   cancelAnimationFrame(turning);
@@ -62,3 +40,5 @@ function lightScene(scene) {
     scene.add(key);
   }
 }
+
+export { turnTo, lightScene, stopView, turning };

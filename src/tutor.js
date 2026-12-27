@@ -1,6 +1,14 @@
+import { herbSource } from "./library.js";
+import { readingLink } from "./reading.js";
+import { element } from "./element.js";
+import { herbs } from "./herbs.js";
+import { regionNotes } from "./regions.js";
+import { topics, catalog } from "./content.js";
+import { courses } from "./courses.js";
+import { normalizeText } from "./normalize.js";
 // Local, extractive study assistant. Index only published learning material.
 // Weighted nearest neighbours over Vietnamese words and adjacent word pairs.
-function initTutor() {
+function initTutor(ctx) {
   const ignored = new Set(
     "la gi vi sao hay giai thich ve cho toi biet the nao ra co the khong va cua trong khi thi nhu mot lam tai nhung neu".split(
       " ",
@@ -37,7 +45,7 @@ function initTutor() {
   courses.forEach((course, i) =>
     course.steps.forEach((step, j) => {
       const title = topics[i] + " · " + step.heading;
-      const open = () => study.openCourse(i, j);
+      const open = () => ctx.study.openCourse(i, j);
       const tag = i + "-" + j;
       for (const text of step.paragraphs)
         add(title, text, step.sources, open, tag);
@@ -60,8 +68,8 @@ function initTutor() {
         description,
         null,
         () => {
-          mode = 0;
-          choose(id, true, region);
+          ctx.mode = 0;
+          ctx.choose(id, true, region);
           window.scrollTo(0, 0);
         },
         "region/" + id + "/" + region,
@@ -72,8 +80,8 @@ function initTutor() {
       structure + " " + role + " " + deep,
       null,
       () => {
-        mode = 0;
-        choose(id, true);
+        ctx.mode = 0;
+        ctx.choose(id, true);
         window.scrollTo(0, 0);
       },
       "atlas/" + id,
@@ -85,10 +93,10 @@ function initTutor() {
       h.compound + ". " + h.evidence + " " + h.caution,
       h,
       () => {
-        $("openHerbs").click();
-        $("herbQuery").value = h.latin;
-        $("compare").value = "";
-        $("herbQuery").oninput();
+        ctx.$("openHerbs").click();
+        ctx.$("herbQuery").value = h.latin;
+        ctx.$("compare").value = "";
+        ctx.$("herbQuery").oninput();
       },
       "herb/" + h.slug,
     );
@@ -133,11 +141,11 @@ function initTutor() {
     return [...unique.values()];
   }
   function answer() {
-    const matches = find($("ask").value);
-    $("matchStatus").textContent = matches.length
+    const matches = find(ctx.$("ask").value);
+    ctx.$("matchStatus").textContent = matches.length
       ? "Đoạn học liệu gần nhất với câu hỏi"
       : "Chưa tìm thấy trong học liệu. Thử tên cơ quan hoặc thuật ngữ cụ thể hơn.";
-    $("matches").replaceChildren();
+    ctx.$("matches").replaceChildren();
     for (const p of matches) {
       const card = document.createElement("div");
       card.append(element("h3", p.title), element("p", p.text));
@@ -151,24 +159,26 @@ function initTutor() {
           : "Mở mô hình 3D →",
       );
       button.onclick = () => {
-        $("tutor").close();
+        ctx.$("tutor").close();
         p.open();
       };
       card.append(button);
-      $("matches").append(card);
+      ctx.$("matches").append(card);
     }
   }
-  buttons(
+  ctx.buttons(
     "starters",
     ["ADH và ống góp", "Cơ hoành khi hít vào", "Tỏi và thuốc chống đông"],
     () => false,
     (i) => {
-      $("ask").value = $("starters").children[i].textContent;
+      ctx.$("ask").value = ctx.$("starters").children[i].textContent;
       answer();
     },
   );
-  $("askForm").onsubmit = (e) => {
+  ctx.$("askForm").onsubmit = (e) => {
     e.preventDefault();
     answer();
   };
 }
+
+export { initTutor };

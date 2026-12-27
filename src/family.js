@@ -1,17 +1,7 @@
-// Only illustrative data is shipped. All family input stays in the browser.
-const $ = (id) => document.getElementById(id);
-function label(tag, text) {
-  const el = document.createElement(tag);
-  el.textContent = text;
-  return el;
-}
-function dates(p) {
-  return p.died
-    ? (p.year ?? "…") + " – " + p.died
-    : p.year
-      ? String(p.year)
-      : "";
-}
+import { portrait } from "./portraits.js";
+import { familyCanvas } from "./tree.js";
+import { kinship } from "./kinship.js";
+import { label, $, dates } from "./family-elements.js";
 function button(title, run) {
   const el = label("button", title);
   el.type = "button";
@@ -574,4 +564,7 @@ if (location.hash === "#bang-lai") {
   $("alleles").scrollIntoView({ block: "start" });
 }
 
-if(window.__test) Object.defineProperties(window.__test,{kinship:{get:()=>kinship}});
+if (import.meta.env.MODE === "test")
+  Object.defineProperties((window.__test ??= {}), {
+    kinship: { get: () => kinship },
+  });

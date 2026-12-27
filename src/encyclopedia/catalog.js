@@ -1951,3 +1951,5 @@ const groups = [
     ],
   },
 ];
+
+export { groups };

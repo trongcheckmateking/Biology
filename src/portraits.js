@@ -32,3 +32,5 @@ function portrait(style = 0, colour = 0) {
  <circle cx="40" cy="70" r="1.5" fill="white"/>
  </svg>`;
 }
+
+export { portrait };

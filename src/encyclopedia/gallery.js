@@ -1,7 +1,13 @@
+import { highlights } from "./highlights.js";
+import { groups } from "./catalog.js";
+import { exhibits } from "./exhibits.js";
+import { portableAsset } from "../portable.js";
 // The catalogue stays usable on devices without a WebGL context.
-const gallery = (() => {
+function createGallery({ allTopics, arrow, byId, crumb }) {
   const poster = (id) =>
-    window.bioPosters?.[id] ?? "src/encyclopedia/previews/" + id + ".webp";
+    import.meta.env.MODE === "portable"
+      ? portableAsset(id)
+      : "previews/" + id + ".webp";
   const cube =
     '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>';
   const swatches = [
@@ -16,14 +22,16 @@ const gallery = (() => {
     "#e4edf1",
     "#e9eee0",
   ];
-  function card({ id, g, title }) {
+  function card({ id, g, title }, small = false) {
     return (
       '<a class="exCard" href="#t/' +
       id +
       '"><div style="--dye:' +
       swatches[g] +
       '"><img width="960" height="540" loading="lazy" src="' +
-      poster(id) +
+      (small === true && import.meta.env.MODE !== "portable"
+        ? "previews/small/" + id + ".webp"
+        : poster(id)) +
       '" alt=""/></div><span>' +
       title +
       "</span><strong>" +
@@ -38,9 +46,7 @@ const gallery = (() => {
       " mô hình " +
       arrow +
       '</a></div><div class="exStrip">' +
-      ["hoa", "contrung", "kham", "gene", "hinhanh"]
-        .map((id) => card(byId[id]))
-        .join("") +
+      highlights.map((id) => card(byId[id], true)).join("") +
       "</div></section>"
     );
   }
@@ -90,39 +96,21 @@ const gallery = (() => {
    </figure>`;
   }
   let studio;
-  const scripts = new Map();
-  function loadFile(path) {
-    if (!scripts.has(path))
-      scripts.set(
-        path,
-        new Promise((resolve, reject) => {
-          const el = document.createElement("script");
-          el.src = path;
-          el.onload = resolve;
-          el.onerror = () => {
-            scripts.delete(path);
-            el.remove();
-            reject(Error("Failed to load " + path));
-          };
-          document.head.appendChild(el);
-        }),
-      );
-    return scripts.get(path);
-  }
+  let attempts = 0;
   async function preload() {
-    if (
-      typeof createStudio === "function" &&
-      typeof buildExhibit === "function" &&
-      window.THREE
-    )
-      return;
-    await Promise.all(
-      [
-        "vendor/three.js",
-        "src/encyclopedia/models.js",
-        "src/encyclopedia/studio.js",
-      ].map(loadFile),
-    );
+    if (import.meta.env.MODE === "portable") return import("./interactive.js");
+    // A failed module request may be cached by the browser. Use a fresh URL on retry.
+    const asset = import.meta.env.DEV
+      ? "/src/encyclopedia/interactive.js"
+      : "assets/exhibit.js";
+    const url = new URL(asset, document.baseURI);
+    if (attempts) url.searchParams.set("retry", String(attempts));
+    try {
+      return await import(/* @vite-ignore */ url.href);
+    } catch (error) {
+      attempts++;
+      throw error;
+    }
   }
   function bind(frame, t, initial) {
     const e = exhibits[t.id],
@@ -166,8 +154,7 @@ const gallery = (() => {
       btn.disabled = true;
       btn.textContent = "Đang tải…";
       try {
-        await preload();
-        if(window.__test)Object.assign(window.__test,{THREE,buildExhibit});
+        const { createStudio } = await preload();
         if (!frame.isConnected) return;
         studio ??= createStudio();
         studio.mount(holder, t.id, pick);
@@ -207,4 +194,6 @@ const gallery = (() => {
     };
   }
   return { card, strip, collection, panel, bind, clear: () => studio?.clear() };
-})();
+}
+
+export { createGallery };
