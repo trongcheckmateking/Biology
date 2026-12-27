@@ -1,3 +1,5 @@
+import { shelves, shortNames } from "./directory.js";
+import { mark, chev } from "./symbols.js";
 import { portableAsset } from "../../core/portable.ts";
 const lotusImage =
   import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
@@ -12,12 +14,6 @@ export function landing({
   crumb,
   row,
 }) {
-  const jump = () =>
-    '<select id="jump" aria-label="Đi thẳng đến lĩnh vực"><option value="">Chọn lĩnh vực</option>' +
-    groups
-      .map((g, i) => '<option value="' + i + '">' + g.name + "</option>")
-      .join("") +
-    "</select>";
   function familyPanel() {
     return (
       '<a class="genePanel" href="gia-pha.html"><div class="miniTree" aria-hidden="true">' +
@@ -29,35 +25,51 @@ export function landing({
       "</strong></div></a>"
     );
   }
+  function field(i) {
+    const group = groups[i];
+    const links = group.topics.map(
+      (t) => `<a href="#t/${t.id}">${t.title}${chev}</a>`,
+    );
+    return `<section class="fieldCard" data-group="${i}">
+      <a class="fieldLink" href="#g/${i}">
+        ${mark(i)}
+        <span><strong>${shortNames[i]}</strong><small>${group.topics.length} chủ đề</small></span>
+        ${chev}
+      </a>
+      <div class="fieldTopics">${links.join("")}</div>
+    </section>`;
+  }
+
   function home() {
-    return (
-      '<div class="exhibits"><div class="hero"><div class="herocopy"><div class="eyebrow">Bách khoa sự sống</div><h1>Vì sao giọt nước lăn tròn trên lá sen?</h1><p>Một lớp sáp mỏng và những cấu trúc nhỏ hơn sợi tóc giúp lá sen tự làm sạch sau cơn mưa.</p><a class="go" href="#sen">Đọc câu chuyện ' +
-      arrow +
-      '</a></div><img src="' +
-      lotusImage +
-      '" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>' +
-      familyPanel() +
-      "</div>" +
-      `<div class="shortcuts">
+    const tabs = shelves.map(
+      (s, i) =>
+        `<button data-shelf="${i}" aria-pressed="false">${s.name}</button>`,
+    );
+    const cards = shelves.flatMap((s) => s.ids.map(field));
+    return `<div class="front">
+    <div class="hero"><div class="herocopy">
+      <div class="eyebrow">Câu chuyện nổi bật</div>
+      <h1>Vì sao giọt nước lăn tròn trên lá sen?</h1>
+      <p>Khám phá bề mặt tự làm sạch của lá sen dưới kính hiển vi.</p>
+      <a class="go" href="#sen">Đọc câu chuyện ${arrow}</a>
+    </div><img src="${lotusImage}" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>
+    <div class="libraryHead">
+      <div><div class="eyebrow">Bách khoa sự sống</div><h2>Khám phá theo lĩnh vực</h2></div>
+      <button id="listMode" type="button" aria-pressed="false">Xem ${allTopics.length} chủ đề</button>
+    </div>
+    <div class="shelfFilters" role="group" aria-label="Nhóm lĩnh vực">
+      <button data-shelf="all" aria-pressed="true">Tất cả (${groups.length})</button>${tabs.join("")}
+    </div>
+    <div class="fieldCards">${cards.join("")}</div>
+    ${gallery.strip()}
+    <div class="shortcuts">
     <a href="atlas.html?organ=lung&amp;breath=1"><span data-icon="activity"></span><span><b>Quan sát nhịp thở</b><small>Phổi và cơ hoành 3D</small></span>${arrow}</a>
     <a href="#suc-khoe"><span data-icon="heart-pulse"></span><span><b>Sức khỏe của tôi</b><small>BMI, cân nặng và huyết áp</small></span>${arrow}</a>
     <a href="#tin"><span data-icon="newspaper"></span><span><b>Đọc nghiên cứu</b><small>Tin y tế và bài báo khoa học</small></span>${arrow}</a>
-    </div>` +
-      gallery.strip() +
-      '<div class="shelf"><h2>Khám phá theo lĩnh vực</h2><span>' +
-      groups.length +
-      " lĩnh vực　·　" +
-      allTopics.length +
-      " chủ đề</span>" +
-      jump() +
-      '</div><div class="grid">' +
-      [9, 2, ...groups.map((_, i) => i).filter((i) => i !== 2 && i !== 9)]
-        .map((i) => '<section class="category">' + groupLinks(i) + "</section>")
-        .join("") +
-      '</div><a class="classroom" href="giao-vien.html"><div><small>Dành cho giáo viên</small><h2>Chia sẻ một bài học 3D</h2><p>Chọn nội dung và gửi đường dẫn kèm câu hỏi tự kiểm tra.</p></div><strong>Tạo liên kết ' +
-      arrow +
-      "</strong></a>"
-    );
+    </div>
+    <div class="extrasGrid">${familyPanel()}
+    <a class="classroom" href="giao-vien.html"><div><small>Dành cho giáo viên</small><h2>Chia sẻ một bài học 3D</h2><p>Chọn nội dung và gửi đường dẫn kèm câu hỏi tự kiểm tra.</p></div><strong>Tạo liên kết ${arrow}</strong></a>
+    </div></div>`;
   }
   function lotus() {
     return (

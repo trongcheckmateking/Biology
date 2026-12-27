@@ -1,3 +1,5 @@
+import { createNavigator } from "./navigator.js";
+import { bindShelves, fieldGuide } from "./browse.js";
 import { landing } from "./landing.js";
 import { icon } from "../../ui/icons.js";
 import { block, external, mark, arrow, chev, outbound } from "./symbols.js";
@@ -59,10 +61,8 @@ const sources = (i) =>
     )
     .join("") +
   "</div>";
-page.addEventListener("change", (event) => {
-  if (event.target.id === "jump" && event.target.value !== "")
-    location.hash = "g/" + event.target.value;
-});
+const updateNavigator = createNavigator(groups);
+const showShelves = bindShelves(page);
 const { home, lotus } = landing({
   groups,
   allTopics,
@@ -72,21 +72,7 @@ const { home, lotus } = landing({
   crumb,
   row,
 });
-function domain(i) {
-  const g = groups[i];
-  return (
-    crumb(g.name) +
-    mark(i) +
-    '<h1 class="pageTitle">' +
-    g.name +
-    '</h1><p class="intro">' +
-    g.description +
-    '</p><div class="exGrid">' +
-    g.topics.map((t) => gallery.card(byId[t.id])).join("") +
-    "</div>" +
-    sources(i)
-  );
-}
+const domain = fieldGuide(groups, gallery, crumb, sources);
 function resources() {
   return (
     crumb("Nguồn tra cứu") +
@@ -110,7 +96,6 @@ async function loadReader() {
     esc,
     crumb,
     row,
-    groupLinks,
     gallery,
     external,
     outbound,
@@ -220,6 +205,8 @@ async function render(keepText = false) {
     .querySelectorAll(".shortcuts [data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));
   unmount = mount?.(page, kind);
+  updateNavigator({ kind, id, hit, topic });
+  showShelves();
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
   if (frame) gallery.bind(frame, topic, part);

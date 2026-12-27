@@ -1,0 +1,247 @@
+/* The same set of links moves into a modal drawer on small screens. */
+body {
+  --rail: clamp(251px, 20.4vw, 300px);
+  --rail-bg: #f3f6f0;
+  --leaf: #145943;
+}
+#menuButton {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 42px;
+  color: var(--dark);
+  border-radius: 10px;
+}
+#menuButton svg { width: 22px; height: 22px; }
+#menuButton:hover { background: #dfeae0; }
+#rail {
+  gap: 2px;
+  background: var(--rail-bg);
+  padding: 0 12px 18px;
+  scroll-padding-block: 90px 20px;
+}
+#rail > .navLabel:first-child {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  font-size: 0;
+  margin: 0 -12px 10px;
+  height: 78px;
+  z-index: 1;
+  background: var(--rail-bg);
+  border-bottom: 1px solid var(--line);
+}
+#rail > .navLabel:not(:first-child) {
+  margin: 17px 11px 7px;
+}
+#rail > a, #rail .extraNav a {
+  min-height: 42px;
+  font-size: 16px;
+  padding: 9px 11px;
+  gap: 12px;
+}
+#rail .extraNav {
+  padding-top: 10px;
+  margin-top: 10px;
+}
+#rail .extraNav a { font-size: 16px; }
+#rail > a[data-tab="3d"] {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-top: 14px;
+  margin-top: 12px;
+}
+#contents {
+  display: block;
+  min-height: auto;
+  white-space: normal;
+  font-weight: 400;
+}
+#contents a, #contents button, .points a {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+  color: #254d42;
+  min-height: 40px;
+  padding: 8px 10px;
+  font: 400 16px/1.25 var(--serif);
+  text-align: left;
+}
+#contents a:hover, #contents button:hover, .points a:hover {
+  color: #0a5d45;
+  background: #e3ede4;
+}
+#contents .domainLink {
+  gap: 11px;
+  padding-block: 6px;
+}
+#contents .mark {
+  width: 23px;
+  height: 23px;
+  background: transparent;
+  color: var(--color);
+}
+#contents .mark svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.25;
+}
+#contents .arrow {
+  width: 15px;
+  height: 15px;
+  color: #648177;
+  margin-left: auto;
+}
+#contents .shelfName, #contents .sectionName {
+  font-weight: bold;
+  margin: 19px 10px 6px;
+  color: #507065;
+  line-height: 1.35;
+}
+#contents .shelfName {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+}
+#contents .sectionName {font-size: 14px;}
+#contents button .arrow {
+  margin: 0;
+  transform: rotate(180deg);
+}
+#contents button {
+  width: 100%;
+  color: var(--dim);
+}
+#contents .branchTitle {
+  margin-top: 7px;
+  font-size: 21px;
+  font-weight: bold;
+  color: #174f40;
+}
+#contents .topicLink { justify-content: space-between; }
+#contents .openTopic {
+  background: #e5eee5;
+  border-radius: 12px;
+  padding: 3px;
+}
+#contents a[aria-current] {
+  background: #d5e7db;
+  font-weight: bold;
+  color: #084f3f;
+}
+#contents .openTopic .topicLink {
+  background: transparent;
+  font-size: 17px;
+}
+#contents .openTopic .arrow { transform: rotate(90deg); }
+#contents .points { padding: 0 3px 4px; }
+#contents .points a { font-size: 15px; padding: 7px; }
+#contents .points a:hover { background: #f5f9f4; }
+#contents .points [aria-current] {
+  background: #155844;
+  color: white;
+}
+.points a>span, .topicReader section h2 a>span {
+  display: grid;
+  place-items: center;
+  background: #fffefa;
+  color: var(--leaf);
+  font-weight: bold;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 14px;
+}
+#topicDrawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(88vw,360px);
+  background: var(--rail-bg);
+  color: var(--ink);
+  border: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  height: 100dvh;
+  padding: 0 12px calc(22px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  scroll-padding-top: 72px;
+}
+#topicDrawer::backdrop { background: #0b282560; }
+body:has(#topicDrawer[open]) {overflow: hidden;}
+.drawerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 23px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rail-bg);
+}
+.drawerHead button {
+  font-size: 17px;
+  color: var(--dark);
+  padding: 10px 15px;
+  background: white;
+  border-radius: 12px;
+}
+#topicDrawer #contents a { min-height: 45px; font-size: 17px; }
+#topicDrawer #contents .points a { font-size: 16px; }
+@media(min-width:861px) {
+  #menuButton {
+    position: fixed;
+    top: 17px;
+    left: calc(var(--rail) - 55px);
+  }
+  .bar .logo { font-size: 27px; left: 17px; }
+  .railClosed { padding-left: 0; }
+  .railClosed #rail {display: none;}
+  .railClosed #menuButton, .railClosed .logo {position: static;}
+  .railClosed .logo {font-size: 24px;}
+  .railClosed .logo svg {width: 30px;}
+  .bar #searchbar {max-width: 640px;}
+  html {scroll-padding-top: 88px;}
+  #page section.hit {scroll-margin-top: 8px;}
+}
+@media(max-width:860px) {
+  #rail {
+    background: #fffefa;
+    gap: 1px;
+    padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
+  }
+  #rail>a, #rail>a[data-tab="3d"] {
+    padding: 6px 0;
+    gap: 5px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    min-height: 52px;
+    font-size: clamp(12px,3.4vw,15px);
+  }
+  .bar {gap: 7px;}
+  .bar .logo {margin-right: auto;}
+  .bar .toplinks {gap: 8px;}
+  #page section.hit {scroll-margin-top: 4px;}
+}
+@media(max-width:385px) {
+  .bar .logo {font-size: 22px;}
+  .bar .logo svg {width: 24px;}
+  .bar #random {display: none;}
+  .bar .toplinks {gap: 4px;}
+  .bar .toplinks .atlas {padding-inline: 10px;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #topicDrawer[open] {animation: slideDrawer .2s ease-out;}
+  @keyframes slideDrawer {
+    from {transform: translateX(-100%);}
+    to {transform: translateX(0);}
+  }
+}

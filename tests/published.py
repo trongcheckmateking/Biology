@@ -11,6 +11,7 @@ from threading import Thread
 from urllib.parse import urljoin, urlsplit
 
 from e2e.health import health
+from e2e.navigation import navigate
 from e2e.support import COUNTS, ROOT, Handler
 from playwright.sync_api import sync_playwright
 
@@ -143,6 +144,7 @@ def browser_checks(pw, base):
     assert base + "geometry/lung.js" in page.evaluate(keys)
     page.context.set_offline(True)
     page.goto(base)
+    navigate(page, base)
     health(page)
     page.goto(base + "#t/hoa")
     page.wait_for_selector(".exOpen")
