@@ -173,8 +173,7 @@ export function createReader({
   function reading(t, hit) {
     const url = "#t/" + t.id;
     const index = t.notes.map(
-      ([name], n) =>
-        `<a href="${url}/${n}"><span>${n + 1}</span>${name}</a>`,
+      ([name], n) => `<a href="${url}/${n}"><span>${n + 1}</span>${name}</a>`,
     );
     const summary = `<details class="quickIndex">
       <summary>${t.notes.length} mục trọng tâm</summary>
@@ -200,7 +199,8 @@ export function createReader({
             : "") +
           "</p>"
         : "";
-    const standalone = import.meta.env.MODE === "portable" || import.meta.env.DEV;
+    const standalone =
+      import.meta.env.MODE === "portable" || import.meta.env.DEV;
     const plain = standalone ? "" : `<a href="chu-de/${t.id}/">Bản đọc</a>`;
     const diagram = t.id === "pha-he" ? familyDiagram() : "";
     return `${crumb(t.title, t.g)}

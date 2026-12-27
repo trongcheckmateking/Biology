@@ -23,14 +23,26 @@ export const shortNames = [
 const clusters = [
   ["Cây sống như thế nào?", "Sự đa dạng của cây và nấm", "hinh quang hoa"],
   ["Các nhóm động vật", "Từ côn trùng đến tập tính", "thu chim ca"],
-  ["Tuần hoàn, hô hấp và tiêu hóa", "Vận động, cân bằng và phát triển", "tim hohap tieuhoa"],
+  [
+    "Tuần hoàn, hô hấp và tiêu hóa",
+    "Vận động, cân bằng và phát triển",
+    "tim hohap tieuhoa",
+  ],
   ["Từ phân tử đến tế bào", "Vi sinh vật và virus", "phantu tebao gene"],
   ["Các hệ sinh thái", "Tiến hóa và biến đổi môi trường", "rung nuoc bien"],
   ["Não bộ và nhận thức", "Nhịp sống hằng ngày", "nao giacquan tamly"],
-  ["Nhận diện và tìm hiểu dược liệu", "Lý luận và thực hành cổ truyền", "duoc caythuoc co"],
+  [
+    "Nhận diện và tìm hiểu dược liệu",
+    "Lý luận và thực hành cổ truyền",
+    "duoc caythuoc co",
+  ],
   ["Từ miễn dịch đến chẩn đoán", "Điều trị và dự phòng", "mien benh kham"],
   ["Công cụ khám phá", "Từ quan sát đến bằng chứng", "kinh hinhanh taotao"],
-  ["Đọc và dựng phả hệ", "Biểu hiện bệnh và tư vấn", "pha-he tien-su kieu-di-truyen"],
+  [
+    "Đọc và dựng phả hệ",
+    "Biểu hiện bệnh và tư vấn",
+    "pha-he tien-su kieu-di-truyen",
+  ],
 ];
 
 export function sections(group, index) {

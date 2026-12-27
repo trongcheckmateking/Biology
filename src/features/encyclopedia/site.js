@@ -130,7 +130,8 @@ function results(q) {
 function positionReader(hit, frame) {
   const focus = page.querySelector(".hit");
   if (focus) focus.scrollIntoView({ block: "center" });
-  else if (/^p[012]$/.test(hit) && frame) frame.scrollIntoView({ block: "start" });
+  else if (/^p[012]$/.test(hit) && frame)
+    frame.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
 }
 async function render(keepText = false) {
@@ -249,7 +250,15 @@ document.getElementById("random").onclick = () => {
 };
 // Clicking a link to the current route doesn't dispatch a hashchange.
 document.addEventListener("click", (event) => {
-  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
   const hash = event.target.closest("a")?.getAttribute("href");
   if (hash !== location.hash || !/^#(g\/|t\/|home$)/.test(hash)) return;
   event.preventDefault();
