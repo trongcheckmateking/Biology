@@ -87,6 +87,16 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
     button.textContent = "Đối chiếu với " + topics[target] + " →";
     button.onclick = () => openCourse(target, 2);
   }
+  function showSheet(topic, level, alternate) {
+    ctx.$("courseSheet").hidden = !ctx.sheets.forTopic(topic);
+    ctx.$("courseSheet").onclick = () =>
+      ctx.sheets.open(ctx.sheets.forTopic(topic, alternate));
+    ctx.$("readingSources").replaceChildren();
+    if (topic !== 11 || level === 0)
+      ctx
+        .$("readingSources")
+        .append(sourcePanel(ctx.sheets.forTopic(topic, alternate)));
+  }
   function page(topic, level, alternate) {
     const course = courses[topic],
       step = course.steps[level],
@@ -120,15 +130,8 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
     ctx.$("references").textContent = "Đọc thêm · OpenStax ";
     for (const ref of step.sources)
       ctx.$("references").append(readingLink(ref));
-    ctx.$("readingSources").replaceChildren();
-    if (topic !== 11 || level === 0)
-      ctx
-        .$("readingSources")
-        .append(sourcePanel(ctx.sheets.forTopic(topic, alternate)));
+    showSheet(topic, level, alternate);
     const related = ctx.keys.filter((k) => catalog[k][0] === topic);
-    ctx.$("courseSheet").hidden = !ctx.sheets.forTopic(topic);
-    ctx.$("courseSheet").onclick = () =>
-      ctx.sheets.open(ctx.sheets.forTopic(topic, alternate));
     ctx.$("atlasLinks").replaceChildren();
     if (related.length) {
       const heading = document.createElement("h3");
@@ -152,5 +155,5 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
       ctx.$("atlasLinks").append(link);
     }
   }
-  return { progress, page };
+  return { progress, page, showSheet };
 }

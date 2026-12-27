@@ -51,7 +51,38 @@ def recognition(page):
     )
 
 
+def breathing(page):
+    page.select_option("#pick", "lung")
+    page.click("#breathTogether")
+    page.wait_for_selector('#breathTogether[aria-pressed="true"]')
+    assert page.evaluate("""() => {
+      const {meshes,$}=window.__test, slider=$("cycle").querySelector("input");
+      const phase=value=>{slider.value=value;slider.dispatchEvent(new Event('input'))}
+      const parts=['lung','Trachea','bronchi','diaphragm']
+      if(!parts.every(k=>meshes[k].visible))return false;
+      if(!meshes.lung.material.transparent||meshes.lung.material.depthWrite)return false;
+      for(const tick of [150,400,820,1000]){
+        phase(tick)
+        const target=window.__test.physiology.breath(tick/1000)
+        if(!['bronchi','lung','diaphragm'].every(k=>Math.abs(meshes[k].morphTargetInfluences[0]-target)<1e-6))return false;
+      }
+      phase(400)
+      return true
+    }""")
+    page.click("#breathTogether")
+    assert page.evaluate("""() => {
+       const {lung,bronchi,Trachea,diaphragm}=window.__test.meshes;
+       return !lung.material.transparent && lung.material.depthWrite &&
+         !bronchi.visible && !Trachea.visible && !diaphragm.visible && diaphragm.morphTargetInfluences[0]===0
+    }""")
+    print(
+        "OK · breathing synchronizes lung, airways and diaphragm, then restores solo state",
+        flush=True,
+    )
+
+
 def active_surfaces(page):
+    breathing(page)
     # Check individual curves, motion range, ray hits on a deformed mesh and reset.
     assert page.evaluate("""() => {
       const entries=Object.keys(window.__test.physiology.cycles)

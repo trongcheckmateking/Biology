@@ -15,16 +15,19 @@
     ],
     [
       "Van tim",
-      "Chênh lệch áp suất làm van mở và đóng, giúp máu đi theo một chiều trong mỗi nhịp tim.",
+      "Khi áp suất trong tâm thất vượt áp suất tâm nhĩ, van nhĩ thất đóng. Khi áp suất tâm thất vượt áp suất trong động mạch tương ứng, van động mạch mở và máu được đẩy ra khỏi tim.",
       [
-        "a19.2",
+        "a19.3",
         "vnhospital2"
       ]
     ],
     [
       "Động mạch và tĩnh mạch",
-      "Động mạch dẫn máu ra khỏi tim. Tĩnh mạch đưa máu về tim, dù máu đó giàu hay nghèo oxy.",
-      "a20.1"
+      "Động mạch dẫn máu ra khỏi tim, còn tĩnh mạch đưa máu về tim. Ví dụ, động mạch phổi đưa máu nghèo oxy tới phổi và tĩnh mạch phổi đưa máu giàu oxy về tâm nhĩ trái.",
+      [
+        "a20.1",
+        "nhlbiFlow"
+      ]
     ],
     [
       "Mao mạch",

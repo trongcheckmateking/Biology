@@ -159,8 +159,8 @@ const physiology = (() => {
   return { cycles, move, breath, prepare };
 })();
 
-function createPlayback(panel, draw, focus) {
-  return bindPlayback(physiology, panel, draw, focus);
+function createPlayback(panel, draw, focus, onPhase) {
+  return bindPlayback(physiology, panel, draw, focus, onPhase);
 }
 // Biconcave disc used both in the blood lesson and in the arteriole.
 function redCellGeometry(samples = 128, sides = 96) {

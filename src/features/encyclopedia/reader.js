@@ -41,6 +41,7 @@ const models = {
   ],
   hohap: [
     ["Phổi", "organ=lung"],
+    ["Phổi và cơ hoành", "organ=lung&breath=1"],
     ["Cơ hoành", "organ=diaphragm"],
     ["Nhịp thở", "part=4"],
     ["Bóc lớp phổi", "sheet=lung"],

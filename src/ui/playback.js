@@ -1,5 +1,11 @@
 import { icon } from "./icons.js";
-export function bindPlayback(physiology, panel, draw, focus = () => {}) {
+export function bindPlayback(
+  physiology,
+  panel,
+  draw,
+  focus = () => {},
+  onPhase,
+) {
   panel.innerHTML = `
    <div class="cycleTitle"><b></b><span></span></div>
    <div class="transport">
@@ -38,6 +44,7 @@ export function bindPlayback(physiology, panel, draw, focus = () => {}) {
   function apply() {
     if (mesh.seek) mesh.seek(phase);
     else physiology.move(mesh, phase);
+    onPhase?.(phase);
     paint();
     draw();
   }
@@ -86,5 +93,11 @@ export function bindPlayback(physiology, panel, draw, focus = () => {}) {
     speed.value = mesh.name === "heart" ? ".5" : "1";
     paint();
   }
-  return { show, pause };
+  return {
+    show,
+    pause,
+    get phase() {
+      return phase;
+    },
+  };
 }

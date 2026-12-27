@@ -1,3 +1,4 @@
+import { createBreathing } from "./breathing.js";
 import { showNavigation } from "./navigation.js";
 import { createLoader, group } from "./layers.js";
 import { bindControls } from "./controls.js";
@@ -52,8 +53,8 @@ const viewport = createViewport({
   get study() {
     return study;
   },
-  get explore() {
-    return explore;
+  get bounds() {
+    return breathing.bounds ?? explore.bounds();
   },
   get mode() {
     return mode;
@@ -66,9 +67,14 @@ const viewport = createViewport({
   },
 });
 const { draw, home, resize, fitOrgan, renderer } = viewport;
-const motion = createPlayback($("cycle"), draw, () => {
-  if (!solo) isolate();
-});
+const motion = createPlayback(
+  $("cycle"),
+  draw,
+  () => {
+    if (!solo) isolate();
+  },
+  (phase) => breathing.sync(phase),
+);
 const ctx = {
   set key(value) {
     key = value;
@@ -133,6 +139,7 @@ const explore = createExplorer(ctx);
 const sheets = createSections(ctx);
 const discover = createDiscovery(ctx);
 const loader = createLoader(ctx, fitOrgan);
+const breathing = createBreathing(ctx, loader, motion, explore);
 function isolate() {
   solo = true;
   document.body.classList.add("solo");
@@ -141,6 +148,7 @@ function isolate() {
   update();
 }
 function choose(k, focus = false, regionName) {
+  breathing.reset();
   explore.reset(regionName);
   level = 0;
   resume = false;
@@ -156,6 +164,7 @@ function closeMenu() {
 }
 function update() {
   loader.invalidate();
+  breathing.refresh();
   if (mode !== 2) explore.cancelDrill();
   $("loading").hidden = true;
   const { studying, sectioning, topic } = showNavigation(ctx, {
@@ -202,10 +211,13 @@ function update() {
   body.visible = true;
 
   for (const [k, m] of Object.entries(meshes)) {
-    let ghost = k === "skin" && !solo && !visible[0];
-    m.visible = solo ? k === key : visible[group(k)] || ghost;
+    const glass = breathing.active && k === "lung";
+    const ghost = glass || (k === "skin" && !solo && !visible[0]);
+    m.visible = solo
+      ? k === key || breathing.includes(k)
+      : visible[group(k)] || ghost;
     m.material.transparent = ghost;
-    m.material.opacity = ghost ? 0.215 : 1;
+    m.material.opacity = glass ? 0.38 : ghost ? 0.215 : 1;
     m.material.depthWrite = !ghost;
     m.material.side = ghost ? T.FrontSide : T.DoubleSide;
     m.material.emissive.setHex(k === key && !ghost && !solo ? 0x321509 : 0);
@@ -234,7 +246,13 @@ function update() {
   showOrgan(ctx, explore, discover, topic);
   resize();
 }
-bindControls(ctx, { explore, discover, motion, zoom: viewport.zoom });
+bindControls(ctx, {
+  breathing,
+  explore,
+  discover,
+  motion,
+  zoom: viewport.zoom,
+});
 if (import.meta.env.MODE === "test")
   Object.defineProperties((window.__test ??= {}), {
     dirty: { get: () => viewport.dirty },

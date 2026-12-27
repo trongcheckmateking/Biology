@@ -13,7 +13,10 @@ const { herbs } = profiles,
   { courses } = lessons,
   { regionNotes } = regions,
   { catalog } = data;
-export function bindControls(ctx, { explore, discover, motion, zoom }) {
+export function bindControls(
+  ctx,
+  { breathing, explore, discover, motion, zoom },
+) {
   const {
     canvas,
     pivot,
@@ -124,7 +127,9 @@ export function bindControls(ctx, { explore, discover, motion, zoom }) {
       if (!body.visible || explore.testing) return;
       const hit = ray
         .intersectObjects(
-          body.children.filter((m) => m.visible && !m.material.transparent),
+          breathing.active
+            ? [ctx.meshes.lung]
+            : body.children.filter((m) => m.visible && !m.material.transparent),
         )
         .find(explore.pickable);
       if (hit) {
@@ -179,7 +184,10 @@ export function bindControls(ctx, { explore, discover, motion, zoom }) {
       const area = Object.hasOwn(regionNotes[organ] ?? {}, region)
         ? region
         : undefined;
-      return choose(organ, true, area);
+      choose(organ, true, area);
+      if (organ === "lung" && !area && params.get("breath") === "1")
+        breathing.enable();
+      return;
     }
     if (specimens.has(params.get("sheet")))
       return sheets.open(params.get("sheet"));

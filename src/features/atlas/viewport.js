@@ -72,16 +72,17 @@ export function createViewport(ctx) {
     resize();
   }
   function fittedZoom(height = canvas.clientHeight) {
-    const size = ctx.explore.bounds().getSize(new T.Vector3());
+    const size = ctx.bounds.getSize(new T.Vector3());
 
     return Math.min(
       (camera.right * 1.48) / Math.max(size.x, size.z),
-      (camera.top * Math.min(1.49, 2 * (1 - 145 / height))) /
+      (camera.top *
+        Math.min(1.49, Math.max(0.6, 2 * (1 - 145 / Math.max(1, height))))) /
         Math.max(size.y, size.z),
     );
   }
   function fitOrgan() {
-    ctx.explore.bounds().getCenter(body.position).negate();
+    ctx.bounds.getCenter(body.position).negate();
     fittedHeight = canvas.clientHeight;
     camera.zoom = fittedZoom();
     body.position.y += (0.045 * camera.top) / camera.zoom;

@@ -3,7 +3,9 @@ import * as THREE from "three";
 const tissue = (() => {
   const T = THREE;
   const profiles = {
-    skin: 0,
+    skin: 10,
+    Trachea: 11,
+    bronchi: 11,
     heart: 2,
     lung: 3,
     muscle: 4,
@@ -12,7 +14,7 @@ const tissue = (() => {
     cord: 5,
     bone: 6,
     Liver: 7,
-    Kidney: 7,
+    Kidney: 12,
     Spleen: 7,
     adrenal: 7,
     Pancreas: 7,
@@ -131,13 +133,21 @@ const tissue = (() => {
               vec3 radial=q-vec3(.033,.43,.032);
               float helix=dot(radial,vec3(.57,-.69,.44))+dot(radial,radial)*3.;
               vec4 fibres=texture(tissueField,vec3(helix*39.,q.x*2.,q.z*2.8));
-              value+=fade*(fibres.a-.5)*.25;
+              float stria=texture(tissueField,vec3(helix*85.,q.y*1.7,q.z*3.5)).r-.5;
+              float fine=1.-smoothstep(.0001,.00055,length(fwidth(p)));
+              value+=fade*(fibres.a-.5)*.31+fine*stria*.17;
+              gloss-=.026;
               tint=vec3(1.04,1.+broad*.62,.97+broad*.8);
             }else if(kind>2.5&&kind<3.5){
               // Lobular mottling and a delicate pleural network.
               vec4 lobes=texture(tissueField,q*10.);
               float seam=1.-smoothstep(.015,.28,lobes.g);
-              value+=.22*(lobes.b-.45)-.18*seam+.10*(mid.r-.5);
+              // Pigment is concentrated along lobular boundaries. The highlight
+              // follows the smoother external pleura rather than each speckle.
+              float pigment=seam*(.28+.72*mid.a);
+              float speckle=smoothstep(.62,.9,pores.b)*(1.-pores.r)*fade;
+              value+=.23*(lobes.b-.45)-.34*pigment-.16*speckle+.10*(mid.r-.5);
+              gloss+=.022+.045*pigment;
               tint=mix(vec3(1.08,.98,.94),vec3(.73,.82,.98),smoothstep(.54,.96,mid.b)*.68);
             }else if(kind>3.5&&kind<4.5){
               float fibre=texture(tissueField,q*vec3(22.,1.25,28.)).a-.5;
@@ -153,12 +163,22 @@ const tissue = (() => {
             }else if(kind>6.5&&kind<7.5){
               value+=.17*(pores.b-.5)*fade+.13*(mid.b-.5);
               tint=vec3(1.08,1.+broad*.73,.98-broad*.57);
+            }else if(kind>11.5){
+              value+=.13*(mid.b-.5)+.14*grain;
+              tint=vec3(1.08,.97+broad*.65,.93+broad*.58);
+              gloss-=.03;
+            }else if(kind>10.5){
+              tint=vec3(1.04,1.01,.95);
+              value*=.6;
+            }else if(kind>9.5){
+              value=broad*.35+grain*.09;
+              gloss+=.05;
             }else if(kind>8.5){
               value+=.08*(mid.b-.4);
               tint=mix(vec3(1.02,1.,1.),vec3(.91,.64,.60),.57*(1.-smoothstep(.02,.18,mid.g)));
             }
-            relief=.00029*(value+grain*.12);
-            gloss=clamp(.23*broad+.045*grain,-.075,.09);
+            relief=(kind>2.5&&kind<3.5?.00013:.00024)*(value+grain*.12);
+            gloss=clamp(gloss+.20*broad+.045*grain,-.075,.09);
             diffuseColor.rgb*=max(.32,1.+value)*tint;
           }
         `,
@@ -182,7 +202,9 @@ const tissue = (() => {
           .replace(
             "#include <opaque_fragment>",
             `
-          float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+          // Orthographic cameras have parallel view rays, also while zooming.
+          vec3 tissueView=isOrthographic ? vec3(0.,0.,1.) : normalize(vViewPosition);
+          float rim=pow(1.-clamp(dot(normal,tissueView),0.,1.),3.);
           outgoingLight+=amp*diffuseColor.rgb*vec3(.32,.14,.095)*rim;
           #include <opaque_fragment>
         `,

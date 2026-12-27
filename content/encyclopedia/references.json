@@ -1263,6 +1263,18 @@
     "medhist": [
       "Chuyển dịch tri thức y học Hy Lạp · World Neurosurg (2021)",
       "https://europepmc.org/article/MED/34133992"
+    ],
+    "a19.3": [
+      "OpenStax · Anatomy and Physiology 2e §19.3",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle"
+    ],
+    "nhlbiFlow": [
+      "NHLBI · Đường đi của máu qua tim",
+      "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    ],
+    "niddkKidney": [
+      "NIDDK · Cách thận lọc máu",
+      "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
     ]
   },
   "referenceIds": {
@@ -1326,6 +1338,7 @@
     ],
     "tim": [
       "a19.1",
+      "a19.3",
       "a20.1",
       "b40.2",
       "vninfo"
@@ -1350,6 +1363,7 @@
     ],
     "than": [
       "a25.3",
+      "niddkKidney",
       "a17.3",
       "a17.4",
       "a17.9"

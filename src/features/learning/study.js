@@ -7,7 +7,11 @@ const { courses, observations } = content2;
 import * as THREE from "three";
 // Study diagrams share the atlas renderer. Keep at most one diagram in memory.
 function createStudy(ctx) {
-  const { page, progress } = createLessonPanel(ctx, goLevel, openCourse);
+  const { page, progress, showSheet } = createLessonPanel(
+    ctx,
+    goLevel,
+    openCourse,
+  );
   let topic = 0,
     level = 0,
     lab = null,
@@ -170,6 +174,7 @@ function createStudy(ctx) {
         (i) => {
           alternate = i === 1;
           build();
+          showSheet(topic, level, alternate);
         },
       );
     ctx.buttons(
