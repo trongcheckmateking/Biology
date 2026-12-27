@@ -35,6 +35,16 @@ for (const section of domains) {
     unique(ids, id);
     const topic = load("encyclopedia/" + section.id + "/" + id, "topic");
     assert.equal(id, topic.id);
+    const { reviewer, date } = topic.review;
+    assert.equal(
+      reviewer === null,
+      date === null,
+      id + " needs both reviewer and date",
+    );
+    if (date) {
+      assert(reviewer.trim(), id);
+      assert.equal(new Date(date).toISOString().slice(0, 10), date, id);
+    }
     topics.push(topic);
     const links =
       section.id === "genetics" ? inheritanceLinks : backgroundLinks;

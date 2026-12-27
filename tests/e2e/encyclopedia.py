@@ -3,6 +3,8 @@ from .support import COUNTS
 
 def encyclopedia(page, url):
     page.goto(url + "/")
+    # Trigger the same lazy module used when opening an article.
+    page.evaluate("window.__test.loadReader()")
     assert page.evaluate("""() => {
       if (window.__test.groups.length!==window.__test.expected.domains || window.__test.allTopics.length!==window.__test.expected.topics ||
         Object.keys(window.__test.byId).length!==window.__test.expected.topics || window.__test.allTopics.flatMap(t=>t.notes).length!==window.__test.expected.notes) return false;

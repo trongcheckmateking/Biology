@@ -98,6 +98,30 @@
         "title",
         "parts"
       ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "date"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
     }
   },
   "additionalProperties": false,
@@ -107,6 +131,7 @@
     "intro",
     "related",
     "notes",
-    "exhibit"
+    "exhibit",
+    "review"
   ]
 }

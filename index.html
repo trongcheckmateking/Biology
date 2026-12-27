@@ -8,6 +8,8 @@
       name="description"
       content="Bách khoa sinh học tiếng Việt với atlas cơ thể người 3D, cây gia phả tương tác, di truyền y học, thực vật và động vật."
     />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>BioRoots · Bách khoa sự sống</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="src/features/encyclopedia/site.css" />
@@ -83,8 +85,15 @@
         chẩn đoán hay điều trị.
       </p>
       <div>
+        <a href="giao-vien.html">Giáo viên</a>　
         <a href="#nguon">Nguồn tra cứu</a>　
         <a href="credits.html">Ghi công và giấy phép</a>
+      </div>
+      <div id="offlineTools" hidden>
+        <button id="offlineSave" type="button">Lưu để đọc ngoại tuyến</button
+        ><span id="offlineStatus" role="status">
+          Các lưới giải phẫu được lưu sau khi mở.</span
+        >
       </div>
     </footer>
 

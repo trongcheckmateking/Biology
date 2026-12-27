@@ -1,3 +1,4 @@
+import { headings } from "./headings.mjs";
 // Compile each offline document independently. Rollup inlines lazy imports.
 import { build } from "vite";
 const entries = process.argv.slice(2);
@@ -9,6 +10,7 @@ for (const name of entries) {
       : "src/pages/" + name + ".js";
   const result = await build({
     configFile: false,
+    plugins: [headings],
     mode: "portable",
     logLevel: "error",
     publicDir: false,

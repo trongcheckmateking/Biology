@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere;background:#faf9f4;color:#193c36;font:20px/1.6 "Times New Roman","Liberation Serif",serif}
+main,nav,footer{width:min(810px,90%);margin:auto}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}
+nav{padding:22px 0;border-bottom:1px solid #cedbd1}
+a{color:#105848;text-underline-offset:4px}
+a:hover{color:#8a5120}
+.brand{font-size:27px;font-weight:bold;text-decoration:none;letter-spacing:-1px}
+.eyebrow{display:block;letter-spacing:1.7px;text-transform:uppercase;font-size:15px;margin:42px 0 10px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(39px,6vw,62px);line-height:1.08;letter-spacing:-.04em}
+p{margin-top:12px}
+.intro{font-size:1.15em;color:#405f56}
+figure{margin:27px 0}
+img{width:100%;height:auto;max-height:400px;object-fit:contain;display:block;background:#e8efe5;border-radius:22px;padding:24px}
+figcaption,small,.references{color:#4b655b;font-size:17px}
+figcaption{margin:10px 0 20px}
+.launch{display:inline-block;border-radius:28px;background:#105848;padding:10px 21px;color:white;font-weight:bold;text-decoration:none;font-size:18px}
+.launch:hover{color:white;background:#164239}
+h2{font-size:1.45em;line-height:1.2;letter-spacing:-.02em}
+section{border-top:1px solid #cedbd1;margin-top:27px;padding-top:24px;scroll-margin-top:20px}
+.references a{display:block;overflow-wrap:anywhere;margin:6px 0}
+ol{padding-left:25px}
+ol li{margin-top:6px}
+footer{margin-block:34px 60px;padding-top:22px;border-top:1px solid #cedbd1}
+@media(max-width:600px){body{font-size:18px}nav{font-size:16px}.brand{font-size:23px}figcaption{font-size:16px}}

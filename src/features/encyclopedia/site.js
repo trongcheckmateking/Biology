@@ -1,41 +1,18 @@
-import content1 from "../../../content/herbs/profiles.json";
-import content2 from "../../../content/atlas/regions.json";
-import content3 from "../../../content/atlas/catalog.json";
-import content4 from "../../../content/genetics/references.json";
-import content5 from "../../../content/encyclopedia/references.json";
 import { portableAsset } from "../../core/portable.ts";
 const lotusImage =
   import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
-import { exhibits } from "./data.js";
-const { herbs } = content1;
-const { regionNotes } = content2;
-const { catalog } = content3;
-const { inheritanceLinks } = content4;
-const { referenceIds, backgroundLinks } = content5;
 import { portrait } from "../../ui/portraits.js";
 import { createGallery } from "./gallery.js";
-import { createSearch } from "../../core/search.ts";
 import { parseHash } from "../../core/router.ts";
-import { groups } from "./data.js";
-("use strict");
+import { assemble } from "./assemble.js";
+const files = import.meta.glob("../../../content/encyclopedia/*/*.json", {
+  query: "?brief",
+  eager: true,
+  import: "default",
+});
+const { groups, allTopics, byId } = assemble(files);
 const page = document.getElementById("page");
 const search = document.getElementById("q");
-const titles = [
-  "Thực vật",
-  "Động vật",
-  "Con người",
-  "Vi mô",
-  "Hệ sinh thái",
-  "Đời sống",
-  "Cổ truyền",
-  "Y khoa",
-  "Khoa học",
-  "Di truyền y học",
-];
-const allTopics = groups.flatMap((group, i) =>
-  group.topics.map((t) => ({ ...t, g: i })),
-);
-const byId = Object.fromEntries(allTopics.map((t) => [t.id, t]));
 const icons = [
   [
     "#28614b",
@@ -144,7 +121,7 @@ const crumb = (label, i) =>
     : '<a href="#g/' + i + '">' + groups[i].name + "</a> <b>›</b> ") +
   label +
   "</div>";
-const gallery = createGallery({ allTopics, arrow, byId, crumb });
+const gallery = createGallery({ groups, allTopics, arrow, byId, crumb });
 const sources = (i) =>
   '<div class="source">Tra cứu thêm theo lĩnh vực<br>' +
   groups[i].sources
@@ -172,119 +149,6 @@ page.addEventListener("change", (event) => {
   if (event.target.id === "jump" && event.target.value !== "")
     location.hash = "g/" + event.target.value;
 });
-const models = {
-  "pha-he": [
-    ["Mở cây gia phả", "family=1"],
-    ["ADN xoắn kép", "part=11&view=1"],
-  ],
-  "kieu-di-truyen": [
-    ["Thử bảng lai", "punnett"],
-    ["Nhiễm sắc thể và ADN", "part=11&view=1"],
-  ],
-  "tien-su": [["Mở cây gia phả", "family=1"]],
-  thalassemia: [
-    ["Hồng cầu và tim", "circulation"],
-    ["Tim 3D", "organ=heart"],
-  ],
-
-  tim: [
-    ["Tim", "organ=heart"],
-    ["Bóc lớp tim", "sheet=heart"],
-    ["Đường đi của máu", "circulation"],
-    ["Dòng máu trong mạch", "part=3"],
-  ],
-  hohap: [
-    ["Phổi", "organ=lung"],
-    ["Cơ hoành", "organ=diaphragm"],
-    ["Nhịp thở", "part=4"],
-    ["Bóc lớp phổi", "sheet=lung"],
-  ],
-  tieuhoa: [
-    ["Thực quản", "organ=Oesophagus"],
-    ["Dạ dày", "organ=Stomach"],
-    ["Gan", "organ=Liver"],
-    ["Nhung mao ruột", "part=5&view=1"],
-  ],
-  da: [
-    ["Da", "part=0"],
-    ["Cơ", "part=1"],
-    ["Xương", "part=2"],
-  ],
-  than: [
-    ["Thận", "organ=Kidney"],
-    ["Bóc lớp thận", "sheet=Kidney"],
-    ["Đường đi dịch lọc", "part=6"],
-    ["Tuyến giáp", "part=8"],
-  ],
-  sinh: [
-    ["Buồng trứng", "sheet=ovary"],
-    ["Tử cung", "sheet=uterus"],
-    ["Ống sinh tinh", "sheet=testis"],
-  ],
-  tebao: [
-    ["Tế bào động vật", "part=11"],
-    ["Ty thể", "sheet=mitochondrion"],
-  ],
-  phantu: [["Phân tử nước", "part=11&view=2"]],
-  gene: [
-    ["ADN xoắn kép", "part=11&view=1"],
-    ["Cây phả hệ", "family=1"],
-  ],
-  nao: [
-    ["Não", "organ=brain"],
-    ["Tủy sống", "organ=cord"],
-    ["Tế bào thần kinh", "part=7"],
-  ],
-  giacquan: [["Da và cảm giác", "part=0&view=1"]],
-  vandong: [
-    ["Cơ vân", "organ=muscle"],
-    ["Bộ xương", "organ=bone"],
-  ],
-  mien: [
-    ["Lách", "organ=Spleen"],
-    ["Hạch bạch huyết", "part=9"],
-  ],
-  hinhanh: [["Atlas toàn thân", "body=1"]],
-  caythuoc: [
-    ["Hình thái cây gừng", "plant"],
-    ["Dạ dày 3D", "organ=Stomach"],
-    ["Gừng", "herb=gung"],
-    ["Nghệ", "herb=nghe"],
-    ["Bạc hà cay", "herb=piperita"],
-    ["Tỏi", "herb=toi"],
-    ["Trà xanh", "herb=tra+xanh"],
-    ["Nhân sâm", "herb=nhan+sam"],
-  ],
-  duoc: [
-    ["Thư viện dược liệu", "herb="],
-    ["Dạ dày 3D", "organ=Stomach"],
-  ],
-  co: [["Hồ sơ gừng", "herb=gung"]],
-};
-
-const destinations = {
-  "family=1": "gia-pha.html",
-  punnett: "gia-pha.html#bang-lai",
-  circulation: "circulation.html",
-  plant: "#t/hinh/1",
-};
-function toolsFor(id) {
-  if (!models[id]) return "";
-  const links = models[id].map(
-    ([label, code]) =>
-      '<a href="' +
-      (destinations[code] ?? "atlas.html?" + code) +
-      '">' +
-      label +
-      outbound +
-      "</a>",
-  );
-  return (
-    '<div class="extra"><div class="eyebrow">Khám phá liên quan</div><div class="tools">' +
-    links.join("") +
-    "</div></div>"
-  );
-}
 function familyPanel() {
   return (
     '<a class="genePanel" href="gia-pha.html"><div class="miniTree" aria-hidden="true">' +
@@ -316,7 +180,9 @@ function home() {
     [9, 2, ...groups.map((_, i) => i).filter((i) => i !== 2 && i !== 9)]
       .map((i) => '<section class="category">' + groupLinks(i) + "</section>")
       .join("") +
-    "</div>"
+    '</div><a class="classroom" href="giao-vien.html"><div><small>Dành cho giáo viên</small><h2>Chia sẻ một bài học 3D</h2><p>Chọn nội dung và gửi đường dẫn kèm câu hỏi tự kiểm tra.</p></div><strong>Tạo liên kết ' +
+    arrow +
+    "</strong></a>"
   );
 }
 function domain(i) {
@@ -343,90 +209,6 @@ function external([text, url]) {
     " " +
     outbound +
     "</a>"
-  );
-}
-function references(t) {
-  const refs = referenceIds[t.id]?.map((key) => backgroundLinks[key]) ?? [];
-  if (t.id === "tu-van") refs.push(inheritanceLinks.vietnam);
-  if (!refs.length) return "";
-  return (
-    '<div class="source"><strong>Nguồn đọc theo chủ đề</strong><br>' +
-    refs.map(external).join("") +
-    "</div>"
-  );
-}
-function familyDiagram() {
-  return `<figure class="pedDemo"><svg viewBox="0 0 400 202" role="img" aria-label="Phả hệ ba thế hệ, người II.1 và III.2 có đặc điểm đang xét, I.2 chưa rõ thông tin">
- <g fill="none" stroke="#35675b" stroke-width="2.3"><path d="M115 26H225M170 26V62H101V93M170 62H239V93M239 93H317M278 93V132H232V168M278 132H324V168"/>
- <g fill="#fff"><rect x="99" y="10" width="32" height="32"/><circle cx="225" cy="26" r="16"/><circle cx="101" cy="93" r="16" fill="#226556"/><rect x="223" y="77" width="32" height="32"/><circle cx="317" cy="93" r="16"/><circle cx="232" cy="168" r="16"/><rect x="308" y="152" width="32" height="32" fill="#226556"/></g><path d="m368 144-22 14 5-11m-5 11 13-1"/></g>
- <g fill="#1c4c3c" font-size="17"><text x="12" y="32">I</text><text x="12" y="99">II</text><text x="12" y="174">III</text><text x="221" y="32">?</text><text x="75" y="128">II.1</text><text x="302" y="199">III.2</text></g></svg>
- <figcaption>Ví dụ hư cấu. Hình vuông chỉ nam, hình tròn chỉ nữ theo chú giải của ví dụ. Tô kín khi có đặc điểm đang xét, để trắng khi chưa ghi nhận biểu hiện, dấu hỏi khi thiếu thông tin. Mũi tên chỉ người III.2.</figcaption></figure>`;
-}
-function citations(ref, group) {
-  if (!ref) return "";
-  const links = group === 9 ? inheritanceLinks : backgroundLinks;
-  return (
-    '<p class="citation">' +
-    [ref]
-      .flat()
-      .map((key) => external(links[key]))
-      .join("<br>") +
-    "</p>"
-  );
-}
-function reading(t, hit) {
-  const note = t.notes
-    .map(
-      ([name, body, ref], i) =>
-        "<section" +
-        (Number(hit) === i ? ' class="hit"' : "") +
-        "><h2>" +
-        name +
-        "</h2><p>" +
-        body +
-        "</p>" +
-        citations(ref, t.g) +
-        (t.id === "viet" && i === 0
-          ? '<a class="textlink" href="#sen">Đọc câu chuyện về lá sen →</a>'
-          : "") +
-        "</section>",
-    )
-    .join("");
-  const also = t.related.map((id) => row(byId[id])).join("");
-  const warning =
-    t.g === 6 || t.g === 7 || t.g === 9
-      ? '<p class="small">Các mục y học chưa qua thẩm định chuyên môn độc lập.' +
-        (t.g === 6
-          ? " Ghi chép lịch sử không xác nhận hiệu quả điều trị."
-          : "") +
-        "</p>"
-      : "";
-  const guide =
-    '<aside><div class="asidebox"><h2>Đọc tiếp</h2>' +
-    also +
-    '</div><div class="asidebox">' +
-    groupLinks(t.g, t.id) +
-    "</div>" +
-    warning +
-    "</aside>";
-  return (
-    crumb(t.title, t.g) +
-    '<div class="readlayout"><article class="article"><div class="eyebrow">' +
-    titles[t.g] +
-    "</div><h1>" +
-    t.title +
-    '</h1><p class="intro">' +
-    t.intro +
-    "</p>" +
-    gallery.panel(t) +
-    toolsFor(t.id) +
-    (t.id === "pha-he" ? familyDiagram() : "") +
-    note +
-    references(t) +
-    sources(t.g) +
-    "</article>" +
-    guide +
-    "</div>"
   );
 }
 function lotus() {
@@ -474,97 +256,24 @@ function resources() {
     "</div>"
   );
 }
-const modelIndex = [];
-for (const [id, entry] of Object.entries(catalog)) {
-  const url = "atlas.html?organ=" + encodeURIComponent(id);
-  modelIndex.push({
-    title: entry[1],
-    url,
-    tag: "Atlas 3D",
-    summary: entry[4],
-    terms: entry[1] + " " + id,
+let reading, searchEntries;
+async function loadReader() {
+  const data = await import("./reader.js");
+  reading ??= data.createReader({
+    esc,
+    crumb,
+    row,
+    groupLinks,
+    gallery,
+    external,
+    outbound,
+    sources,
   });
-  for (const [name, description] of Object.entries(regionNotes[id] || {})) {
-    modelIndex.push({
-      title: name,
-      url: url + "&region=" + encodeURIComponent(name),
-      tag: "Atlas 3D · " + entry[1],
-      summary: description,
-      terms: name,
-    });
-  }
+  if (import.meta.env.MODE === "test")
+    Object.assign(window.__test, data, { reading });
+  return data;
 }
-for (const h of herbs) {
-  modelIndex.push({
-    title: h.name,
-    url: "atlas.html?herb=" + encodeURIComponent(h.latin),
-    tag: "Hồ sơ dược liệu",
-    summary: h.latin + " · " + h.form,
-    terms: [h.name, h.latin, h.compound, h.form].join(" "),
-  });
-}
-
-const entries = [
-  {
-    title: "Cây gia phả",
-    terms: "gia pha pha he ho hang dong ho xung ho ong ba gia dinh",
-    url: "gia-pha.html",
-    tag: "Công cụ",
-    summary: "Dựng cây, lưu tiểu sử và tìm cách gọi nhau trong nhà.",
-  },
-  {
-    title: "Vì sao giọt nước lăn tròn trên lá sen?",
-    terms: "la sen giot nuoc hieu ung hoa sen Nelumbo nucifera",
-    url: "#sen",
-    tag: "Câu chuyện",
-    summary: "Lớp sáp và các nhú nhỏ giúp mặt lá tự làm sạch.",
-  },
-  {
-    title: "Bộ sưu tập 3D",
-    url: "#3d",
-    tag: "Khám phá",
-    terms: "hình ảnh thư viện mô hình 3D",
-    summary: "Xoay và tách từng phần trong 60 mẫu minh họa.",
-  },
-  ...modelIndex,
-];
-for (const t of allTopics) {
-  const url = "#t/" + t.id;
-  entries.push({
-    title: t.title,
-    terms: t.id + " " + groups[t.g].name,
-    url,
-    tag: groups[t.g].name,
-    summary: t.intro,
-  });
-  const scene = exhibits[t.id];
-  entries.push({
-    title: scene.title,
-    url,
-    tag: "Mô hình 3D",
-    terms: "3D " + t.title,
-    summary: scene.parts.map((p) => p[0]).join(" · "),
-  });
-  scene.parts.forEach(([title, , summary], i) =>
-    entries.push({
-      title,
-      summary,
-      terms: "minh họa",
-      url: url + "/p" + i,
-      tag: "3D · " + scene.title,
-    }),
-  );
-  t.notes.forEach(([title, summary], i) =>
-    entries.push({
-      title,
-      summary,
-      url: url + "/" + i,
-      tag: t.title,
-      terms: "",
-    }),
-  );
-}
-const searchEntries = createSearch(entries);
+let generation = 0;
 function results(q) {
   const found = searchEntries(q);
   if (!found) return home();
@@ -585,18 +294,33 @@ function results(q) {
     "</div>"
   );
 }
-function render(keepText = false) {
+async function render(keepText = false) {
+  const current = ++generation;
   const { kind, id, hit, q } = parseHash(location.hash);
   if (!keepText) search.value = q;
-  let html, headline;
+  let html, headline, topic;
+  try {
+    if (kind === "t" && Object.hasOwn(byId, id))
+      topic = (await loadReader()).byId[id];
+    if (q && !searchEntries)
+      searchEntries = (await import("./lookup.js")).searchEntries;
+  } catch {
+    if (current !== generation) return;
+    gallery.clear();
+    page.innerHTML =
+      '<p role="alert">Chưa tải được nội dung. Kiểm tra kết nối rồi thử lại.</p><button type="button">Tải lại</button>';
+    page.querySelector("button").onclick = () => location.reload();
+    return;
+  }
+  if (current !== generation) return;
   if (kind === "3d") {
     html = gallery.collection(id);
     headline = "Bộ sưu tập 3D";
   } else if (kind === "g" && /^[0-9]+$/.test(id) && groups[id]) {
     html = domain(+id);
     headline = groups[id].name;
-  } else if (kind === "t" && Object.hasOwn(byId, id)) {
-    html = reading(byId[id], hit);
+  } else if (topic) {
+    html = reading(topic, hit);
     headline = byId[id].title;
   } else if (kind === "sen") {
     html = lotus();
@@ -615,7 +339,7 @@ function render(keepText = false) {
   page.innerHTML = html;
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
-  if (frame) gallery.bind(frame, byId[id], part);
+  if (frame) gallery.bind(frame, topic, part);
   document.title = headline + " · BioRoots";
   window.scrollTo(0, 0);
   const focus = page.querySelector(".hit");
@@ -643,13 +367,6 @@ window.addEventListener("hashchange", () => render());
 render();
 
 if (import.meta.env.MODE === "test")
-  Object.defineProperties((window.__test ??= {}), {
-    groups: { get: () => groups },
-    allTopics: { get: () => allTopics },
-    byId: { get: () => byId },
-    referenceIds: { get: () => referenceIds },
-    backgroundLinks: { get: () => backgroundLinks },
-    inheritanceLinks: { get: () => inheritanceLinks },
-    reading: { get: () => reading },
-    exhibits: { get: () => exhibits },
-  });
+  (window.__test ??= {}).loadReader = async () => {
+    await loadReader();
+  };

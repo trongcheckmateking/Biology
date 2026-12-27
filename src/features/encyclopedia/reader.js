@@ -1,0 +1,240 @@
+import { reportUrl, reviewText } from "../../core/review.ts";
+import content4 from "../../../content/genetics/references.json";
+import content5 from "../../../content/encyclopedia/references.json";
+const { inheritanceLinks } = content4;
+const { referenceIds, backgroundLinks } = content5;
+import { byId } from "./data.js";
+export { groups, allTopics, byId, exhibits } from "./data.js";
+export { referenceIds, backgroundLinks, inheritanceLinks };
+const titles = [
+  "Thực vật",
+  "Động vật",
+  "Con người",
+  "Vi mô",
+  "Hệ sinh thái",
+  "Đời sống",
+  "Cổ truyền",
+  "Y khoa",
+  "Khoa học",
+  "Di truyền y học",
+];
+const models = {
+  "pha-he": [
+    ["Mở cây gia phả", "family=1"],
+    ["ADN xoắn kép", "part=11&view=1"],
+  ],
+  "kieu-di-truyen": [
+    ["Thử bảng lai", "punnett"],
+    ["Nhiễm sắc thể và ADN", "part=11&view=1"],
+  ],
+  "tien-su": [["Mở cây gia phả", "family=1"]],
+  thalassemia: [
+    ["Hồng cầu và tim", "circulation"],
+    ["Tim 3D", "organ=heart"],
+  ],
+
+  tim: [
+    ["Tim", "organ=heart"],
+    ["Bóc lớp tim", "sheet=heart"],
+    ["Đường đi của máu", "circulation"],
+    ["Dòng máu trong mạch", "part=3"],
+  ],
+  hohap: [
+    ["Phổi", "organ=lung"],
+    ["Cơ hoành", "organ=diaphragm"],
+    ["Nhịp thở", "part=4"],
+    ["Bóc lớp phổi", "sheet=lung"],
+  ],
+  tieuhoa: [
+    ["Thực quản", "organ=Oesophagus"],
+    ["Dạ dày", "organ=Stomach"],
+    ["Gan", "organ=Liver"],
+    ["Nhung mao ruột", "part=5&view=1"],
+  ],
+  da: [
+    ["Da", "part=0"],
+    ["Cơ", "part=1"],
+    ["Xương", "part=2"],
+  ],
+  than: [
+    ["Thận", "organ=Kidney"],
+    ["Bóc lớp thận", "sheet=Kidney"],
+    ["Đường đi dịch lọc", "part=6"],
+    ["Tuyến giáp", "part=8"],
+  ],
+  sinh: [
+    ["Buồng trứng", "sheet=ovary"],
+    ["Tử cung", "sheet=uterus"],
+    ["Ống sinh tinh", "sheet=testis"],
+  ],
+  tebao: [
+    ["Tế bào động vật", "part=11"],
+    ["Ty thể", "sheet=mitochondrion"],
+  ],
+  phantu: [["Phân tử nước", "part=11&view=2"]],
+  gene: [
+    ["ADN xoắn kép", "part=11&view=1"],
+    ["Cây phả hệ", "family=1"],
+  ],
+  nao: [
+    ["Não", "organ=brain"],
+    ["Tủy sống", "organ=cord"],
+    ["Tế bào thần kinh", "part=7"],
+  ],
+  giacquan: [["Da và cảm giác", "part=0&view=1"]],
+  vandong: [
+    ["Cơ vân", "organ=muscle"],
+    ["Bộ xương", "organ=bone"],
+  ],
+  mien: [
+    ["Lách", "organ=Spleen"],
+    ["Hạch bạch huyết", "part=9"],
+  ],
+  hinhanh: [["Atlas toàn thân", "body=1"]],
+  caythuoc: [
+    ["Hình thái cây gừng", "plant"],
+    ["Dạ dày 3D", "organ=Stomach"],
+    ["Gừng", "herb=gung"],
+    ["Nghệ", "herb=nghe"],
+    ["Bạc hà cay", "herb=piperita"],
+    ["Tỏi", "herb=toi"],
+    ["Trà xanh", "herb=tra+xanh"],
+    ["Nhân sâm", "herb=nhan+sam"],
+  ],
+  duoc: [
+    ["Thư viện dược liệu", "herb="],
+    ["Dạ dày 3D", "organ=Stomach"],
+  ],
+  co: [["Hồ sơ gừng", "herb=gung"]],
+};
+
+const destinations = {
+  "family=1": "gia-pha.html",
+  punnett: "gia-pha.html#bang-lai",
+  circulation: "circulation.html",
+  plant: "#t/hinh/1",
+};
+function toolsFor(id, outbound) {
+  if (!models[id]) return "";
+  const links = models[id].map(
+    ([label, code]) =>
+      '<a href="' +
+      (destinations[code] ?? "atlas.html?" + code) +
+      '">' +
+      label +
+      outbound +
+      "</a>",
+  );
+  return (
+    '<div class="extra"><div class="eyebrow">Khám phá liên quan</div><div class="tools">' +
+    links.join("") +
+    "</div></div>"
+  );
+}
+export function createReader({
+  esc,
+  crumb,
+  row,
+  groupLinks,
+  gallery,
+  external,
+  outbound,
+  sources,
+}) {
+  function references(t) {
+    const refs = referenceIds[t.id]?.map((key) => backgroundLinks[key]) ?? [];
+    if (t.id === "tu-van") refs.push(inheritanceLinks.vietnam);
+    if (!refs.length) return "";
+    return (
+      '<div class="source"><strong>Nguồn đọc theo chủ đề</strong><br>' +
+      refs.map(external).join("") +
+      "</div>"
+    );
+  }
+  function familyDiagram() {
+    return `<figure class="pedDemo"><svg viewBox="0 0 400 202" role="img" aria-label="Phả hệ ba thế hệ, người II.1 và III.2 có đặc điểm đang xét, I.2 chưa rõ thông tin">
+ <g fill="none" stroke="#35675b" stroke-width="2.3"><path d="M115 26H225M170 26V62H101V93M170 62H239V93M239 93H317M278 93V132H232V168M278 132H324V168"/>
+ <g fill="#fff"><rect x="99" y="10" width="32" height="32"/><circle cx="225" cy="26" r="16"/><circle cx="101" cy="93" r="16" fill="#226556"/><rect x="223" y="77" width="32" height="32"/><circle cx="317" cy="93" r="16"/><circle cx="232" cy="168" r="16"/><rect x="308" y="152" width="32" height="32" fill="#226556"/></g><path d="m368 144-22 14 5-11m-5 11 13-1"/></g>
+ <g fill="#1c4c3c" font-size="17"><text x="12" y="32">I</text><text x="12" y="99">II</text><text x="12" y="174">III</text><text x="221" y="32">?</text><text x="75" y="128">II.1</text><text x="302" y="199">III.2</text></g></svg>
+ <figcaption>Ví dụ hư cấu. Hình vuông chỉ nam, hình tròn chỉ nữ theo chú giải của ví dụ. Tô kín khi có đặc điểm đang xét, để trắng khi chưa ghi nhận biểu hiện, dấu hỏi khi thiếu thông tin. Mũi tên chỉ người III.2.</figcaption></figure>`;
+  }
+  function citations(ref, group) {
+    if (!ref) return "";
+    const links = group === 9 ? inheritanceLinks : backgroundLinks;
+    return (
+      '<p class="citation">' +
+      [ref]
+        .flat()
+        .map((key) => external(links[key]))
+        .join("<br>") +
+      "</p>"
+    );
+  }
+  function reading(t, hit) {
+    const note = t.notes
+      .map(
+        ([name, body, ref], i) =>
+          "<section" +
+          (Number(hit) === i ? ' class="hit"' : "") +
+          "><h2>" +
+          name +
+          "</h2><p>" +
+          body +
+          "</p>" +
+          citations(ref, t.g) +
+          (t.id === "viet" && i === 0
+            ? '<a class="textlink" href="#sen">Đọc câu chuyện về lá sen →</a>'
+            : "") +
+          "</section>",
+      )
+      .join("");
+    const also = t.related.map((id) => row(byId[id])).join("");
+    const warning =
+      t.g === 6 || t.g === 7 || t.g === 9
+        ? '<p class="small">Các mục y học chưa qua thẩm định chuyên môn độc lập.' +
+          (t.g === 6
+            ? " Ghi chép lịch sử không xác nhận hiệu quả điều trị."
+            : "") +
+          "</p>"
+        : "";
+    const guide =
+      '<aside><div class="asidebox"><h2>Đọc tiếp</h2>' +
+      also +
+      '</div><div class="asidebox">' +
+      groupLinks(t.g, t.id) +
+      "</div>" +
+      warning +
+      "</aside>";
+    return (
+      crumb(t.title, t.g) +
+      '<div class="readlayout"><article class="article"><div class="eyebrow">' +
+      titles[t.g] +
+      "</div><h1>" +
+      t.title +
+      '</h1><p class="intro">' +
+      t.intro +
+      "</p>" +
+      '<div class="reviewBar"><span>' +
+      esc(reviewText(t.review)) +
+      "</span>" +
+      (import.meta.env.MODE === "portable" || import.meta.env.DEV
+        ? ""
+        : '<a href="chu-de/' + t.id + '/">Bản đọc</a>') +
+      '<a target="_blank" rel="noopener noreferrer" href="' +
+      esc(reportUrl(t)) +
+      '">Báo lỗi ' +
+      outbound +
+      "</a></div>" +
+      gallery.panel(t) +
+      toolsFor(t.id, outbound) +
+      (t.id === "pha-he" ? familyDiagram() : "") +
+      note +
+      references(t) +
+      sources(t.g) +
+      "</article>" +
+      guide +
+      "</div>"
+    );
+  }
+  return reading;
+}

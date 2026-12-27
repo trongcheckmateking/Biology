@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#105848" />
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Chia sẻ bài học · BioRoots</title>
+    <link rel="stylesheet" href="src/features/teacher/teacher.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="index.html" class="logo" aria-label="BioRoots, trang chủ">
+          <svg
+            width="39"
+            height="43"
+            viewBox="0 0 39 43"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 30C21 13 7 19 5 6C19 6 21 14 20 20C20 8 30 3 36 3C35 13 32 19 20 21M20 19L12 12M20 19L30 10M19 25C11 24 13 33 4 32M19 29C17 36 12 36 10 39M20 25C29 25 27 33 35 32M20 29C23 36 27 35 29 39M20 29V40"
+            /></svg
+          >BioRoots
+        </a>
+        <a href="index.html">← Bách khoa sự sống</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <small>Dành cho giáo viên</small>
+      <h1>Chia sẻ một bài học 3D</h1>
+      <p class="lead">
+        Chọn bài để gửi cho lớp. Học sinh mở liên kết sẽ thấy mô hình, hướng dẫn
+        quan sát và câu hỏi tự kiểm tra.
+      </p>
+      <div class="layout">
+        <section aria-label="Chọn bài học">
+          <label for="course">Chuyên đề</label
+          ><select id="course"></select>
+          <label for="level">Bài học</label
+          ><select id="level"></select>
+          <hr />
+          <label for="share">Liên kết gửi cho lớp</label>
+          <input id="share" type="url" readonly />
+          <div class="actions">
+            <button id="copy" type="button">Sao chép liên kết</button
+            ><a id="openLesson">Mở thử bài học ↗</a>
+          </div>
+          <p id="feedback" role="status"></p>
+          <p class="muted">
+            Học sinh có thể tự kiểm tra mà không cần tài khoản. Kết quả chỉ được
+            lưu trên trình duyệt của từng em.
+          </p>
+        </section>
+        <article aria-live="polite">
+          <div class="top">
+            <span id="meta"></span
+            ><svg
+              width="44"
+              height="44"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.1"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2 2 7v10l10 5 10-5V7L12 2Zm0 20V12L2 7m10 5 10-5M7 4.5l10 5"
+              />
+            </svg>
+          </div>
+          <h2 id="heading"></h2>
+          <h3>Quan sát mô hình</h3>
+          <p id="task"></p>
+          <h3>Tự kiểm tra</h3>
+          <p id="question"></p>
+          <ol type="A" id="options"></ol>
+          <details id="key">
+            <summary>Xem đáp án và giải thích</summary>
+            <p id="answer"></p>
+          </details>
+        </article>
+      </div>
+    </main>
+    <script type="module" src="./src/pages/giao-vien.js"></script>
+  </body>
+</html>

@@ -1345,3 +1345,50 @@ footer.wrap,
     height: 40px;
   }
 }
+.reviewBar,
+.classroom,
+.classroom strong,
+.reviewBar a,
+#offlineTools:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.reviewBar,
+#offlineTools {
+  color: var(--dim);
+  font-size: 16px;
+  margin-block: 16px;
+}
+.reviewBar a,
+#offlineSave {
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reviewBar a {
+  gap: 3px;
+}
+.classroom {
+  justify-content: space-between;
+  margin-top: 28px;
+  padding: 25px 30px;
+  background: #e8efe5;
+  border-radius: 21px;
+}
+.classroom small {
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--dark);
+}
+.classroom p,
+.classroom h2 {
+  margin: 4px 0;
+}
+.classroom strong {
+  color: var(--dark);
+}
+.classroom:hover strong {
+  text-decoration: underline;
+}

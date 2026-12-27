@@ -53,5 +53,9 @@
         "Lần ngược từ hàng cuối đến hàng giữa, rồi tới hàng đầu. Hình khối chỉ giúp nhìn quan hệ, hãy dùng chú giải trên bản phả hệ phẳng bên dưới để đọc đặc điểm."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }

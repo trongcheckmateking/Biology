@@ -64,5 +64,9 @@
         "Địa điểm, ngày, người thu mẫu và mã lưu trữ giúp truy tìm lại tư liệu. Với loài nhạy cảm, không nên công khai tọa độ chính xác."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }

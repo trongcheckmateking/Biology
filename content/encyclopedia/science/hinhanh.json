@@ -55,5 +55,9 @@
         "Mỗi lát biểu diễn một phần thể tích có bề dày. Xếp đúng thứ tự và khoảng cách mới giữ được tỷ lệ khi dựng lại trong không gian."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }

@@ -1,9 +1,7 @@
 import { highlights } from "./highlights.js";
-import { groups } from "./data.js";
-import { exhibits } from "./data.js";
 import { portableAsset } from "../../core/portable.ts";
 // The catalogue stays usable on devices without a WebGL context.
-function createGallery({ allTopics, arrow, byId, crumb }) {
+function createGallery({ groups, allTopics, arrow, byId, crumb }) {
   const poster = (id) =>
     import.meta.env.MODE === "portable"
       ? portableAsset(id)
@@ -35,7 +33,7 @@ function createGallery({ allTopics, arrow, byId, crumb }) {
       '" alt=""/></div><span>' +
       title +
       "</span><strong>" +
-      exhibits[id].title +
+      byId[id].exhibit.title +
       "</strong></a>"
     );
   }
@@ -76,7 +74,7 @@ function createGallery({ allTopics, arrow, byId, crumb }) {
     );
   }
   function panel(t) {
-    const e = exhibits[t.id];
+    const e = t.exhibit;
     return `<figure class="exFrame" data-scene="${t.id}" style="--dye:${swatches[t.g]}">
    <div class="exTop"><h2>${e.title}</h2><a class="exAll" href="#3d">${cube} Bộ sưu tập</a></div>
    <div class="exStage">
@@ -113,7 +111,7 @@ function createGallery({ allTopics, arrow, byId, crumb }) {
     }
   }
   function bind(frame, t, initial) {
-    const e = exhibits[t.id],
+    const e = t.exhibit,
       btn = frame.querySelector(".exOpen"),
       holder = frame.querySelector(".exCanvas"),
       controls = frame.querySelector(".exControls"),

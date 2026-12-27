@@ -89,7 +89,7 @@ def image(path, mime):
 
 
 def build():
-    pages = ["index", "atlas", "gia-pha", "circulation", "credits"]
+    pages = ["index", "atlas", "gia-pha", "circulation", "credits", "giao-vien"]
     compiled = json.loads(
         subprocess.check_output(["node", "tools/bundle.mjs", *pages], cwd=ROOT)
     )
@@ -112,6 +112,7 @@ def build():
 
     def embed(name):
         source = read(name + ".html")
+        source = re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>', "", source)
         source = re.sub(
             r'<link rel="stylesheet" href="([^"]+)"\s*/?>',
             lambda m: "<style>" + read(m[1]) + "</style>",

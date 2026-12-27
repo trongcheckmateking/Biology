@@ -55,5 +55,9 @@
         "Tìm xem nghiên cứu so sánh với gì, đo kết quả nào và có ghi nhận tác dụng không mong muốn hay không. Đây là mô hình đọc tài liệu, không phải công thức sử dụng."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }

@@ -55,5 +55,9 @@
         "Thị kính phóng đại ảnh trung gian để mắt quan sát. Nếu vật kính chưa phân giải được hai chi tiết, tăng phóng đại ở thị kính cũng không tách chúng ra."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }

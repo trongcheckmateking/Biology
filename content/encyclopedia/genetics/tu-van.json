@@ -53,5 +53,9 @@
         "Một biến thể chưa rõ ý nghĩa có thể được phân loại lại khi có thêm dữ liệu. Hỏi cơ sở tư vấn về cách nhận thông tin cập nhật và bảo mật kết quả."
       ]
     ]
+  },
+  "review": {
+    "reviewer": null,
+    "date": null
   }
 }
