@@ -38,6 +38,28 @@ for (const h of herbs) {
 
 const entries = [
   {
+    title: "Tính BMI và lưu số đo",
+    terms:
+      "bmi chỉ số khối cơ thể cân nặng chiều cao huyết áp mạch sức khỏe nhật ký",
+    url: "#suc-khoe",
+    tag: "Công cụ",
+    summary: "Tính BMI cho người lớn và ghi lại số đo cá nhân.",
+  },
+  {
+    title: "Bản tin y tế",
+    terms: "nghiên cứu paper bài báo khoa học y tế PubMed",
+    url: "#tin",
+    tag: "Bản tin",
+    summary: "Đọc tin sức khỏe và tìm bài tổng quan khoa học.",
+  },
+  {
+    title: "Hồ sơ cá nhân",
+    terms: "đăng nhập tài khoản nhóm máu ảnh đại diện",
+    url: "#ho-so",
+    tag: "Cá nhân",
+    summary: "Tạo hồ sơ được mã hóa trên trình duyệt này.",
+  },
+  {
     title: "Cây gia phả",
     terms: "gia pha pha he ho hang dong ho xung ho ong ba gia dinh",
     url: "gia-pha.html",

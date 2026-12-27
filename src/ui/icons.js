@@ -1,6 +1,9 @@
 import {
   createElement,
   Dna,
+  CircleUserRound,
+  Newspaper,
+  Activity,
   Box,
   BookOpen,
   ClipboardCheck,
@@ -35,6 +38,9 @@ import {
 } from "lucide";
 const iconMap = {
   dna: Dna,
+  "circle-user": CircleUserRound,
+  newspaper: Newspaper,
+  activity: Activity,
   box: Box,
   "book-open": BookOpen,
   "clipboard-check": ClipboardCheck,

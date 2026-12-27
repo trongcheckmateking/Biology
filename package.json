@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint src tools tests/unit *.js && prettier --check src tools/*.mjs tools/*.js tests/unit *.js *.html",
-    "check": "npm run validate && npm run typecheck && npm run lint && npm test"
+    "check": "npm run validate && npm run typecheck && npm run lint && npm test",
+    "news:refresh": "python tools/refresh-news.py"
   },
   "dependencies": {
     "lucide": "0.468.0",

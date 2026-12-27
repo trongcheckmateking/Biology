@@ -52,3 +52,15 @@ Chỉ bản sản xuất đăng ký service worker. Bộ nhớ đệm được p
 Bản sản xuất được kiểm tra bằng `python -B tests/published.py`. Ngân sách dùng byte thập phân, gzip mức 9 từng tệp văn bản tải đồng bộ. Tính thêm ảnh sen và cả năm WebP gợi ý cho trang chủ, lưới tim cho atlas. Không tính tiêu đề HTTP, tệp trình duyệt tùy chọn, worker nền hoặc lần người dùng chủ động tải thư viện.
 
 Xem [quyết định về trang tĩnh](adr/0001-static.md).
+
+## Điều phối và dữ liệu cá nhân
+
+| Điểm vào | Thành phần phụ trách |
+| --- | --- |
+| `encyclopedia/site.js` | `landing.js` dựng trang đầu, `reader.js` và `lookup.js` tải khi cần. Hai nhánh mới nhập động `personal/index.ts` và `news/index.ts` rồi dọn phiên hoặc hủy yêu cầu khi rời mục. |
+| `personal/index.ts` | `account.ts` và `photo.ts` quản lý hồ sơ. `journal.ts` dùng `metrics.ts` và `history.ts`. Chỉ `vault.ts` đọc ghi hồ sơ mã hóa. |
+| `atlas/app.js` | `controls.js`, `navigation.js` và `viewport.js` điều khiển giao diện và khung nhìn. `breathing.js` đồng bộ cử động theo đồng hồ phát, tải thêm ba lưới khi bật và hủy trạng thái khi đổi cơ quan. |
+| `family/family.js` | `editor.js`, `finder.js`, `profile.js` và `punnett.js` xử lý từng bảng. |
+| `learning/study.js` | `lesson-panel.js` xử lý bài, mức độ và biến thể. `labs.js` điều phối cảnh. |
+
+Xem [quyết định về hồ sơ và bản tin](adr/0002-personal-news.md) để biết phạm vi lưu dữ liệu và ngoại lệ mạng do người dùng chủ động chọn.

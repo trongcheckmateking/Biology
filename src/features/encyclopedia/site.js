@@ -1,8 +1,6 @@
+import { landing } from "./landing.js";
+import { icon } from "../../ui/icons.js";
 import { block, external, mark, arrow, chev, outbound } from "./symbols.js";
-import { portableAsset } from "../../core/portable.ts";
-const lotusImage =
-  import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
-import { portrait } from "../../ui/portraits.js";
 import { createGallery } from "./gallery.js";
 import { parseHash } from "../../core/router.ts";
 import { assemble } from "./assemble.js";
@@ -61,52 +59,19 @@ const sources = (i) =>
     )
     .join("") +
   "</div>";
-const jump = () =>
-  '<select id="jump" aria-label="Đi thẳng đến lĩnh vực"><option value="">Chọn lĩnh vực</option>' +
-  groups
-    .map((g, i) => '<option value="' + i + '">' + g.name + "</option>")
-    .join("") +
-  "</select>";
 page.addEventListener("change", (event) => {
   if (event.target.id === "jump" && event.target.value !== "")
     location.hash = "g/" + event.target.value;
 });
-function familyPanel() {
-  return (
-    '<a class="genePanel" href="gia-pha.html"><div class="miniTree" aria-hidden="true">' +
-    [4, 5, 2, 1, 3]
-      .map((style, i) => portrait(style, [2, 1, 0, 4, 3][i]))
-      .join("") +
-    '</div><div><div class="eyebrow">Gia phả tương tác</div><h2>Nhà mình gọi nhau thế nào?</h2><p>Thêm từng thế hệ, nối các nhánh và khám phá cách xưng hô.</p><strong>Mở cây gia phả ' +
-    arrow +
-    "</strong></div></a>"
-  );
-}
-function home() {
-  return (
-    '<div class="exhibits"><div class="hero"><div class="herocopy"><div class="eyebrow">Bách khoa sự sống</div><h1>Vì sao giọt nước lăn tròn trên lá sen?</h1><p>Một lớp sáp mỏng và những cấu trúc nhỏ hơn sợi tóc giúp lá sen tự làm sạch sau cơn mưa.</p><a class="go" href="#sen">Đọc câu chuyện ' +
-    arrow +
-    '</a></div><img src="' +
-    lotusImage +
-    '" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>' +
-    familyPanel() +
-    "</div>" +
-    gallery.strip() +
-    '<div class="shelf"><h2>Khám phá theo lĩnh vực</h2><span>' +
-    groups.length +
-    " lĩnh vực　·　" +
-    allTopics.length +
-    " chủ đề</span>" +
-    jump() +
-    '</div><div class="grid">' +
-    [9, 2, ...groups.map((_, i) => i).filter((i) => i !== 2 && i !== 9)]
-      .map((i) => '<section class="category">' + groupLinks(i) + "</section>")
-      .join("") +
-    '</div><a class="classroom" href="giao-vien.html"><div><small>Dành cho giáo viên</small><h2>Chia sẻ một bài học 3D</h2><p>Chọn nội dung và gửi đường dẫn kèm câu hỏi tự kiểm tra.</p></div><strong>Tạo liên kết ' +
-    arrow +
-    "</strong></a>"
-  );
-}
+const { home, lotus } = landing({
+  groups,
+  allTopics,
+  byId,
+  gallery,
+  groupLinks,
+  crumb,
+  row,
+});
 function domain(i) {
   const g = groups[i];
   return (
@@ -120,35 +85,6 @@ function domain(i) {
     g.topics.map((t) => gallery.card(byId[t.id])).join("") +
     "</div>" +
     sources(i)
-  );
-}
-function lotus() {
-  return (
-    crumb("Chuyện lá sen", 0) +
-    '<div class="readlayout"><article class="article"><div class="eyebrow">Cây cỏ Việt Nam</div><h1>Vì sao giọt nước lăn tròn trên lá sen?</h1><p class="intro">Sau cơn mưa, thử nhìn hai vật ở cạnh nhau trong ao. Một hòn đá có thể ướt sẫm, còn trên lá sen, nước tụ thành những hạt tròn như thủy tinh.</p>' +
-    '<figure><img src="' +
-    lotusImage +
-    '" alt="Minh họa cây sen và giọt nước trên lá"><figcaption>Sen · <i>Nelumbo nucifera</i>　/　Minh họa BioRoots</figcaption></figure>' +
-    "<section><h2>Mặt lá nhìn gần</h2><p>Bằng mắt thường, phiến lá trông khá nhẵn. Dưới kính hiển vi, bề mặt lại gồ lên thành vô số nhú nhỏ. Trên các nhú ấy là những tinh thể sáp nhỏ hơn nữa. Xen giữa các điểm nhô cao có những khoảng trũng chứa không khí.</p></section>" +
-    "<section><h2>Giọt nước chỉ chạm vài điểm</h2><p>Khi một giọt nước đậu trên chiếc lá còn nguyên lớp sáp, một phần đáy giọt tựa lên các đỉnh nhú, phần còn lại tiếp xúc với không khí. Lớp sáp vốn khó thấm ướt, còn địa hình gồ ghề làm diện tích tiếp xúc thật sự giữa nước và lá càng nhỏ.</p><p>Sức căng bề mặt khiến giọt nước có xu hướng thu gọn. Vì ít bám vào lá, giọt dễ lăn đi khi phiến lá nghiêng nhẹ.</p></section>" +
-    "<section><h2>Một cơn mưa cuốn bụi</h2><p>Khi lăn, giọt nước có thể kéo theo những hạt bụi bám lỏng lẻo trên đầu nhú. Bụi rời khỏi lá cùng giọt nước. Nếu bề mặt bị trầy hoặc mất sáp, nước có thể bám lại nhiều hơn tại vùng đó.</p><p>Hiện tượng tự làm sạch này được gọi là hiệu ứng lá sen. Nó gợi ý cho các nhà nghiên cứu cách kết hợp hóa học bề mặt với cấu trúc rất nhỏ khi thiết kế vật liệu ít bám bẩn.</p></section>" +
-    '<div class="source">Bài báo gốc của Wilhelm Barthlott và Christoph Neinhuis, 1997<br><a target="_blank" rel="noopener" href="https://doi.org/10.1007/s004250050096">Purity of the sacred lotus, or escape from contamination in biological surfaces ' +
-    outbound +
-    "</a><br>" +
-    external([
-      "Ensikat và cộng sự, 2011 · Cấu trúc bề mặt lá sen, toàn văn",
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3148040/",
-    ]) +
-    "</div></article>" +
-    '<aside><div class="asidebox"><h2>Từ một chiếc lá</h2>' +
-    row(byId.hinh) +
-    row(byId.nuoc) +
-    row(byId.duoc) +
-    row(byId.kinh) +
-    row(byId.taotao) +
-    '</div><div class="asidebox">' +
-    groupLinks(0) +
-    "</div></aside></div>"
   );
 }
 function resources() {
@@ -184,7 +120,8 @@ async function loadReader() {
     Object.assign(window.__test, data, { reading });
   return data;
 }
-let generation = 0;
+let generation = 0,
+  unmount;
 function results(q) {
   const found = searchEntries(q);
   if (!found) return home();
@@ -209,8 +146,11 @@ async function render(keepText = false) {
   const current = ++generation;
   const { kind, id, hit, q } = parseHash(location.hash);
   if (!keepText) search.value = q;
-  let html, headline, topic;
+  let html, headline, topic, mount;
   try {
+    if (kind === "suc-khoe" || kind === "ho-so")
+      mount = (await import("../personal/index.ts")).mount;
+    if (kind === "tin") mount = (await import("../news/index.ts")).mount;
     if (kind === "t" && Object.hasOwn(byId, id))
       topic = (await loadReader()).byId[id];
     if (q && !searchEntries)
@@ -218,13 +158,23 @@ async function render(keepText = false) {
   } catch {
     if (current !== generation) return;
     gallery.clear();
+    unmount?.();
+    unmount = undefined;
     page.innerHTML =
       '<p role="alert">Chưa tải được nội dung. Kiểm tra kết nối rồi thử lại.</p><button type="button">Tải lại</button>';
     page.querySelector("button").onclick = () => location.reload();
     return;
   }
   if (current !== generation) return;
-  if (kind === "3d") {
+  if (mount) {
+    headline =
+      kind === "tin"
+        ? "Bản tin y tế"
+        : kind === "ho-so"
+          ? "Hồ sơ cá nhân"
+          : "Sức khỏe của tôi";
+    html = "";
+  } else if (kind === "3d") {
     html = gallery.collection(id);
     headline = "Bộ sưu tập 3D";
   } else if (kind === "g" && /^[0-9]+$/.test(id) && groups[id]) {
@@ -246,8 +196,30 @@ async function render(keepText = false) {
     html = home();
     headline = "Bách khoa sự sống";
   }
+  const wellness = page.querySelector(".wellness");
+  if (wellness && (kind === "suc-khoe" || kind === "ho-so")) {
+    wellness.classList.toggle("accountFirst", kind === "ho-so");
+    wellness.querySelector("h1").textContent = headline;
+    document.title = headline + " · BioRoots";
+    window.scrollTo(0, 0);
+    return;
+  }
   gallery.clear();
+  unmount?.();
   page.innerHTML = html;
+  document.querySelectorAll("[data-tab]").forEach((el) => {
+    const active = ["3d", "tin", "suc-khoe", "nguon"].includes(kind)
+      ? kind
+      : kind === "ho-so"
+        ? "suc-khoe"
+        : "home";
+    if (el.dataset.tab === active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  page
+    .querySelectorAll(".shortcuts [data-icon]")
+    .forEach((el) => icon(el, el.dataset.icon));
+  unmount = mount?.(page, kind);
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
   if (frame) gallery.bind(frame, topic, part);

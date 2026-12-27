@@ -13,6 +13,9 @@
     <title>BioRoots · Bách khoa sự sống</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="src/features/encyclopedia/site.css" />
+    <link rel="stylesheet" href="src/ui/portal.css" />
+    <link rel="stylesheet" href="src/features/personal/personal.css" />
+    <link rel="stylesheet" href="src/features/news/news.css" />
   </head>
   <body>
     <header>
@@ -43,40 +46,48 @@
             type="search"
             autocomplete="off"
             aria-label="Tìm trong bách khoa"
-            placeholder="Tìm loài, cơ quan, gen, dược liệu…"
+            placeholder="Tìm cơ quan, loài, dược liệu, BMI…"
             id="q"
           />
         </form>
-        <nav>
-          <a class="familyNav" href="gia-pha.html"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="5" r="3" />
-              <path d="M12 8v4M5 16v-4h14v4" />
-              <circle cx="5" cy="19" r="3" />
-              <circle cx="19" cy="19" r="3" /></svg
-            >Gia phả</a
-          ><button
+        <div class="toplinks">
+          <button
             type="button"
             id="random"
+            data-icon="shuffle"
             aria-label="Chủ đề ngẫu nhiên"
             title="Chủ đề ngẫu nhiên"
+          ></button>
+          <a href="atlas.html" class="atlas" data-icon="box">Atlas 3D</a>
+          <a
+            id="accountLink"
+            aria-label="Hồ sơ cá nhân"
+            data-icon="circle-user"
+            href="#ho-so"
+            >Hồ sơ</a
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M3 6H6C12 6 11 18 17 18H21M18 15L21 18L18 21M3 18H5Q8 18 10 14M14 9Q16 6 18 6H21M18 3L21 6L18 9"
-              /></svg
-            ><span>Ngẫu nhiên</span>
-          </button>
-          <a class="atlas" href="atlas.html"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2L21 7V17L12 22L3 17V7ZM12 22V12M3 7L12 12L21 7"
-              /></svg
-            >Atlas 3D</a
-          >
-        </nav>
+        </div>
       </div>
     </header>
+    <nav id="rail" aria-label="Điều hướng chính">
+      <span class="navLabel">Khám phá</span>
+      <a data-tab="home" href="#home" data-icon="compass">Bách khoa</a>
+      <a data-tab="3d" href="#3d" data-icon="rotate-3d">Mô hình 3D</a>
+      <a class="familyNav" href="gia-pha.html" data-icon="git-fork">Gia phả</a>
+      <span class="navLabel">Của bạn</span>
+      <a data-tab="suc-khoe" href="#suc-khoe" data-icon="heart-pulse"
+        >Sức khỏe</a
+      >
+      <a data-tab="tin" href="#tin" data-icon="newspaper">Bản tin</a>
+      <div class="extraNav">
+        <a href="atlas.html?herb=ginger" data-icon="leaf">Dược liệu</a>
+        <a href="giao-vien.html" data-icon="notebook-pen">Giáo viên</a>
+        <a data-tab="nguon" href="#nguon" data-icon="book-open"
+          >Nguồn tra cứu</a
+        >
+        <a href="credits.html" data-icon="layers">Ghi công</a>
+      </div>
+    </nav>
     <main class="wrap" id="page"></main>
     <footer class="wrap">
       <div><a href="#home">BioRoots</a>　·　Bách khoa sự sống</div>

@@ -1,0 +1,92 @@
+"""Run on the release build with the network disabled and a fresh browser profile."""
+
+from .support import ROOT
+
+
+def health(page):
+    page.click('[data-tab="suc-khoe"]')
+    page.fill("#height", "170")
+    page.fill("#weight", "63,5")
+    assert "22,0" in page.inner_text("#bmi")
+    private = """()=>Object.keys(localStorage).filter(k=>k.startsWith("bioroots.private.")).map(k=>[k,localStorage[k]])"""
+    assert not page.evaluate(private)
+    page.click("#invite")
+    page.click("#toggleSignup")
+    page.fill("#username", "testguest")
+    password = "OnlyForTests00"
+    page.fill("#password", password)
+    page.fill("#repeat", password)
+    page.click("#loginForm .primary")
+    page.wait_for_selector("#displayName")
+    assert page.input_value("#weight") == "63,5"
+    page.fill("#displayName", "Người dùng mẫu")
+    page.select_option("#blood", "B+")
+    page.set_input_files("#photo", str(ROOT / "icon-192.png"))
+    page.wait_for_selector("#avatar img")
+    page.click("#profileForm .primary")
+    page.wait_for_selector('#profileForm :text("Đã lưu hồ sơ")')
+    page.click("#accountLink")
+    page.wait_for_selector(".accountFirst")
+    assert page.input_value("#displayName") == "Người dùng mẫu"
+    page.click('[data-tab="suc-khoe"]')
+    page.fill("#sys", "118")
+    page.click("#measure .primary")
+    page.wait_for_selector('#measure :text("Điền cả hai")')
+    page.fill("#dia", "72")
+    page.fill("#pulse", "67")
+    page.click("#measure .primary")
+    page.wait_for_selector(".records li")
+    assert "118/72" in page.inner_text(".records")
+    page.fill("#weight", "64")
+    page.once("dialog", lambda d: d.dismiss())
+    page.click("#measure .primary")
+    page.wait_for_selector('#measure :text("Đã giữ số đo cũ")')
+    page.fill("#measureDay", "2022-01-01")
+    page.click("#measure .primary")
+    page.wait_for_selector(".weightTrend circle")
+    assert page.locator(".weightTrend circle").count() == 2
+    assert "giảm 0,5 kg" in page.inner_text("#history")
+    data = page.evaluate(private)
+    assert len(data) == 1
+    for plain in ["testguest", password, "Người dùng mẫu", "jpeg", "systolic", "blood"]:
+        assert plain not in str(data)
+    page.click("#logout")
+    page.wait_for_selector("#loginForm")
+    assert not page.input_value("#weight")
+    page.reload()
+    page.fill("#username", "testguest")
+    page.fill("#password", "wrongpassword")
+    page.click("#loginForm .primary")
+    page.wait_for_selector('#loginForm :text("Mật khẩu chưa đúng")')
+    page.fill("#password", password)
+    page.click("#loginForm .primary")
+    page.wait_for_selector("#avatar img")
+    assert (
+        page.input_value("#blood") == "B+"
+        and page.inner_text("#nickname") == "Người dùng mẫu"
+    )
+    assert "63,5 kg" in page.inner_text(".records")
+    page.once("dialog", lambda d: d.accept())
+    page.locator(".records button").first.click()
+    page.wait_for_selector(".weightTrend", state="detached")
+    page.once("dialog", lambda d: d.accept())
+    page.click(".records button")
+    page.wait_for_selector(".records li", state="detached")
+    page.once("dialog", lambda d: d.accept())
+    page.click("#deleteProfile")
+    page.wait_for_selector("#loginForm")
+    assert not page.evaluate(private)
+    page.click('[data-tab="tin"]')
+    page.wait_for_selector('.stories a[href^="https://suckhoedoisong.vn/"]')
+    for btn in page.locator(".filters button").all()[1:]:
+        btn.click()
+        assert (
+            page.locator(
+                '.stories a[href^="https://europepmc.org/article/MED/"]'
+            ).count()
+            >= 2
+        )
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print(
+        "OK · offline BMI, encrypted profile, login, photo, journal validation, deletion and research filters"
+    )

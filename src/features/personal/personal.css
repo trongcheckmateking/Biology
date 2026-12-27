@@ -1,0 +1,279 @@
+.wellness,
+.bulletin {
+  max-width: 1080px;
+  margin: 8px auto;
+  overflow-wrap: anywhere;
+}
+.wellness h1,
+.bulletin h1 {
+  font-size: clamp(35px, 3.4vw, 49px);
+  margin: 6px 0 14px;
+}
+.healthGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+.sheet {
+  background: #fffefa;
+  padding: clamp(20px, 2.2vw, 34px);
+  border: 1px solid #dce3d9;
+  border-radius: 21px;
+  min-width: 0;
+}
+.sheet + .sheet {
+  margin-top: 20px;
+}
+.sheet h2 {
+  font-size: 27px;
+  margin: 5px 0 9px;
+}
+.sheet .eyebrow,
+.bulletin .eyebrow {
+  font-size: 12px;
+}
+.sheet p,
+.bulletin > p {
+  line-height: 1.45;
+}
+.sheet label {
+  display: block;
+  font-weight: bold;
+  line-height: 1.28;
+  margin-top: 16px;
+  min-width: 0;
+}
+.sheet input,
+.sheet select {
+  display: block;
+  font: 400 17px var(--serif);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  background: white;
+  border: 1px solid #b8ccc2;
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+}
+.sheet input[type="file"] {
+  font-size: 15px;
+  padding: 9px;
+}
+.sheet input::-webkit-date-and-time-value {
+  text-align: left;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.identity {
+  background: #eff4ec;
+}
+.primary,
+.plain,
+.accountActions button,
+.danger,
+.filters button {
+  font-weight: bold;
+  min-height: 44px;
+}
+.sheet button.primary {
+  padding: 11px 21px;
+  background: var(--dark);
+  color: white;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+.sheet button.primary:hover {
+  background: #143e32;
+}
+.sheet form .primary,
+.identity .plain {
+  width: 100%;
+}
+.sheet button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.plain,
+.accountActions button {
+  color: var(--dark);
+}
+.fine {
+  color: #50655f;
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 13px;
+}
+.fine a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--dark);
+  display: inline-block;
+}
+.sheet [role="status"]:not(:empty) {
+  margin-top: 12px;
+  color: #784023;
+}
+.accountActions,
+.feedHead,
+.records li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.accountActions {
+  margin-top: 14px;
+  border-top: 1px solid #ccdacf;
+  padding-top: 5px;
+}
+.sheet .danger {
+  color: #98372c;
+  min-width: 40px;
+}
+.accountHead {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+#avatar {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #37745f;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 28px;
+  flex: none;
+}
+#avatar img {
+  width: 100%;
+}
+.result {
+  background: #edf5f3;
+  border-radius: 15px;
+  margin-top: 22px;
+  padding: 21px 22px 12px;
+}
+#bmi {
+  display: block;
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: bold;
+  color: #145449;
+}
+.scale {
+  height: 9px;
+  border-radius: 5px;
+  margin: 22px 0 6px;
+  background: linear-gradient(
+    to right,
+    #56a0ba 28.33%,
+    #3b9473 28.33% 50%,
+    #dfa64b 50% 66.67%,
+    #c76d58 66.67%
+  );
+  position: relative;
+}
+.scale i {
+  position: absolute;
+  transform: translate(-50%, -4px);
+  width: 17px;
+  height: 17px;
+  background: #23493d;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #1a5747;
+}
+.ticks {
+  position: relative;
+  min-height: 23px;
+  font-size: 15px;
+}
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  left: 28.33%;
+}
+.ticks span + span {
+  left: 50%;
+}
+.ticks span:last-child {
+  left: 66.67%;
+}
+#measure h2 {
+  margin: 26px 0 0;
+}
+.records {
+  padding: 0;
+  margin-bottom: 0;
+}
+.records li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+@media (max-width: 1020px) {
+  .healthGrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+    gap: 18px;
+  }
+  .accountFirst .identity {
+    grid-row: 1;
+  }
+  .wellness,
+  .bulletin {
+    max-width: 760px;
+  }
+}
+@media (max-width: 620px) {
+  .sheet {
+    padding: 19px 16px;
+  }
+  .sheet h2 {
+    font-size: 24px;
+  }
+  .pair {
+    gap: 9px;
+    align-items: end;
+  }
+  .sheet label {
+    font-size: 16px;
+  }
+  .sheet input {
+    padding-inline: 9px;
+    font-size: 16px;
+  }
+  .sheet button.primary {
+    padding-inline: 13px;
+  }
+  .result output {
+    font-size: 19px;
+  }
+}
+.weightTrend {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  background: #eef5f0;
+  color: var(--dark);
+  border-radius: 14px;
+  font-size: 15px;
+}
+.weightTrend svg {
+  display: block;
+  width: 100%;
+  margin: 10px 0 4px;
+  background: repeating-linear-gradient(#cfdfd6 0 1px, transparent 1px 25%);
+}
+.weightTrend div {
+  display: flex;
+  justify-content: space-between;
+}

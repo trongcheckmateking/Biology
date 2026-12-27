@@ -68,8 +68,13 @@ for (const path of readdirSync("content/encyclopedia", { recursive: true })) {
     );
   }
 }
-for (const t of topics)
-  for (const id of t.related) assert(ids.has(id), "Broken topic " + id);
+for (const t of topics) {
+  const related = new Set([t.id]);
+  for (const id of t.related) {
+    assert(ids.has(id), "Broken topic " + id);
+    unique(related, id);
+  }
+}
 for (const [id, refs] of Object.entries(referenceIds)) {
   assert(ids.has(id), id);
   for (const key of refs) has(backgroundLinks, key);
@@ -114,6 +119,25 @@ for (const [id, s] of Object.entries(specimens)) {
   for (const key of refs.book) has(readings, key);
   if (refs.guide) has(healthGuides, refs.guide);
 }
+const bulletin = read("content/bulletin.json");
+assert(bulletin.news.length >= 4 && bulletin.groups.length >= 1);
+const uniqueLinks = new Set();
+for (const story of [
+  ...bulletin.news,
+  ...bulletin.groups.flatMap((group) => group.papers),
+]) {
+  assert(story.title.trim() && /^\d{4}-\d{2}-\d{2}$/.test(story.date));
+  if ("url" in story)
+    assert(/^https:\/\/suckhoedoisong\.vn\/[a-z0-9-]+\.htm$/.test(story.url));
+  else assert(/^\d+$/.test(story.pmid) && story.journal.trim());
+  const link = story.pmid ?? story.url;
+  assert(!uniqueLinks.has(link));
+  uniqueLinks.add(link);
+}
+for (const group of bulletin.groups)
+  assert(
+    group.label && /^[a-z ]+$/.test(group.term) && group.papers.length >= 2,
+  );
 const baseline = read("tests/fixtures/inventory.json");
 const inventory = {
   domains: [...sections],

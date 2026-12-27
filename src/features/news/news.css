@@ -1,0 +1,88 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 24px 0;
+}
+.filters button {
+  border: 1px solid #c8d9cc;
+  border-radius: 28px;
+  padding: 7px 20px;
+  background: #fffefa;
+}
+.filters [aria-pressed="true"] {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+.sheet .feedHead button.primary {
+  margin-top: 0;
+}
+.stories {
+  margin-top: 22px;
+}
+.stories a {
+  display: grid;
+  grid-template-columns: 114px 1fr 24px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  column-gap: 13px;
+  padding: 21px 0;
+}
+.stories time,
+.stories span {
+  color: var(--dim);
+  font-size: 16px;
+}
+.stories strong {
+  font-size: 21px;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+.stories span {
+  grid-column: 2;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.stories a:after {
+  content: "↗";
+  grid-area: 1/3;
+  color: #286652;
+}
+.stories a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .filters {
+    gap: 7px;
+    margin: 17px 0;
+  }
+  .filters button {
+    font-size: 16px;
+    padding: 6px 14px;
+  }
+  .feedHead {
+    display: block;
+  }
+  .stories a {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 5px;
+    padding: 15px 0;
+  }
+  .stories time,
+  .stories span,
+  .stories strong {
+    grid-column: 1;
+  }
+  .stories strong {
+    font-size: 19px;
+  }
+  .stories a:after {
+    grid-area: 1/2;
+  }
+  .stories span {
+    margin: 0;
+  }
+}
