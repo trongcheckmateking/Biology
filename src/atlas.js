@@ -144,11 +144,16 @@ const atlas = (() => {
     }
     return (i) => (weights[voxel(i * 3)] || 0) / 255;
   }
-  async function decode(key) {
-    const [groups, encoded, companionStart] = atlasData[key];
+  function unpackBytes(encoded) {
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(encoded);
     const raw = atob(encoded),
       bytes = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+  async function decode(key) {
+    const [groups, encoded, companionStart] = atlasData[key];
+    const bytes = unpackBytes(encoded);
     const buffer = await new Response(
       new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
     ).arrayBuffer();
@@ -232,7 +237,7 @@ const atlas = (() => {
     if (!atlasData[key]) {
       await new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "src/geometry/" + key + ".js";
+        script.src = "src/geometry/" + key.replaceAll(" ", "_") + ".js";
         script.onload = () => {
           script.remove();
           resolve();

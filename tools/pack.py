@@ -361,7 +361,7 @@ for i, (k, n, labels) in enumerate(json.loads((source / "items.json").read_text(
     if piece:
         buckets[k][group].append(piece)
 
-core = []
+(dest / "geometry").mkdir(exist_ok=True)
 for k, groups in buckets.items():
     if len(groups) > 1 and "" in groups:
         groups["Phần còn lại"] = groups.pop("")
@@ -376,9 +376,5 @@ for k, groups in buckets.items():
         + json.dumps(block, ensure_ascii=False)
         + ";\n"
     )
-    if k in ("heart", "muscle", "bone", "artery", "vein"):
-        (dest / "geometry").mkdir(exist_ok=True)
-        (dest / "geometry" / (k + ".js")).write_text(line)
-    else:
-        core.append(line)
-(dest / "models.js").write_text("".join(core))
+    filename = k.replace(" ", "_") + ".js"
+    (dest / "geometry" / filename).write_text(line, encoding="utf-8")

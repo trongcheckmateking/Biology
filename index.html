@@ -3,7 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Khám phá cơ thể người bằng tiếng Việt. Xoay mô hình 3D, quan sát nhịp tim, bóc từng lớp cấu tạo và tìm hiểu chức năng của từng cơ quan."
+    />
+    <meta name="theme-color" content="#146650" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23146650'/%3E%3Cpath d='M6 19C12 11 20 21 26 13M13 26C21 20 11 12 19 6M9 16L16 23M16 9L23 16' stroke='white' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
     <title>BioRoots · Khám phá cơ thể người</title>
     <link rel="stylesheet" href="src/app.css" />
     <link rel="stylesheet" href="src/ui.css" />
@@ -97,14 +105,14 @@
                 <option value="custom" disabled>Tự do</option>
               </select>
             </div>
-            <div id="loading" hidden role="status"></div>
+            <div id="loading" role="status">Đang dựng mô hình tim…</div>
             <div id="controls">
               <button id="minus" data-icon="minus" aria-label="Thu nhỏ"></button
               ><button id="plus" data-icon="plus" aria-label="Phóng to"></button
               ><button id="reset">Toàn thân</button
               ><button id="flip" data-icon="rotate-3d">Xoay 180°</button>
             </div>
-            <div id="hint">Đang dựng mô hình…</div>
+            <div id="hint"></div>
           </div>
           <div id="instruments" hidden>
             <div id="variants"></div>
@@ -426,7 +434,7 @@
     <script src="src/gestures.js"></script>
     <script src="src/tissue.js"></script>
     <script src="src/atlas.js"></script>
-    <script src="src/models.js"></script>
+    <script src="src/geometry/heart.js"></script>
     <script src="src/regions.js"></script>
     <script src="src/explore.js"></script>
     <script src="src/sections.js"></script>

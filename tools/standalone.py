@@ -17,9 +17,9 @@ def inline(name):
     def script(match):
         path = match[1]
         source = read(path)
-        if path == "src/models.js":
+        if name == "index.html" and path == "src/geometry/heart.js":
             # Embed compressed scripts, retaining lazy geometry decoding.
-            source += "".join(
+            source = "".join(
                 p.read_text(encoding="utf-8")
                 for p in sorted((ROOT / "src/geometry").glob("*.js"))
             )

@@ -192,7 +192,7 @@ function createExplorer() {
       obj.geometry.setDrawRange(0, Infinity);
     }
     // Heart companions are already included in the full-body vascular layers.
-    if (!solo && visible[3]) {
+    if (!solo && visible[3] && visible[4] && meshes.heart) {
       meshes.heart.geometry.setDrawRange(0, meshes.heart.userData.vesselOffset);
     }
     for (const i of peeled) m.material.userData.hiddenZones.value[i] = 1;

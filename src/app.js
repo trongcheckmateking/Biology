@@ -27,7 +27,17 @@ const motion = createPlayback($("cycle"), draw, () => {
 const explore = createExplorer();
 const sheets = createSections();
 const discover = createDiscovery();
-const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+function createRenderer() {
+  try {
+    if (!window.DecompressionStream) throw Error("Missing DecompressionStream");
+    return new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (error) {
+    $("loading").textContent =
+      "Trình duyệt chưa hỗ trợ hiển thị 3D. Hãy mở bằng Chrome, Safari hoặc Edge phiên bản mới và bật tăng tốc đồ họa.";
+    throw error;
+  }
+}
+const renderer = createRenderer();
 renderer.setPixelRatio(Math.min(1.6, devicePixelRatio));
 function draw() {
   if (dirty) return;
@@ -88,18 +98,27 @@ async function ensureMesh(k) {
 let requestId = 0;
 function waitForLayers(missing) {
   const id = requestId;
+  body.visible = false;
+  draw();
   $("loading").hidden = false;
   $("loading").textContent =
-    "Đang tải " + missing.map((k) => catalog[k][1]).join(", ") + "…";
+    missing.length > 2
+      ? "Đang tải " + missing.length + " mô hình…"
+      : "Đang tải " + missing.map((k) => catalog[k][1]).join(", ") + "…";
+  $("hint").textContent = "";
   Promise.all(missing.map(ensureMesh))
     .then(() => {
       if (id !== requestId) return;
-      if (solo) fitOrgan();
+      if (solo && mode !== 1) fitOrgan();
       update();
     })
     .catch((e) => {
       if (id !== requestId) return;
-      $("loading").textContent = "Không tải được lớp. Chọn lại để thử lại.";
+      $("loading").textContent = "Không tải được mô hình. ";
+      const retry = document.createElement("button");
+      retry.textContent = "Thử lại";
+      retry.onclick = update;
+      $("loading").append(retry);
       console.error(e);
     });
 }
@@ -156,7 +175,7 @@ function fittedZoom(height = canvas.clientHeight) {
 
   return Math.min(
     (camera.right * 1.48) / Math.max(size.x, size.z),
-    (camera.top * Math.min(1.49, 2 * (1 - 123 / height))) /
+    (camera.top * Math.min(1.49, 2 * (1 - 145 / height))) /
       Math.max(size.y, size.z),
   );
 }
@@ -264,6 +283,12 @@ function update() {
   }
   if (studying) {
     resume = true;
+    const missing = study.requiredMeshes.filter((k) => !meshes[k]);
+    if (missing.length) {
+      study.destroy();
+      for (const id of ["diagram", "instruments", "study"]) $(id).hidden = true;
+      return waitForLayers(missing);
+    }
     study.enter();
     return;
   }
@@ -273,17 +298,13 @@ function update() {
     if (solo && meshes[key]) fitOrgan();
   }
   const missing = keys.filter(
-    (k) => !meshes[k] && (solo ? k === key : visible[group(k)]),
+    (k) => !meshes[k] && (solo ? k === key : k === "skin" || visible[group(k)]),
   );
   $("lesson").hidden = $("explore").hidden = missing.length > 0;
   if (missing.length) $("selection").hidden = true;
   $("pick").value = key;
-  body.visible = !missing.length;
-  if (missing.length) {
-    draw();
-    waitForLayers(missing);
-    return;
-  }
+  if (missing.length) return waitForLayers(missing);
+  body.visible = true;
 
   for (const [k, m] of Object.entries(meshes)) {
     let ghost = k === "skin" && !solo && !visible[0];
@@ -495,17 +516,9 @@ attachGestures(canvas, {
     }
   },
 });
-Promise.all(keys.filter((k) => k === "skin" || group(k) === 4).map(ensureMesh))
-  .then(() => {
-    for (let k of keys) $("pick").add(new Option(catalog[k][1], k));
-    $("pick").onchange = (e) => choose(e.target.value, true);
-
-    discover.start();
-  })
-  .catch((e) => {
-    $("hint").textContent = "Lỗi tải dữ liệu. Hãy dùng Chrome hoặc Edge mới.";
-    console.error(e);
-  });
+for (const k of keys) $("pick").add(new Option(catalog[k][1], k));
+$("pick").onchange = (e) => choose(e.target.value, true);
+discover.start();
 
 function connectTool(trigger, id, init) {
   let ready = false;

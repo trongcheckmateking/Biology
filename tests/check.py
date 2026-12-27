@@ -12,13 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # A project site on GitHub Pages has no assets at the domain root.
+        if not self.path.startswith("/Biology/"):
+            return self.send_error(404)
+        self.path = self.path.removeprefix("/Biology")
+        super().do_GET()
+
     def log_message(self, *args):
         pass
 
 
 def ready(page, url):
-    page.goto(url)
-    page.wait_for_selector("#topics button", state="attached")
+    page.goto(url + "/")
+    page.wait_for_selector("#inside")
+    page.wait_for_function("!dirty && meshes.heart?.visible")
 
 
 def evidence(page):
@@ -60,10 +68,11 @@ def discovery(page):
     evidence(page)
     # A slow layer resolving after the user chose another organ must stay hidden.
     page.evaluate("() => {choose('bone',true);choose('brain',true)}")
-    page.wait_for_function("meshes.bone && !dirty")
+    page.wait_for_function("meshes.bone && meshes.brain?.visible && !dirty")
     assert page.evaluate("key==='brain' && !meshes.bone.visible && $('loading').hidden")
     page.fill("#findPart", "da day")
     page.press("#findPart", "Enter")
+    page.wait_for_function("meshes.Stomach?.visible && !dirty")
     assert page.inner_text("#lesson h1") == "Dạ dày"
     page.fill("#findPart", "tam that trai")
     page.press("#findPart", "Enter")
@@ -89,6 +98,8 @@ def discovery(page):
     page.wait_for_function("!dirty && $('loading').hidden")
     page.click("#discover")
     page.click("#reset")
+    page.wait_for_function("!dirty && $('loading').hidden")
+    assert page.evaluate("meshes.skin.visible && meshes.skin.material.transparent")
     print(
         "OK · discovery landing, everyday questions, accentless organ, region and section search, all categories",
         flush=True,
@@ -96,8 +107,8 @@ def discovery(page):
 
 
 def atlas(page):
-    assert page.evaluate("""keys.length===27 && ['bone','muscle','artery','vein'].every(k=>
-      !meshes[k] && !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+k+'.js')))""")
+    assert page.evaluate("""keys.length===27 && Object.keys(meshes).length===1 &&
+      performance.getEntriesByType('resource').filter(r=>r.name.includes('/geometry/')).length===1""")
     discovery(page)
     for k in ("muscle", "artery", "vein"):
         page.select_option("#pick", k)
@@ -751,13 +762,13 @@ def regression(page):
     page.click("#reset")
     assert page.evaluate("pivot.rotation.y===0 && camera.zoom===1")
     page.locator("#modes button").first.click()
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!dirty && $('loading').hidden")
     baseline = page.evaluate("renderer.info.memory.geometries")
     for i in range(12):
         page.locator("#topics button").nth(i).click()
-        page.wait_for_function("!dirty")
+        page.wait_for_function("!dirty && $('loading').hidden")
     page.locator("#modes button").first.click()
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!dirty && $('loading').hidden")
     assert page.evaluate("renderer.info.memory.geometries") == baseline
     assert page.evaluate("pivot.children.length===1 && body.visible")
     page.set_viewport_size({"width": 320, "height": 720})
@@ -821,6 +832,47 @@ def regression(page):
     print("OK · GPU geometry cleanup, 3 responsive widths and circulation", flush=True)
 
 
+def mobile(browser, url):
+    page = browser.new_page(
+        viewport={"width": 320, "height": 568}, is_mobile=True, has_touch=True
+    )
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e.stack))
+    page.set_default_timeout(12000)
+    # Older browsers still need the atob fallback for geometry payloads.
+    page.add_init_script("Uint8Array.fromBase64 = undefined")
+    ready(page, url)
+    assert page.evaluate("""() => {
+      const a=$('layersToggle').getBoundingClientRect()
+      return a.right<=$('appearance').getBoundingClientRect().left &&
+        $('inside').getBoundingClientRect().bottom<=innerHeight
+    }""")
+    page.route("**/geometry/lung.js", lambda route: route.abort(), times=1)
+    page.tap("#menu")
+    page.locator("#systems button").nth(4).tap()
+    page.tap("#loading button")
+    page.wait_for_function("meshes.lung?.visible && !dirty && $('loading').hidden")
+    assert page.evaluate("Object.keys(meshes).length===2")
+    page.set_viewport_size({"width": 851, "height": 393})
+    page.tap("#inside")
+    page.tap("#peel")
+    assert page.evaluate("""() => {
+      const b=canvas.getBoundingClientRect()
+      return !sheets.model.groups[0].visible && b.top>=0 && b.bottom<=innerHeight &&
+        document.documentElement.scrollWidth<=innerWidth
+    }""")
+    page.tap("#unpeel")
+    page.tap("#toCourse")
+    page.wait_for_function("study.model && !dirty && $('loading').hidden")
+    assert page.evaluate("study.topic===4 && study.requiredMeshes.every(k=>meshes[k])")
+    assert not errors, errors
+    page.close()
+    print(
+        "OK · Mobile touch, failed download and retry, landscape, lazy lesson assets",
+        flush=True,
+    )
+
+
 def run():
     handler = partial(Handler, directory=str(ROOT))
     with (
@@ -828,7 +880,7 @@ def run():
         sync_playwright() as playwright,
     ):
         Thread(target=server.serve_forever, daemon=True).start()
-        url = f"http://127.0.0.1:{server.server_port}"
+        url = f"http://127.0.0.1:{server.server_port}/Biology"
         browser = playwright.chromium.launch(
             executable_path=shutil.which("chromium"),
             args=["--enable-unsafe-swiftshader"],
@@ -846,6 +898,7 @@ def run():
         )
         page.set_default_timeout(12000)
         try:
+            mobile(browser, url)
             ready(page, url)
             atlas(page)
             regions(page)

@@ -270,7 +270,15 @@ section .transport input {
   }
   #controls button,
   .studying #controls button {
+    min-width: 38px;
+    min-height: 36px;
     padding: 4px 6px;
+  }
+  #appearance > *,
+  #layersToggle,
+  .transport :is(button, select) {
+    min-height: 38px;
+    min-width: 38px;
   }
   #controls button svg {
     width: 14px;
@@ -291,6 +299,18 @@ section .transport input {
   }
   #lookup h1 {
     font-size: 28px;
+  }
+}
+@media (max-width: 740px) and (max-height: 599px) {
+  .browsing canvas {
+    min-height: 0;
+    height: clamp(285px, 54dvh, 325px);
+  }
+  .browsing #controls {
+    bottom: 26px;
+  }
+  .browsing #hint {
+    bottom: 5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -484,5 +504,49 @@ body.sectioning #layersToggle,
 @media (max-height: 520px) {
   .sectioning section {
     position: relative;
+  }
+}
+@media (min-width: 741px) and (max-height: 715px) {
+  body:is(.browsing, .sectioning) section {
+    position: sticky;
+    top: 8px;
+  }
+  .browsing canvas {
+    min-height: 300px;
+    height: calc(100dvh - 78px);
+  }
+  .browsing #layers button {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .browsing #layers {
+    gap: 3px;
+  }
+  .sectioning #stage canvas {
+    height: max(165px, calc(100dvh - 194px));
+    min-height: 0;
+  }
+  .sectioning #stage {
+    padding-block: 50px 66px;
+  }
+  #sectionCaption {
+    inset: 8px 13px auto;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 10px;
+  }
+  #sectionCaption span {
+    font-size: 13px;
+  }
+  #sectionCaption strong {
+    font-size: 16px;
+    margin: 0;
+  }
+  :is(.browsing, .sectioning) #controls {
+    bottom: 28px;
+  }
+  :is(.browsing, .sectioning) #hint {
+    bottom: 6px;
   }
 }

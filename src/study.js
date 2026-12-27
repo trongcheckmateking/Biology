@@ -373,6 +373,12 @@ const study = (() => {
     progress,
     selectPart,
     togglePart,
+    // The breathing and hormonal feedback diagrams reuse atlas geometry.
+    get requiredMeshes() {
+      if (topic === 4) return ["Trachea", "bronchi", "lung", "diaphragm"];
+      if (topic === 8) return ["brain", "pituitary", "Thyroid gland"];
+      return [];
+    },
     get topic() {
       return topic;
     },

@@ -1,5 +1,7 @@
 # BioRoots · Khám phá cơ thể người
 
+**[Mở BioRoots trên GitHub Pages](https://trongcheckmateking.github.io/Biology/)**
+
 BioRoots là web app tiếng Việt cho người tò mò về cơ thể. Mở trang để xoay tim, xem một nhịp co giãn, tìm một cơ quan hoặc thử bóc lớp. Góc học tập nằm riêng, gồm 36 bài và 15 sơ đồ tương tác. Không cần đăng nhập hoặc khóa API.
 
 ## Khám phá nhanh
@@ -17,6 +19,12 @@ BioRoots là web app tiếng Việt cho người tò mò về cơ thể. Mở tr
 Bản này đối chiếu các mục sách, các trang phổ thông của NHLBI và NIDDK, thông tin thư mục và tóm tắt của 39 bài tổng quan qua Europe PMC. Định danh DOI và tiêu đề được kiểm tra lại qua Crossref. Phần dược liệu tham chiếu từng hồ sơ NCCIH. Nguồn và điều khoản của hình học atlas nằm ở [trang ghi công](credits.html).
 
 Các phần trong một mẫu có thể là lớp mô, khoang, nhánh mạch, nhóm tế bào hay dấu hiệu chuyển động. Thứ tự bóc là trình tự quan sát. Hình mô phỏng không giữ tỉ lệ giữa các cấp giải phẫu và vi thể. Một số mẫu thành cơ quan rỗng được trải thành đoạn ống. Các điểm màu biểu diễn đường đi hoặc tín hiệu, thời lượng chỉ có ý nghĩa minh họa. Việc đối chiếu nguồn chưa thay thế thẩm định độc lập của chuyên gia y khoa.
+
+## Bản web công khai
+
+Trang dùng WebGL 2 và DecompressionStream. Trên điện thoại, dùng trình duyệt mới và mở trực tiếp liên kết trên nếu trình duyệt tích hợp trong ứng dụng nhắn tin không hiển thị 3D. Lần đầu chỉ tải mô hình tim. Khi chuyển sang cơ quan khác hoặc xem toàn thân, hãy giữ kết nối để tải thêm các mô hình tương ứng. Nếu mất mạng giữa chừng, nhấn **Thử lại** sau khi có kết nối.
+
+GitHub Pages phục vụ thư mục gốc của nhánh `gh-pages` với `.nojekyll`. Sau khi kiểm thử xong bản mới trên `main`, có thể cập nhật cả hai nhánh bằng `git push origin main main:gh-pages`. Giữ đường dẫn tài nguyên tương đối để trang chạy được dưới `/Biology/`.
 
 ## Chạy trên máy
 
@@ -114,7 +122,7 @@ Ví dụ file gồm danh sách tối đa 150 người, dung lượng tối đa 1
 - `src/study.js` quản lý tiến độ, bài tập và nhãn 3D. `src/labs.js` tạo hình học minh họa theo yêu cầu. Chỉ giữ một sơ đồ hoạt động, dùng chung bộ kết xuất với atlas và giải phóng tài nguyên khi chuyển hệ.
 - `src/discover.js` xử lý điều hướng, danh sách câu hỏi và tìm kiếm. `src/sections.js` quản lý chọn lớp, dựng và thu hồi hình học. Các mẫu nằm trong `src/walls.js`, `src/organs.js` và `src/microanatomy.js`. Mẫu dùng chung bộ kết xuất với atlas. Các tế bào lặp lại được vẽ bằng InstancedMesh.
 - `src/content.js` và `src/regions.js` chứa nội dung atlas. `src/explore.js` quản lý chọn vùng, hướng nhìn, cắt và luyện nhận diện.
-- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. `src/models.js` chứa nhóm cơ bản. Tim ở gói riêng để dùng chung với bài tuần hoàn. Các gói xương, cơ, động mạch và tĩnh mạch trong `src/geometry/` chỉ tải khi cần. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
+- `src/atlas.js` giải nén mỗi lưới một lần và dùng chung bộ tạo vật liệu. `src/tissue.js` tạo trường nhiễu 3D và họa tiết tế bào cục bộ. Vân bề mặt được lấy mẫu theo tọa độ gốc, mặt cắt theo tọa độ đã biến dạng. Mỗi lưới có một tệp riêng trong `src/geometry/`. Atlas, bài tuần hoàn và các sơ đồ dùng lại cùng nguồn hình học. Mỗi vùng là một khoảng chỉ số trên lưới, nên tô màu hoặc tách vùng không cần tạo thêm lưới.
 - Dữ liệu mỗi lưới gồm bảng vùng (tên, số đỉnh, số chỉ số), khối gzip mã hóa base64 và vị trí bắt đầu nhóm mạch đi kèm nếu có. Khối nhị phân lưu sai phân tọa độ theo từng trục bằng int16 little endian theo đơn vị 1/32000 m, độ sáng môi trường uint8 từng đỉnh và sai phân chỉ số tam giác theo ZigZag/varint. Các mạch đi kèm tim được ẩn khi bật cả lớp mạch.
 - `src/physiology.js` tạo các trạng thái hình học của mô hình khi cần. GPU nội suy đỉnh và pháp tuyến, Three.js dùng cùng trọng số để nhận diện điểm chạm. `src/gestures.js` xử lý con trỏ và bàn phím. `src/ui.js` quản lý góc nhìn, biểu tượng và chiếu sáng.
 - `src/app.js` điều khiển camera, nhận diện cấu trúc, các lớp atlas và chế độ học. Chỉ vẽ lại khi có thay đổi. `src/app.css` điều chỉnh bố cục cho màn hình hẹp.

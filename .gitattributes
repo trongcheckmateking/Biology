@@ -1,3 +1,2 @@
 # Regenerate these compressed geometry payloads with tools/pack.py.
-src/models.js -diff linguist-generated=true
 src/geometry/*.js -diff linguist-generated=true

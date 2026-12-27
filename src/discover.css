@@ -294,7 +294,7 @@
     gap: 3px;
   }
   .browsing.solo #layers {
-    top: 45px;
+    top: 51px;
   }
   .sectioning #stage {
     display: flex;
@@ -317,7 +317,7 @@
     scroll-margin-top: clamp(288px, 49dvh, 440px);
   }
 }
-@media (max-height: 550px) {
+@media (max-width: 740px) and (max-height: 550px) {
   body.sectioning section {
     position: relative;
   }
