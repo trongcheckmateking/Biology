@@ -657,12 +657,70 @@ def encyclopedia(page, url):
       return allTopics.every(t=>t.related.every(id=>byId[id]) &&
         (t.g===9 || referenceIds[t.id].every(id=>backgroundLinks[id])) &&
         t.notes.every(([, , ref])=>{
-          if(!ref) return t.g!==7 && t.g!==9 && t.id!=="caythuoc"
+          if(!ref||![ref].flat().length) return false
           const sources=t.g===9 ? inheritanceLinks : backgroundLinks
           return [ref].flat().every(key=>sources[key]?.[1].startsWith('https://'))
         }) && reading(t).includes(t.title))
     }""")
     assert not page.evaluate("typeof THREE !== 'undefined'")
+    page.click('.exTop a[href="#3d"]')
+    page.wait_for_selector(".exGrid .exCard")
+    assert page.locator(".exGrid .exCard").count() == 60
+    page.click('a[href="#3d/3"]')
+    page.wait_for_selector('.exFilters a[href="#3d/3"][aria-current]')
+    assert page.locator(".exGrid .exCard").count() == 6
+    page.click('.exCard[href="#t/gene"]')
+    page.wait_for_selector(".exOpen")
+    assert not page.evaluate("typeof THREE !== 'undefined'")
+    page.click(".exOpen")
+    page.wait_for_selector(".exStage canvas")
+    page.click('[data-part="1"]')
+    assert page.locator(".exText").inner_text().startswith("Cặp A–T")
+    page.click('[data-op="solo"]')
+    assert page.inner_text('[data-op="solo"]') == "Ghép lại"
+    page.click('[data-op="home"]')
+    assert not page.locator(".exText a").count()
+    assert page.evaluate("""() => {
+       if(Object.keys(exhibits).length!==allTopics.length) return false
+       return allTopics.every(t=>{
+         const e=exhibits[t.id]
+         if(e.parts.length!==3||!e.parts.every(([name,n,desc])=>name&&t.notes[n]&&desc.length>60)) return false
+         if(!reading(t).includes(e.title))return false
+         const model=buildExhibit(t.id)
+         const used=new Set()
+         const valid=model.children.length===3 && model.children.every(g=>{
+          const palette=new Set(g.children.map(mesh=>mesh.material))
+          for(const m of palette) {
+            if(used.has(m))return false
+            used.add(m)
+          }
+          const b=new THREE.Box3().setFromObject(g)
+          return g.children.length>0 && !b.isEmpty() && b.min.toArray().concat(b.max.toArray()).every(Number.isFinite)
+         })
+         model.traverse(o=>{
+           if(o.isInstancedMesh)o.dispose()
+           if(o.isMesh){o.geometry.dispose();o.material.dispose()}
+         })
+         return valid
+       })
+    }""")
+    assert page.evaluate("""async()=>{
+      for (const t of allTopics) {
+        const img = new Image()
+        img.src='src/encyclopedia/previews/'+t.id+'.webp'
+        await img.decode()
+        if(img.naturalWidth!==960||img.naturalHeight!==540)return false
+      }
+      return true
+    }""")
+    page.click('[data-part="2"]')
+    page.click(".exText a")
+    page.wait_for_selector(".article .hit .citation a")
+    assert not page.locator("canvas").count()
+    print(
+        "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",
+        flush=True,
+    )
     for term, target in [
         ("gia pha", "gia-pha.html"),
         ("tam that trai", "atlas.html?organ=heart"),
@@ -962,6 +1020,21 @@ def mobile(browser, url):
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack))
     page.set_default_timeout(12000)
+    # The poster, text and sources must survive a failed 3D request.
+    page.route("**/encyclopedia/models.js", lambda route: route.abort(), times=1)
+    page.goto(url + "/#t/hoa")
+    page.tap(".exOpen")
+    page.wait_for_selector(".exOpen:has-text('Thử lại')")
+    page.tap('[data-part="1"]')
+    assert page.locator(".exText a").is_visible()
+    assert page.locator(".exStage img").evaluate("el=>el.naturalWidth===960")
+    page.tap(".exOpen")
+    page.wait_for_selector(".exCanvas canvas")
+    page.tap('[data-op="solo"]')
+    assert page.inner_text('[data-op="solo"]') == "Ghép lại"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.tap(".exText a")
+    page.wait_for_selector(".hit .citation a")
     page.goto(url + "/")
     page.tap(".familyNav")
     page.wait_for_selector(".node")

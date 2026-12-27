@@ -283,6 +283,7 @@ function home() {
     '</a></div><img src="sen.svg" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>' +
     familyPanel() +
     "</div>" +
+    gallery.strip() +
     '<div class="shelf"><h2>Khám phá theo lĩnh vực</h2><span>' +
     groups.length +
     " lĩnh vực　·　" +
@@ -305,8 +306,8 @@ function domain(i) {
     g.name +
     '</h1><p class="intro">' +
     g.description +
-    '</p><div class="more">' +
-    g.topics.map((t) => block("#t/" + t.id, t.title, t.intro)).join("") +
+    '</p><div class="exGrid">' +
+    g.topics.map((t) => gallery.card(byId[t.id])).join("") +
     "</div>" +
     sources(i)
   );
@@ -372,7 +373,11 @@ function reading(t, hit) {
   const also = t.related.map((id) => row(byId[id])).join("");
   const warning =
     t.g === 6 || t.g === 7 || t.g === 9
-      ? '<p class="small">Các mục y học chưa qua thẩm định chuyên môn độc lập. Ghi chép lịch sử không xác nhận hiệu quả điều trị.</p>'
+      ? '<p class="small">Các mục y học chưa qua thẩm định chuyên môn độc lập.' +
+        (t.g === 6
+          ? " Ghi chép lịch sử không xác nhận hiệu quả điều trị."
+          : "") +
+        "</p>"
       : "";
   const guide =
     '<aside><div class="asidebox"><h2>Đọc tiếp</h2>' +
@@ -391,6 +396,7 @@ function reading(t, hit) {
     '</h1><p class="intro">' +
     t.intro +
     "</p>" +
+    gallery.panel(t) +
     toolsFor(t.id) +
     (t.id === "pha-he" ? familyDiagram() : "") +
     note +
@@ -431,7 +437,7 @@ function lotus() {
 function resources() {
   return (
     crumb("Nguồn tra cứu") +
-    '<h1 class="pageTitle">Nguồn tra cứu</h1><p class="intro">Các thư viện và tổ chức để đọc sâu hơn theo lĩnh vực. Các mục ngắn có nguồn theo chủ đề. Các mục về di truyền y học, y học hiện đại và hồ sơ cây thuốc có liên kết ngay dưới đoạn giải thích. Các mô hình giải phẫu có bảng nguồn riêng.</p><div class="grid">' +
+    '<h1 class="pageTitle">Nguồn tra cứu</h1><p class="intro">Các thư viện và tổ chức để đọc sâu hơn theo lĩnh vực. Mỗi mục trong 60 chủ đề có tài liệu ngay dưới đoạn giải thích. Trong mô hình 3D, chọn một phần rồi bấm “Đọc và xem nguồn” để đến mục tương ứng. Các mô hình giải phẫu có bảng nguồn riêng.</p><div class="grid">' +
     groups
       .map(
         (g, i) =>
@@ -489,6 +495,13 @@ const entries = [
     tag: "Câu chuyện",
     summary: "Lớp sáp và các nhú nhỏ giúp mặt lá tự làm sạch.",
   },
+  {
+    title: "Bộ sưu tập 3D",
+    url: "#3d",
+    tag: "Khám phá",
+    terms: "hình ảnh thư viện mô hình 3D",
+    summary: "Xoay và tách từng phần trong 60 mẫu minh họa.",
+  },
   ...modelIndex,
 ];
 for (const t of allTopics) {
@@ -500,6 +513,23 @@ for (const t of allTopics) {
     tag: groups[t.g].name,
     summary: t.intro,
   });
+  const scene = exhibits[t.id];
+  entries.push({
+    title: scene.title,
+    url,
+    tag: "Mô hình 3D",
+    terms: "3D " + t.title,
+    summary: scene.parts.map((p) => p[0]).join(" · "),
+  });
+  scene.parts.forEach(([title, , summary], i) =>
+    entries.push({
+      title,
+      summary,
+      terms: "minh họa",
+      url: url + "/p" + i,
+      tag: "3D · " + scene.title,
+    }),
+  );
   t.notes.forEach(([title, summary], i) =>
     entries.push({
       title,
@@ -567,7 +597,10 @@ function render(keepText = false) {
   q = q.slice(0, 120);
   if (!keepText) search.value = q;
   let html, headline;
-  if (kind === "g" && /^[0-9]+$/.test(id) && groups[id]) {
+  if (kind === "3d") {
+    html = gallery.collection(id);
+    headline = "Bộ sưu tập 3D";
+  } else if (kind === "g" && /^[0-9]+$/.test(id) && groups[id]) {
     html = domain(+id);
     headline = groups[id].name;
   } else if (kind === "t" && Object.hasOwn(byId, id)) {
@@ -586,11 +619,16 @@ function render(keepText = false) {
     html = home();
     headline = "Bách khoa sự sống";
   }
+  gallery.clear();
   page.innerHTML = html;
+  const frame = page.querySelector(".exFrame");
+  const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
+  if (frame) gallery.bind(frame, byId[id], part);
   document.title = headline + " · BioRoots";
   window.scrollTo(0, 0);
   const focus = page.querySelector(".hit");
   if (focus) focus.scrollIntoView({ block: "center" });
+  else if (part && frame) frame.scrollIntoView({ block: "start" });
 }
 function find() {
   const q = search.value.trim().slice(0, 120);

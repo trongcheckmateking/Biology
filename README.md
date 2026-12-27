@@ -1,6 +1,6 @@
 # BioRoots · Bách khoa sự sống
 
-**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html)
+**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Bộ sưu tập 3D](https://trongcheckmateking.github.io/Biology/#3d) · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html)
 
 BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn khám phá một câu hỏi rồi tìm hiểu tiếp theo sở thích. Có 10 lĩnh vực, 60 chủ đề và 300 mục ngắn. Không cần tài khoản hay khóa API.
 
@@ -9,6 +9,14 @@ BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn kh�
 - Trong [gia phả mẫu](https://trongcheckmateking.github.io/Biology/gia-pha.html), chọn Hà làm mốc, rồi chọn An để xem vì sao Hà gọi An là ông ngoại. Chọn **Cây mới** để bắt đầu với gia đình mình.
 - Mở [phả hệ ba thế hệ](https://trongcheckmateking.github.io/Biology/#t/pha-he) để đọc sơ đồ hư cấu. Bài về [tan máu bẩm sinh ở Việt Nam](https://trongcheckmateking.github.io/Biology/#t/thalassemia) giải thích cách đọc kết quả của một nghiên cứu có nhóm người tham gia được chọn trước.
 - Atlas có khu vực học tập tùy chọn gồm 36 bài và 15 sơ đồ tương tác.
+
+## Khám phá 60 mô hình minh họa
+
+Mở [bộ sưu tập](https://trongcheckmateking.github.io/Biology/#3d), chọn một lĩnh vực rồi chọn hình. Mỗi bài có một ảnh xem trước và ba phần có thể chọn, tổng cộng 180 điểm quan sát. Bấm tên một phần để đọc giải thích và **Đọc và xem nguồn** để đến mục có tài liệu liên quan.
+
+- Thử quan sát [các hoa nhỏ trên một cụm hướng dương](https://trongcheckmateking.github.io/Biology/#t/hoa/p1), [mao mạch phổi](https://trongcheckmateking.github.io/Biology/#t/hohap/p2) hoặc [hai cách diễn đạt mức giảm nguy cơ](https://trongcheckmateking.github.io/Biology/#t/nghien).
+- Bấm **Mở mô hình 3D**, kéo để xoay, chụm hai ngón hoặc dùng nút +/− để thu phóng. Chạm vào hình hoặc chọn tên, sau đó bấm **Tách riêng** và **Ghép lại**. Khi mô hình có tiêu điểm, dùng phím mũi tên, +/− và Home.
+- Các hình được dựng riêng và giản lược. Một số mô hình mô tả khái niệm, dữ liệu giả định hoặc hiện vật lịch sử. Kích thước và màu sắc chỉ giúp nhận diện các phần.
 
 ## Bắt đầu với atlas
 
@@ -20,7 +28,9 @@ BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn kh�
 
 ## Đối chiếu thông tin y sinh
 
-[Thư mục nguồn](https://trongcheckmateking.github.io/Biology/#nguon) dẫn tới các tổ chức và thư viện theo lĩnh vực. 54 chủ đề phổ thông có tài liệu đọc theo chủ đề, gồm các mục của OpenStax Biology 2e, Anatomy and Physiology 2e, Psychology 2e và tài liệu chuyên ngành. Trong đó, 30 mục về y học hiện đại và 5 mục về hồ sơ cây thuốc có thêm nguồn ở từng đoạn. Ví dụ, phần công thức máu liên kết cả [Viện Huyết học – Truyền máu Trung ương](https://vienhuyethoc.vn/y-nghia-cac-chi-so-xet-nghiem-tong-phan-tich-te-bao-mau-ngoai-vi/) và [MedlinePlus](https://medlineplus.gov/lab-tests/complete-blood-count-cbc/). Chưa đối chiếu từng mệnh đề của toàn bộ bách khoa.
+Cả 300 mục đều có tài liệu ngay dưới đoạn giải thích. [Thư mục nguồn](https://trongcheckmateking.github.io/Biology/#nguon) tập hợp các tổ chức theo lĩnh vực. Nguồn gồm chương sách của OpenStax, bài báo khoa học, hướng dẫn của WHO, tài liệu của Cục Bảo tồn thiên nhiên và Đa dạng sinh học, Viện Dinh dưỡng Quốc gia và các bệnh viện Việt Nam. Nguồn được chọn theo nội dung từng mục. Một số mục chỉ có nguồn quốc tế.
+
+Xem [tảo cát ở các cửa sông tại Bến Tre](https://trongcheckmateking.github.io/Biology/#t/visinh/2) hoặc [cách đọc một khảo sát thị lực tại Nghệ An](https://trongcheckmateking.github.io/Biology/#t/nghien/0). Ví dụ, phần công thức máu liên kết cả [Viện Huyết học – Truyền máu Trung ương](https://vienhuyethoc.vn/y-nghia-cac-chi-so-xet-nghiem-tong-phan-tich-te-bao-mau-ngoai-vi/) và [MedlinePlus](https://medlineplus.gov/lab-tests/complete-blood-count-cbc/). Chưa đối chiếu từng mệnh đề của toàn bộ bách khoa.
 
 Sáu chủ đề phả hệ và di truyền y học gắn nguồn ngay dưới từng mục. Nguồn gồm [Viện Huyết học – Truyền máu Trung ương](https://vienhuyethoc.vn/co-the-ban-chua-biet-ve-tan-mau-bam-sinh-thalassemia/), [CDC](https://www.cdc.gov/family-health-history/about/index.html), [MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/familyhistory/), [hướng dẫn ký hiệu phả hệ](https://europepmc.org/article/MED/36106433) và [nghiên cứu về thalassemia ở miền Nam Việt Nam](https://europepmc.org/article/MED/35023007). Sơ đồ minh họa và bảng lai hoạt động độc lập với cây gia phả cá nhân.
 
@@ -32,7 +42,7 @@ Các phần trong một mẫu có thể là lớp mô, khoang, nhánh mạch, nh
 
 ## Bản web công khai
 
-Trang bách khoa và gia phả không cần WebGL. Atlas 3D dùng WebGL 2 và DecompressionStream. Trên điện thoại, dùng trình duyệt mới và mở trực tiếp liên kết trên nếu trình duyệt tích hợp trong ứng dụng nhắn tin không hiển thị 3D. Trang chủ không tải lưới 3D. Khi mở atlas theo đường dẫn mặc định, mô hình đầu tiên là tim. Khi chuyển sang cơ quan khác hoặc xem toàn thân, hãy giữ kết nối để tải thêm các mô hình tương ứng. Nếu mất mạng giữa chừng, nhấn **Thử lại** sau khi có kết nối.
+Trang bách khoa và gia phả vẫn đọc được khi thiếu WebGL. Bộ sưu tập chỉ tải Three.js và mã dựng hình khi bạn chọn mở 3D. Nếu tải thất bại, ảnh xem trước cùng phần giải thích vẫn dùng được. Atlas 3D dùng WebGL 2 và DecompressionStream. Trên điện thoại, dùng trình duyệt mới và mở trực tiếp liên kết trên nếu trình duyệt tích hợp trong ứng dụng nhắn tin không hiển thị 3D. Trang chủ không tải lưới 3D. Khi mở atlas theo đường dẫn mặc định, mô hình đầu tiên là tim. Khi chuyển sang cơ quan khác hoặc xem toàn thân, hãy giữ kết nối để tải thêm các mô hình tương ứng. Nếu mất mạng giữa chừng, nhấn **Thử lại** sau khi có kết nối.
 
 GitHub Pages phục vụ thư mục gốc của nhánh `gh-pages` với `.nojekyll`. Sau khi kiểm thử xong bản mới trên `main`, có thể cập nhật cả hai nhánh bằng `git push origin main main:gh-pages`. Giữ đường dẫn tài nguyên tương đối để trang chạy được dưới `/Biology/`.
 
@@ -46,9 +56,9 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Dữ liệu 3D và Three.js có sẵn trong dự án. Chỉ các liên kết đọc thêm cần mạng.
 
-Để mang theo một tệp HTML duy nhất, chạy `python tools/standalone.py ../BioRoots-BachKhoa.html`. Gói này nhúng cả bách khoa, gia phả, atlas, các lớp tải sau, tài liệu ghi công và trang tuần hoàn. Tệp lớn hơn lần mở đầu của bản nhiều tệp. Có thể thử bằng cách mở tệp đã tải trong trình duyệt cho phép WebGL 2 và JavaScript cục bộ.
+Để mang theo một tệp HTML duy nhất, chạy `python tools/standalone.py ../BioRoots-3D-BachKhoa.html`. Gói này nhúng cả bách khoa, 60 hình và mô hình, gia phả, atlas, các lớp tải sau, tài liệu ghi công và trang tuần hoàn. Tệp lớn hơn lần mở đầu của bản nhiều tệp. Có thể thử bằng cách mở tệp đã tải trong trình duyệt cho phép WebGL 2 và JavaScript cục bộ.
 
-## Điều khiển mô hình
+## Điều khiển mô hình trong atlas
 
 | Thao tác | Cảm ứng | Chuột hoặc bàn phím |
 |---|---|---|
@@ -142,6 +152,8 @@ Trình nhập chấp nhận danh sách cũ hoặc tệp phiên bản 2, tối đ
 ## Cấu trúc dự án
 
 - `index.html` là trang tra cứu. `src/encyclopedia/` chứa danh mục, phần di truyền y học, nguồn tham khảo, tìm kiếm và giao diện. `sen.svg` là tranh minh họa lá sen.
+- Trong `src/encyclopedia/`, mỗi mục ở `catalog.js` hoặc `genetics.js` có khóa tài liệu. `exhibits.js` ánh xạ từng phần của mô hình tới một mục theo chỉ số từ 0 đến 4. `gallery.js` kết nối hình ảnh, nội dung và chế độ 3D.
+- `models.js` dựng từng mẫu khi được yêu cầu và gom các hình lặp bằng InstancedMesh. `studio.js` dùng chung một bộ kết xuất, chỉ vẽ khi thay đổi và giải phóng tài nguyên khi chuyển bài. Khi thay đổi mô hình hoặc góc nhìn mặc định, chạy `python tools/posters.py` sau khi cài Playwright và Chromium theo mục kiểm thử. Công cụ dựng lại ảnh WebP 960 × 540 trong `src/encyclopedia/previews/` từ chính các mô hình.
 - `gia-pha.html` dùng `src/family.js` cho hồ sơ và sao lưu, `src/kinship.js` cho kiểm tra dữ liệu và xưng hô, `src/tree.js` cho bố cục và cử chỉ. `src/portraits.js` vẽ chân dung dùng chung với trang chủ.
 - `atlas.html` mở trình xem cơ thể 3D, có thể nhận đường dẫn trực tiếp từ kết quả tìm kiếm.
 - `src/courses.js` chứa các bài học, câu hỏi, chú thích và tham chiếu. Đáp án đầu của dữ liệu là đáp án đúng. Giao diện xáo trộn bản sao trước khi hiển thị.
@@ -177,7 +189,7 @@ python -m playwright install chromium
 python tests/check.py
 ```
 
-Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Các kiểm tra gồm thao tác hai ngón giả lập bằng Chromium, nhấp đúp, phím tắt, ẩn vùng, tìm kiếm không dấu, kiểm tra liên kết tới tài liệu theo mẫu, 32 mẫu bóc lớp, 148 mục có thể chọn, nội suy 12 mô hình, tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Bộ kiểm thử cũng kiểm tra số mục, ánh xạ tài liệu, tìm kiếm chéo, đường dẫn sâu tới atlas, xưng hô nội ngoại và thông gia, chuỗi 1.000 người, xuất nhập cả hai phiên bản, lưu trên máy, bảng lai, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
+Bộ kiểm thử dùng máy chủ tạm trên loopback, đóng sau khi chạy. Với bách khoa, bộ kiểm thử kiểm tra nguồn của 300 mục, hình học và ảnh của 60 mẫu, 180 phần quan sát, thao tác tách và ghép, và khả năng đọc khi tải 3D thất bại. Các kiểm tra khác gồm thao tác hai ngón giả lập bằng Chromium, nhấp đúp, phím tắt, ẩn vùng, tìm kiếm không dấu, kiểm tra liên kết tới tài liệu theo mẫu, 32 mẫu bóc lớp, 148 mục có thể chọn, nội suy 12 mô hình, tính hợp lệ của chỉ số lưới, vị trí tương đối của các cơ quan, tải lớp khi cần, chọn vùng, ba trục cắt, 96 mục nhận diện, bốn buồng tim, các mức học, nhãn 3D, thanh trượt, đáp án đúng và sai, bài liên hệ, lưu tiến độ, chế độ chặn lưu trữ, tải ghi chú, bố cục hẹp và thu hồi hình học GPU. Bộ kiểm thử cũng kiểm tra số mục, ánh xạ tài liệu, tìm kiếm chéo, đường dẫn sâu tới atlas, xưng hô nội ngoại và thông gia, chuỗi 1.000 người, xuất nhập cả hai phiên bản, lưu trên máy, bảng lai, so sánh dược liệu, tìm kiếm và chuyển sang bài liên quan. Kiểm thử tự động kiểm tra đường dẫn nguồn tại chỗ, không tải sách.
 
 ## Phạm vi và giấy phép
 

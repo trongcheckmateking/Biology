@@ -1,12 +1,44 @@
-// Chapter links and readings for individual notes, keyed by the IDs in catalog.js.
+// Section references from catalog.js. Book IDs encode the chapter and section.
 const backgroundLinks = {
+  mekongDiatoms: [
+    "Tảo ở các cửa sông tại Bến Tre · Environ Monit Assess (2022)",
+    "https://europepmc.org/article/MED/36255533",
+  ],
+  kinhTrio: [
+    "Bộ gen của một gia đình người Kinh · J Biosci (2015)",
+    "https://europepmc.org/article/MED/25740146",
+  ],
+  childGrowthVN: [
+    "Tăng trưởng ở trẻ tại Việt Nam và Bangladesh · J Nutr (2017)",
+    "https://europepmc.org/article/MED/28122930",
+  ],
+  mangroveCarbon: [
+    "Carbon trong đất rừng ngập mặn miền Bắc Việt Nam · Sci Total Environ (2017)",
+    "https://europepmc.org/article/MED/28364605",
+  ],
+  reefFishVN: [
+    "Khảo sát cá rạn tại Việt Nam · Ambio (2009)",
+    "https://europepmc.org/article/MED/19431935",
+  ],
+  myopiaVN: [
+    "Nghiên cứu thị lực ở học sinh Nghệ An · Clin Ophthalmol (2020)",
+    "https://europepmc.org/article/MED/32368006",
+  ],
   tueTinh: [
     "Dung và Bodeker, 2001 · Tuệ Tĩnh và y học cổ truyền Việt Nam",
     "https://europepmc.org/article/MED/11719941",
   ],
+  lanOng: [
+    "Hải Thượng Lãn Ông và truyền thống y học Việt Nam · J Med Biogr (2007)",
+    "https://europepmc.org/article/MED/17641789",
+  ],
+  lanOngEthics: [
+    "Y đức của Hải Thượng Lãn Ông · Am J Acupunct (1992)",
+    "https://europepmc.org/article/MED/11659560",
+  ],
   vnHeritage: [
     "King, The Permanente Journal (2007) · Chữ viết và y học cổ truyền Việt Nam",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3048442/",
+    "https://europepmc.org/article/MED/21412484",
   ],
   "a10.2": [
     "OpenStax · Anatomy and Physiology 2e §10.2",
@@ -635,6 +667,584 @@ const backgroundLinks = {
   ginseng: [
     "NCCIH · Nhân sâm châu Á",
     "https://www.nccih.nih.gov/health/asian-ginseng",
+  ],
+  "a28.3": [
+    "OpenStax · Anatomy and Physiology 2e §28.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-3-fetal-development",
+  ],
+  "b20.1": [
+    "OpenStax · Biology 2e §20.1",
+    "https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth",
+  ],
+  "a24.4": [
+    "OpenStax · Anatomy and Physiology 2e §24.4",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-4-protein-metabolism",
+  ],
+  "a10.4": [
+    "OpenStax · Anatomy and Physiology 2e §10.4",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension",
+  ],
+  "a25.2": [
+    "OpenStax · Anatomy and Physiology 2e §25.2",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-2-gross-anatomy-of-urine-transport",
+  ],
+  "a13.2": [
+    "OpenStax · Anatomy and Physiology 2e §13.2",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+  ],
+  "a10.3": [
+    "OpenStax · Anatomy and Physiology 2e §10.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+  ],
+  "a25.4": [
+    "OpenStax · Anatomy and Physiology 2e §25.4",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney",
+  ],
+  "b10.1": [
+    "OpenStax · Biology 2e §10.1",
+    "https://openstax.org/books/biology-2e/pages/10-1-cell-division",
+  ],
+  "a24.7": [
+    "OpenStax · Anatomy and Physiology 2e §24.7",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet",
+  ],
+  "b7.4": [
+    "OpenStax · Biology 2e §7.4",
+    "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+  ],
+  "b7.5": [
+    "OpenStax · Biology 2e §7.5",
+    "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen",
+  ],
+  "p3.1": [
+    "OpenStax · Psychology 2e §3.1",
+    "https://openstax.org/books/psychology-2e/pages/3-1-human-genetics",
+  ],
+  "m5.4": [
+    "OpenStax · Microbiology §5.4",
+    "https://openstax.org/books/microbiology/pages/5-4-algae",
+  ],
+  "a22.6": [
+    "OpenStax · Anatomy and Physiology 2e §22.6",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-6-modifications-in-respiratory-functions",
+  ],
+  "a25.5": [
+    "OpenStax · Anatomy and Physiology 2e §25.5",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+  ],
+  "b8.2": [
+    "OpenStax · Biology 2e §8.2",
+    "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis",
+  ],
+  "a24.2": [
+    "OpenStax · Anatomy and Physiology 2e §24.2",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism",
+  ],
+  "a5.2": [
+    "OpenStax · Anatomy and Physiology 2e §5.2",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+  ],
+  "a1.7": [
+    "OpenStax · Anatomy and Physiology 2e §1.7",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-7-medical-imaging",
+  ],
+  "b23.4": [
+    "OpenStax · Biology 2e §23.4",
+    "https://openstax.org/books/biology-2e/pages/23-4-ecology-of-protists",
+  ],
+  "b3.5": [
+    "OpenStax · Biology 2e §3.5",
+    "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+  ],
+  "a27.3": [
+    "OpenStax · Anatomy and Physiology 2e §27.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-3-development-of-the-male-and-female-reproductive-systems",
+  ],
+  "m2.3": [
+    "OpenStax · Microbiology §2.3",
+    "https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy",
+  ],
+  "b24.2": [
+    "OpenStax · Biology 2e §24.2",
+    "https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi",
+  ],
+  "a5.3": [
+    "OpenStax · Anatomy and Physiology 2e §5.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+  ],
+  "a18.3": [
+    "OpenStax · Anatomy and Physiology 2e §18.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+  ],
+  "m4.3": [
+    "OpenStax · Microbiology §4.3",
+    "https://openstax.org/books/microbiology/pages/4-3-nonproteobacteria-gram-negative-bacteria-and-phototrophic-bacteria",
+  ],
+  "a6.1": [
+    "OpenStax · Anatomy and Physiology 2e §6.1",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-1-the-functions-of-the-skeletal-system",
+  ],
+  "a23.7": [
+    "OpenStax · Anatomy and Physiology 2e §23.7",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+  ],
+  "b23.2": [
+    "OpenStax · Biology 2e §23.2",
+    "https://openstax.org/books/biology-2e/pages/23-2-characteristics-of-protists",
+  ],
+  "p6.3": [
+    "OpenStax · Psychology 2e §6.3",
+    "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+  ],
+  "b22.3": [
+    "OpenStax · Biology 2e §22.3",
+    "https://openstax.org/books/biology-2e/pages/22-3-prokaryotic-metabolism",
+  ],
+  "p5.1": [
+    "OpenStax · Psychology 2e §5.1",
+    "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception",
+  ],
+  "a20.3": [
+    "OpenStax · Anatomy and Physiology 2e §20.3",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange",
+  ],
+  "p8.3": [
+    "OpenStax · Psychology 2e §8.3",
+    "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory",
+  ],
+  "a4.1": [
+    "OpenStax · Anatomy and Physiology 2e §4.1",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+  ],
+  "b20.2": [
+    "OpenStax · Biology 2e §20.2",
+    "https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships",
+  ],
+  "m4.6": [
+    "OpenStax · Microbiology §4.6",
+    "https://openstax.org/books/microbiology/pages/4-6-archaea",
+  ],
+  ai: [
+    "NIBIB · AI trong hình ảnh y khoa",
+    "https://www.nibib.nih.gov/science-education/science-topics/artificial-intelligence-ai",
+  ],
+  anatomy2: [
+    "The Met · Tranh giải phẫu thời Phục hưng",
+    "https://www.metmuseum.org/essays/anatomy-in-the-renaissance",
+  ],
+  anatomy: [
+    "Thư viện Y khoa Quốc gia Hoa Kỳ · Giải phẫu của Vesalius",
+    "https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_home.html",
+  ],
+  ayur: [
+    "NCCIH · Y học Ayurveda",
+    "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+  ],
+  biodiv10: [
+    "Cục Bảo tồn thiên nhiên và Đa dạng sinh học · Đất ngập nước",
+    "https://nbca.gov.vn/phuc-hoi-va-tang-cuong-quan-ly-cac-vung-dat-ngap-nuoc-quan-trong-giai-doan-2026-2035-tam-nhin-den-nam-2050/",
+  ],
+  biodiv13: [
+    "Cục Bảo tồn thiên nhiên và Đa dạng sinh học · Khu bảo tồn ở Việt Nam",
+    "https://nbca.gov.vn/cong-cu-bao-ton/xac-lap-cac-khu-vuc-bao-ve-bao-ton/khu-bao-ton-thien-nhien/",
+  ],
+  biodiv17: [
+    "Cục Bảo tồn thiên nhiên và Đa dạng sinh học · Bản đồ Việt Nam",
+    "https://nbca.gov.vn/ban-do/",
+  ],
+  biodiv2: [
+    "Cục Bảo tồn thiên nhiên và Đa dạng sinh học · Đường bay chim di cư",
+    "https://nbca.gov.vn/doi-tac/ban-thu-ky-doi-tac-bao-ton-chim-di-cu-tuyen-uc-dong-a-eaafp/",
+  ],
+  biodiv9: [
+    "Cục Bảo tồn thiên nhiên và Đa dạng sinh học · Sổ tay quan trắc",
+    "https://nbca.gov.vn/ban-hanh-so-tay-ky-thuat-dieu-tra-kiem-ke-quan-trac-da-dang-sinh-hoc-chuan-hoa-phuong-phap-nang-cao-chat-luong-du-lieu-phuc-vu-cong-tac-bao-ton/",
+  ],
+  bioimp: [
+    "FDA · In 3D thiết bị y tế",
+    "https://www.fda.gov/medical-devices/products-and-medical-procedures/3d-printing-medical-devices",
+  ],
+  bioinf: [
+    "NHGRI · Tin sinh học",
+    "https://www.genome.gov/genetics-glossary/Bioinformatics",
+  ],
+  biom4: [
+    "NIBIB · Vật liệu sinh học",
+    "https://www.nibib.nih.gov/science-education/science-topics/biomaterial-technologies",
+  ],
+  biom5: [
+    "NIBIB · Tia X trong y học",
+    "https://www.nibib.nih.gov/science-education/science-topics/medical-x-rays",
+  ],
+  biom6: [
+    "NIBIB · Thiết bị hỗ trợ vận động",
+    "https://www.nibib.nih.gov/science-education/science-topics/robotic-bionic-medical-devices",
+  ],
+  chamomile: [
+    "NCCIH · Cúc La Mã",
+    "https://www.nccih.nih.gov/health/chamomile",
+  ],
+  cinnamon: [
+    "NCCIH · Quế và các loài quế",
+    "https://www.nccih.nih.gov/health/cinnamon",
+  ],
+  cochrane2: [
+    "Cochrane Handbook · Tổng quan hệ thống",
+    "https://training.cochrane.org/handbook/current/chapter-01",
+  ],
+  ct: [
+    "NIBIB · Chụp cắt lớp vi tính",
+    "https://www.nibib.nih.gov/science-education/science-topics/computed-tomography-ct",
+  ],
+  dd3: [
+    "Viện Dinh dưỡng Quốc gia · Mười lời khuyên dinh dưỡng",
+    "https://viendinhduong.vn/vi/proper-nutrition-and-health/muoi-loi-khuyen-dinh-duong",
+  ],
+  dd6: [
+    "Viện Dinh dưỡng Quốc gia · Vi chất dinh dưỡng",
+    "https://viendinhduong.vn/vi/professional-activities/ngay-vi-chat-dinh-duong",
+  ],
+  feather: [
+    "Cornell Lab of Ornithology · Cấu tạo lông vũ",
+    "https://academy.allaboutbirds.org/feathers-article/",
+  ],
+  fibre: ["MedlinePlus · Chất xơ", "https://medlineplus.gov/dietaryfiber.html"],
+  heat: [
+    "EPA · Đảo nhiệt đô thị",
+    "https://www.epa.gov/heatislands/learn-about-heat-islands",
+  ],
+  height: [
+    "MedlinePlus Genetics · Chiều cao và di truyền",
+    "https://medlineplus.gov/genetics/understanding/traits/height/",
+  ],
+  iat: [
+    "WHO · Hoạt động thể lực",
+    "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+  ],
+  inah: [
+    "iNaturalist · Bảo vệ vị trí quan sát",
+    "https://help.inaturalist.org/en/support/solutions/articles/151000169938-what-is-geoprivacy-",
+  ],
+  iucn: [
+    "IUCN · Phân hạng và tiêu chí Sách Đỏ",
+    "https://www.iucnredlist.org/resources/categories-and-criteria",
+  ],
+  jet: [
+    "CDC Yellow Book · Lệch múi giờ",
+    "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
+  ],
+  kew: [
+    "Kew · Bộ sưu tập tiêu bản thực vật",
+    "https://www.kew.org/science/collections-and-resources/collections/herbarium",
+  ],
+  mang: [
+    "Smithsonian Ocean · Cây ngập mặn",
+    "https://ocean.si.edu/ocean-life/plants-algae/mangroves",
+  ],
+  massage: [
+    "NCCIH · Xoa bóp",
+    "https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know",
+  ],
+  microbe: [
+    "CDC · Khi nào kháng sinh có hiệu quả?",
+    "https://www.cdc.gov/antibiotic-use/about/index.html",
+  ],
+  mri: [
+    "NIBIB · Cộng hưởng từ",
+    "https://www.nibib.nih.gov/science-education/science-topics/magnetic-resonance-imaging-mri",
+  ],
+  muse: [
+    "Bảo tàng Lịch sử Tự nhiên Hoa Kỳ · Bộ sưu tập khoa học",
+    "https://www.amnh.org/research/scientific-collections",
+  ],
+  ocean: [
+    "Smithsonian Ocean · Phát quang sinh học",
+    "https://ocean.si.edu/ocean-life/fish/bioluminescence",
+  ],
+  prosthesis: [
+    "WHO · Công nghệ hỗ trợ",
+    "https://www.who.int/news-room/fact-sheets/detail/assistive-technology",
+  ],
+  sanho: [
+    "Smithsonian Ocean · San hô và rạn san hô",
+    "https://ocean.si.edu/ocean-life/invertebrates/corals-and-coral-reefs",
+  ],
+  saola: [
+    "WWF · Sao la ở dãy Trường Sơn",
+    "https://www.worldwildlife.org/species/saola",
+  ],
+  tai: [
+    "NCCIH · Thái cực quyền",
+    "https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know",
+  ],
+  tortoise: [
+    "NOAA Fisheries · Rùa biển",
+    "https://www.fisheries.noaa.gov/sea-turtles",
+  ],
+  trial: [
+    "Viện Ung thư Quốc gia Hoa Kỳ · Thử nghiệm lâm sàng",
+    "https://www.cancer.gov/research/participate/clinical-trials/what-are-clinical-trials",
+  ],
+  us: [
+    "NIBIB · Siêu âm",
+    "https://www.nibib.nih.gov/science-education/science-topics/ultrasound",
+  ],
+  vnhospital2: [
+    "Bệnh viện Nhi Trung ương · Ca thay van động mạch phổi",
+    "https://benhviennhitrunguong.gov.vn/thay-van-dong-mach-phoi-qua-da-thanh-cong-cho-be-gai-14-tuoi-mac-tim-bam-sinh-phuc-tap.html",
+  ],
+  vnhospital16: [
+    "Bệnh viện Nhi Trung ương · Sàng lọc sơ sinh",
+    "https://benhviennhitrunguong.gov.vn/mo-rong-sang-loc-so-sinh-chia-khoa-vang-gianh-lai-co-hoi-song-cho-tre-mac-roi-loan-chuyen-hoa-bam-sinh.html",
+  ],
+  vntree: [
+    "UNESCO · Khu dự trữ sinh quyển Cần Giờ",
+    "https://www.unesco.org/en/mab/can-gio-mangrove",
+  ],
+  vr: [
+    "Thư viện Y khoa Quốc gia Hoa Kỳ · Visible Human Project",
+    "https://www.nlm.nih.gov/research/visible/visible_human.html",
+  ],
+  whoai: [
+    "WHO · Đạo đức và quản trị AI y tế",
+    "https://www.who.int/publications/i/item/9789240029200",
+  ],
+  whoherb: [
+    "WHO · Y học cổ truyền và tích hợp",
+    "https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine",
+  ],
+  variation: [
+    "NHGRI · Biến thể hệ gen",
+    "https://www.genome.gov/genetics-glossary/Genomic-Variation",
+  ],
+  catba: [
+    "UNESCO · Khu dự trữ sinh quyển Cát Bà",
+    "https://www.unesco.org/en/mab/cat-ba",
+  ],
+  fern: ["Britannica · Dương xỉ", "https://www.britannica.com/plant/fern"],
+  bamboo2: [
+    "Britannica · Cấu tạo cây tre",
+    "https://www.britannica.com/plant/bamboo",
+  ],
+  grain: [
+    "Harvard T.H. Chan · Cấu trúc hạt ngũ cốc",
+    "https://nutritionsource.hsph.harvard.edu/what-should-you-eat/whole-grains/",
+  ],
+  bone2: [
+    "MedlinePlus · Xương và khớp khi về già",
+    "https://medlineplus.gov/ency/article/004015.htm",
+  ],
+  tea2: [
+    "The Met · Văn bản và thư pháp Trung Hoa",
+    "https://www.metmuseum.org/essays/chinese-calligraphy",
+  ],
+  cells: [
+    "OpenStax · Bạch cầu và tiểu cầu §18.4",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets",
+  ],
+  lotus: [
+    "Ensikat và cộng sự · Cấu trúc bề mặt lá sen (2011)",
+    "https://europepmc.org/article/MED/21977427",
+  ],
+  floral: [
+    "Hương hoa và thời điểm tỏa hương · Front Plant Sci (2020)",
+    "https://europepmc.org/article/MED/32793267",
+  ],
+  uv: [
+    "Hoa văn tử ngoại · AoB Plants (2019)",
+    "https://europepmc.org/article/MED/31649811",
+  ],
+  orchid: [
+    "Thụ phấn ở phong lan · Biol Rev Camb Philos Soc (2011)",
+    "https://europepmc.org/article/MED/20377574",
+  ],
+  sunflower: [
+    "Cụm hoa hướng dương · Elife (2023)",
+    "https://europepmc.org/article/MED/36637156",
+  ],
+  rice: [
+    "Mô khí ở lúa · Plant Sci (2022)",
+    "https://europepmc.org/article/MED/35696932",
+  ],
+  bamboo: [
+    "Thân tre · Plant Biol (Stuttg) (2016)",
+    "https://europepmc.org/article/MED/26802362",
+  ],
+  mangrove: [
+    "Rễ chống của đước · An Acad Bras Cienc (2006)",
+    "https://europepmc.org/article/MED/16710561",
+  ],
+  coffee: [
+    "Hạt cà phê · BMC Genom Data (2023)",
+    "https://europepmc.org/article/MED/36849914",
+  ],
+  fungi: [
+    "Nấm phát quang · Curr Biol (2015)",
+    "https://europepmc.org/article/MED/25802150",
+  ],
+  vnsaola: [
+    "Vị trí phân loại sao la · Cytogenet Genome Res (2008)",
+    "https://europepmc.org/article/MED/18931485",
+  ],
+  bat: [
+    "Sự hình thành cánh dơi · Proc Natl Acad Sci U S A (2006)",
+    "https://europepmc.org/article/MED/16618938",
+  ],
+  beak: [
+    "Hình dạng mỏ chim · Evolution (2019)",
+    "https://europepmc.org/article/MED/30537045",
+  ],
+  bird: [
+    "Sự di cư của chim · Curr Biol (2022)",
+    "https://europepmc.org/article/MED/36283388",
+  ],
+  birds: [
+    "Học tiếng hót · Front Neural Circuits (2024)",
+    "https://europepmc.org/article/MED/39011279",
+  ],
+  wading: [
+    "Chân màng khi bơi · Nature (2003)",
+    "https://europepmc.org/article/MED/12840759",
+  ],
+  shark: [
+    "Cảm nhận điện ở cá sụn · Nature (2018)",
+    "https://europepmc.org/article/MED/29849147",
+  ],
+  tongue: [
+    "Lưỡi chẻ ở rắn · J Comp Psychol (2008)",
+    "https://europepmc.org/article/MED/18298279",
+  ],
+  beer: [
+    "Vũ điệu ong mật · Acta Biol Hung (2012)",
+    "https://europepmc.org/article/MED/22776476",
+  ],
+  wing: [
+    "Màu cấu trúc ở cánh bướm · Appl Opt (2014)",
+    "https://europepmc.org/article/MED/24514244",
+  ],
+  dragonfly: [
+    "Ấu trùng chuồn chuồn · Materials (Basel) (2021)",
+    "https://europepmc.org/article/MED/33503962",
+  ],
+  ant: [
+    "Dấu mùi ở kiến · Insects (2019)",
+    "https://europepmc.org/article/MED/31683791",
+  ],
+  octopus: [
+    "Điều khiển cánh tay bạch tuộc · Integr Comp Biol (2023)",
+    "https://europepmc.org/article/MED/37327080",
+  ],
+  shoal: [
+    "Cá đổi hướng theo đàn · Proc Biol Sci (2018)",
+    "https://europepmc.org/article/MED/29695447",
+  ],
+  otter: [
+    "Công cụ của rái cá biển · Science (2024)",
+    "https://europepmc.org/article/MED/38753790",
+  ],
+  penguin: [
+    "Giữ ấm khi ấp trứng · Am J Physiol Regul Integr Comp Physiol (2007)",
+    "https://europepmc.org/article/MED/16959865",
+  ],
+  rest: [
+    "Thích nghi khi ngủ đông · Compr Physiol (2016)",
+    "https://europepmc.org/article/MED/27065167",
+  ],
+  muc: [
+    "Chất xơ và hệ vi sinh · Mech Ageing Dev (2018)",
+    "https://europepmc.org/article/MED/30336163",
+  ],
+  skin: [
+    "Hệ vi sinh trên da · Int J Legal Med (2026)",
+    "https://europepmc.org/article/MED/41174251",
+  ],
+  oral: [
+    "Nước bọt và vi sinh vật · Adv Exp Med Biol (2025)",
+    "https://europepmc.org/article/MED/40111688",
+  ],
+  rumen: [
+    "Tiêu hóa cellulose ở dạ cỏ · Animals (Basel) (2022)",
+    "https://europepmc.org/article/MED/36359144",
+  ],
+  dairy: [
+    "Thực phẩm lên men · Am J Clin Nutr (2014)",
+    "https://europepmc.org/article/MED/24695895",
+  ],
+  lum: [
+    "Thực khuẩn thể trong nước · Ann Rev Mar Sci (2012)",
+    "https://europepmc.org/article/MED/22457982",
+  ],
+  endog: [
+    "Dấu vết virus trong bộ gen · MedComm (2020) (2025)",
+    "https://europepmc.org/article/MED/41190279",
+  ],
+  origins: [
+    "Các giả thuyết về nguồn gốc sự sống · Sci Adv (2020)",
+    "https://europepmc.org/article/MED/32076638",
+  ],
+  mekong: [
+    "Cát và trầm tích ở Đồng bằng sông Cửu Long · Sci Rep (2019)",
+    "https://europepmc.org/article/MED/31780684",
+  ],
+  vege: [
+    "Sinh cảnh thảm cỏ biển · Mar Environ Res (2020)",
+    "https://europepmc.org/article/MED/32784115",
+  ],
+  vnforest: [
+    "Động vật đặc hữu Việt Nam · Mitochondrial DNA B Resour (2025)",
+    "https://europepmc.org/article/MED/41169748",
+  ],
+  wildlife: [
+    "Thiết kế hành lang sinh thái · PLoS One (2016)",
+    "https://europepmc.org/article/MED/27657496",
+  ],
+  convey: [
+    "Bối cảnh và thói quen · Curr Opin Psychol (2019)",
+    "https://europepmc.org/article/MED/30537679",
+  ],
+  work: [
+    "Các pha bước đi · Hum Mov Sci (2019)",
+    "https://europepmc.org/article/MED/31220691",
+  ],
+  run: [
+    "Năng lượng đàn hồi khi chạy · PLoS Comput Biol (2021)",
+    "https://europepmc.org/article/MED/34813593",
+  ],
+  embryo: [
+    "Mầm hạt sen · Int J Biol Macromol (2023)",
+    "https://europepmc.org/article/MED/36521698",
+  ],
+  vnplants: [
+    "Cây thuốc của người Vân Kiều · J Ethnopharmacol (2019)",
+    "https://europepmc.org/article/MED/30412749",
+  ],
+  wg: [
+    "Gừng tươi và gừng khô · J Agric Food Chem (2020)",
+    "https://europepmc.org/article/MED/32663000",
+  ],
+  moxa: [
+    "Tổng quan về rủi ro khi cứu ngải · Complement Ther Med (2010)",
+    "https://europepmc.org/article/MED/21056845",
+  ],
+  herb: [
+    "Lịch sử Kampo · Auris Nasus Larynx (2024)",
+    "https://europepmc.org/article/MED/37137794",
+  ],
+  ppg: [
+    "Nhiễu khi đo mạch bằng ánh sáng · Sensors (Basel) (2020)",
+    "https://europepmc.org/article/MED/32182772",
+  ],
+  vrisk: [
+    "Nguy cơ tương đối và tuyệt đối · WMJ (2024)",
+    "https://europepmc.org/article/MED/39284097",
+  ],
+  observe: [
+    "Sai lệch trong dữ liệu phân bố · Ecol Evol (2020)",
+    "https://europepmc.org/article/MED/32015837",
+  ],
+  medhist: [
+    "Chuyển dịch tri thức y học Hy Lạp · World Neurosurg (2021)",
+    "https://europepmc.org/article/MED/34133992",
   ],
 };
 const referenceIds = {

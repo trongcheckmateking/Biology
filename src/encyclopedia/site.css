@@ -1056,3 +1056,292 @@ footer.wrap,
     max-width: 94%;
   }
 }
+
+/* Image gallery, with three selectable parts per topic. */
+.exTop,
+.exTop a,
+.exOpen,
+.exParts,
+.exFilters,
+.exControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exTop {
+  justify-content: space-between;
+  margin: 0 0 13px;
+  gap: 12px;
+}
+.exTop h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.1vw, 30px);
+}
+.exTop a {
+  flex: none;
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: bold;
+}
+.exRow {
+  margin: 29px 0 30px;
+}
+.exStrip,
+.exGrid {
+  display: grid;
+  gap: 17px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.exGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 20px;
+  margin: 26px 0;
+}
+.exCard {
+  display: block;
+  line-height: 1.23;
+}
+.exCard div,
+.exStage {
+  overflow: hidden;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 38%, #ffffff8c, transparent 72%), var(--dye);
+}
+.exCard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 6px #1a37311b);
+  transform: scale(0.89);
+}
+.exCard span {
+  display: block;
+  font-size: 15px;
+  color: var(--dim);
+  margin: 11px 0 4px;
+}
+.exCard strong {
+  display: block;
+  font-size: clamp(18px, 1.8vw, 24px);
+}
+.exStrip strong {
+  font-size: 19px;
+}
+.exStrip span {
+  font-size: 14px;
+}
+.exCard:hover strong,
+.exTop a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.exFilters,
+.exParts {
+  flex-wrap: wrap;
+}
+.exFilters a,
+.exParts button,
+.exControls button {
+  border: 1px solid #c8d8cf;
+  background: var(--paper);
+  border-radius: 22px;
+  color: var(--dark);
+  padding: 8px 14px;
+  line-height: 1.22;
+  min-height: 40px;
+  font-size: 16px;
+}
+.exFilters a:hover,
+.exParts button:hover,
+.exControls button:hover {
+  border-color: var(--dark);
+}
+.exFrame [hidden] {
+  display: none !important;
+}
+.article .exFrame {
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 14px;
+}
+.exFrame .exTop h2 {
+  font-size: 23px;
+}
+.exFrame .exAll {
+  font-size: 16px;
+  font-weight: normal;
+}
+.exStage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16/10;
+}
+.exStage img,
+.exCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 50px);
+}
+.exCanvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 13px;
+}
+.exCanvas canvas:active {
+  cursor: grabbing;
+}
+.exCanvas canvas:focus-visible {
+  outline: 2px solid #227c6f;
+  outline-offset: -3px;
+}
+.exStage img {
+  object-fit: contain;
+  background: none;
+  filter: drop-shadow(0 9px 10px #1b473b1f);
+}
+.exFrame.interactive .exStage img {
+  visibility: hidden;
+}
+.exOpen,
+.exControls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.exOpen,
+.exFilters [aria-current],
+.exParts button[aria-pressed="true"],
+.exControls button[aria-pressed="true"] {
+  background: var(--dark);
+  color: white;
+  border-radius: 24px;
+  border-color: var(--dark);
+}
+.exOpen {
+  font-size: 17px;
+  font-weight: 600;
+  padding: 9px 19px;
+  line-height: 1.45;
+}
+.exOpen:hover {
+  background: #183f36;
+  color: white;
+}
+.exControls button {
+  background: #fffefaed;
+  padding: 7px 13px;
+  font-weight: 600;
+}
+.exControls button:not([data-op="solo"]) {
+  font: 22px/1 Arial;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.exControls button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.exFrame figcaption {
+  font-size: 15px;
+  margin: 9px 0 13px;
+}
+.exText:not(:empty) {
+  font-size: 18px;
+  line-height: 1.52;
+  padding: 15px 17px;
+  margin-top: 12px;
+  background: #eaf1e5;
+  border-radius: 14px;
+}
+.exText a {
+  font-size: 16px;
+  display: inline-block;
+  margin-top: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exCard img {
+    transition: transform 0.36s ease-out;
+  }
+  .exCard:hover img {
+    transform: scale(0.98) rotate(-2deg);
+  }
+}
+@media (max-width: 960px) {
+  .exStrip {
+    grid-template-columns: repeat(5, minmax(176px, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 5px 3px 12px;
+    scrollbar-width: thin;
+    gap: 13px;
+  }
+  .exCard {
+    scroll-snap-align: start;
+  }
+  .exGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .exTop a {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .exRow {
+    margin: 20px 0;
+  }
+  .exRow .exTop {
+    flex-wrap: wrap;
+  }
+  .exRow h2 {
+    font-size: 22px;
+  }
+  .exCard span {
+    font-size: 14px;
+  }
+  .exStrip strong,
+  .exCard strong {
+    font-size: 17px;
+  }
+  .exGrid {
+    gap: 18px 12px;
+  }
+  .exStage {
+    aspect-ratio: 1.16;
+  }
+  .exStage img,
+  .exCanvas {
+    height: calc(100% - 58px);
+  }
+  .exFrame .exTop {
+    display: block;
+  }
+  .exFrame .exTop h2 {
+    font-size: 21px;
+  }
+  .exFrame .exAll {
+    margin-top: 7px;
+  }
+  .exFilters a,
+  .exParts button {
+    font-size: 15px;
+    padding: 7px 11px;
+  }
+  .exControls {
+    gap: 6px;
+  }
+  .exControls button:not([data-op="solo"]) {
+    width: 40px;
+    height: 40px;
+  }
+}

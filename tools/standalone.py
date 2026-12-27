@@ -18,6 +18,22 @@ def inline(name):
     def script(match):
         path = match[1]
         source = read(path)
+        if path == "src/encyclopedia/gallery.js":
+            # Include all preview images and the optional renderer without fetching files.
+            previews = {
+                p.stem: "data:image/webp;base64,"
+                + base64.b64encode(p.read_bytes()).decode("ascii")
+                for p in sorted((ROOT / "src/encyclopedia/previews").glob("*.webp"))
+            }
+            source = "\n".join(
+                [
+                    "window.bioPosters=" + json.dumps(previews) + ";",
+                    read("vendor/three.js"),
+                    read("src/encyclopedia/models.js"),
+                    read("src/encyclopedia/studio.js"),
+                    source,
+                ]
+            )
         if name == "atlas.html" and path == "src/geometry/heart.js":
             # Embed compressed scripts, retaining lazy geometry decoding.
             source = "".join(
