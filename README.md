@@ -10,6 +10,14 @@ BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn kh�
 - Mở [phả hệ ba thế hệ](https://trongcheckmateking.github.io/Biology/#t/pha-he) để đọc sơ đồ hư cấu. Bài về [tan máu bẩm sinh ở Việt Nam](https://trongcheckmateking.github.io/Biology/#t/thalassemia) giải thích cách đọc kết quả của một nghiên cứu có nhóm người tham gia được chọn trước.
 - Atlas có khu vực học tập tùy chọn gồm 36 bài và 15 sơ đồ tương tác.
 
+## Sức khỏe và nghiên cứu
+
+- [Tính BMI](https://trongcheckmateking.github.io/Biology/#suc-khoe) bằng cm và kg cho người từ 20 tuổi. Xem [phân nhóm của CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html). Không dùng để chẩn đoán, đánh giá thai kỳ hoặc trẻ em.
+- [Tạo hồ sơ trên trình duyệt](https://trongcheckmateking.github.io/Biology/#ho-so) để lưu tên, ảnh và nhóm máu tự khai nếu muốn. Mỗi ngày có thể ghi chiều cao, cân nặng, huyết áp và nhịp tim. Biểu đồ hiển thị tối đa 30 lần đo gần nhất. Thay số đo cùng ngày cần xác nhận.
+- Mật khẩu mở hồ sơ mã hóa trên trình duyệt hiện tại. Không có đồng bộ máy chủ hoặc đặt lại mật khẩu. Mất mật khẩu hoặc xóa dữ liệu trang sẽ mất quyền truy cập. Phiên tự khóa sau 10 phút không hoạt động hoặc khi rời khu vực sức khỏe. Nên dùng trang HTTPS trên thiết bị cá nhân. Gia phả có tùy chọn lưu riêng và không được mã hóa. [Chi tiết quyền riêng tư](docs/adr/0002-personal-news.md).
+- [Bản tin](https://trongcheckmateking.github.io/Biology/#tin) có bản lưu từ báo Sức khỏe & Đời sống và các bài tổng quan từ Europe PMC. Chỉ nút **Cập nhật từ Europe PMC** gửi truy vấn theo chủ đề cố định tới API. Dịch vụ thấy IP và chủ đề. Tin Việt Nam được làm mới khi biên tập bản web.
+- [Quan sát nhịp thở](https://trongcheckmateking.github.io/Biology/atlas.html?organ=lung&breath=1) với phổi trong suốt, khí quản, phế quản và cơ hoành. Có thể tạm dừng rồi kéo thanh thời gian để xem chuyển động.
+
 ## Khám phá 60 mô hình minh họa
 
 Mở [bộ sưu tập](https://trongcheckmateking.github.io/Biology/#3d), chọn một lĩnh vực rồi chọn hình. Mỗi bài có một ảnh xem trước và ba phần có thể chọn, tổng cộng 180 điểm quan sát. Bấm tên một phần để đọc giải thích và **Đọc và xem nguồn** để đến mục có tài liệu liên quan.
@@ -50,7 +58,7 @@ Trên HTTPS hoặc localhost, chọn **Lưu để đọc ngoại tuyến** ở c
 
 Mục **Giáo viên** mở `giao-vien.html`. Chọn chuyên đề và bài để xem trước, mở thử hoặc sao chép liên kết có câu hỏi. Đường dẫn chỉ mang chỉ số chuyên đề và bài. Khi gửi cho người khác hãy lấy liên kết trên tên miền công khai. Bản HTML độc lập dùng tên miền GitHub Pages của dự án để tạo đường dẫn chia sẻ.
 
-Bản triển khai mới dùng GitHub Actions. Sau khi duyệt thay đổi, chủ kho chọn **Settings → Pages → Build and deployment → Source → GitHub Actions**. Khi có thay đổi ở `main`, CI kiểm thử rồi tạo lại `dist/` ở chế độ sản xuất và triển khai. Có thể chạy thủ công workflow trên `main`. Các nhánh làm việc chỉ kiểm thử. Không đưa mã nguồn chưa build lên Pages.
+GitHub Pages hiện lấy bản tĩnh từ gốc nhánh `gh-pages`. Sau khi hợp nhất vào `main`, tạo bản sản xuất bằng `npm run build`, kiểm tra bằng `python -B tests/published.py`, rồi phát hành nội dung `dist/` cùng tệp `.nojekyll` lên nhánh đó. CI luôn chạy kiểm thử. Chỉ đặt biến kho `PAGES_VIA_ACTIONS=true` khi Pages đã chuyển nguồn sang GitHub Actions và môi trường `github-pages` cho phép triển khai từ `main`.
 
 ## Chạy trên máy
 

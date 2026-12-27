@@ -37,4 +37,4 @@ python -B tests/published.py
 - Viết logic mới bằng TypeScript strict. Tái hiện lỗi bằng kiểm thử trước khi sửa. Bổ sung kiểm thử trình duyệt nếu thay đổi luồng sử dụng. Giải thích mọi điều chỉnh kỳ vọng cũ.
 - Giữ tên đường dẫn, khóa lưu trữ, tệp nhập và thứ tự các mục được liên kết bằng số. Kiểm tra chặn lưu trữ, thiếu WebGL và mất mạng khi thay đổi phần liên quan.
 - Không đưa bản build, thư mục phụ thuộc, tệp người dùng hay khóa bí mật vào kho. Giữ ghi công, nguồn gốc mô hình và nghĩa vụ giấy phép. Xem [LICENSE](LICENSE) và [ghi công](credits.html).
-- Nhánh làm việc chỉ chạy CI. Bản công khai dùng GitHub Actions sau khi chủ kho duyệt và hợp nhất thay đổi.
+- Nhánh làm việc chỉ chạy CI. Bản công khai dùng đầu ra sản xuất của main trên nhánh gh-pages. Xem README trước khi phát hành.
