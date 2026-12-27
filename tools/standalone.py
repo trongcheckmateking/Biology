@@ -46,6 +46,7 @@ VIEWER = """
    closeMenu()
    motion.pause()
    study.stop()
+   sheets.pause()
    const dialog=document.createElement('dialog')
    dialog.style.cssText="padding:0;width:min(1220px,96vw);height:94dvh;max-height:94dvh"
    const frame=document.createElement('iframe')

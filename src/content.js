@@ -195,7 +195,7 @@ const catalog = {
     "#f2d3a1",
     "Chất xám ở trung tâm, chất trắng bao ngoài. Hình chọn lọc phần chất trắng và các sừng trước, sau.",
     "Truyền tín hiệu giữa não với ngoại biên và tích hợp nhiều phản xạ.",
-    "Thông tin cảm giác đi vào qua rễ sau. Thân neuron vận động chi phối cơ xương nằm ở sừng trước. Rễ thần kinh không được thể hiện ở đây.",
+    "Thông tin cảm giác đi vào qua rễ sau. Thân neuron vận động chi phối cơ xương nằm ở sừng trước. Xem rễ trước và rễ sau trong mẫu lát ngang.",
   ],
   "Thyroid gland": [
     8,
@@ -217,7 +217,7 @@ const catalog = {
     8,
     "Tuyến thượng thận",
     "#dbac66",
-    "Hai tuyến nằm phía trên hai thận. Vỏ bao quanh tủy. Mô hình chỉ biểu diễn mặt ngoài.",
+    "Hai tuyến nằm phía trên hai thận. Vỏ bao quanh tủy. Chọn Xem bên trong để phân biệt ba vùng vỏ và tủy.",
     "Tiết các hormone tham gia điều hòa chuyển hóa, huyết áp và đáp ứng stress.",
     "Vỏ tiết cortisol và aldosterone từ các vùng khác nhau. Tủy phóng thích catecholamine dưới kích thích của hệ giao cảm.",
   ],

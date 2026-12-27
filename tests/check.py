@@ -21,13 +21,84 @@ def ready(page, url):
     page.wait_for_selector("#topics button", state="attached")
 
 
-def atlas(page):
-    assert page.evaluate("""keys.length===27 && ['bone','muscle','artery','vein'].every(k=>
-      !meshes[k] && !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+k+'.js')))""")
+def evidence(page):
+    assert page.evaluate("""() => {
+      const linked=new Set()
+      for (const [id,s] of specimens){
+        const sources=evidenceByOrgan[id]
+        if(!sources.book.includes(String(s.source))) throw Error('No primary source '+id)
+        if(!sources.book.every(r=>readings[r]) || (sources.guide && !healthGuides[sources.guide])) throw Error('Bad source '+id)
+        if(!sources.reviews.length) throw Error('No reviews '+id)
+        for(const pmid of sources.reviews){
+          const [scope,title,author,journal,year,doi]=reviews[pmid]
+          if(!scope||!title||!author||!journal||!year||!doi.startsWith('10.')||!Number(pmid)) throw Error(pmid)
+          linked.add(pmid)
+        }
+      }
+      return linked.size===39 && linked.size===Object.keys(reviews).length
+    }""")
+    page.click("#copy .evidence summary")
+    page.wait_for_selector('#copy a[href="https://europepmc.org/article/MED/25834232"]')
+    assert page.locator('#copy .evidence a[href*="doi.org"]').count() == 3
+    page.click("#inside")
+    page.click("#sectionSources summary")
+    page.wait_for_selector('#sectionSources a[href*="openstax.org"]')
+    page.click("#toOrgan")
+    print(
+        "OK · traceability across every model, 39 journal reviews, chapter links and NIH guides",
+        flush=True,
+    )
+
+
+def discovery(page):
+    assert page.is_visible("#inside") and page.inner_text("#lesson h1") == "Tim"
+    assert not page.is_visible("#count") and not page.is_visible("#modes")
+    assert page.evaluate(
+        "mode===0 && solo && Object.keys(curiosities).length===keys.length"
+    )
+    assert "khi chạy" in page.inner_text("#copy")
+    evidence(page)
     # A slow layer resolving after the user chose another organ must stay hidden.
     page.evaluate("() => {choose('bone',true);choose('brain',true)}")
     page.wait_for_function("meshes.bone && !dirty")
     assert page.evaluate("key==='brain' && !meshes.bone.visible && $('loading').hidden")
+    page.fill("#findPart", "da day")
+    page.press("#findPart", "Enter")
+    assert page.inner_text("#lesson h1") == "Dạ dày"
+    page.fill("#findPart", "tam that trai")
+    page.press("#findPart", "Enter")
+    assert page.input_value("#pick") == "heart"
+    assert page.locator("#area option:checked").inner_text() == "Tâm thất trái"
+    assert "mỏm tim" in page.inner_text("#selection")
+    page.click("#clearRegion")
+    assert not page.is_visible("#selection")
+    page.fill("#findPart", "thap than")
+    page.locator("#suggestions button").first.click()
+    assert page.input_value("#specimen") == "Kidney"
+    assert "tháp thận" in page.inner_text("#sectionInfo")
+    page.click("#discover")
+    for i in range(12):
+        page.locator("#systems button").nth(i).click()
+        page.wait_for_function("!dirty && $('loading').hidden")
+        assert page.evaluate(
+            "i=>mode===4?sheets.topic===i:mode===0&&catalog[key][0]===i", arg=i
+        )
+    page.locator("#systems button").nth(3).click()
+    page.click("#randomPart")
+    assert page.input_value("#pick") != "heart"
+    page.wait_for_function("!dirty && $('loading').hidden")
+    page.click("#discover")
+    page.click("#reset")
+    print(
+        "OK · discovery landing, everyday questions, accentless organ, region and section search, all categories",
+        flush=True,
+    )
+
+
+def atlas(page):
+    assert page.evaluate("""keys.length===27 && ['bone','muscle','artery','vein'].every(k=>
+      !meshes[k] && !performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+k+'.js')))""")
+    discovery(page)
     for k in ("muscle", "artery", "vein"):
         page.select_option("#pick", k)
         page.wait_for_function("!dirty && $('loading').hidden && meshes[key]?.visible")
@@ -88,7 +159,8 @@ def atlas(page):
         page.evaluate("""() => {
           for (let n=0;n<3;n++) {
             $('tabs').children[n].click()
-            if (!$('copy').textContent.includes(catalog[key][[4,3,5][n]])) throw Error(key)
+            const expected = n===0?curiosities[key][1]:catalog[key][n===1?3:5]
+            if (!$('copy').textContent.includes(expected)||$('purpose').textContent!==catalog[key][4]) throw Error(key)
           }
           $('modes').children[2].click()
           const answers=[...$('answers').children]
@@ -246,7 +318,7 @@ def active_surfaces(page):
         }
         if(name==='diaphragm'&&g.morphAttributes.position[0].array.some((f,j)=>j%3===1&&f>0))throw Error('Wrong inspiratory direction')
       }
-      return entries.length===8
+      return entries.length===12
     }""")
     page.select_option("#pick", "heart")
     page.select_option("#cycle select", ".25")
@@ -276,7 +348,109 @@ def active_surfaces(page):
     assert page.evaluate("meshes.heart.morphTargetInfluences.every(x=>!x)")
     page.click("#reset")
     print(
-        "OK · eight physiological models, direction, phases, playback, hiding and undo",
+        "OK · twelve physiological models, direction, phases, playback, hiding and undo",
+        flush=True,
+    )
+
+
+def sections(page):
+    page.click("#reset")
+    page.wait_for_function("!dirty")
+    baseline = page.evaluate("renderer.info.memory.geometries")
+    page.click("#inside")
+    assert page.input_value("#specimen") == "heart"
+    assert page.evaluate("""() => {
+      const all=[...specimens.values()]
+      return keys.every(k=>specimens.has(k)) && all.length===32 &&
+        new Set(all.map(s=>s.topic)).size===12 &&
+        all.reduce((n,s)=>n+s.layers.length,0)===148 &&
+        all.every(s=>readings[s.source] && s.layers.length>=3 && s.layers.every(l=>l[2].length>39))
+    }""")
+    # Check geometry, real motion and layer selection on every specimen.
+    for name in page.evaluate("[...specimens.keys()]"):
+        page.select_option("#specimen", name)
+        page.wait_for_function("!dirty")
+        assert page.evaluate(
+            """name=>{
+          const m=sheets.model, def=specimens.get(name), n=m.groups.length
+          if(!m||sheets.id!==name||body.visible||pivot.children.length!==2||n!==def.layers.length)throw Error(name)
+          if(!renderer.info.render.calls||renderer.info.render.calls>120)throw Error(name+' draw calls')
+          const ready=g=>g.children.length&&g.children.every(o=>{
+            const a=o.geometry.attributes
+            return [a.position,a.normal].every(v=>v.array.every(Number.isFinite)) && (!o.isInstancedMesh||o.instanceMatrix.array.every(Number.isFinite))
+          })
+          const snapshot=t=>{
+            m.seek(t);m.root.updateMatrixWorld(true)
+            if(!m.groups.every(ready))throw Error(name+' invalid geometry')
+            const out=[]
+            m.root.traverse(o=>{
+              if(!o.isMesh)return
+              out.push(...o.matrixWorld.elements,o.visible)
+              if(o.isInstancedMesh)out.push(...o.instanceMatrix.array.slice(0,16))
+              if(o.geometry.attributes.position.version)out.push(...o.geometry.attributes.position.array.slice(0,6))
+            })
+            return out
+          }
+          const rest=snapshot(0)
+          const moves=[.19,.41,.58,.81].some(t=>snapshot(t).some((v,i)=>v!==rest[i]))
+          if(!moves)throw Error(name+' no motion')
+          $('spread').value=80
+          $('spread').dispatchEvent(new Event('input'))
+          if(m.groups.every(g=>!g.position.lengthSq()))throw Error(name+' no section separation')
+          for(let i=0;i<n;i++){
+            const row=$('sheetList').children[i]
+            if(row.getAttribute('aria-pressed')!=='true'||!$('sectionInfo').textContent.includes(def.layers[i][2]))throw Error(name+' text '+i)
+            $('onlySheet').click()
+            if(m.groups.some((g,k)=>g.visible!==(i===k)))throw Error(name+' isolate '+i)
+            $('onlySheet').click()
+            if(i<n-1)$('peel').click()
+            if(m.groups.filter(g=>g.visible).length!==Math.max(1,n-i-1))throw Error(name+' peel '+i)
+          }
+          if(!$('peel').disabled)throw Error(name+' final layer')
+          $('unpeel').click()
+          if(!m.groups[n-2].visible)throw Error(name+' undo')
+          $('restoreSheet').click()
+          return m.groups.every(g=>g.visible&&!g.position.lengthSq()) && $('unpeel').disabled
+        }""",
+            name,
+        ), name
+    page.select_option("#specimen", "Kidney")
+    page.click("#sectionCycle .run")
+    page.wait_for_function("+document.querySelector('#sectionCycle input').value>10")
+    page.locator("#sectionCycle input").press("End")
+    assert page.get_attribute("#sectionCycle .run", "aria-pressed") == "false"
+    assert "niệu quản" in page.inner_text("#sectionCycle span")
+    page.click("#sectionCycle .rewind")
+    page.locator("canvas").dblclick()
+    assert page.get_attribute("#onlySheet", "aria-pressed") == "true"
+    page.click("#restoreSheet")
+    page.click("#sectionCycle .run")
+    page.click("#toOrgan")
+    page.wait_for_function("!dirty")
+    assert page.input_value("#pick") == "Kidney"
+    assert page.evaluate("!sheets.model && pivot.children.length===1 && body.visible")
+    assert page.get_attribute("#sectionCycle .run", "aria-pressed") == "false"
+    assert page.evaluate("renderer.info.memory.geometries") == baseline
+    if not page.is_visible("#topics button"):
+        page.click("#desk summary")
+    page.locator("#topics button").nth(10).click()
+    page.locator("#variants button").last.click()
+    page.click("#courseSheet")
+    assert page.input_value("#specimen") == "testis"
+    assert not page.is_visible("#toOrgan")
+    page.set_viewport_size({"width": 320, "height": 720})
+    for name in ["Duodenum", "Stomach", "cord", "mitochondrion", "heart"]:
+        page.select_option("#specimen", name)
+        page.click("#peel")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert page.evaluate("canvas.getBoundingClientRect().top>=0")
+    page.set_viewport_size({"width": 1360, "height": 860})
+    page.click("#toCourse")
+    assert page.evaluate("study.topic===3 && mode===1 && !sheets.model")
+    page.locator("#modes button").first.click()
+    page.click("#reset")
+    print(
+        "OK · 32 sections, 148 structures, motion, picking, isolation, peeling, mobile and GPU cleanup",
         flush=True,
     )
 
@@ -678,6 +852,7 @@ def run():
             recognition(page)
             active_surfaces(page)
             gestures(page)
+            sections(page)
             lessons(page)
             family(page)
             herbs(page)
@@ -689,6 +864,7 @@ def run():
             })""")
             ready(page, url)
             page.click("#menu")
+            page.click("#desk summary")
             assert "phiên này" in page.inner_text("#count")
             page.locator("#topics button").first.click()
             page.locator("#options button").evaluate_all("""buttons =>

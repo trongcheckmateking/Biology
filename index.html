@@ -4,31 +4,43 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>BioRoots | Atlas giải phẫu</title>
+    <title>BioRoots · Khám phá cơ thể người</title>
     <link rel="stylesheet" href="src/app.css" />
     <link rel="stylesheet" href="src/ui.css" />
+    <link rel="stylesheet" href="src/discover.css" />
   </head>
   <body>
     <aside id="sidebar">
       <h2 data-icon="dna">BioRoots</h2>
-      <div id="progress">
-        <span id="count"></span
-        ><progress
-          max="36"
-          value="0"
-          aria-label="Tiến độ tự kiểm tra"
-        ></progress>
-      </div>
-      <small>KHÔNG GIAN HỌC</small>
-      <nav id="modes"></nav>
       <nav id="extras">
-        <button id="openTutor" data-icon="search">Trợ lý học tập</button>
-        <button id="openFamily" data-icon="git-fork">Phả hệ</button
-        ><button id="openHerbs" data-icon="leaf">Dược liệu</button>
+        <button id="discover" data-icon="compass">Khám phá</button>
+        <button id="openSheets" data-icon="layers" aria-pressed="false">
+          Bóc lớp 3D
+        </button>
+        <button id="openTutor" data-icon="message-circle-question">
+          Hỏi về cơ thể
+        </button>
+        <button id="openFamily" data-icon="git-fork">Phả hệ</button>
+        <button id="openHerbs" data-icon="leaf">Dược liệu</button>
       </nav>
-      <small>CHUYÊN ĐỀ</small>
-      <nav id="topics"></nav>
+      <div id="bodyIndex">
+        <small>HỆ CƠ QUAN</small>
+        <nav id="systems" aria-label="Khám phá theo hệ"></nav>
+      </div>
       <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
+      <details id="desk">
+        <summary><span data-icon="book-open">Góc học tập</span></summary>
+        <nav id="modes"></nav>
+        <div id="progress">
+          <span id="count"></span
+          ><progress
+            max="36"
+            value="0"
+            aria-label="Tiến độ tự kiểm tra"
+          ></progress>
+        </div>
+        <nav id="topics" aria-label="Chuyên đề học"></nav>
+      </details>
     </aside>
     <main>
       <header>
@@ -39,6 +51,18 @@
         ></button>
         <strong>BioRoots</strong><i data-icon="chevron-right"></i
         ><span id="title"></span>
+        <div id="findBody">
+          <span data-icon="search"></span>
+          <input
+            type="search"
+            id="findPart"
+            autocomplete="off"
+            placeholder="Tìm cơ quan, bộ phận…"
+            aria-label="Tìm cơ quan hoặc bộ phận"
+            aria-controls="suggestions"
+          />
+          <div id="suggestions" hidden></div>
+        </div>
       </header>
       <div class="layout">
         <section>
@@ -49,6 +73,7 @@
           <div id="stage">
             <canvas aria-label="Mô hình 3D tương tác"></canvas>
             <div id="pins"></div>
+            <div id="sectionCaption" hidden><span></span><strong></strong></div>
             <button
               id="layersToggle"
               data-icon="layers"
@@ -95,6 +120,37 @@
           </div>
         </section>
         <article>
+          <div id="sections" hidden>
+            <label for="specimen">MẪU GIẢI PHẪU</label>
+            <select id="specimen"></select>
+            <div id="sectionCycle" class="cycle"></div>
+            <div class="spreadRow">
+              <label for="spread">Giãn lớp</label>
+              <input id="spread" type="range" min="0" max="100" value="0" />
+              <button id="restoreSheet" data-icon="rotate-ccw">Ghép lại</button>
+            </div>
+            <div id="sheetList" aria-label="Chọn lớp hoặc cấu trúc"></div>
+            <div class="actions">
+              <button id="peel" data-icon="eye-off">Bóc lớp</button>
+              <button id="unpeel" data-icon="undo-2">Hoàn tác</button>
+              <button id="onlySheet"></button>
+            </div>
+            <div id="sectionInfo" role="status">
+              <h3></h3>
+              <p></p>
+            </div>
+            <h3>Thử quan sát</h3>
+            <p id="observeSheet"></p>
+            <div id="sheetLinks">
+              <button id="toOrgan" data-icon="box">Về atlas</button>
+              <button id="toCourse" data-icon="book-open">Bài học</button>
+            </div>
+            <div id="sectionSources"></div>
+            <p id="sectionNote">
+              Sơ đồ 3D phóng đại. Thứ tự bóc để quan sát, có thể bao gồm các
+              vùng nằm cạnh nhau. Màu, kích thước và thời gian quy ước.
+            </p>
+          </div>
           <div id="study" hidden>
             <div id="courseTitle"></div>
             <div id="levels"></div>
@@ -127,13 +183,22 @@
               ><button id="forward"></button>
             </div>
             <div id="references"></div>
+            <div id="readingSources"></div>
             <div id="atlasLinks"></div>
+            <button id="courseSheet" data-icon="layers">Bóc lớp 3D</button>
           </div>
           <div id="lookup">
-            <label for="pick">TRA CỨU CẤU TRÚC</label
-            ><select id="pick"></select>
+            <div id="picker">
+              <label for="pick">ĐỔI CƠ QUAN</label
+              ><select id="pick"></select>
+            </div>
             <div class="cycle" id="cycle" hidden></div>
             <div id="lesson"></div>
+            <div id="selection" hidden role="status">
+              <strong></strong>
+              <p></p>
+              <button id="clearRegion">Bỏ chọn</button>
+            </div>
             <div id="drill" hidden>
               <small id="drillCount"></small>
               <h3>Vùng màu vàng là cấu trúc nào?</h3>
@@ -144,44 +209,47 @@
               <button id="drillNext" disabled></button>
               <button id="drillStop">Về câu hỏi chức năng</button>
             </div>
-            <div id="explore">
-              <div id="areaControls">
-                <label for="area">VÙNG GIẢI PHẪU</label
-                ><select id="area"></select>
-                <button id="focus" disabled>Tách vùng</button>
-                <button id="hideArea" data-icon="eye-off" disabled>
-                  Ẩn vùng
-                </button>
-                <button id="undoHide" data-icon="undo-2" hidden>
-                  Hoàn tác
-                </button>
-                <button id="showAll" hidden>Hiện tất cả</button>
-                <p id="areaInfo" role="status"></p>
+            <details id="advanced">
+              <summary>Chọn vùng và cắt mô hình</summary>
+              <div id="explore">
+                <div id="areaControls">
+                  <label for="area">VÙNG GIẢI PHẪU</label
+                  ><select id="area"></select>
+                  <button id="focus" disabled>Tách vùng</button>
+                  <button id="hideArea" data-icon="eye-off" disabled>
+                    Ẩn vùng
+                  </button>
+                  <button id="undoHide" data-icon="undo-2" hidden>
+                    Hoàn tác
+                  </button>
+                  <button id="showAll" hidden>Hiện tất cả</button>
+                  <p id="areaInfo" role="status"></p>
+                </div>
+                <label for="slice">MẶT PHẲNG CẮT</label
+                ><select id="slice">
+                  <option value="none">Không cắt</option>
+                  <option value="z">Trán · từ trước</option>
+                  <option value="x">Dọc · từ trái cơ thể</option>
+                  <option value="y">Ngang · từ trên</option>
+                </select>
+                <div id="cutTools" hidden>
+                  <input
+                    type="range"
+                    id="depth"
+                    min="1"
+                    max="99"
+                    value="50"
+                    aria-label="Độ sâu mặt cắt"
+                  />
+                  <p id="cutInfo"></p>
+                  <button id="reverse">Đảo phía giữ lại</button>
+                </div>
+                <p id="modelNote">
+                  Trái và phải theo cơ thể. Màu và bề mặt minh họa. Mặt cắt chỉ
+                  ẩn một phần lưới, không thể hiện mô bên trong.
+                </p>
               </div>
-              <label for="slice">MẶT PHẲNG CẮT</label
-              ><select id="slice">
-                <option value="none">Không cắt</option>
-                <option value="z">Trán · từ trước</option>
-                <option value="x">Dọc · từ trái cơ thể</option>
-                <option value="y">Ngang · từ trên</option>
-              </select>
-              <div id="cutTools" hidden>
-                <input
-                  type="range"
-                  id="depth"
-                  min="1"
-                  max="99"
-                  value="50"
-                  aria-label="Độ sâu mặt cắt"
-                />
-                <p id="cutInfo"></p>
-                <button id="reverse">Đảo phía giữ lại</button>
-              </div>
-              <p id="modelNote">
-                Trái và phải theo cơ thể. Màu và bề mặt minh họa. Mặt cắt chỉ ẩn
-                một phần lưới, không thể hiện mô bên trong.
-              </p>
-            </div>
+            </details>
           </div>
           <details id="gestures">
             <summary>Cử chỉ và phím tắt</summary>
@@ -212,7 +280,7 @@
         </article>
       </div>
       <footer>
-        Minh họa học tập · Màu quy ước, cấu trúc giản lược ·
+        Minh họa giải phẫu · Màu quy ước, cấu trúc giản lược ·
         <a href="credits.html">Nguồn & giấy phép</a> ·
         <a
           href="https://openstax.org/details/books/anatomy-and-physiology-2e"
@@ -323,17 +391,16 @@
     </dialog>
     <dialog id="tutor" aria-labelledby="tutorTitle">
       <form method="dialog" class="bar">
-        <h2 id="tutorTitle">Trợ lý học tập</h2>
+        <h2 id="tutorTitle">Hỏi về cơ thể</h2>
         <button>Đóng ×</button>
       </form>
       <p>
-        Trợ lý tìm và trích đoạn từ học liệu trên máy bằng độ tương đồng văn
-        bản. Kết quả có thể chỉ khớp một phần. Không dùng để chẩn đoán hay chọn
-        thuốc.
+        Tìm câu trả lời trong thư viện BioRoots. Kết quả có thể chỉ khớp một
+        phần. Không dùng để chẩn đoán hay chọn thuốc.
       </p>
       <form id="askForm" autocomplete="off">
         <label
-          >Đặt câu hỏi về bài học<input
+          >Bạn đang tò mò điều gì?<input
             id="ask"
             placeholder="Vì sao van tim mở?"
             type="search"
@@ -362,6 +429,12 @@
     <script src="src/models.js"></script>
     <script src="src/regions.js"></script>
     <script src="src/explore.js"></script>
+    <script src="src/sections.js"></script>
+    <script src="src/walls.js"></script>
+    <script src="src/organs.js"></script>
+    <script src="src/microanatomy.js"></script>
+    <script src="src/sources.js"></script>
+    <script src="src/discover.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

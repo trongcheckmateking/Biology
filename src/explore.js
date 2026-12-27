@@ -155,12 +155,19 @@ function createExplorer() {
     $("drill").hidden = !drill;
     $("drillFocus").textContent = isolated ? "Ghép lại" : "Tách vùng";
     $("area").value = area?.index ?? "";
+    if (area) $("advanced").open = true;
     $("areaInfo").textContent = area
       ? regionNotes[key]?.[area.name] ||
         "Đang chọn " +
           area.name.toLowerCase() +
           ". Xoay hoặc tách riêng để quan sát."
       : "Chọn vùng trong danh sách hoặc chạm trực tiếp lên mô hình.";
+    const selection = $("selection");
+    selection.hidden = mode !== 0 || !area;
+    if (!selection.hidden) {
+      selection.querySelector("strong").textContent = area.name;
+      selection.querySelector("p").textContent = $("areaInfo").textContent;
+    }
     $("hint").textContent = drill
       ? "Nhận diện 3D · Tìm vùng màu vàng"
       : area
@@ -218,6 +225,10 @@ function createExplorer() {
       isolated = false;
       isolate();
     } else apply();
+  };
+  $("clearRegion").onclick = () => {
+    $("area").value = "";
+    $("area").onchange({ target: $("area") });
   };
   $("hideArea").onclick = () => {
     peeled.push(area.index);

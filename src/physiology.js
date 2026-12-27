@@ -27,7 +27,43 @@ const physiology = (() => {
       [0.92, "Thư giãn"],
     ],
   };
+  const segmentation = {
+    title: "Co phân đoạn",
+    period: 6000,
+    phases: [
+      [0, "Nhóm thứ nhất"],
+      [0.5, "Nhóm xen kẽ"],
+    ],
+    weights(w, t) {
+      w[0] = pulse(t, 0, 0.2, 0.29, 0.5);
+      w[1] = pulse(t, 0.5, 0.7, 0.79, 1);
+    },
+  };
   const cycles = {
+    Jejunum: segmentation,
+    colon: { ...segmentation, title: "Co túi kết tràng", period: 11000 },
+    Duodenum: {
+      ...wave,
+      title: "Sóng tá tràng",
+      phases: [
+        [0, "Đoạn gần"],
+        [0.32, "Đoạn xuống"],
+        [0.55, "Đoạn ngang"],
+        [0.76, "Đoạn lên"],
+      ],
+    },
+    Gallbladder: {
+      title: "Tống mật",
+      period: 10000,
+      phases: [
+        [0, "Co thành"],
+        [0.45, "Chứa ít mật"],
+        [0.62, "Tái đầy"],
+      ],
+      weights(w, t) {
+        w[0] = pulse(t, 0, 0.45, 0.62, 1);
+      },
+    },
     heart: {
       title: "Chu kỳ tim",
       period: 800,
@@ -144,8 +180,121 @@ const physiology = (() => {
       [0.002, 0.273, 0.063],
     ].map((p) => new T.Vector3(...p)),
   );
+  // Use distance along connected tissue so that adjacent intestinal loops do
+  // not contract together simply because they overlap in the front view.
+  function bowel(m) {
+    const {
+      index,
+      attributes: { position, normal },
+    } = m.geometry;
+    const n = position.count,
+      adj = Array.from({ length: n }, () => []);
+    const distance = new Float32Array(n).fill(Infinity),
+      queued = new Uint8Array(n);
+    const point = new T.Vector3(),
+      offset = new T.Vector3();
+    for (let i = 0; i < index.count; i += 3) {
+      for (let q = 0; q < 3; q++) {
+        const u = index.array[i + q],
+          v = index.array[i + ((q + 1) % 3)];
+        adj[u].push(v);
+      }
+    }
+    const seeds =
+      m.name === "Duodenum"
+        ? [[-0.02, 0.288, 0.051]]
+        : m.name === "Jejunum"
+          ? [[0.018, 0.23, 0.043]]
+          : [
+              [-0.005, 0.07, -0.039],
+              [-0.088, 0.069, 0.01],
+              [0.095, 0.239, -0.002],
+              [-0.074, 0.234, 0.049],
+            ];
+    const queue = [];
+    for (const [i, s] of m.userData.sections.entries()) {
+      const seed = new T.Vector3(...seeds[i]);
+      let start,
+        nearest = Infinity;
+      for (let j = s.start; j < s.start + s.count; j++) {
+        const k = index.array[j];
+        const d = point
+          .fromBufferAttribute(position, k)
+          .distanceToSquared(seed);
+        if (d < nearest) {
+          nearest = d;
+          start = k;
+        }
+      }
+      distance[start] = 0;
+      queue.push(start);
+      queued[start] = 1;
+    }
+    for (let head = 0; head < queue.length; head++) {
+      const u = queue[head];
+      queued[u] = 0;
+      point.fromBufferAttribute(position, u);
+      for (const v of adj[u]) {
+        const next =
+          distance[u] +
+          point.distanceTo(offset.fromBufferAttribute(position, v));
+        if (next + 1e-7 >= distance[v]) continue;
+        distance[v] = next;
+        if (!queued[v]) {
+          queued[v] = 1;
+          queue.push(v);
+        }
+      }
+    }
+    // Smooth the normal field once to avoid pulling individual creases inside out.
+    const inward = normal.clone();
+    for (let j = 0; j < n; j++) {
+      point.fromBufferAttribute(normal, j);
+      for (const v of adj[j]) point.add(offset.fromBufferAttribute(normal, v));
+      point.multiplyScalar(-1 / (adj[j].length + 1));
+      inward.setXYZ(j, point.x, point.y, point.z);
+    }
+    const duodenum = m.name === "Duodenum",
+      colon = m.name === "colon";
+    return [
+      duodenum ? 10 : 2,
+      (p, i, j) => {
+        const d = distance[j];
+        if (!Number.isFinite(d)) return;
+        const a = duodenum
+          ? bell((d - (0.194 * i) / 9) / 0.026)
+          : (0.5 +
+              0.5 *
+                Math.cos(
+                  (d * 2 * Math.PI) / (colon ? 0.088 : 0.096) + i * Math.PI,
+                )) **
+            2;
+        p.addScaledVector(
+          offset.fromBufferAttribute(inward, j),
+          a * (colon ? 0.0022 : 0.0027),
+        );
+      },
+    ];
+  }
   function field(m) {
     const key = m.name;
+    if (["Duodenum", "Jejunum", "colon"].includes(key)) return bowel(m);
+    if (key === "Gallbladder") {
+      const neck = new T.Vector3(-0.028, 0.303, 0.037);
+      const axis = new T.Vector3(-0.024, -0.041, 0.041).normalize();
+      return [
+        1,
+        (p) => {
+          const d = radial.copy(p).sub(neck).dot(axis);
+          radial.addScaledVector(axis, -d);
+          const k = smooth(d, 0.009, 0.036);
+          p.addScaledVector(radial, -0.25 * k).addScaledVector(
+            axis,
+            -0.128 * k * d,
+          );
+        },
+      ];
+    }
     if (key === "heart") return [2, heart];
     if (key === "Oesophagus" || key === "Ureter") return [12, tubeField(m)];
     if (key === "Stomach") {
@@ -276,7 +425,8 @@ function createPlayback(panel, draw, focus = () => {}) {
     );
   }
   function apply() {
-    physiology.move(mesh, phase);
+    if (mesh.seek) mesh.seek(phase);
+    else physiology.move(mesh, phase);
     paint();
     draw();
   }
@@ -317,7 +467,7 @@ function createPlayback(panel, draw, focus = () => {}) {
     pause();
     if (mesh?.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
     phase = 0;
-    cycle = physiology.cycles[next?.name];
+    cycle = next?.cycle ?? physiology.cycles[next?.name];
     mesh = cycle ? next : null;
     panel.hidden = !mesh;
     if (!mesh) return;

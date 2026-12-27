@@ -309,7 +309,15 @@ const study = (() => {
       level < 2 ? goLevel(level + 1) : openCourse((topic + 1) % courses.length);
     $("references").textContent = "Đọc thêm · OpenStax ";
     for (const ref of step.sources) $("references").append(readingLink(ref));
+    $("readingSources").replaceChildren();
+    if (topic !== 11 || level === 0)
+      $("readingSources").append(
+        sourcePanel(sheets.forTopic(topic, alternate)),
+      );
     const related = keys.filter((k) => catalog[k][0] === topic);
+    $("courseSheet").hidden = !sheets.forTopic(topic);
+    $("courseSheet").onclick = () =>
+      sheets.open(sheets.forTopic(topic, alternate));
     $("atlasLinks").replaceChildren();
     if (related.length) {
       const heading = document.createElement("h3");

@@ -319,3 +319,170 @@ section .transport input {
     display: none;
   }
 }
+#lookup #inside,
+#courseSheet,
+#peel:not(:disabled) {
+  background: #146650;
+  color: white;
+  border-color: #146650;
+}
+#lookup #inside:hover,
+#courseSheet:hover,
+#peel:hover:not(:disabled) {
+  background: #0b4b3c;
+}
+body.sectioning #layers,
+body.sectioning #layersToggle,
+.sectioning #appearance {
+  display: none;
+}
+#sectionCaption {
+  position: absolute;
+  inset: 18px 20px auto;
+  display: grid;
+  color: #dbefee;
+  line-height: 1.24;
+  pointer-events: none;
+}
+#sectionCaption span {
+  font-size: 15px;
+  letter-spacing: 0.35px;
+}
+#sectionCaption strong {
+  font-size: 22px;
+  margin-top: 4px;
+  color: white;
+}
+#sections label {
+  margin: 12px 0 5px;
+}
+#sections > select {
+  font-size: 17px;
+}
+.spreadRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#sections .spreadRow label {
+  font-size: 16px;
+  color: #315049;
+  letter-spacing: 0;
+  white-space: nowrap;
+  margin: 0;
+  font-weight: 400;
+}
+.spreadRow input {
+  flex: 1;
+  min-width: 42px;
+  accent-color: #146650;
+}
+#sections .iconLabel {
+  padding: 8px;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+}
+#sections button svg {
+  width: 16px;
+  height: 16px;
+}
+#sheetList {
+  margin: 14px 0;
+  border-block: 1px solid #dee9e4;
+  padding: 7px 0;
+}
+#sheetList button {
+  display: flex;
+  align-items: center;
+  border: 0;
+  gap: 11px;
+  text-align: left;
+  font-size: 16px;
+  padding: 8px 10px;
+  width: 100%;
+  margin: 2px 0;
+}
+#sheetList i {
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0002;
+  flex: none;
+}
+#sheetList span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #4d6b64;
+}
+#sheetList em {
+  margin-left: auto;
+  font-size: 13px;
+  color: #245950;
+  white-space: nowrap;
+}
+#sheetList .peeled {
+  color: #6a7878;
+}
+#sheetList .peeled i {
+  opacity: 0.32;
+}
+#sectionInfo {
+  border-left: 3px solid #68af95;
+  padding-left: 14px;
+}
+#sectionInfo h3 {
+  font-size: 21px;
+  color: #124c41;
+}
+#sheetLinks a {
+  margin-left: 8px;
+}
+#sectionNote {
+  font-size: 14px;
+  padding: 12px 0 0;
+  margin-bottom: 0;
+  color: #586f70;
+}
+@media (max-width: 740px) {
+  .sectioning section {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .sectioning canvas {
+    height: clamp(258px, 42dvh, 420px);
+    min-height: 0;
+  }
+  #sectionCaption {
+    inset: 10px 12px auto;
+  }
+  #sectionCaption span {
+    font-size: 12px;
+  }
+  #sectionCaption strong {
+    font-size: 16px;
+    margin-top: 1px;
+  }
+  .sectioning #controls {
+    bottom: 28px;
+  }
+  .sectioning #hint {
+    bottom: 7px;
+  }
+  .sectioning #title {
+    font-size: 13px;
+  }
+  #sections .actions {
+    gap: 5px;
+  }
+  #sections .iconLabel {
+    padding: 7px 6px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) {
+  .sectioning section {
+    position: relative;
+  }
+}

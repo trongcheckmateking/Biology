@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id),
   canvas = document.querySelector("canvas"),
   T = THREE,
   keys = Object.keys(catalog),
-  names = ["Atlas 3D", "Bài học", "Tự kiểm tra", "Ghi chú"],
+  names = ["Khám phá", "Bài học", "Tự kiểm tra", "Ghi chú"],
   layers = ["Bề mặt", "Cơ", "Xương", "Mạch", "Nội tạng"];
 let mode = 0,
   key = "heart",
@@ -25,6 +25,8 @@ const motion = createPlayback($("cycle"), draw, () => {
   if (!solo) isolate();
 });
 const explore = createExplorer();
+const sheets = createSections();
+const discover = createDiscovery();
 const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(1.6, devicePixelRatio));
 function draw() {
@@ -47,7 +49,11 @@ function resize() {
   )
     renderer.setSize(w, h, false);
   camera.top =
-    mode === 1 ? Math.max(2.65, 2.72 / ratio) : Math.max(1.06, 0.44 / ratio);
+    mode === 4
+      ? Math.max(2.86, 2.94 / ratio)
+      : mode === 1
+        ? Math.max(2.65, 2.72 / ratio)
+        : Math.max(1.06, 0.44 / ratio);
   camera.bottom = -camera.top;
   camera.right = ratio * camera.top;
   camera.left = -camera.right;
@@ -55,10 +61,15 @@ function resize() {
   draw();
 }
 // Maintain the fitted organ size when switching orientation or folding the sidebar.
+let fittedHeight;
 new ResizeObserver(() => {
   const previous = camera.zoom;
-  const before = solo && mode !== 1 && meshes[key] ? fittedZoom() : 0;
+  const before =
+    solo && mode !== 1 && mode !== 4 && meshes[key]
+      ? fittedZoom(fittedHeight)
+      : 0;
   resize();
+  fittedHeight = canvas.clientHeight;
   if (before) {
     camera.zoom = (previous * fittedZoom()) / before;
     camera.updateProjectionMatrix();
@@ -140,9 +151,9 @@ function isolate() {
   if (meshes[key]) fitOrgan();
   update();
 }
-function fittedZoom() {
+function fittedZoom(height = canvas.clientHeight) {
   const size = explore.bounds().getSize(new T.Vector3());
-  const height = canvas.clientHeight;
+
   return Math.min(
     (camera.right * 1.48) / Math.max(size.x, size.z),
     (camera.top * Math.min(1.49, 2 * (1 - 123 / height))) /
@@ -151,6 +162,7 @@ function fittedZoom() {
 }
 function fitOrgan() {
   explore.bounds().getCenter(body.position).negate();
+  fittedHeight = canvas.clientHeight;
   camera.zoom = fittedZoom();
   body.position.y += (0.045 * camera.top) / camera.zoom;
 }
@@ -172,18 +184,27 @@ function update() {
   requestId++;
   if (mode !== 2) explore.cancelDrill();
   $("loading").hidden = true;
-  document.body.classList.toggle("solo", solo);
+  document.body.classList.toggle("solo", solo && mode !== 4 && mode !== 1);
   $("layersToggle").setAttribute("aria-expanded", "false");
-  const studying = mode === 1;
+  const studying = mode === 1,
+    sectioning = mode === 4;
+  document.body.classList.toggle("sectioning", sectioning);
+  $("sections").hidden = $("sectionCaption").hidden = !sectioning;
+  $("openSheets").classList.toggle("active", sectioning);
+  $("openSheets").setAttribute("aria-pressed", sectioning);
   document.body.classList.toggle("studying", studying);
   for (const id of ["diagram", "instruments", "study"])
     $(id).hidden = !studying;
-  $("lookup").hidden = studying || mode === 3;
+  $("lookup").hidden = studying || sectioning || mode === 3;
   $("notes").hidden = mode !== 3;
-  icon($("reset"), "rotate-ccw", studying ? "Góc đầu" : "Toàn thân");
+  icon(
+    $("reset"),
+    "rotate-ccw",
+    studying || sectioning ? "Góc đầu" : "Toàn thân",
+  );
   motion.show(mode === 0 ? meshes[key] : null);
-  const [atlasTopic, name, , structure, role, deep] = catalog[key];
-  const topic = studying ? study.topic : atlasTopic;
+  const [atlasTopic, name, , structure, , deep] = catalog[key];
+  const topic = studying ? study.topic : sectioning ? sheets.topic : atlasTopic;
   buttons(
     "modes",
     names,
@@ -195,9 +216,15 @@ function update() {
         return;
       }
       if (i === 1)
-        return resume
-          ? study.openCourse(study.topic, study.level)
-          : study.openCourse(atlasTopic);
+        return sectioning
+          ? study.openCourse(topic)
+          : resume
+            ? study.openCourse(study.topic, study.level)
+            : study.openCourse(atlasTopic);
+      if (sectioning && i !== 3 && catalog[sheets.id]) {
+        mode = i;
+        return choose(sheets.id, true);
+      }
       if (studying && i !== 3) {
         const related = keys.find((k) => catalog[k][0] === study.topic);
         if (related) {
@@ -220,7 +247,21 @@ function update() {
     (i) => study.openCourse(i),
   );
   study.progress();
-  $("title").textContent = names[mode] + " / " + topics[topic];
+  discover.refresh(topic);
+  $("title").textContent =
+    (sectioning ? "Bóc lớp" : names[mode]) + " / " + topics[topic];
+  if (sheets.model) {
+    sheets.destroy();
+    if (!sectioning && !studying) {
+      home();
+      if (solo && meshes[key]) fitOrgan();
+    }
+  }
+  if (sectioning) {
+    if (study.model) study.destroy();
+    sheets.enter();
+    return;
+  }
   if (studying) {
     resume = true;
     study.enter();
@@ -235,6 +276,7 @@ function update() {
     (k) => !meshes[k] && (solo ? k === key : visible[group(k)]),
   );
   $("lesson").hidden = $("explore").hidden = missing.length > 0;
+  if (missing.length) $("selection").hidden = true;
   $("pick").value = key;
   body.visible = !missing.length;
   if (missing.length) {
@@ -281,11 +323,12 @@ function update() {
   el.innerHTML =
     "<h1>" +
     name +
-    '</h1><button id="solo" class="active">' +
-    (solo ? "Xem vị trí trên cơ thể" : "Tách riêng") +
-    '</button><div id="related"></div><div id="tabs"></div><div id="copy"></div>';
+    '</h1><div id="actions"><button id="solo">' +
+    (solo ? "Vị trí" : "Xem riêng") +
+    '</button></div><div id="related"></div><div id="tabs"></div><div id="copy"></div>';
   icon($("solo"), solo ? "minimize-2" : "maximize-2");
   $("solo").onclick = () => (solo ? choose(key) : isolate());
+  if (mode === 0) discover.describe(key);
   const related = keys.filter((k) => catalog[k][0] === topic);
   if (related.length > 1)
     buttons(
@@ -326,38 +369,15 @@ function update() {
     $("next").onclick = () =>
       choose(keys[(keys.indexOf(key) + 1) % keys.length], true);
   } else {
-    const parts = [
-      "<h3>Chức năng</h3><p>" + role + "</p>",
-      "<h3>Cấu tạo</h3><p>" + structure + "</p>",
-      "<h3>Cơ chế sinh lý</h3><p>" + deep + "</p>",
-    ];
-    buttons(
-      "tabs",
-      ["Cơ bản", "Cấu tạo", "Nâng cao"],
-      (i) => level === i,
-      (i) => {
-        level = i;
-        update();
-      },
-    );
-    copy.innerHTML = parts[level];
-    const open = document.createElement("button");
-    open.id = "more";
-    icon(open, "arrow-right", "Học chuyên đề · " + topics[topic], true);
-    open.onclick = () => study.openCourse(topic);
-    copy.append(open);
-    const quiz = document.createElement("button");
-    quiz.textContent = "Tự kiểm tra cơ quan";
-    quiz.onclick = () => {
-      mode = 2;
-      update();
-    };
-    copy.append(quiz);
+    discover.explain(key, copy);
   }
   resize();
 }
 function zoom(f) {
-  camera.zoom = Math.min(mode === 1 ? 5 : 560, Math.max(0.7, camera.zoom * f));
+  camera.zoom = Math.min(
+    mode === 1 || mode === 4 ? 5 : 560,
+    Math.max(0.7, camera.zoom * f),
+  );
   resize();
 }
 $("plus").onclick = () => zoom(1.3);
@@ -367,7 +387,7 @@ $("flip").onclick = () => {
   turnTo(pivot, pivot.rotation.x, pivot.rotation.y + Math.PI, draw);
 };
 $("reset").onclick = () => {
-  if (mode === 1) return home();
+  if (mode === 1 || mode === 4) return home();
   motion.show(null);
   resume = false;
   level = 0;
@@ -437,6 +457,7 @@ attachGestures(canvas, {
       },
       camera,
     );
+    if (mode === 4) return sheets.pick(ray, twice);
     if (mode === 1) {
       const hits = ray
         .intersectObject(study.model, true)
@@ -479,7 +500,7 @@ Promise.all(keys.filter((k) => k === "skin" || group(k) === 4).map(ensureMesh))
     for (let k of keys) $("pick").add(new Option(catalog[k][1], k));
     $("pick").onchange = (e) => choose(e.target.value, true);
 
-    $("reset").click();
+    discover.start();
   })
   .catch((e) => {
     $("hint").textContent = "Lỗi tải dữ liệu. Hãy dùng Chrome hoặc Edge mới.";
@@ -496,6 +517,7 @@ function connectTool(trigger, id, init) {
     closeMenu();
     motion.pause();
     study.stop();
+    sheets.pause();
     $(id).showModal();
   };
 }
