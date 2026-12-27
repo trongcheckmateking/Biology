@@ -3,6 +3,17 @@ from .support import COUNTS
 
 def encyclopedia(page, url):
     page.goto(url + "/")
+    # The public directory and article routes must cover exactly the same IDs.
+    assert page.evaluate("""() => {
+      const all = sel => [...document.querySelectorAll(sel)].map(link=>link.hash).sort()
+      const same = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i])
+      const fields = all('.fieldLink')
+      const subjects = all('.fieldTopics a')
+      return fields.length===window.__test.expected.domains &&
+        new Set(fields).size===fields.length &&
+        same(fields,all('#contents .domainLink')) &&
+        new Set(subjects).size===window.__test.expected.topics
+    }""")
     # Trigger the same lazy module used when opening an article.
     page.evaluate("window.__test.loadReader()")
     assert page.evaluate("""() => {
