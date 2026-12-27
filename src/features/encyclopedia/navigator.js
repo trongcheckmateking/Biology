@@ -114,6 +114,7 @@ export function createNavigator(groups) {
     const button = document.querySelector(".openDirectory");
     if (button) {
       button.onclick = () => {
+        if (menu.querySelector(".resumeBranch")) menu.innerHTML = branch;
         openMenu();
         if (!mobile.matches)
           menu.querySelector('[aria-current="location"], .points a')?.focus();

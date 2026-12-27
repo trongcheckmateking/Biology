@@ -79,8 +79,13 @@ def encyclopedia(page, url):
       return true
     }""")
     page.click('[data-part="2"]')
+    canvas = page.query_selector(".exStage canvas")
     page.click(".exText a")
     page.wait_for_selector(".article .hit .citation a")
+    assert canvas.evaluate("el => el.isConnected")
+    assert page.get_attribute('[data-part="2"]', "aria-pressed") == "true"
+    page.click(".crumb a[href='#home']")
+    page.wait_for_selector(".fieldCard")
     assert not page.locator("canvas").count()
     print(
         "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",

@@ -18,7 +18,7 @@
     "lint": "eslint src tools tests/unit *.js && prettier --check src tools/*.mjs tools/*.js tests/unit *.js *.html",
     "check": "npm run validate && npm run typecheck && npm run lint && npm test",
     "news:refresh": "python tools/refresh-news.py",
-    "precheck": "prettier --write src/features/encyclopedia/directory.js src/features/encyclopedia/navigator.js src/features/encyclopedia/landing.js src/features/encyclopedia/browse.js src/features/encyclopedia/site.js src/features/encyclopedia/reader.js index.html src/ui/directory.css src/features/encyclopedia/browse.css && npm run build && python -Bu tests/guide_preview.py"
+    "precheck": "prettier --write src/features/encyclopedia/directory.js src/features/encyclopedia/navigator.js src/features/encyclopedia/landing.js src/features/encyclopedia/browse.js src/features/encyclopedia/site.js src/features/encyclopedia/reader.js index.html src/ui/directory.css src/features/encyclopedia/browse.css && npm run build && python -Bu tests/guide_preview.py && python -Bu tests/published.py"
   },
   "dependencies": {
     "lucide": "0.468.0",

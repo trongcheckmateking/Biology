@@ -204,7 +204,7 @@ export function createReader({
     const plain = standalone ? "" : `<a href="chu-de/${t.id}/">Bản đọc</a>`;
     const diagram = t.id === "pha-he" ? familyDiagram() : "";
     return `${crumb(t.title, t.g)}
-      <article class="article topicReader">
+      <article class="article topicReader" data-topic="${t.id}">
         <div class="eyebrow">${titles[t.g]}</div>
         <h1>${t.title}</h1>
         <p class="intro">${t.intro}</p>

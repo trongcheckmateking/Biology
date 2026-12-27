@@ -7,6 +7,38 @@ def width_ok(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
 
 
+def check_directory(page):
+    """Compare every layer of the directory with the links in the actual pages."""
+    fields = page.locator(".fieldCard").evaluate_all("""cards => cards.map(card => [
+        card.querySelector(".fieldLink").hash,
+        [...card.querySelectorAll(".fieldTopics a")].map(a => a.hash)
+    ])""")
+    seen = set()
+    notes = 0
+    for group, subjects in fields:
+        page.evaluate("hash => location.hash = hash", group)
+        page.wait_for_selector(f'.branchTitle[href="{group}"]', state="attached")
+        for selector in [".topicCluster .exCard", "#contents .topicLink"]:
+            links = page.locator(selector).evaluate_all("links => links.map(a=>a.hash)")
+            assert sorted(links) == sorted(subjects), group
+        width_ok(page)
+        for subject in subjects:
+            assert subject not in seen
+            seen.add(subject)
+            page.evaluate("hash => location.hash = hash", subject)
+            page.wait_for_selector(
+                f'.topicReader[data-topic="{subject[3:]}"]', state="attached"
+            )
+            targets = [f"{subject}/{i}" for i in range(5)]
+            for selector in ["#contents .points a", ".quickIndex a", "[data-section] h2 a"]:
+                links = page.locator(selector).evaluate_all("links => links.map(a=>a.hash)")
+                assert links == targets, subject
+            notes += page.locator("[data-section]:has(.citation a)").count()
+            width_ok(page)
+    assert len(seen) == COUNTS["topics"] and notes == COUNTS["notes"]
+    print(f"OK · {len(fields)} domains, {len(seen)} topics, {notes} sections with sources")
+
+
 def navigate(page, base):
     page.goto(base)
     page.wait_for_selector(".fieldCard")
@@ -52,6 +84,7 @@ def navigate(page, base):
     assert page.locator("#contents .domainLink").count() == COUNTS["domains"]
     page.click(".resumeBranch")
     page.wait_for_selector('#contents [aria-current="location"][data-point="4"]')
+    page.click(".browseAll")
     page.click("#menuButton")
     assert not page.is_visible("#rail")
     page.click(".openDirectory")
@@ -59,8 +92,17 @@ def navigate(page, base):
     page.click('#contents [data-point="0"]')
     page.wait_for_selector('[data-section="0"].hit')
     width_ok(page)
+    page.click(".branchTitle")
+    page.wait_for_selector(".topicCluster")
+    page.click(".browseAll")
+    page.click('#contents [href="#g/2"]')
+    page.wait_for_selector('#contents .topicLink')
+    assert page.locator("#contents .topicLink").count() == 6
     page.set_viewport_size({"width": 390, "height": 844})
     page.wait_for_selector("#topicDrawer #contents", state="attached")
+    page.click(".logo")
+    page.wait_for_selector(".fieldCard")
+    check_directory(page)
     page.click(".logo")
     page.wait_for_selector(".fieldCard")
     print("OK · browse, filter, 5-point reader, history, drawer, keyboard and resize")
