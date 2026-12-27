@@ -136,7 +136,6 @@ export function createReader({
   esc,
   crumb,
   row,
-  groupLinks,
   gallery,
   external,
   outbound,
@@ -172,22 +171,24 @@ export function createReader({
     );
   }
   function reading(t, hit) {
+    const url = "#t/" + t.id;
+    const index = t.notes.map(
+      ([name], n) => `<a href="${url}/${n}"><span>${n + 1}</span>${name}</a>`,
+    );
+    const summary = `<details class="quickIndex">
+      <summary>${t.notes.length} mục trọng tâm</summary>
+      <div class="points">${index.join("")}</div></details>`;
     const note = t.notes
-      .map(
-        ([name, body, ref], i) =>
-          "<section" +
-          (Number(hit) === i ? ' class="hit"' : "") +
-          "><h2>" +
-          name +
-          "</h2><p>" +
-          body +
-          "</p>" +
-          citations(ref, t.g) +
-          (t.id === "viet" && i === 0
+      .map(([name, body, ref], i) => {
+        const selected = String(i) === hit ? ' class="hit"' : "";
+        const story =
+          t.id === "viet" && i === 0
             ? '<a class="textlink" href="#sen">Đọc câu chuyện về lá sen →</a>'
-            : "") +
-          "</section>",
-      )
+            : "";
+        return `<section data-section="${i}"${selected}>
+          <h2><a href="${url}/${i}"><span>${i + 1}</span>${name}</a></h2>
+          <p>${body}</p>${citations(ref, t.g)}${story}</section>`;
+      })
       .join("");
     const also = t.related.map((id) => row(byId[id])).join("");
     const warning =
@@ -198,44 +199,34 @@ export function createReader({
             : "") +
           "</p>"
         : "";
-    const guide =
-      '<aside><div class="asidebox"><h2>Đọc tiếp</h2>' +
-      also +
-      '</div><div class="asidebox">' +
-      groupLinks(t.g, t.id) +
-      "</div>" +
-      warning +
-      "</aside>";
-    return (
-      crumb(t.title, t.g) +
-      '<div class="readlayout"><article class="article"><div class="eyebrow">' +
-      titles[t.g] +
-      "</div><h1>" +
-      t.title +
-      '</h1><p class="intro">' +
-      t.intro +
-      "</p>" +
-      '<div class="reviewBar"><span>' +
-      esc(reviewText(t.review)) +
-      "</span>" +
-      (import.meta.env.MODE === "portable" || import.meta.env.DEV
-        ? ""
-        : '<a href="chu-de/' + t.id + '/">Bản đọc</a>') +
-      '<a target="_blank" rel="noopener noreferrer" href="' +
-      esc(reportUrl(t)) +
-      '">Báo lỗi ' +
-      outbound +
-      "</a></div>" +
-      gallery.panel(t) +
-      toolsFor(t.id, outbound) +
-      (t.id === "pha-he" ? familyDiagram() : "") +
-      note +
-      references(t) +
-      sources(t.g) +
-      "</article>" +
-      guide +
-      "</div>"
-    );
+    const standalone =
+      import.meta.env.MODE === "portable" || import.meta.env.DEV;
+    const plain = standalone ? "" : `<a href="chu-de/${t.id}/">Bản đọc</a>`;
+    const diagram = t.id === "pha-he" ? familyDiagram() : "";
+    return `${crumb(t.title, t.g)}
+      <article class="article topicReader" data-topic="${t.id}">
+        <div class="eyebrow">${titles[t.g]}</div>
+        <h1>${t.title}</h1>
+        <p class="intro">${t.intro}</p>
+        <div class="reviewBar">
+          <span>${esc(reviewText(t.review))}</span>${plain}
+          <a target="_blank" rel="noopener noreferrer" href="${esc(reportUrl(t))}">Báo lỗi ${outbound}</a>
+        </div>
+        ${summary}
+        <div class="readingColumns">
+          <div class="readerModel">${gallery.panel(t)}</div>
+          <div class="textColumn">
+            <div class="focusTitle">
+              <h2>${t.notes.length} mục trọng tâm</h2>
+              <button type="button" class="openDirectory">Mục lục</button>
+            </div>
+            ${diagram}${note}${warning}
+          </div>
+        </div>
+        ${toolsFor(t.id, outbound)}
+        <div class="readMore"><h2>Đọc tiếp</h2>${also}</div>
+        ${references(t)}${sources(t.g)}
+      </article>`;
   }
   return reading;
 }

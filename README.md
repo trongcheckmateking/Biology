@@ -4,6 +4,9 @@
 
 BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn khám phá một câu hỏi rồi tìm hiểu tiếp theo sở thích. Có 10 lĩnh vực, 60 chủ đề và 300 mục ngắn. Không cần tài khoản hay khóa API.
 
+- Chọn **Con người và sức khỏe**, **Thiên nhiên** hoặc **Di truyền và nghiên cứu** để lọc các lĩnh vực. Nút **Xem 60 chủ đề** trên trang chủ mở toàn bộ danh sách khi chọn **Tất cả**.
+- Thử vào [Cơ thể người](https://trongcheckmateking.github.io/Biology/#g/2), chọn [Hô hấp và giọng nói](https://trongcheckmateking.github.io/Biology/#t/hohap) rồi bấm [Phế nang](https://trongcheckmateking.github.io/Biology/#t/hohap/2) trong mục lục. Mỗi bài có năm mục kèm nguồn. Chuyển mục trong cùng bài vẫn giữ góc xoay và phần đang tách của mô hình 3D.
+- Trên điện thoại, nút ở góc trên bên trái mở mục lục. Trong bài có thể mở **5 mục trọng tâm** ngay phía trên hình. Chọn **Tất cả lĩnh vực** để đổi nhánh, hoặc **Quay lại mục đang đọc** để trở về.
 - Gõ “la sen”, “tam that trai”, “gừng” hoặc “thalassemia” vào ô tìm kiếm. Kết quả có thể đưa bạn đến đúng đoạn văn, vùng giải phẫu hoặc hồ sơ dược liệu. Tên và tiểu sử trong gia phả cá nhân không nằm trong chỉ mục.
 - Thử [câu chuyện về lá sen](https://trongcheckmateking.github.io/Biology/#sen), lần theo các bài liên quan hoặc bấm **Ngẫu nhiên**. Có thể chia sẻ đường dẫn tới một chủ đề hay một mục cụ thể.
 - Trong [gia phả mẫu](https://trongcheckmateking.github.io/Biology/gia-pha.html), chọn Hà làm mốc, rồi chọn An để xem vì sao Hà gọi An là ông ngoại. Chọn **Cây mới** để bắt đầu với gia đình mình.

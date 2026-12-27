@@ -53,6 +53,13 @@ Bản sản xuất được kiểm tra bằng `python -B tests/published.py`. Ng
 
 Xem [quyết định về trang tĩnh](adr/0001-static.md).
 
+## Điều hướng bách khoa
+
+- `src/features/encyclopedia/directory.js` quy định thứ tự hiển thị, tên rút gọn và cách chia mỗi lĩnh vực thành hai nhóm. Giữ nguyên thứ tự gốc trong `domains.json` vì đường dẫn `#g/2` dùng số thứ tự. Đường dẫn mục đọc `#t/hohap/2` dùng chỉ số tính từ 0 nên dẫn đến mục thứ ba.
+- `landing.js` dựng các thẻ lĩnh vực. `browse.js` quản lý bộ lọc và tạo trang lĩnh vực. `navigator.js` di chuyển cùng một cây liên kết giữa thanh bên và hộp thoại ở ngưỡng 860 px. Nút quay lại danh sách chỉ đổi mục lục, giữ nguyên bài đang mở.
+- `site.js` cập nhật tiêu điểm và mục được chọn khi chỉ đổi đoạn trong một bài. Trình xem 3D vẫn giữ góc máy và phần đã tách. Rời bài sẽ dọn trình xem. Các đường dẫn mở trực tiếp một bộ phận như `#t/hohap/p1` vẫn đi qua bước khởi tạo bộ phận.
+- `tests/e2e/navigation.py` kiểm tra các thao tác trên bản phát hành ngoại tuyến, so khớp danh sách lĩnh vực, chủ đề và liên kết từng mục với nội dung đã dựng. `tests/e2e/encyclopedia.py` kiểm tra mô hình được giữ khi xem nguồn và được dọn khi rời bài.
+
 ## Điều phối và dữ liệu cá nhân
 
 | Điểm vào | Thành phần phụ trách |

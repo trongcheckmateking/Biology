@@ -1,3 +1,5 @@
+import { createNavigator } from "./navigator.js";
+import { bindShelves, fieldGuide } from "./browse.js";
 import { landing } from "./landing.js";
 import { icon } from "../../ui/icons.js";
 import { block, external, mark, arrow, chev, outbound } from "./symbols.js";
@@ -59,10 +61,8 @@ const sources = (i) =>
     )
     .join("") +
   "</div>";
-page.addEventListener("change", (event) => {
-  if (event.target.id === "jump" && event.target.value !== "")
-    location.hash = "g/" + event.target.value;
-});
+const updateNavigator = createNavigator(groups);
+const showShelves = bindShelves(page);
 const { home, lotus } = landing({
   groups,
   allTopics,
@@ -72,21 +72,7 @@ const { home, lotus } = landing({
   crumb,
   row,
 });
-function domain(i) {
-  const g = groups[i];
-  return (
-    crumb(g.name) +
-    mark(i) +
-    '<h1 class="pageTitle">' +
-    g.name +
-    '</h1><p class="intro">' +
-    g.description +
-    '</p><div class="exGrid">' +
-    g.topics.map((t) => gallery.card(byId[t.id])).join("") +
-    "</div>" +
-    sources(i)
-  );
-}
+const domain = fieldGuide(groups, gallery, crumb, sources);
 function resources() {
   return (
     crumb("Nguồn tra cứu") +
@@ -110,7 +96,6 @@ async function loadReader() {
     esc,
     crumb,
     row,
-    groupLinks,
     gallery,
     external,
     outbound,
@@ -142,6 +127,13 @@ function results(q) {
     "</div>"
   );
 }
+function positionReader(hit, frame) {
+  const focus = page.querySelector(".hit");
+  if (focus) focus.scrollIntoView({ block: "center" });
+  else if (/^p[012]$/.test(hit) && frame)
+    frame.scrollIntoView({ block: "start" });
+  else window.scrollTo(0, 0);
+}
 async function render(keepText = false) {
   const current = ++generation;
   const { kind, id, hit, q } = parseHash(location.hash);
@@ -166,6 +158,17 @@ async function render(keepText = false) {
     return;
   }
   if (current !== generation) return;
+  // Navigating within a topic should keep the loaded model, camera and selected part.
+  const article = page.querySelector(".topicReader");
+  if (topic && article?.dataset.topic === id && (!hit || /^\d+$/.test(hit))) {
+    article.querySelector(".quickIndex").open = false;
+    for (const section of article.querySelectorAll("[data-section]")) {
+      section.classList.toggle("hit", section.dataset.section === hit);
+    }
+    updateNavigator({ kind, id, hit, topic });
+    positionReader(hit);
+    return;
+  }
   if (mount) {
     headline =
       kind === "tin"
@@ -220,14 +223,13 @@ async function render(keepText = false) {
     .querySelectorAll(".shortcuts [data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));
   unmount = mount?.(page, kind);
+  updateNavigator({ kind, id, hit, topic });
+  showShelves();
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
   if (frame) gallery.bind(frame, topic, part);
   document.title = headline + " · BioRoots";
-  window.scrollTo(0, 0);
-  const focus = page.querySelector(".hit");
-  if (focus) focus.scrollIntoView({ block: "center" });
-  else if (part && frame) frame.scrollIntoView({ block: "start" });
+  positionReader(hit, frame);
 }
 function find() {
   const q = search.value.trim().slice(0, 120);
@@ -246,6 +248,22 @@ document.getElementById("random").onclick = () => {
   const choices = allTopics.filter((t) => t.id !== location.hash.split("/")[1]);
   location.hash = "t/" + choices[Math.floor(Math.random() * choices.length)].id;
 };
+// Clicking a link to the current route doesn't dispatch a hashchange.
+document.addEventListener("click", (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const hash = event.target.closest("a")?.getAttribute("href");
+  if (hash !== location.hash || !/^#(g\/|t\/|home$)/.test(hash)) return;
+  event.preventDefault();
+  render();
+});
 window.addEventListener("hashchange", () => render());
 render();
 

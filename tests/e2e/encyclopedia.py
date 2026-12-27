@@ -3,6 +3,17 @@ from .support import COUNTS
 
 def encyclopedia(page, url):
     page.goto(url + "/")
+    # The public directory and article routes must cover exactly the same IDs.
+    assert page.evaluate("""() => {
+      const all = sel => [...document.querySelectorAll(sel)].map(link=>link.hash).sort()
+      const same = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i])
+      const fields = all('.fieldLink')
+      const subjects = all('.fieldTopics a')
+      return fields.length===window.__test.expected.domains &&
+        new Set(fields).size===fields.length &&
+        same(fields,all('#contents .domainLink')) &&
+        new Set(subjects).size===window.__test.expected.topics
+    }""")
     # Trigger the same lazy module used when opening an article.
     page.evaluate("window.__test.loadReader()")
     assert page.evaluate("""() => {
@@ -68,8 +79,13 @@ def encyclopedia(page, url):
       return true
     }""")
     page.click('[data-part="2"]')
+    canvas = page.query_selector(".exStage canvas")
     page.click(".exText a")
     page.wait_for_selector(".article .hit .citation a")
+    assert canvas.evaluate("el => el.isConnected")
+    assert page.get_attribute('[data-part="2"]', "aria-pressed") == "true"
+    page.click(".crumb a[href='#home']")
+    page.wait_for_selector(".fieldCard")
     assert not page.locator("canvas").count()
     print(
         "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",
