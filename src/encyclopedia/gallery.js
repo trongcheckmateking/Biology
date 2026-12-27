@@ -167,6 +167,7 @@ const gallery = (() => {
       btn.textContent = "Đang tải…";
       try {
         await preload();
+        if(window.__test)Object.assign(window.__test,{THREE,buildExhibit});
         if (!frame.isConnected) return;
         studio ??= createStudio();
         studio.mount(holder, t.id, pick);

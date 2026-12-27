@@ -460,5 +460,7 @@
           "Không tải được dữ liệu tim. Hãy kiểm tra thư mục src/geometry và tải lại.";
         console.error(e);
       });
+
+if(window.__test) Object.defineProperties(window.__test,{heartMesh:{get:()=>heartMesh},data:{get:()=>data}});
   </script>
 </html>

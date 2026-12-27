@@ -573,3 +573,5 @@ if (location.hash === "#bang-lai") {
   $("alleles").open = true;
   $("alleles").scrollIntoView({ block: "start" });
 }
+
+if(window.__test) Object.defineProperties(window.__test,{kinship:{get:()=>kinship}});

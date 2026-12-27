@@ -649,3 +649,5 @@ document.getElementById("random").onclick = () => {
 };
 window.addEventListener("hashchange", () => render());
 render();
+
+if(window.__test) Object.defineProperties(window.__test,{groups:{get:()=>groups},allTopics:{get:()=>allTopics},byId:{get:()=>byId},referenceIds:{get:()=>referenceIds},backgroundLinks:{get:()=>backgroundLinks},inheritanceLinks:{get:()=>inheritanceLinks},reading:{get:()=>reading},exhibits:{get:()=>exhibits}});

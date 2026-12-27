@@ -27,24 +27,24 @@ class Handler(SimpleHTTPRequestHandler):
 def ready(page, url):
     page.goto(url + "/atlas.html")
     page.wait_for_selector("#inside")
-    page.wait_for_function("!dirty && meshes.heart?.visible")
+    page.wait_for_function("!window.__test.dirty && window.__test.meshes.heart?.visible")
 
 
 def evidence(page):
     assert page.evaluate("""() => {
       const linked=new Set()
-      for (const [id,s] of specimens){
-        const sources=evidenceByOrgan[id]
+      for (const [id,s] of window.__test.specimens){
+        const sources=window.__test.evidenceByOrgan[id]
         if(!sources.book.includes(String(s.source))) throw Error('No primary source '+id)
-        if(!sources.book.every(r=>readings[r]) || (sources.guide && !healthGuides[sources.guide])) throw Error('Bad source '+id)
+        if(!sources.book.every(r=>window.__test.readings[r]) || (sources.guide && !window.__test.healthGuides[sources.guide])) throw Error('Bad source '+id)
         if(!sources.reviews.length) throw Error('No reviews '+id)
         for(const pmid of sources.reviews){
-          const [scope,title,author,journal,year,doi]=reviews[pmid]
+          const [scope,title,author,journal,year,doi]=window.__test.reviews[pmid]
           if(!scope||!title||!author||!journal||!year||!doi.startsWith('10.')||!Number(pmid)) throw Error(pmid)
           linked.add(pmid)
         }
       }
-      return linked.size===39 && linked.size===Object.keys(reviews).length
+      return linked.size===39 && linked.size===Object.keys(window.__test.reviews).length
     }""")
     page.click("#copy .evidence summary")
     page.wait_for_selector('#copy a[href="https://europepmc.org/article/MED/25834232"]')
@@ -63,17 +63,17 @@ def discovery(page):
     assert page.is_visible("#inside") and page.inner_text("#lesson h1") == "Tim"
     assert not page.is_visible("#count") and not page.is_visible("#modes")
     assert page.evaluate(
-        "mode===0 && solo && Object.keys(curiosities).length===keys.length"
+        "window.__test.mode===0 && window.__test.solo && Object.keys(window.__test.curiosities).length===window.__test.keys.length"
     )
     assert "khi chạy" in page.inner_text("#copy")
     evidence(page)
     # A slow layer resolving after the user chose another organ must stay hidden.
-    page.evaluate("() => {choose('bone',true);choose('brain',true)}")
-    page.wait_for_function("meshes.bone && meshes.brain?.visible && !dirty")
-    assert page.evaluate("key==='brain' && !meshes.bone.visible && $('loading').hidden")
+    page.evaluate("() => {window.__test.choose('bone',true);window.__test.choose('brain',true)}")
+    page.wait_for_function("window.__test.meshes.bone && window.__test.meshes.brain?.visible && !window.__test.dirty")
+    assert page.evaluate("window.__test.key==='brain' && !window.__test.meshes.bone.visible && window.__test.$('loading').hidden")
     page.fill("#findPart", "da day")
     page.press("#findPart", "Enter")
-    page.wait_for_function("meshes.Stomach?.visible && !dirty")
+    page.wait_for_function("window.__test.meshes.Stomach?.visible && !window.__test.dirty")
     assert page.inner_text("#lesson h1") == "Dạ dày"
     page.fill("#findPart", "tam that trai")
     page.press("#findPart", "Enter")
@@ -89,18 +89,18 @@ def discovery(page):
     page.click("#discover")
     for i in range(12):
         page.locator("#systems button").nth(i).click()
-        page.wait_for_function("!dirty && $('loading').hidden")
+        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
         assert page.evaluate(
-            "i=>mode===4?sheets.topic===i:mode===0&&catalog[key][0]===i", arg=i
+            "i=>window.__test.mode===4?window.__test.sheets.topic===i:window.__test.mode===0&&window.__test.catalog[window.__test.key][0]===i", arg=i
         )
     page.locator("#systems button").nth(3).click()
     page.click("#randomPart")
     assert page.input_value("#pick") != "heart"
-    page.wait_for_function("!dirty && $('loading').hidden")
+    page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
     page.click("#discover")
     page.click("#reset")
-    page.wait_for_function("!dirty && $('loading').hidden")
-    assert page.evaluate("meshes.skin.visible && meshes.skin.material.transparent")
+    page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+    assert page.evaluate("window.__test.meshes.skin.visible && window.__test.meshes.skin.material.transparent")
     print(
         "OK · discovery landing, everyday questions, accentless organ, region and section search, all categories",
         flush=True,
@@ -108,15 +108,15 @@ def discovery(page):
 
 
 def atlas(page):
-    assert page.evaluate("""keys.length===27 && Object.keys(meshes).length===1 &&
+    assert page.evaluate("""window.__test.keys.length===27 && Object.keys(window.__test.meshes).length===1 &&
       performance.getEntriesByType('resource').filter(r=>r.name.includes('/geometry/')).length===1""")
     discovery(page)
     for k in ("muscle", "artery", "vein"):
         page.select_option("#pick", k)
-        page.wait_for_function("!dirty && $('loading').hidden && meshes[key]?.visible")
+        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden && window.__test.meshes[window.__test.key]?.visible")
     page.click("#reset")
-    assert page.evaluate("""keys.every(k=>{
-      const m=meshes[k],g=m.geometry,attr=g.attributes,sections=m.userData.sections
+    assert page.evaluate("""window.__test.keys.every(k=>{
+      const m=window.__test.meshes[k],g=m.geometry,attr=g.attributes,sections=m.userData.sections
       let next=0
       for(const s of sections){
         if(s.start!==next||s.count%3||s.count===0||s.box.isEmpty())return false
@@ -130,24 +130,24 @@ def atlas(page):
         [attr.position,attr.normal].every(a=>a.array.every(Number.isFinite))
     })""")
     assert page.evaluate("""() => {
-      const notes=Object.values(regionNotes).flatMap(Object.keys)
-      const groups=keys.flatMap(k=>meshes[k].userData.sections
+      const notes=Object.values(window.__test.regionNotes).flatMap(Object.keys)
+      const groups=window.__test.keys.flatMap(k=>window.__test.meshes[k].userData.sections
         .filter(s=>s.name && s.name!=="Phần còn lại").map(s=>[k,s.name]))
       return notes.length===96 && groups.length===notes.length &&
-        groups.every(([k,n])=>regionNotes[k]?.[n]?.length>25)
+        groups.every(([k,n])=>window.__test.regionNotes[k]?.[n]?.length>25)
     }""")
     assert page.evaluate("""() => {
-      const parts=k=>meshes[k].userData.sections
-      const center=(k,n)=>parts(k).find(s=>s.name===n).box.getCenter(new T.Vector3())
+      const parts=k=>window.__test.meshes[k].userData.sections
+      const center=(k,n)=>parts(k).find(s=>s.name===n).box.getCenter(new window.__test.T.Vector3())
       const lungs=parts('lung')
       return lungs.length===5 && lungs.filter(s=>s.name.endsWith('phải')).length===3 &&
         ['lung','brain','Kidney','adrenal','Ureter','bronchi','bone'].every(k=>parts(k).every(s=>{
-          const x=s.box.getCenter(new T.Vector3()).x
+          const x=s.box.getCenter(new window.__test.T.Vector3()).x
           return s.name.endsWith('phải')?x<0:s.name.endsWith('trái')?x>0:true
         })) &&
         center('Kidney','Thận phải').y<center('Kidney','Thận trái').y &&
         center('brain','Tiểu não').z<center('brain','Thân não').z &&
-        meshes.brain.geometry.boundingBox.min.y>.63 &&
+        window.__test.meshes.brain.geometry.boundingBox.min.y>.63 &&
         center('heart','Tâm nhĩ trái').z<center('heart','Tâm thất phải').z &&
         center('heart','Tâm thất trái').x>center('heart','Tâm thất phải').x &&
         parts('heart').filter(s=>s.name.startsWith('Tâm ')).length===4
@@ -159,28 +159,28 @@ def atlas(page):
     for i in range(5):
         page.locator("#layers button").nth(i).click()
         assert page.evaluate(
-            "body.children.some(m=>m.visible&&!m.material.transparent)"
+            "window.__test.body.children.some(m=>m.visible&&!m.material.transparent)"
         )
     for name in ("plus", "minus", "flip", "reset", "menu", "menu"):
         page.click("#" + name)
-    for key in page.evaluate("keys"):
+    for key in page.evaluate("window.__test.keys"):
         page.select_option("#pick", key)
-        assert page.evaluate("k=>key===k&&solo&&meshes[k].visible", key)
+        assert page.evaluate("k=>window.__test.key===k&&window.__test.solo&&window.__test.meshes[k].visible", key)
         page.click("#solo")
-        assert page.evaluate("!solo&&meshes[key].visible")
+        assert page.evaluate("!window.__test.solo&&window.__test.meshes[window.__test.key].visible")
         page.evaluate("""() => {
           for (let n=0;n<3;n++) {
-            $('tabs').children[n].click()
-            const expected = n===0?curiosities[key][1]:catalog[key][n===1?3:5]
-            if (!$('copy').textContent.includes(expected)||$('purpose').textContent!==catalog[key][4]) throw Error(key)
+            window.__test.$('tabs').children[n].click()
+            const expected = n===0?window.__test.curiosities[window.__test.key][1]:window.__test.catalog[window.__test.key][n===1?3:5]
+            if (!window.__test.$('copy').textContent.includes(expected)||window.__test.$('purpose').textContent!==window.__test.catalog[window.__test.key][4]) throw Error(window.__test.key)
           }
-          $('modes').children[2].click()
-          const answers=[...$('answers').children]
-          answers.find(a=>a.textContent!==catalog[key][4]).click()
-          if (!$('result').textContent.includes('Thử lại')) throw Error(key)
-          answers.find(a=>a.textContent===catalog[key][4]).click()
-          if (!$('result').textContent.includes('Chính xác')) throw Error(key)
-          $('modes').children[0].click()
+          window.__test.$('modes').children[2].click()
+          const answers=[...window.__test.$('answers').children]
+          answers.find(a=>a.textContent!==window.__test.catalog[window.__test.key][4]).click()
+          if (!window.__test.$('result').textContent.includes('Thử lại')) throw Error(window.__test.key)
+          answers.find(a=>a.textContent===window.__test.catalog[window.__test.key][4]).click()
+          if (!window.__test.$('result').textContent.includes('Chính xác')) throw Error(window.__test.key)
+          window.__test.$('modes').children[0].click()
         }""")
     page.click("#more")
     assert page.inner_text("#courseTitle") == "Bạch huyết và miễn dịch"
@@ -194,26 +194,26 @@ def atlas(page):
 
 def regions(page):
     page.select_option("#pick", "lung")
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!window.__test.dirty")
     box = page.locator("canvas").bounding_box()
     page.locator("canvas").click(
         position={"x": box["width"] * 0.32, "y": box["height"] * 0.35}
     )
     assert page.locator("#area option:checked").inner_text() == "Thùy trên phải"
     page.click("#styleSwitch")
-    assert page.evaluate("meshes.lung.material.userData.mapMode.value===1")
+    assert page.evaluate("window.__test.meshes.lung.material.userData.mapMode.value===1")
     page.click("#styleSwitch")
     for view in ("back", "left", "right", "top", "bottom", "front"):
         page.select_option("#view", view)
         assert page.evaluate(
-            "pivot.rotation.toArray().slice(0,3).every(Number.isFinite)"
+            "window.__test.pivot.rotation.toArray().slice(0,3).every(Number.isFinite)"
         )
     page.select_option("#pick", "heart")
     page.select_option("#area", label="Tâm thất trái")
     assert "mỏm tim" in page.inner_text("#areaInfo")
     page.click("#focus")
     assert page.evaluate("""() => {
-      const m=meshes.heart,r=m.geometry.drawRange
+      const m=window.__test.meshes.heart,r=m.geometry.drawRange
       const s=m.userData.sections.find(s=>s.name==='Tâm thất trái')
       return r.start===s.start && r.count===s.count && s.count<m.geometry.index.count
     }""")
@@ -223,24 +223,24 @@ def regions(page):
         assert "51%" in page.inner_text("#cutInfo")
         assert page.evaluate(
             """axis=>{
-          const m=meshes.heart,b=explore.bounds()
-          const h=point=>explore.pickable({object:m,point:m.localToWorld(point.clone())})
+          const m=window.__test.meshes.heart,b=window.__test.explore.bounds()
+          const h=point=>window.__test.explore.pickable({object:m,point:m.localToWorld(point.clone())})
           return m.material.userData.sectionPlane.value[axis]===1 && h(b.min) && !h(b.max)
         }""",
             axis,
         )
         page.click("#reverse")
         assert page.evaluate(
-            """axis=>meshes.heart.material.userData.sectionPlane.value[axis]===-1""",
+            """axis=>window.__test.meshes.heart.material.userData.sectionPlane.value[axis]===-1""",
             axis,
         )
     page.click("#focus")
-    assert page.evaluate("""meshes.heart.geometry.drawRange.count===Infinity &&
-      meshes.heart.material.userData.sectionPlane.value.w===-1""")
+    assert page.evaluate("""window.__test.meshes.heart.geometry.drawRange.count===Infinity &&
+      window.__test.meshes.heart.material.userData.sectionPlane.value.w===-1""")
     page.click("#reset")
     page.locator("#layers button").nth(3).click()
     assert page.evaluate(
-        "meshes.heart.geometry.drawRange.count===meshes.heart.userData.vesselOffset && meshes.artery.visible && meshes.vein.visible"
+        "window.__test.meshes.heart.geometry.drawRange.count===window.__test.meshes.heart.userData.vesselOffset && window.__test.meshes.artery.visible && window.__test.meshes.vein.visible"
     )
     page.click("#reset")
     print(
@@ -256,35 +256,35 @@ def recognition(page):
     assert page.is_visible("#drill") and not page.is_visible("#areaControls")
     page.select_option("#slice", "z")
     page.click("#drillFocus")
-    assert page.evaluate("meshes.brain.geometry.drawRange.count!==Infinity")
+    assert page.evaluate("window.__test.meshes.brain.geometry.drawRange.count!==Infinity")
     page.click("#drillFocus")
     page.click("#drillStop")
     assert page.is_visible("#answers")
     count = page.evaluate("""()=>{
        let total=0
-       for(const [k,notes] of Object.entries(regionNotes)){
-         choose(k,true)
-         $('startDrill').click()
+       for(const [k,notes] of Object.entries(window.__test.regionNotes)){
+         window.__test.choose(k,true)
+         window.__test.$('startDrill').click()
          const names=new Set(Object.keys(notes))
          while(names.size){
-           const m=meshes[key]
+           const m=window.__test.meshes[window.__test.key]
            const region=m.userData.sections[m.material.userData.partIndex.value]
-           if(!names.delete(region.name)||$('hint').textContent.includes(region.name))throw Error('Invalid round for '+k)
-           const options=[...$('drillChoices').children]
+           if(!names.delete(region.name)||window.__test.$('hint').textContent.includes(region.name))throw Error('Invalid round for '+k)
+           const options=[...window.__test.$('drillChoices').children]
            if(!names.size){
              options.find(b=>b.textContent!==region.name).click()
-             if(!$('drillNext').disabled)throw Error('Error not recorded')
+             if(!window.__test.$('drillNext').disabled)throw Error('Error not recorded')
            }
            options.find(b=>b.textContent===region.name).click()
-           if(!$('drillFeedback').textContent.includes(notes[region.name]))throw Error('Invalid note')
-           $('drillNext').click()
+           if(!window.__test.$('drillFeedback').textContent.includes(notes[region.name]))throw Error('Invalid note')
+           window.__test.$('drillNext').click()
            total++
          }
          const n=Object.keys(notes).length
-         if(!$('drillFeedback').textContent.includes((n-1)+' / '+n+'.'))throw Error('Wrong score')
-         $('drillNext').click()
-         if(!$('drillNext').disabled)throw Error('Invalid restart')
-         $('drillStop').click()
+         if(!window.__test.$('drillFeedback').textContent.includes((n-1)+' / '+n+'.'))throw Error('Wrong score')
+         window.__test.$('drillNext').click()
+         if(!window.__test.$('drillNext').disabled)throw Error('Invalid restart')
+         window.__test.$('drillStop').click()
        }
        return total
     }""")
@@ -300,19 +300,19 @@ def recognition(page):
 def active_surfaces(page):
     # Check individual curves, motion range, ray hits on a deformed mesh and reset.
     assert page.evaluate("""() => {
-      const entries=Object.keys(physiology.cycles)
+      const entries=Object.keys(window.__test.physiology.cycles)
       for(const name of entries){
-        const obj=meshes[name], g=obj.geometry
-        choose(name,true)
-        if($('cycle').hidden)throw Error(name)
-        const slider=$('cycle').querySelector('input')
+        const obj=window.__test.meshes[name], g=obj.geometry
+        window.__test.choose(name,true)
+        if(window.__test.$('cycle').hidden)throw Error(name)
+        const slider=window.__test.$('cycle').querySelector('input')
         const move=t=>{slider.value=t;slider.dispatchEvent(new Event('input'))}
         move(410)
         if(!obj.morphTargetInfluences.some(v=>v>0))throw Error('No motion '+name)
         for (const k of ['position','normal']){
           if(!g.morphAttributes[k].every(a=>a.count===g.attributes.position.count && a.array.every(Number.isFinite)))throw Error(name+' '+k)
         }
-        const original=g.attributes.position, x=new T.Vector3(),y=new T.Vector3()
+        const original=g.attributes.position, x=new window.__test.T.Vector3(),y=new window.__test.T.Vector3()
         let displacement=0
         for(let j=0;j<original.count;j+=5){
           x.fromBufferAttribute(original,j)
@@ -335,7 +335,7 @@ def active_surfaces(page):
     page.select_option("#pick", "heart")
     page.select_option("#cycle select", ".25")
     page.click("#cycle .run")
-    page.wait_for_function("Number($('cycle').querySelector('input').value)>0")
+    page.wait_for_function("Number(window.__test.$('cycle').querySelector('input').value)>0")
     page.click("#cycle .run")
     assert page.get_attribute("#cycle .run", "aria-pressed") == "false"
     page.click("#cycle .rewind")
@@ -344,20 +344,20 @@ def active_surfaces(page):
     page.select_option("#area", label="Tâm nhĩ trái")
     page.click("#hideArea")
     assert page.evaluate("""()=>{
-      const obj=meshes.heart,chosen=obj.userData.sections.find(s=>s.name==='Tâm thất phải')
+      const obj=window.__test.meshes.heart,chosen=obj.userData.sections.find(s=>s.name==='Tâm thất phải')
       return obj.material.userData.hiddenZones.value.reduce((a,b)=>a+b)===2 &&
-      !explore.pickable({object:obj,faceIndex:chosen.start/3})
+      !window.__test.explore.pickable({object:obj,faceIndex:chosen.start/3})
     }""")
     page.click("#undoHide")
     assert page.evaluate(
-        "meshes.heart.material.userData.hiddenZones.value.reduce((a,b)=>a+b)===1"
+        "window.__test.meshes.heart.material.userData.hiddenZones.value.reduce((a,b)=>a+b)===1"
     )
     page.click("#showAll")
     assert not page.is_visible("#showAll")
     page.click("#cycle .run")
     page.select_option("#pick", "brain")
     assert not page.is_visible("#cycle")
-    assert page.evaluate("meshes.heart.morphTargetInfluences.every(x=>!x)")
+    assert page.evaluate("window.__test.meshes.heart.morphTargetInfluences.every(x=>!x)")
     page.click("#reset")
     print(
         "OK · twelve physiological models, direction, phases, playback, hiding and undo",
@@ -367,26 +367,26 @@ def active_surfaces(page):
 
 def sections(page):
     page.click("#reset")
-    page.wait_for_function("!dirty")
-    baseline = page.evaluate("renderer.info.memory.geometries")
+    page.wait_for_function("!window.__test.dirty")
+    baseline = page.evaluate("window.__test.renderer.info.memory.geometries")
     page.click("#inside")
     assert page.input_value("#specimen") == "heart"
     assert page.evaluate("""() => {
-      const all=[...specimens.values()]
-      return keys.every(k=>specimens.has(k)) && all.length===32 &&
+      const all=[...window.__test.specimens.values()]
+      return window.__test.keys.every(k=>window.__test.specimens.has(k)) && all.length===32 &&
         new Set(all.map(s=>s.topic)).size===12 &&
         all.reduce((n,s)=>n+s.layers.length,0)===148 &&
-        all.every(s=>readings[s.source] && s.layers.length>=3 && s.layers.every(l=>l[2].length>39))
+        all.every(s=>window.__test.readings[s.source] && s.layers.length>=3 && s.layers.every(l=>l[2].length>39))
     }""")
     # Check geometry, real motion and layer selection on every specimen.
-    for name in page.evaluate("[...specimens.keys()]"):
+    for name in page.evaluate("[...window.__test.specimens.keys()]"):
         page.select_option("#specimen", name)
-        page.wait_for_function("!dirty")
+        page.wait_for_function("!window.__test.dirty")
         assert page.evaluate(
             """name=>{
-          const m=sheets.model, def=specimens.get(name), n=m.groups.length
-          if(!m||sheets.id!==name||body.visible||pivot.children.length!==2||n!==def.layers.length)throw Error(name)
-          if(!renderer.info.render.calls||renderer.info.render.calls>120)throw Error(name+' draw calls')
+          const m=window.__test.sheets.model, def=window.__test.specimens.get(name), n=m.groups.length
+          if(!m||window.__test.sheets.id!==name||window.__test.body.visible||window.__test.pivot.children.length!==2||n!==def.layers.length)throw Error(name)
+          if(!window.__test.renderer.info.render.calls||window.__test.renderer.info.render.calls>120)throw Error(name+' draw calls')
           const ready=g=>g.children.length&&g.children.every(o=>{
             const a=o.geometry.attributes
             return [a.position,a.normal].every(v=>v.array.every(Number.isFinite)) && (!o.isInstancedMesh||o.instanceMatrix.array.every(Number.isFinite))
@@ -406,23 +406,23 @@ def sections(page):
           const rest=snapshot(0)
           const moves=[.19,.41,.58,.81].some(t=>snapshot(t).some((v,i)=>v!==rest[i]))
           if(!moves)throw Error(name+' no motion')
-          $('spread').value=80
-          $('spread').dispatchEvent(new Event('input'))
+          window.__test.$('spread').value=80
+          window.__test.$('spread').dispatchEvent(new Event('input'))
           if(m.groups.every(g=>!g.position.lengthSq()))throw Error(name+' no section separation')
           for(let i=0;i<n;i++){
-            const row=$('sheetList').children[i]
-            if(row.getAttribute('aria-pressed')!=='true'||!$('sectionInfo').textContent.includes(def.layers[i][2]))throw Error(name+' text '+i)
-            $('onlySheet').click()
+            const row=window.__test.$('sheetList').children[i]
+            if(row.getAttribute('aria-pressed')!=='true'||!window.__test.$('sectionInfo').textContent.includes(def.layers[i][2]))throw Error(name+' text '+i)
+            window.__test.$('onlySheet').click()
             if(m.groups.some((g,k)=>g.visible!==(i===k)))throw Error(name+' isolate '+i)
-            $('onlySheet').click()
-            if(i<n-1)$('peel').click()
+            window.__test.$('onlySheet').click()
+            if(i<n-1)window.__test.$('peel').click()
             if(m.groups.filter(g=>g.visible).length!==Math.max(1,n-i-1))throw Error(name+' peel '+i)
           }
-          if(!$('peel').disabled)throw Error(name+' final layer')
-          $('unpeel').click()
+          if(!window.__test.$('peel').disabled)throw Error(name+' final layer')
+          window.__test.$('unpeel').click()
           if(!m.groups[n-2].visible)throw Error(name+' undo')
-          $('restoreSheet').click()
-          return m.groups.every(g=>g.visible&&!g.position.lengthSq()) && $('unpeel').disabled
+          window.__test.$('restoreSheet').click()
+          return m.groups.every(g=>g.visible&&!g.position.lengthSq()) && window.__test.$('unpeel').disabled
         }""",
             name,
         ), name
@@ -438,11 +438,11 @@ def sections(page):
     page.click("#restoreSheet")
     page.click("#sectionCycle .run")
     page.click("#toOrgan")
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!window.__test.dirty")
     assert page.input_value("#pick") == "Kidney"
-    assert page.evaluate("!sheets.model && pivot.children.length===1 && body.visible")
+    assert page.evaluate("!window.__test.sheets.model && window.__test.pivot.children.length===1 && window.__test.body.visible")
     assert page.get_attribute("#sectionCycle .run", "aria-pressed") == "false"
-    assert page.evaluate("renderer.info.memory.geometries") == baseline
+    assert page.evaluate("window.__test.renderer.info.memory.geometries") == baseline
     if not page.is_visible("#topics button"):
         page.click("#desk summary")
     page.locator("#topics button").nth(10).click()
@@ -455,10 +455,10 @@ def sections(page):
         page.select_option("#specimen", name)
         page.click("#peel")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        assert page.evaluate("canvas.getBoundingClientRect().top>=0")
+        assert page.evaluate("window.__test.canvas.getBoundingClientRect().top>=0")
     page.set_viewport_size({"width": 1360, "height": 860})
     page.click("#toCourse")
-    assert page.evaluate("study.topic===3 && mode===1 && !sheets.model")
+    assert page.evaluate("window.__test.study.topic===3 && window.__test.mode===1 && !window.__test.sheets.model")
     page.locator("#modes button").first.click()
     page.click("#reset")
     print(
@@ -469,23 +469,23 @@ def sections(page):
 
 def gestures(page):
     page.select_option("#pick", "lung")
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!window.__test.dirty")
     c = page.locator("canvas")
     bounds = c.bounding_box()
     w, h = bounds["width"], bounds["height"]
     c.dblclick(position={"x": w * 0.32, "y": h * 0.35})
-    assert page.evaluate("meshes.lung.geometry.drawRange.count!==Infinity")
+    assert page.evaluate("window.__test.meshes.lung.geometry.drawRange.count!==Infinity")
     page.click("#focus")
     c.press("ArrowLeft")
-    assert page.evaluate("pivot.rotation.y<0")
+    assert page.evaluate("window.__test.pivot.rotation.y<0")
     c.press("Shift+ArrowRight")
-    assert page.evaluate("pivot.position.x>0")
+    assert page.evaluate("window.__test.pivot.position.x>0")
     page.select_option("#view", "back")
-    page.wait_for_function("turning===null && pivot.rotation.y>3")
+    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y>3")
     page.select_option("#view", "front")
-    page.wait_for_function("turning===null && pivot.rotation.y===0")
+    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y===0")
     page.select_option("#pick", "lung")
-    page.wait_for_function("!dirty")
+    page.wait_for_function("!window.__test.dirty")
     b = c.bounding_box()
     x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
     session = page.context.new_cdp_session(page)
@@ -505,18 +505,18 @@ def gestures(page):
         )
 
     try:
-        start = page.evaluate("camera.zoom")
+        start = page.evaluate("window.__test.camera.zoom")
         touch("Start", [(-50, 0), (50, 0)])
         touch("Move", [(-72, 18), (108, 18)])
         touch("End", [])
-        page.wait_for_function("z=>camera.zoom>z*1.6", arg=start)
+        page.wait_for_function("z=>window.__test.camera.zoom>z*1.6", arg=start)
         assert page.evaluate(
-            "pivot.position.x>0 && pivot.position.y<0 && pivot.rotation.y===0 && !$('area').value"
+            "window.__test.pivot.position.x>0 && window.__test.pivot.position.y<0 && window.__test.pivot.rotation.y===0 && !window.__test.$('area').value"
         )
         touch("Start", [(0, 0)])
         touch("Move", [(40, 8)])
         touch("End", [])
-        page.wait_for_function("pivot.rotation.y>0")
+        page.wait_for_function("window.__test.pivot.rotation.y>0")
     finally:
         session.send("Emulation.setTouchEmulationEnabled", {"enabled": False})
         session.detach()
@@ -542,22 +542,22 @@ def diagram(page, data):
     assert low != high, (low, high)
     if data.get("lab") == "Cơ học hô hấp":
         assert page.evaluate("""['Trachea','bronchi','lung','diaphragm'].every(k=>{
-          const o=study.model.getObjectByName(k)
-          return o.geometry!==meshes[k].geometry && o.geometry.index.count===meshes[k].geometry.index.count
+          const o=window.__test.study.model.getObjectByName(k)
+          return o.geometry!==window.__test.meshes[k].geometry && o.geometry.index.count===window.__test.meshes[k].geometry.index.count
         })""")
     if data.get("lab") == "Tiểu động mạch":
         assert low.endswith("×16") and high.endswith("×1")
     assert page.evaluate("""() => {
       let valid=true
-      study.model.traverse(m=>{
+      window.__test.study.model.traverse(m=>{
         if (m.isMesh && !m.geometry.attributes.position.array.every(Number.isFinite)) valid=false
       })
-      return valid&&!body.visible&&pivot.children.length===2
+      return valid&&!window.__test.body.visible&&window.__test.pivot.children.length===2
     }""")
 
 
 def lessons(page):
-    courses = page.evaluate("courses")
+    courses = page.evaluate("window.__test.courses")
     assert len(courses) == 12
     refs = set()
     for i, course in enumerate(courses):
@@ -565,23 +565,23 @@ def lessons(page):
         assert page.inner_text("#diagramName") == course["lab"]
         diagram(page, course)
         page.click("#partFocus")
-        page.wait_for_function("!dirty")
+        page.wait_for_function("!window.__test.dirty")
         assert page.evaluate("""()=>{
           let only=true
-          study.model.traverse(m=>{if(m.isMesh && m.visible && m.userData.index!==0)only=false})
-          return only && $('pins').querySelectorAll('button:not([hidden])').length<=1
+          window.__test.study.model.traverse(m=>{if(m.isMesh && m.visible && m.userData.index!==0)only=false})
+          return only && window.__test.$('pins').querySelectorAll('button:not([hidden])').length<=1
         }""")
         page.click("#partFocus")
         assert page.inner_text("#observation summary") == "Quan sát chuyển động"
         if i in (0, 2, 5, 8, 11):
             old = page.inner_text("#readout")
             page.click("#play")
-            page.wait_for_function("v=>$('readout').textContent!==v", arg=old)
+            page.wait_for_function("v=>window.__test.$('readout').textContent!==v", arg=old)
             page.click("#play")
         else:
             page.locator("#amount").press("Home")
             page.click("#play")
-            page.wait_for_function("Number($('amount').value)>0")
+            page.wait_for_function("Number(window.__test.$('amount').value)>0")
             page.click("#play")
             assert page.get_attribute("#play", "aria-pressed") == "false"
         if "alternate" in course:
@@ -652,17 +652,17 @@ def lessons(page):
 def encyclopedia(page, url):
     page.goto(url + "/")
     assert page.evaluate("""() => {
-      if (groups.length!==10 || allTopics.length!==60 ||
-        Object.keys(byId).length!==60 || allTopics.flatMap(t=>t.notes).length!==300) return false;
-      return allTopics.every(t=>t.related.every(id=>byId[id]) &&
-        (t.g===9 || referenceIds[t.id].every(id=>backgroundLinks[id])) &&
+      if (window.__test.groups.length!==10 || window.__test.allTopics.length!==60 ||
+        Object.keys(window.__test.byId).length!==60 || window.__test.allTopics.flatMap(t=>t.notes).length!==300) return false;
+      return window.__test.allTopics.every(t=>t.related.every(id=>window.__test.byId[id]) &&
+        (t.g===9 || window.__test.referenceIds[t.id].every(id=>window.__test.backgroundLinks[id])) &&
         t.notes.every(([, , ref])=>{
           if(!ref||![ref].flat().length) return false
-          const sources=t.g===9 ? inheritanceLinks : backgroundLinks
+          const sources=t.g===9 ? window.__test.inheritanceLinks : window.__test.backgroundLinks
           return [ref].flat().every(key=>sources[key]?.[1].startsWith('https://'))
-        }) && reading(t).includes(t.title))
+        }) && window.__test.reading(t).includes(t.title))
     }""")
-    assert not page.evaluate("typeof THREE !== 'undefined'")
+    assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
     page.click('.exTop a[href="#3d"]')
     page.wait_for_selector(".exGrid .exCard")
     assert page.locator(".exGrid .exCard").count() == 60
@@ -671,7 +671,7 @@ def encyclopedia(page, url):
     assert page.locator(".exGrid .exCard").count() == 6
     page.click('.exCard[href="#t/gene"]')
     page.wait_for_selector(".exOpen")
-    assert not page.evaluate("typeof THREE !== 'undefined'")
+    assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
     page.click(".exOpen")
     page.wait_for_selector(".exStage canvas")
     page.click('[data-part="1"]')
@@ -681,12 +681,12 @@ def encyclopedia(page, url):
     page.click('[data-op="home"]')
     assert not page.locator(".exText a").count()
     assert page.evaluate("""() => {
-       if(Object.keys(exhibits).length!==allTopics.length) return false
-       return allTopics.every(t=>{
-         const e=exhibits[t.id]
+       if(Object.keys(window.__test.exhibits).length!==window.__test.allTopics.length) return false
+       return window.__test.allTopics.every(t=>{
+         const e=window.__test.exhibits[t.id]
          if(e.parts.length!==3||!e.parts.every(([name,n,desc])=>name&&t.notes[n]&&desc.length>60)) return false
-         if(!reading(t).includes(e.title))return false
-         const model=buildExhibit(t.id)
+         if(!window.__test.reading(t).includes(e.title))return false
+         const model=window.__test.buildExhibit(t.id)
          const used=new Set()
          const valid=model.children.length===3 && model.children.every(g=>{
           const palette=new Set(g.children.map(mesh=>mesh.material))
@@ -694,7 +694,7 @@ def encyclopedia(page, url):
             if(used.has(m))return false
             used.add(m)
           }
-          const b=new THREE.Box3().setFromObject(g)
+          const b=new window.__test.THREE.Box3().setFromObject(g)
           return g.children.length>0 && !b.isEmpty() && b.min.toArray().concat(b.max.toArray()).every(Number.isFinite)
          })
          model.traverse(o=>{
@@ -705,7 +705,7 @@ def encyclopedia(page, url):
        })
     }""")
     assert page.evaluate("""async()=>{
-      for (const t of allTopics) {
+      for (const t of window.__test.allTopics) {
         const img = new Image()
         img.src='src/encyclopedia/previews/'+t.id+'.webp'
         await img.decode()
@@ -760,14 +760,14 @@ def collateral_terms(page):
         id,name:'P'+id,gender,year,parents:parent?[parent]:[]
       })
       function sample(region, parent, cousin, elder=1930, younger=1934) {
-        return kinship.validate({version:2,region,people:[
+        return window.__test.kinship.validate({version:2,region,people:[
             person(1,'f',1900),person(2,'m',elder,1),person(3,'m',younger,1),
             person(4,parent,1960,2),person(5,cousin,1956,3),
             person(6,'f',1990,4),person(7,'m',1980,5),person(8,'f',2010,6)
         ]})
       }
       function expect(tree,a,b,call,self){
-        const r=kinship.relation(tree,a,b)
+        const r=window.__test.kinship.relation(tree,a,b)
         if(r?.call!==call || r?.self!==self)
           throw Error(JSON.stringify({region:tree.region,a,b,call,self,got:r}))
       }
@@ -791,9 +791,9 @@ def collateral_terms(page):
         }
         for (const year of [null,1934])
           expect(sample(region,'m','m',year),6,5,'bác hoặc chú họ','cháu')
-        const saved=kinship.serialize(sample(region,'m','m'))
+        const saved=window.__test.kinship.serialize(sample(region,'m','m'))
         saved.terms=[{from:6,to:5,call:'chú Ba',self:'con'}]
-        const custom=kinship.validate(saved)
+        const custom=window.__test.kinship.validate(saved)
         expect(custom,6,5,'chú Ba','con')
         expect(custom,5,6,'cháu họ','chú')
       }
@@ -818,30 +818,30 @@ def family(page):
           member(9,'f',1991,[3,4]),member(10,'m',1990,[5,6]),
           member(11,'m',1994,[3]),member(12,'f',1937),member(13,'',null)
         ]
-        const tree=kinship.validate(family)
+        const tree=window.__test.kinship.validate(family)
         for(const [from,to,call] of [
           [9,1,'ông nội'],[9,12,'bà ngoại'],[9,5,'cô'],[9,6,'dượng'],
           [9,7,'bác'],[9,8,'chú'],[9,10,'em họ'],[10,9,'chị họ'],
           [9,11,'em'],[11,9,'chị'],[2,9,'cháu nội'],[1,10,'cháu ngoại'],
           [4,1,'bố chồng'],[3,12,'mẹ vợ'],[12,1,'ông thông gia'],[4,3,'chồng']
         ]){
-          const got=kinship.relation(tree,from,to)?.call
+          const got=window.__test.kinship.relation(tree,from,to)?.call
           if(got!==call)throw Error([from,to,call,got].join('/'))
         }
         tree.region='south'
-        if(kinship.relation(tree,10,3).call!=='cậu'||kinship.relation(tree,9,13))return false
+        if(window.__test.kinship.relation(tree,10,3).call!=='cậu'||window.__test.kinship.relation(tree,9,13))return false
         for(const invalid of [
           [member(1,'m',1940,[2])],
           [member(1,'m',1940,[1])],
           [member(1,'m',1940,[],2),member(2,'f',1944)],
           [member(1,'m',1940),member(1,'f',1944)]
         ]){
-          let failed=false;try{kinship.validate(invalid)}catch{failed=true}
+          let failed=false;try{window.__test.kinship.validate(invalid)}catch{failed=true}
           if(!failed)return false
         }
-        const deep = kinship.validate(Array.from({length:1000},(_,i)=>
+        const deep = window.__test.kinship.validate(Array.from({length:1000},(_,i)=>
           member(i+1,'',null,i?[i]:[])).reverse())
-        return deep.depth.get(1000)===1000 && kinship.relation(deep,1000,1).path.length===1000
+        return deep.depth.get(1000)===1000 && window.__test.kinship.relation(deep,1000,1).path.length===1000
     }""")
     page.wait_for_selector("#profile h2")
     assert page.locator(".node").count() == 9
@@ -966,9 +966,9 @@ def tutor(page):
         page.fill("#ask", text)
         page.press("#ask", "Enter")
         page.locator("#matches button").first.click()
-        page.wait_for_function("!dirty && $('loading').hidden")
+        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
         assert page.evaluate(
-            "k=>key===k && meshes[key].geometry.drawRange.count!==Infinity", organ
+            "k=>window.__test.key===k && window.__test.meshes[window.__test.key].geometry.drawRange.count!==Infinity", organ
         )
         assert text in page.inner_text("#hint")
         page.click("#focus")
@@ -989,21 +989,21 @@ def tutor(page):
 def regression(page):
     page.locator("#topics button").nth(3).click()
     page.click("#plus")
-    assert page.evaluate("camera.zoom>1")
+    assert page.evaluate("window.__test.camera.zoom>1")
     page.click("#flip")
-    page.wait_for_function("turning===null && pivot.rotation.y>3")
+    page.wait_for_function("window.__test.turning===null && window.__test.pivot.rotation.y>3")
     page.click("#reset")
-    assert page.evaluate("pivot.rotation.y===0 && camera.zoom===1")
+    assert page.evaluate("window.__test.pivot.rotation.y===0 && window.__test.camera.zoom===1")
     page.locator("#modes button").first.click()
-    page.wait_for_function("!dirty && $('loading').hidden")
-    baseline = page.evaluate("renderer.info.memory.geometries")
+    page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+    baseline = page.evaluate("window.__test.renderer.info.memory.geometries")
     for i in range(12):
         page.locator("#topics button").nth(i).click()
-        page.wait_for_function("!dirty && $('loading').hidden")
+        page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
     page.locator("#modes button").first.click()
-    page.wait_for_function("!dirty && $('loading').hidden")
-    assert page.evaluate("renderer.info.memory.geometries") == baseline
-    assert page.evaluate("pivot.children.length===1 && body.visible")
+    page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
+    assert page.evaluate("window.__test.renderer.info.memory.geometries") == baseline
+    assert page.evaluate("window.__test.pivot.children.length===1 && window.__test.body.visible")
     page.set_viewport_size({"width": 320, "height": 720})
     page.select_option("#pick", "lung")
     assert not page.is_visible("#layers")
@@ -1013,8 +1013,8 @@ def regression(page):
     page.select_option("#area", label="Thùy giữa phải")
     page.locator("#slice").evaluate("o=>o.scrollIntoView({block:'end'})")
     assert page.evaluate("""() => {
-        const b=canvas.getBoundingClientRect()
-        return b.top>=0 && b.bottom<=$('slice').getBoundingClientRect().top &&
+        const b=window.__test.canvas.getBoundingClientRect()
+        return b.top>=0 && b.bottom<=window.__test.$('slice').getBoundingClientRect().top &&
           document.documentElement.scrollWidth<=innerWidth
     }""")
     page.click("#reset")
@@ -1038,7 +1038,7 @@ def regression(page):
     page.click('aside a[href="circulation.html"]')
     page.wait_for_selector("#chamber")
     page.click("#cycle .run")
-    page.wait_for_function("heartMesh.morphTargetInfluences?.some(x=>x>0)")
+    page.wait_for_function("window.__test.heartMesh.morphTargetInfluences?.some(x=>x>0)")
     page.click("#cycle .run")
     assert page.evaluate(
         "getComputedStyle(document.body).fontFamily.includes('Times New Roman')"
@@ -1046,15 +1046,15 @@ def regression(page):
     for n in range(4):
         page.locator("article nav button").nth(n).click()
         assert page.evaluate(
-            "i=>heartMesh.userData.sections[heartMesh.material.userData.partIndex.value].name===data[i][0]",
+            "i=>window.__test.heartMesh.userData.sections[window.__test.heartMesh.material.userData.partIndex.value].name===window.__test.data[i][0]",
             n,
         )
         page.click("#chamber")
         assert page.evaluate(
-            "heartMesh.geometry.drawRange.count<heartMesh.geometry.index.count"
+            "window.__test.heartMesh.geometry.drawRange.count<window.__test.heartMesh.geometry.index.count"
         )
         page.click("#chamber")
-        assert page.evaluate("heartMesh.geometry.drawRange.count===Infinity")
+        assert page.evaluate("window.__test.heartMesh.geometry.drawRange.count===Infinity")
     page.click("#cell")
     assert not page.is_visible("#cycle")
     page.click("article button")
@@ -1069,6 +1069,7 @@ def mobile(browser, url):
     page = browser.new_page(
         viewport={"width": 320, "height": 568}, is_mobile=True, has_touch=True
     )
+    page.add_init_script("window.__test={}")
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack))
     page.set_default_timeout(12000)
@@ -1130,28 +1131,28 @@ def mobile(browser, url):
     page.add_init_script("Uint8Array.fromBase64 = undefined")
     ready(page, url)
     assert page.evaluate("""() => {
-      const a=$('layersToggle').getBoundingClientRect()
-      return a.right<=$('appearance').getBoundingClientRect().left &&
-        $('inside').getBoundingClientRect().bottom<=innerHeight
+      const a=window.__test.$('layersToggle').getBoundingClientRect()
+      return a.right<=window.__test.$('appearance').getBoundingClientRect().left &&
+        window.__test.$('inside').getBoundingClientRect().bottom<=innerHeight
     }""")
     page.route("**/geometry/lung.js", lambda route: route.abort(), times=1)
     page.tap("#menu")
     page.locator("#systems button").nth(4).tap()
     page.tap("#loading button")
-    page.wait_for_function("meshes.lung?.visible && !dirty && $('loading').hidden")
-    assert page.evaluate("Object.keys(meshes).length===2")
+    page.wait_for_function("window.__test.meshes.lung?.visible && !window.__test.dirty && window.__test.$('loading').hidden")
+    assert page.evaluate("Object.keys(window.__test.meshes).length===2")
     page.set_viewport_size({"width": 851, "height": 393})
     page.tap("#inside")
     page.tap("#peel")
     assert page.evaluate("""() => {
-      const b=canvas.getBoundingClientRect()
-      return !sheets.model.groups[0].visible && b.top>=0 && b.bottom<=innerHeight &&
+      const b=window.__test.canvas.getBoundingClientRect()
+      return !window.__test.sheets.model.groups[0].visible && b.top>=0 && b.bottom<=innerHeight &&
         document.documentElement.scrollWidth<=innerWidth
     }""")
     page.tap("#unpeel")
     page.tap("#toCourse")
-    page.wait_for_function("study.model && !dirty && $('loading').hidden")
-    assert page.evaluate("study.topic===4 && study.requiredMeshes.every(k=>meshes[k])")
+    page.wait_for_function("window.__test.study.model && !window.__test.dirty && window.__test.$('loading').hidden")
+    assert page.evaluate("window.__test.study.topic===4 && window.__test.study.requiredMeshes.every(k=>window.__test.meshes[k])")
     assert not errors, errors
     page.close()
     print(
@@ -1174,6 +1175,7 @@ def run():
         )
         errors = []
         page = browser.new_page(viewport={"width": 1360, "height": 860})
+        page.add_init_script("window.__test={}")
         page.on(
             "request",
             lambda r: errors.append(r.url) if not r.url.startswith(url + "/") else None,
@@ -1209,7 +1211,7 @@ def run():
             assert "phiên này" in page.inner_text("#count")
             page.locator("#topics button").first.click()
             page.locator("#options button").evaluate_all("""buttons =>
-              buttons.find(b=>b.textContent===courses[0].steps[0].answers[0]).click()""")
+              buttons.find(b=>b.textContent===window.__test.courses[0].steps[0].answers[0]).click()""")
             assert page.locator("progress").evaluate("o=>o.value") == 1
             assert not errors, errors
             print("OK · Storage fallback, no failed responses or browser errors")

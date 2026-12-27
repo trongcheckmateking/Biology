@@ -565,3 +565,5 @@ function openAtlas(params) {
   }
 }
 openAtlas(new URLSearchParams(location.search));
+
+if(window.__test) Object.defineProperties(window.__test,{dirty:{get:()=>dirty},meshes:{get:()=>meshes},specimens:{get:()=>specimens},evidenceByOrgan:{get:()=>evidenceByOrgan},readings:{get:()=>readings},healthGuides:{get:()=>healthGuides},reviews:{get:()=>reviews},mode:{get:()=>mode},solo:{get:()=>solo},curiosities:{get:()=>curiosities},keys:{get:()=>keys},choose:{get:()=>choose},key:{get:()=>key},$:{get:()=>$},regionNotes:{get:()=>regionNotes},T:{get:()=>T},physiology:{get:()=>physiology},explore:{get:()=>explore},renderer:{get:()=>renderer},sheets:{get:()=>sheets},pivot:{get:()=>pivot},body:{get:()=>body},study:{get:()=>study},turning:{get:()=>turning},courses:{get:()=>courses},camera:{get:()=>camera},canvas:{get:()=>canvas},catalog:{get:()=>catalog}});
