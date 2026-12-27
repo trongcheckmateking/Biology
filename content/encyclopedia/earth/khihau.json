@@ -1,0 +1,59 @@
+{
+  "id": "khihau",
+  "title": "Khí hậu và vòng tuần hoàn",
+  "intro": "Nước, carbon và nitơ di chuyển giữa sinh vật, khí quyển, đất và đại dương theo những nhịp khác nhau.",
+  "related": [
+    "quang",
+    "cong"
+  ],
+  "notes": [
+    [
+      "Vòng tuần hoàn nước",
+      "Nước bốc hơi, ngưng tụ rồi rơi xuống dưới dạng mưa hoặc tuyết. Thực vật góp thêm hơi nước qua lá.",
+      "b46.3"
+    ],
+    [
+      "Chu trình carbon",
+      "Quang hợp đưa carbon vào chất hữu cơ. Hô hấp và phân giải trả một phần carbon về môi trường dưới dạng CO₂. Đất rừng ngập mặn có thể tích lũy carbon trong thời gian dài. Ở một địa điểm tại miền Bắc Việt Nam, lớp đất trên cùng dày 35 cm ở khu đã bị chặt cây hai năm trước chứa ít carbon hữu cơ hơn khu rừng đối chứng gần đó.",
+      [
+        "b46.3",
+        "mangroveCarbon"
+      ]
+    ],
+    [
+      "Chu trình nitơ",
+      "Một số vi sinh vật chuyển nitơ trong khí quyển thành các dạng có thể đi vào mạng lưới dinh dưỡng của hệ sinh thái.",
+      "b46.3"
+    ],
+    [
+      "Biến đổi khí hậu",
+      "Nhiệt độ trung bình thay đổi có thể làm lệch thời điểm ra hoa, di cư và nguồn thức ăn theo mùa.",
+      "b44.5"
+    ],
+    [
+      "Đảo nhiệt đô thị",
+      "Bê tông, nhựa đường và thiếu bóng cây có thể khiến nhiều khu đô thị giữ nhiệt lâu hơn vùng có cây xanh xung quanh.",
+      "heat"
+    ]
+  ],
+  "exhibit": {
+    "title": "Nước đi qua một lưu vực",
+    "parts": [
+      [
+        "Mây",
+        0,
+        "Khi không khí ẩm nguội đủ, hơi nước có thể ngưng tụ thành những giọt li ti. Các giọt lớn dần trước khi rơi thành mưa."
+      ],
+      [
+        "Sườn núi",
+        0,
+        "Nước mưa có thể thấm vào đất hoặc chảy trên mặt. Độ dốc, thảm thực vật và lượng nước đã có trong đất ảnh hưởng đến hai phần này."
+      ],
+      [
+        "Hồ nước",
+        0,
+        "Hồ giữ một phần nước trong lưu vực. Nước có thể rời hồ theo dòng chảy hoặc trở lại khí quyển qua bốc hơi."
+      ]
+    ]
+  }
+}

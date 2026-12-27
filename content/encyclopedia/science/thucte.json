@@ -1,0 +1,68 @@
+{
+  "id": "thucte",
+  "title": "Quan sát tự nhiên và dữ liệu mở",
+  "intro": "Một ghi nhận có ngày tháng và bối cảnh giúp người khác hiểu một loài đã xuất hiện ở đâu, vào thời điểm nào.",
+  "related": [
+    "baoton",
+    "viet"
+  ],
+  "notes": [
+    [
+      "Nhật ký thiên nhiên",
+      "Ghi lại mùa nở hoa, tiếng chim hay màu lá qua các tháng giúp nhận ra thay đổi theo mùa ở ngay một địa điểm quen thuộc.",
+      [
+        "citizen",
+        "biodiv9"
+      ]
+    ],
+    [
+      "Tên khoa học",
+      "Tên loài thường gồm tên chi và tính ngữ loài. Việc tra tên đồng nghĩa giúp nối tài liệu cũ với hệ thống phân loại hiện tại.",
+      "b20.1"
+    ],
+    [
+      "Bản đồ phân bố",
+      "Nhiều điểm ghi nhận ở một nơi có thể phản ánh nơi đó có nhiều người quan sát. Khoảng trống dữ liệu chưa chứng minh một loài vắng mặt.",
+      [
+        "observe",
+        "biodiv17"
+      ]
+    ],
+    [
+      "Khoa học cộng đồng",
+      "Các nền tảng như iNaturalist cho phép cộng đồng góp ý nhận dạng. Với loài nhạy cảm, cần tránh công khai vị trí chính xác.",
+      [
+        "citizen",
+        "inah"
+      ]
+    ],
+    [
+      "Bộ sưu tập và bảo tàng",
+      "Tiêu bản có nhãn địa điểm, thời gian và người thu thập cho phép đối chiếu đặc điểm của sinh vật giữa các giai đoạn lịch sử.",
+      [
+        "kew",
+        "muse"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Một tờ tiêu bản thực vật",
+    "parts": [
+      [
+        "Cành và lá",
+        4,
+        "Cách lá mọc dọc thân là một dấu hiệu nhận dạng. Một mẫu được sắp xếp để nhìn thấy cả hai mặt lá cho phép kiểm tra thêm gân và lông."
+      ],
+      [
+        "Hoa và quả",
+        4,
+        "Cơ quan sinh sản đôi khi giúp tách các loài có lá rất giống nhau. Một tiêu bản thiếu hoa hoặc quả có thể cần được đối chiếu với nhiều mẫu khác."
+      ],
+      [
+        "Nhãn",
+        4,
+        "Địa điểm, ngày, người thu mẫu và mã lưu trữ giúp truy tìm lại tư liệu. Với loài nhạy cảm, không nên công khai tọa độ chính xác."
+      ]
+    ]
+  }
+}

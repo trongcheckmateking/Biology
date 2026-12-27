@@ -1,0 +1,56 @@
+{
+  "id": "thuoc",
+  "title": "Thuốc và cách điều trị",
+  "intro": "Từ một hoạt chất đến hiệu quả thực tế còn có đường dùng, sự phân bố trong cơ thể, đáp ứng và tác dụng bất lợi.",
+  "related": [
+    "caythuoc",
+    "nghien"
+  ],
+  "notes": [
+    [
+      "Dược động học",
+      "Hấp thu, phân bố, chuyển hóa và thải trừ cùng quyết định nồng độ thuốc ở các thời điểm khác nhau.",
+      "pharmacology"
+    ],
+    [
+      "Dược lực học",
+      "Một số thuốc gắn vào thụ thể, số khác ảnh hưởng đến enzyme hay kênh ion. Tác động lên nhiều mô có thể dẫn tới tác dụng ngoài mong muốn.",
+      "pharmacodynamics"
+    ],
+    [
+      "Tương tác thuốc",
+      "Một thuốc, thực phẩm hoặc chế phẩm thảo dược có thể thay đổi lượng thuốc khác đến được mô hoặc làm thay đổi tác dụng của nó.",
+      "drug"
+    ],
+    [
+      "Phẫu thuật",
+      "Trong điều trị ung thư, phẫu thuật có thể lấy đi toàn bộ khối u, giảm kích thước khối u hoặc giúp giảm triệu chứng. Mục tiêu tùy loại u và vị trí của u.",
+      "surgery"
+    ],
+    [
+      "Phục hồi chức năng",
+      "Vật lý trị liệu, hoạt động trị liệu và âm ngữ trị liệu tập trung vào những khả năng khác nhau cần cho sinh hoạt và giao tiếp.",
+      "rehab"
+    ]
+  ],
+  "exhibit": {
+    "title": "Thuốc và thụ thể trên màng",
+    "parts": [
+      [
+        "Màng tế bào",
+        1,
+        "Một số đích tác dụng nằm ngay trên màng. Nhiều đích khác lại nằm bên trong tế bào, nơi phân tử phải tới được trước khi gây tác động."
+      ],
+      [
+        "Thụ thể",
+        1,
+        "Vị trí gắn có thể nhận biết một số cấu trúc phân tử. Hình dạng chỉ là một phần của tương tác, điện tích và môi trường xung quanh cũng quan trọng."
+      ],
+      [
+        "Phân tử gắn",
+        1,
+        "Khả năng gắn và khả năng kích hoạt là hai tính chất riêng. Một chất có thể chiếm vị trí gắn nhưng không tạo ra cùng đáp ứng với chất hoạt hóa."
+      ]
+    ]
+  }
+}

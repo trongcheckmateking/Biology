@@ -1,0 +1,67 @@
+{
+  "id": "gene",
+  "title": "ADN, gen và di truyền",
+  "intro": "Người trong một gia đình có thể giống nhau ở một số nét nhưng khác nhau ở rất nhiều đặc điểm khác.",
+  "related": [
+    "pha-he",
+    "tienhoa",
+    "sinh"
+  ],
+  "notes": [
+    [
+      "ADN và ARN",
+      "ADN lưu trữ thông tin di truyền ở tế bào. Nhiều loại ARN tham gia biểu hiện và điều hòa thông tin ấy.",
+      [
+        "b3.5",
+        "b14.2"
+      ]
+    ],
+    [
+      "Nhiễm sắc thể",
+      "Ở người, ADN cùng protein tạo thành nhiễm sắc thể. Phần lớn tế bào có nhân trong cơ thể thường mang 23 cặp.",
+      "b10.1"
+    ],
+    [
+      "Gen và biến thể",
+      "Những khác biệt nhỏ trong trình tự ADN có thể không có ảnh hưởng rõ rệt, hoặc góp phần tạo ra khác biệt về tính trạng. Trong một nghiên cứu trên một gia đình người Kinh, các nhà khoa học đã so sánh bộ gen của cha, mẹ và con để tìm những biến thể con thừa hưởng. Dữ liệu một gia đình chưa cho biết biến thể phổ biến đến đâu trong cộng đồng.",
+      [
+        "variation",
+        "kinhTrio"
+      ]
+    ],
+    [
+      "Phả hệ",
+      "Sơ đồ phả hệ thể hiện quan hệ qua nhiều thế hệ. Một nét giống nhau giữa người thân có thể còn do môi trường chung.",
+      "pedigree"
+    ],
+    [
+      "Di truyền và môi trường",
+      "Chiều cao liên quan tới nhiều gen, đồng thời chịu ảnh hưởng của dinh dưỡng và sức khỏe trong quá trình phát triển. Trong các khảo sát ở Việt Nam và Bangladesh, thay đổi về chiều cao theo tuổi của trẻ có liên hệ với an ninh lương thực và điều kiện vệ sinh. Không thể dự đoán chiều cao một trẻ từ riêng các yếu tố này.",
+      [
+        "p3.1",
+        "height",
+        "childGrowthVN"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Thang xoắn của ADN",
+    "parts": [
+      [
+        "Hai mạch",
+        0,
+        "Hai khung đường và phosphate chạy ngược chiều nhau. Khoảng cách giữa hai đường xoắn tạo nên các rãnh dọc theo phân tử."
+      ],
+      [
+        "Cặp A–T",
+        0,
+        "Adenine bắt cặp với thymine bằng hai liên kết hydro. Khi biết một bên của cặp, ta có thể suy ra bên còn lại."
+      ],
+      [
+        "Cặp G–C",
+        0,
+        "Guanine và cytosine tạo ba liên kết hydro. Trong cả hai kiểu cặp, một base lớn đi cùng một base nhỏ giúp bề rộng tương đối đều."
+      ]
+    ]
+  }
+}

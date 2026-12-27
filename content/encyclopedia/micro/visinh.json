@@ -1,0 +1,66 @@
+{
+  "id": "visinh",
+  "title": "Vi sinh vật",
+  "intro": "Trong một giọt nước ao có thể hiện diện nhiều dạng sống khác nhau, từ tế bào đơn giản tới sinh vật đơn bào có nhân.",
+  "related": [
+    "nam",
+    "nuoc"
+  ],
+  "notes": [
+    [
+      "Vi khuẩn",
+      "Đây là các sinh vật đơn bào không có nhân được bao bởi màng. Nhiều loài góp phần phân giải vật chất trong tự nhiên.",
+      "b22.1"
+    ],
+    [
+      "Vi sinh vật cổ",
+      "Vi sinh vật cổ tạo thành một nhánh riêng trên cây sự sống. Chúng hiện diện cả ở đại dương, đất và đường ruột động vật.",
+      [
+        "b22.2",
+        "m4.6"
+      ]
+    ],
+    [
+      "Tảo hiển vi",
+      "Nhiều loài tảo nhỏ bé quang hợp trong nước, cung cấp vật chất hữu cơ cho phần lớn lưới thức ăn thủy sinh. Qua hai đợt khảo sát tại 20 điểm ở bốn cửa sông tại Bến Tre, nhóm nghiên cứu ghi nhận 162 loài thực vật phù du. Hơn một nửa số loài là tảo cát.",
+      [
+        "b23.3",
+        "m5.4",
+        "mekongDiatoms"
+      ]
+    ],
+    [
+      "Sinh vật nguyên sinh",
+      "Trùng giày dùng những lông nhỏ trên bề mặt để bơi, còn trùng biến hình di chuyển bằng cách thay đổi hình dạng tế bào.",
+      "b23.2"
+    ],
+    [
+      "Vi khuẩn lam",
+      "Dù thường gọi là tảo lam, chúng thuộc nhóm vi khuẩn. Hoạt động quang hợp của tổ tiên chúng góp phần đưa oxy vào khí quyển cổ.",
+      [
+        "b22.3",
+        "m4.3"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Một tảo cát dạng đĩa",
+    "parts": [
+      [
+        "Mảnh vỏ trên",
+        2,
+        "Nhiều loài tảo cát có hai nửa vỏ giàu silica, úp lên nhau gần giống nắp và đáy hộp. Đây là hình dạng nhìn từ mặt vỏ."
+      ],
+      [
+        "Vành bên",
+        2,
+        "Từ bên hông, đường viền tròn biến thành một dải thấp. Cùng một tế bào có thể trông rất khác khi đổi góc quan sát."
+      ],
+      [
+        "Hoa văn",
+        2,
+        "Các hàng chấm mô tả vị trí những lỗ nhỏ trên vỏ. Hình dạng và cách sắp xếp hoa văn giúp phân biệt nhiều nhóm tảo cát."
+      ]
+    ]
+  }
+}

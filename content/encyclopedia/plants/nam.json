@@ -1,0 +1,62 @@
+{
+  "id": "nam",
+  "title": "Thế giới nấm",
+  "intro": "Tai nấm trên mặt đất thường chỉ là phần tạo bào tử của một mạng sợi lan trong đất hoặc gỗ.",
+  "related": [
+    "visinh",
+    "rung"
+  ],
+  "notes": [
+    [
+      "Sợi nấm",
+      "Các sợi nhỏ phân nhánh tiếp xúc với cơ chất trên diện rộng, giúp nấm hấp thu chất dinh dưỡng từ môi trường.",
+      [
+        "b24.1",
+        "b24.2"
+      ]
+    ],
+    [
+      "Nấm rễ",
+      "Nhiều loài nấm trao đổi khoáng chất và nước với rễ cây, nhận lại hợp chất hữu cơ do cây tạo ra.",
+      "b24.3"
+    ],
+    [
+      "Địa y",
+      "Cơ thể địa y hình thành từ mối cộng sinh giữa nấm với tảo hoặc vi khuẩn lam cùng các vi sinh vật khác.",
+      "b24.3"
+    ],
+    [
+      "Nấm phát sáng",
+      "Một số loài nấm phát ra ánh sáng xanh lục nhờ phản ứng hóa học. Tùy loài, phần sáng có thể là hệ sợi hoặc tai nấm.",
+      "fungi"
+    ],
+    [
+      "Nấm men",
+      "Nhiều nấm men sống chủ yếu dưới dạng từng tế bào riêng lẻ. Khí CO₂ do nấm men tạo ra có thể làm bột bánh nở.",
+      [
+        "b24.5",
+        "b7.5"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Phần chìm của một cây nấm",
+    "parts": [
+      [
+        "Hệ sợi",
+        0,
+        "Phần lớn cơ thể nấm có thể ẩn trong lớp mùn. Các sợi phân nhánh làm tăng diện tích tiếp xúc với nguồn chất hữu cơ."
+      ],
+      [
+        "Cuống",
+        0,
+        "Ở dạng nấm minh họa, cuống nâng mũ lên khỏi mặt đất. Khi điều kiện thuận lợi, thể quả nhô lên từ hệ sợi đã phát triển từ trước."
+      ],
+      [
+        "Mũ và phiến",
+        0,
+        "Xoay xuống phía dưới mũ để quan sát các phiến tỏa tròn. Bề mặt rộng của chúng là nơi tạo bào tử ở nhiều loài nấm có mũ."
+      ]
+    ]
+  }
+}

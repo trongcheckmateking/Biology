@@ -1,0 +1,57 @@
+{
+  "id": "tien-su",
+  "title": "Tiền sử gia đình qua ba thế hệ",
+  "intro": "Hai người cùng nói “nhà tôi có bệnh tim”. Một người đang kể về cha mắc bệnh sớm, người kia nhắc tới ông lúc về già. Hai câu chuyện đặt ra những câu hỏi khác nhau.",
+  "related": [
+    "pha-he",
+    "tu-van",
+    "tim"
+  ],
+  "notes": [
+    [
+      "Bắt đầu từ người thân gần",
+      "Nếu có thể, tìm hiểu cả hai bên gia đình qua ba thế hệ. Có thể bắt đầu với bản thân, anh chị em, cha mẹ, anh chị em của cha mẹ và ông bà. Con cái cũng là một phần của tiền sử gia đình.",
+      "family"
+    ],
+    [
+      "Tuổi lúc phát hiện",
+      "Tên bệnh và tuổi được chẩn đoán thường hữu ích hơn một mô tả chung như “ốm lâu”. Tuổi chẩn đoán không nhất thiết là tuổi khởi phát triệu chứng. Nếu chỉ nhớ một khoảng tuổi, hãy nói rõ đó là ước tính.",
+      "collect"
+    ],
+    [
+      "Thông tin bị khuyết",
+      "Nếu chưa hỏi được một người thân về bệnh đang xét, hãy ghi “chưa rõ”. Một ô trống dễ bị hiểu nhầm là người ấy không mắc bệnh. Gia đình ít người hay mất liên lạc có thể khiến một mẫu hình khó nhận ra.",
+      "family"
+    ],
+    [
+      "Điều gì được chia sẻ?",
+      "Ngoài gen, người trong gia đình có thể chia sẻ môi trường sống, thức ăn và thói quen vận động. Bệnh xuất hiện ở nhiều người thân có thể phản ánh nhiều yếu tố cùng lúc.",
+      "collect"
+    ],
+    [
+      "Tôn trọng riêng tư",
+      "Hỏi ý kiến trước khi ghi lại hoặc chia sẻ câu chuyện của người khác. Có thể trao đổi trực tiếp với nhân viên y tế mà không công khai gia phả. Đừng đăng hồ sơ hay kết quả xét nghiệm lên mạng.",
+      "limits"
+    ]
+  ],
+  "exhibit": {
+    "title": "Hai phía của một gia đình",
+    "parts": [
+      [
+        "Bốn ông bà",
+        0,
+        "Thông tin ở thế hệ này thường chỉ còn qua lời kể. Ghi rõ điều nào chắc chắn, điều nào ước đoán và điều nào chưa rõ."
+      ],
+      [
+        "Hai cha mẹ",
+        0,
+        "Đường nối giúp giữ hai phía gia đình tách biệt khi ghi chép. Một bên thiếu thông tin không đồng nghĩa với việc bên ấy không có người mắc bệnh."
+      ],
+      [
+        "Người làm mốc",
+        0,
+        "Thay người làm mốc sẽ thay đổi cách mô tả quan hệ. Sơ đồ giản lược này chỉ theo đường trực hệ, chưa gồm anh chị em hay các nhánh bên."
+      ]
+    ]
+  }
+}

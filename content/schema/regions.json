@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "regionNotes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minProperties": 1
+      },
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "regionNotes"
+  ]
+}

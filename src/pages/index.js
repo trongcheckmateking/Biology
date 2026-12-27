@@ -1,1 +1,1 @@
-import "../encyclopedia/site.js";
+import "../features/encyclopedia/site.js";

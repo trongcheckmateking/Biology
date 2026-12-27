@@ -1,0 +1,62 @@
+{
+  "id": "nuoc",
+  "title": "Sông hồ và đất ngập nước",
+  "intro": "Một lưu vực nối dòng nước từ sườn núi tới đồng bằng, mang theo phù sa và các chất hòa tan.",
+  "related": [
+    "ca",
+    "chim"
+  ],
+  "notes": [
+    [
+      "Suối đầu nguồn",
+      "Ở nhiều suối dốc, nước chảy xiết và giàu oxy. Động vật nhỏ có thể bám dưới đá để tránh bị cuốn đi.",
+      "b44.4"
+    ],
+    [
+      "Hồ nước ngọt",
+      "Ánh sáng giảm theo độ sâu. Tầng nước mặt và tầng sâu vì vậy có thể khác nhau rõ rệt về nhiệt độ và oxy.",
+      "b44.4"
+    ],
+    [
+      "Đầm lầy",
+      "Đất ngập nước thường thiếu oxy dưới bề mặt. Một số cây có mô chứa khí giúp rễ sống trong điều kiện ấy.",
+      [
+        "b44.4",
+        "biodiv10"
+      ]
+    ],
+    [
+      "Đồng bằng sông Cửu Long",
+      "Nhịp lũ và thủy triều làm thay đổi nơi kiếm ăn của cá, độ mặn của nước và lượng phù sa trên đồng ruộng.",
+      "mekong"
+    ],
+    [
+      "Cửa sông",
+      "Nước sông hòa với nước biển tạo ra vùng nước lợ. Độ mặn có thể đổi theo mùa, theo con nước và theo độ sâu.",
+      [
+        "b44.4",
+        "mang"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Từ đồng bằng ra cửa sông",
+    "parts": [
+      [
+        "Dòng chính",
+        3,
+        "Sông đưa nước và trầm tích từ thượng nguồn xuống thấp. Lượng vật liệu đến đồng bằng phụ thuộc vào cả dòng chảy lẫn những gì bị giữ lại trên đường đi."
+      ],
+      [
+        "Nhánh phân lưu",
+        3,
+        "Ở đồng bằng, dòng nước có thể chia thành nhiều nhánh. Khi lượng cát được bổ sung giảm, cán cân giữa bồi tụ và xói lở cũng thay đổi."
+      ],
+      [
+        "Cửa sông",
+        4,
+        "Nước sông gặp biển trong vùng có độ mặn biến đổi. Ranh giới nước lợ dịch chuyển theo thủy triều và lưu lượng sông, không cố định như một đường trên bản đồ."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ly",
+  "title": "Khái niệm y học cổ truyền",
+  "intro": "Những thuật ngữ dưới đây thuộc hệ thống lý luận lịch sử. Cần hiểu chúng theo ngữ cảnh văn bản khi đối chiếu với giải phẫu hiện đại.",
+  "related": [
+    "co",
+    "lichsu"
+  ],
+  "notes": [
+    [
+      "Âm dương",
+      "Khái niệm này mô tả những mặt có quan hệ đối đãi và phụ thuộc trong một hệ tư tưởng cổ. Ý nghĩa tùy vào hiện tượng được mô tả.",
+      "tcm"
+    ],
+    [
+      "Ngũ hành",
+      "Mộc, hỏa, thổ, kim và thủy là năm phạm trù được dùng để diễn giải quan hệ trong lý luận cổ truyền.",
+      "tcm"
+    ],
+    [
+      "Tạng phủ",
+      "Các từ như Tỳ hay Can chỉ những nhóm chức năng trong lý luận cổ truyền. Gắn chúng trực tiếp lên lá lách hoặc gan 3D có thể gây hiểu sai.",
+      "tcm"
+    ],
+    [
+      "Khí, huyết và tân dịch",
+      "Đây là những thuật ngữ có nghĩa riêng trong các trước tác cổ truyền. Không thể chuyển từng khái niệm thành một chỉ số xét nghiệm tương ứng.",
+      "tcm"
+    ],
+    [
+      "Kinh lạc và huyệt",
+      "Kinh lạc là hệ thống mô tả trong y học cổ truyền. Sơ đồ kinh lạc và bản đồ thần kinh hoặc mạch máu có cơ sở xây dựng khác nhau.",
+      [
+        "tcm",
+        "ncc"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Vòng tương sinh trong ngũ hành",
+    "parts": [
+      [
+        "Năm hành",
+        1,
+        "Năm điểm theo thứ tự Mộc, Hỏa, Thổ, Kim, Thủy đại diện cho các phạm trù trong lý luận cổ truyền. Màu dùng để ghi nhớ thứ tự."
+      ],
+      [
+        "Vòng ngoài",
+        1,
+        "Theo quy ước tương sinh, Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim, Kim sinh Thủy, Thủy sinh Mộc. Có thể lần theo vòng ngoài từ điểm xanh lá."
+      ],
+      [
+        "Đường chéo",
+        1,
+        "Hình sao nối các cặp tương khắc, chẳng hạn Thủy và Hỏa. Sơ đồ mô tả lịch sử tư tưởng, không thể hiện cơ chế sinh lý hay tác dụng điều trị."
+      ]
+    ]
+  }
+}

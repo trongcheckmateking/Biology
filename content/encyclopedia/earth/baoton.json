@@ -1,0 +1,65 @@
+{
+  "id": "baoton",
+  "title": "Đa dạng sinh học và bảo tồn",
+  "intro": "Bảo tồn một loài thường cần giữ được cả nơi ở, nguồn thức ăn và đường di chuyển của nó.",
+  "related": [
+    "thu",
+    "thucte"
+  ],
+  "notes": [
+    [
+      "Loài đặc hữu",
+      "Một loài chỉ phân bố tự nhiên trong một vùng nhất định có thể chịu tác động lớn khi nơi ở tại vùng đó thu hẹp.",
+      [
+        "b47.1",
+        "vnforest"
+      ]
+    ],
+    [
+      "Hành lang sinh thái",
+      "Những dải nơi sống nối các mảng rừng giúp động vật di chuyển và duy trì trao đổi di truyền giữa quần thể.",
+      "wildlife"
+    ],
+    [
+      "Loài ngoại lai xâm hại",
+      "Chỉ một phần các loài được đưa đến vùng mới lan rộng và gây tác động nghiêm trọng tới sinh vật bản địa.",
+      "b47.3"
+    ],
+    [
+      "Sách Đỏ",
+      "Mức độ đe dọa của một loài phụ thuộc phạm vi đánh giá và thời điểm công bố. Danh mục quốc gia có thể khác đánh giá toàn cầu.",
+      [
+        "iucn",
+        "b47.4"
+      ]
+    ],
+    [
+      "Thiên nhiên Việt Nam",
+      "Rừng đá vôi Cát Bà, rừng Trường Sơn và vùng đất ngập nước Tràm Chim là ví dụ về ba kiểu sinh cảnh rất khác nhau.",
+      [
+        "biodiv13",
+        "catba"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Hai mảng rừng và một hành lang",
+    "parts": [
+      [
+        "Mảng rừng",
+        1,
+        "Khi nơi sống bị chia cắt, hai nhóm cá thể có thể ở gần nhau theo đường thẳng nhưng hiếm khi gặp nhau."
+      ],
+      [
+        "Dải kết nối",
+        1,
+        "Một dải cây nối hai mảng có thể tạo đường di chuyển. Loài tránh bìa rừng thường cần điều kiện khác loài dễ đi qua đất trống."
+      ],
+      [
+        "Khoảng trống",
+        1,
+        "Tách dải cây ra để hình dung khoảng cách phải vượt qua. Muốn biết hành lang có hiệu quả, cần theo dõi sự di chuyển thực của sinh vật."
+      ]
+    ]
+  }
+}

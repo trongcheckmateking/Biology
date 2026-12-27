@@ -1,0 +1,56 @@
+{
+  "id": "giacngu",
+  "title": "Giấc ngủ và nhịp sinh học",
+  "intro": "Độ buồn ngủ chịu ảnh hưởng đồng thời của thời gian đã thức và đồng hồ sinh học bên trong cơ thể.",
+  "related": [
+    "than",
+    "tamly"
+  ],
+  "notes": [
+    [
+      "Đồng hồ sinh học",
+      "Một nhóm tế bào ở vùng hạ đồi nhận thông tin ánh sáng từ mắt và giúp đồng bộ nhiều nhịp ngày đêm.",
+      "p4.2"
+    ],
+    [
+      "Giấc ngủ NREM",
+      "Các giai đoạn ngủ không cử động mắt nhanh trải từ ngủ nông tới ngủ sâu với hoạt động điện não dạng sóng chậm.",
+      "p4.3"
+    ],
+    [
+      "Giấc ngủ REM",
+      "Giai đoạn này thường đi kèm cử động mắt nhanh và trương lực cơ xương giảm. Những giấc mơ sống động thường được nhớ lại khi thức dậy ở REM.",
+      "p4.3"
+    ],
+    [
+      "Giấc mơ",
+      "Giấc mơ có thể xuất hiện ở nhiều giai đoạn ngủ. Vai trò chính xác của hoạt động mơ vẫn đang được nghiên cứu.",
+      "p4.3"
+    ],
+    [
+      "Lệch múi giờ",
+      "Sau chuyến bay qua nhiều múi giờ, giờ sáng tối bên ngoài thay đổi nhanh hơn khả năng đồng bộ lại của đồng hồ sinh học.",
+      "jet"
+    ]
+  ],
+  "exhibit": {
+    "title": "Ánh sáng và nhịp ngày đêm",
+    "parts": [
+      [
+        "Mặt Trời",
+        0,
+        "Ánh sáng là tín hiệu quan trọng giúp chỉnh đồng hồ bên trong theo môi trường. Thời điểm tiếp nhận ánh sáng ảnh hưởng đến hướng điều chỉnh."
+      ],
+      [
+        "Trái Đất",
+        0,
+        "Sự tự quay tạo chu kỳ sáng tối tại một nơi. Đồng hồ sinh học vẫn có thể duy trì nhịp gần 24 giờ ngay cả khi tín hiệu bên ngoài bị loại bỏ."
+      ],
+      [
+        "Hai địa điểm",
+        4,
+        "Di chuyển nhanh qua nhiều múi giờ làm thời gian địa phương đổi trước khi đồng hồ trong cơ thể kịp đồng bộ. Các cơ quan cũng có thể điều chỉnh với tốc độ khác nhau."
+      ]
+    ]
+  }
+}

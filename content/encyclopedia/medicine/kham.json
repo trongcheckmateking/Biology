@@ -1,0 +1,62 @@
+{
+  "id": "kham",
+  "title": "Khám bệnh và xét nghiệm",
+  "intro": "Mỗi phép đo chỉ ghi nhận một phần của cơ thể. Ý nghĩa của kết quả còn tùy bối cảnh và lý do thực hiện.",
+  "related": [
+    "hinhanh",
+    "nghien",
+    "tu-van"
+  ],
+  "notes": [
+    [
+      "Khám lâm sàng",
+      "Hỏi bệnh và khám trực tiếp giúp làm rõ thời điểm, diễn biến và những dấu hiệu đi kèm trước khi lựa chọn xét nghiệm.",
+      "exam"
+    ],
+    [
+      "Đo huyết áp",
+      "Số tâm thu và tâm trương phản ánh áp lực động mạch ở hai giai đoạn của chu kỳ tim. Kết quả có thể dao động giữa các lần đo.",
+      "pressure"
+    ],
+    [
+      "Công thức máu",
+      "Xét nghiệm cung cấp thông tin về hồng cầu, bạch cầu và tiểu cầu. Cần xem đơn vị và khoảng tham chiếu của nơi xét nghiệm.",
+      [
+        "bloodVN",
+        "blood",
+        "a18.3",
+        "cells"
+      ]
+    ],
+    [
+      "Xét nghiệm sinh hóa",
+      "Các phép đo như glucose, creatinine hay một số enzyme trong máu phản ánh những khía cạnh khác nhau của chuyển hóa và chức năng cơ quan.",
+      "chemistry"
+    ],
+    [
+      "Điện tâm đồ",
+      "Các điện cực trên da ghi lại biến đổi điện thế liên quan hoạt động của tim. Đường ghi thể hiện tín hiệu điện chứ không trực tiếp cho thấy dòng máu.",
+      "ecg"
+    ]
+  ],
+  "exhibit": {
+    "title": "Ba thành phần của công thức máu",
+    "parts": [
+      [
+        "Hồng cầu",
+        2,
+        "Hồng cầu trưởng thành có dạng đĩa lõm hai mặt. Số lượng hồng cầu, lượng hemoglobin và thể tích trung bình là các đại lượng khác nhau."
+      ],
+      [
+        "Bạch cầu",
+        2,
+        "Bạch cầu có nhiều nhóm với vai trò khác nhau. Hình minh họa một bạch cầu có nhân chia múi. Tổng số bạch cầu không cho biết riêng từng nhóm."
+      ],
+      [
+        "Tiểu cầu",
+        2,
+        "Các mảnh tế bào nhỏ này tham gia cầm máu. Kích thước và số lượng trong mẫu được điều chỉnh để dễ nhìn, không phản ánh tỉ lệ trong máu."
+      ]
+    ]
+  }
+}

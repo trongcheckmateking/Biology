@@ -1,0 +1,56 @@
+{
+  "id": "giacquan",
+  "title": "Giác quan và tri giác",
+  "intro": "Cảm nhận thế giới là kết quả của cơ quan giác quan và cách não kết hợp những tín hiệu nhận được.",
+  "related": [
+    "nao",
+    "thu"
+  ],
+  "notes": [
+    [
+      "Thị giác",
+      "Tế bào que trong võng mạc nhạy với ánh sáng yếu. Tế bào nón giúp phân biệt màu sắc và chi tiết trong điều kiện đủ sáng.",
+      "b36.5"
+    ],
+    [
+      "Thính giác",
+      "Dao động âm truyền tới ốc tai, làm lệch các bó lông cảm giác. Từ đó tín hiệu được chuyển tới dây thần kinh thính giác.",
+      "b36.4"
+    ],
+    [
+      "Khứu giác và vị giác",
+      "Khi nhai, phân tử mùi đi từ miệng lên mũi. Vì vậy thức ăn có thể kém đậm đà khi ta bị nghẹt mũi.",
+      "b36.3"
+    ],
+    [
+      "Thăng bằng",
+      "Các ống bán khuyên ở tai trong cảm nhận chuyển động quay của đầu. Não kết hợp thông tin này với thị giác và cảm giác cơ thể.",
+      "b36.4"
+    ],
+    [
+      "Cảm nhận tư thế",
+      "Thụ thể trong cơ và gân cho biết vị trí, chuyển động và lực. Nhờ vậy ta có thể chạm vào mũi khi nhắm mắt.",
+      "b36.2"
+    ]
+  ],
+  "exhibit": {
+    "title": "Mắt qua một mặt cắt",
+    "parts": [
+      [
+        "Giác mạc",
+        0,
+        "Tại bề mặt cong tiếp xúc không khí, ánh sáng đổi hướng mạnh. Giác mạc đóng góp phần lớn công suất hội tụ của mắt."
+      ],
+      [
+        "Thủy tinh thể",
+        0,
+        "Độ cong thay đổi khi mắt điều tiết. Khi nhìn gần, thủy tinh thể thường tròn hơn để đưa ảnh về đúng mặt phẳng võng mạc."
+      ],
+      [
+        "Võng mạc",
+        0,
+        "Lớp nhạy sáng lót phía sau mắt. Vùng trung tâm có mật độ tế bào nón cao, trong khi tế bào que góp phần quan trọng khi nhìn trong tối."
+      ]
+    ]
+  }
+}

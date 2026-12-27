@@ -1,0 +1,56 @@
+{
+  "id": "nao",
+  "title": "Não và hệ thần kinh",
+  "intro": "Mỗi lần chạm vào một vật, tín hiệu từ da đi qua các đường thần kinh và được xử lý ở nhiều nơi.",
+  "related": [
+    "giacquan",
+    "da"
+  ],
+  "notes": [
+    [
+      "Tế bào thần kinh",
+      "Nơron tiếp nhận tín hiệu qua nhiều nhánh và có thể truyền xung điện dọc sợi trục tới tế bào khác.",
+      "b35.1"
+    ],
+    [
+      "Khớp thần kinh",
+      "Ở nhiều khớp thần kinh, phân tử truyền tin vượt qua khe hẹp rồi gắn vào thụ thể trên tế bào tiếp nhận.",
+      "b35.2"
+    ],
+    [
+      "Vỏ não",
+      "Các vùng vỏ não có những chức năng chuyên biệt nhưng hoạt động phối hợp trong các mạng lưới khi ta nhìn, nói hoặc di chuyển.",
+      "b35.3"
+    ],
+    [
+      "Tiểu não",
+      "Tiểu não góp phần đối chiếu cử động dự kiến với thông tin cảm giác, giúp phối hợp động tác và điều chỉnh sai lệch.",
+      "b35.3"
+    ],
+    [
+      "Tủy sống",
+      "Tủy sống vừa truyền tín hiệu giữa não và cơ thể, vừa xử lý một số phản xạ nhanh như rụt tay khỏi vật nóng.",
+      "a13.2"
+    ]
+  ],
+  "exhibit": {
+    "title": "Nơron với sợi trục có myelin",
+    "parts": [
+      [
+        "Thân và nhánh",
+        0,
+        "Nhiều nhánh tiếp nhận tín hiệu từ các tế bào khác. Các tín hiệu cùng tác động đến khả năng xuất hiện một xung ở đoạn đầu sợi trục."
+      ],
+      [
+        "Bao myelin",
+        0,
+        "Lớp cách điện bao quanh từng đoạn sợi trục và để hở các eo Ranvier. Xung được tái tạo tại các eo, giúp truyền tín hiệu nhanh."
+      ],
+      [
+        "Cúc tận cùng",
+        1,
+        "Khi xung tới đầu tận cùng ở một synapse hóa học, chất dẫn truyền có thể được giải phóng và gắn vào thụ thể ở tế bào kế tiếp."
+      ]
+    ]
+  }
+}

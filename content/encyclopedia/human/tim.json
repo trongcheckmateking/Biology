@@ -1,0 +1,63 @@
+{
+  "id": "tim",
+  "title": "Tim, máu và tuần hoàn",
+  "intro": "Hai vòng tuần hoàn đưa máu từ tim đến phổi rồi đi khắp cơ thể. Mỗi đoạn đường có cấu tạo riêng.",
+  "related": [
+    "hohap",
+    "mien",
+    "thalassemia"
+  ],
+  "notes": [
+    [
+      "Bốn buồng tim",
+      "Tâm nhĩ nhận máu trở về. Tâm thất bơm máu tới phổi hoặc các cơ quan trong cơ thể.",
+      "a19.1"
+    ],
+    [
+      "Van tim",
+      "Chênh lệch áp suất làm van mở và đóng, giúp máu đi theo một chiều trong mỗi nhịp tim.",
+      [
+        "a19.2",
+        "vnhospital2"
+      ]
+    ],
+    [
+      "Động mạch và tĩnh mạch",
+      "Động mạch dẫn máu ra khỏi tim. Tĩnh mạch đưa máu về tim, dù máu đó giàu hay nghèo oxy.",
+      "a20.1"
+    ],
+    [
+      "Mao mạch",
+      "Thành mạch rất mỏng và mạng lưới phân nhánh dày tạo điều kiện trao đổi khí, nước và các chất với mô.",
+      "a20.3"
+    ],
+    [
+      "Hồng cầu",
+      "Đĩa lõm hai mặt có diện tích bề mặt lớn so với thể tích. Hemoglobin trong hồng cầu gắn và vận chuyển oxy.",
+      [
+        "a18.3",
+        "bloodVN"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Đường đi qua một giường mao mạch",
+    "parts": [
+      [
+        "Tiểu động mạch",
+        2,
+        "Máu đi từ động mạch vào các nhánh nhỏ. Cơ trơn trong thành tiểu động mạch thay đổi đường kính và điều chỉnh lượng máu vào mô."
+      ],
+      [
+        "Mao mạch",
+        3,
+        "Dòng máu phân chia qua nhiều đường song song. Tổng diện tích tiết diện lớn làm vận tốc trung bình giảm, tạo điều kiện trao đổi qua thành mỏng."
+      ],
+      [
+        "Tiểu tĩnh mạch",
+        2,
+        "Các nhánh nhỏ hợp lại đưa máu về tim. Màu xanh là quy ước trên sơ đồ, máu tĩnh mạch thực tế có màu đỏ sẫm."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "caythuoc",
+  "title": "Hồ sơ cây thuốc",
+  "intro": "Một tách trà, một cao chiết và một viên bổ sung có thể cùng xuất phát từ một cây. Kết quả nghiên cứu cần gắn với đúng dạng sản phẩm.",
+  "related": [
+    "duoc",
+    "thuoc",
+    "tieuhoa"
+  ],
+  "notes": [
+    [
+      "Gừng và nghệ",
+      "Hai loài cùng họ Gừng và cùng có thân rễ. Gingerol thường được nhắc đến ở gừng, còn curcuminoid ở nghệ.",
+      [
+        "ginger",
+        "turmeric"
+      ]
+    ],
+    [
+      "Bạc hà cay",
+      "Một số nghiên cứu ở người dùng viên tinh dầu bạc hà cay có bao tan trong ruột. Kết quả ấy không tự động áp dụng cho trà lá.",
+      "peppermint"
+    ],
+    [
+      "Tỏi",
+      "Tỏi trong bữa ăn và chế phẩm bổ sung có mức phơi nhiễm khác nhau. Một số chế phẩm có thể làm tăng nguy cơ chảy máu khi dùng cùng thuốc chống đông.",
+      "garlic"
+    ],
+    [
+      "Trà xanh",
+      "Đồ uống pha từ lá và cao chiết cô đặc khác nhau về hàm lượng. Báo cáo an toàn của một dạng cần được đọc trong bối cảnh dạng đó.",
+      "greenTea"
+    ],
+    [
+      "Nhân sâm châu Á",
+      "Tên khoa học Panax ginseng giúp phân biệt loài này với các cây khác cũng được gọi là sâm. Thành phần sản phẩm có thể khác nhau đáng kể.",
+      "ginseng"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một củ tỏi có nhiều tép",
+    "parts": [
+      [
+        "Vỏ khô",
+        2,
+        "Lớp vỏ ngoài bao quanh cả cụm. Khi đọc nghiên cứu, cần phân biệt nguyên liệu nguyên củ với từng dạng sản phẩm đã chế biến."
+      ],
+      [
+        "Tép tỏi",
+        2,
+        "Mỗi tép là một chồi có phần dự trữ. Nhiều tép tụ quanh một trục ngắn thay vì tạo thành khối đặc như một rễ phình to."
+      ],
+      [
+        "Đế củ",
+        2,
+        "Rễ mọc từ phần đế ngắn bên dưới. Thân hành của tỏi khác thân rễ gừng dù cả hai đều thường được gọi là củ."
+      ]
+    ]
+  }
+}

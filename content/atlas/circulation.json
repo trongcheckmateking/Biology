@@ -1,0 +1,24 @@
+{
+  "data": [
+    [
+      "Tâm nhĩ phải",
+      "Máu nghèo oxy từ cơ thể theo các tĩnh mạch chủ về đây.",
+      "Qua van ba lá → tâm thất phải"
+    ],
+    [
+      "Tâm thất phải",
+      "Buồng này bơm máu qua van động mạch phổi đến phổi. Tại phổi, máu nhận oxy và thải CO₂.",
+      "Phổi → tĩnh mạch phổi → tâm nhĩ trái"
+    ],
+    [
+      "Tâm nhĩ trái",
+      "Các tĩnh mạch phổi đưa máu giàu oxy từ phổi về buồng này.",
+      "Qua van hai lá → tâm thất trái"
+    ],
+    [
+      "Tâm thất trái",
+      "Thành cơ dày giúp tạo áp lực để đẩy máu qua van động mạch chủ đi nuôi cơ thể.",
+      "Cơ thể → tĩnh mạch chủ → tâm nhĩ phải"
+    ]
+  ]
+}

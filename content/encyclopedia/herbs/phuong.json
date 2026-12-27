@@ -1,0 +1,59 @@
+{
+  "id": "phuong",
+  "title": "Phương pháp cổ truyền",
+  "intro": "Mỗi phương pháp có lịch sử, cách diễn giải và phạm vi nghiên cứu riêng. Việc đánh giá lợi ích và rủi ro phụ thuộc từng tình trạng cụ thể.",
+  "related": [
+    "ly",
+    "nghien"
+  ],
+  "notes": [
+    [
+      "Bài thuốc",
+      "Bài thuốc có thể phối hợp nhiều vị. Một nghiên cứu trên hỗn hợp khó cho biết riêng từng thành phần đã góp phần thế nào vào kết quả.",
+      [
+        "who",
+        "ncc"
+      ]
+    ],
+    [
+      "Châm cứu",
+      "Đây là phương pháp dùng kim tác động tại các vị trí trên cơ thể. Nghiên cứu đánh giá từng vấn đề sức khỏe và cần xem xét cả rủi ro của thủ thuật.",
+      "ncc2"
+    ],
+    [
+      "Xoa bóp và bấm huyệt",
+      "Tài liệu thường mô tả tác động bằng tay lên mô mềm hoặc vị trí quy ước. Hiệu quả và giới hạn cần xem theo từng mục tiêu nghiên cứu.",
+      "massage"
+    ],
+    [
+      "Cứu ngải",
+      "Phương pháp này sử dụng nhiệt từ vật liệu chứa ngải. Khi đọc về an toàn cần lưu ý nguy cơ bỏng và tiếp xúc với khói.",
+      "moxa"
+    ],
+    [
+      "Dưỡng sinh",
+      "Nhiều truyền thống kết hợp chuyển động, hơi thở và sự chú ý. Khi so sánh nghiên cứu cần phân biệt hoạt động cụ thể với tên gọi chung.",
+      "tai"
+    ]
+  ],
+  "exhibit": {
+    "title": "Đọc bằng chứng về một hỗn hợp",
+    "parts": [
+      [
+        "Thành phần",
+        0,
+        "Ba vật mẫu chỉ minh họa các thành phần khác nhau. Loài, bộ phận dùng và dạng sản phẩm đều ảnh hưởng đến khả năng so sánh hai nghiên cứu."
+      ],
+      [
+        "Vật chứa",
+        0,
+        "Nếu một thử nghiệm đánh giá cả hỗn hợp, kết quả thuộc về hỗn hợp ấy. Muốn quy tác động cho từng thành phần cần bằng chứng riêng."
+      ],
+      [
+        "Phiếu ghi",
+        0,
+        "Tìm xem nghiên cứu so sánh với gì, đo kết quả nào và có ghi nhận tác dụng không mong muốn hay không. Đây là mô hình đọc tài liệu, không phải công thức sử dụng."
+      ]
+    ]
+  }
+}

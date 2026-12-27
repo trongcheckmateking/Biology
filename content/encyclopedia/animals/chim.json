@@ -1,0 +1,62 @@
+{
+  "id": "chim",
+  "title": "Chim",
+  "intro": "Bộ lông có vai trò giữ ấm, tạo lực nâng, ngụy trang và gửi tín hiệu cho đồng loại.",
+  "related": [
+    "hanhvi",
+    "baoton"
+  ],
+  "notes": [
+    [
+      "Lông vũ",
+      "Các nhánh nhỏ trên lông cánh móc vào nhau thành một mặt liên tục. Chim dùng mỏ chỉnh lại những phần bị tách.",
+      "feather"
+    ],
+    [
+      "Di cư",
+      "Một số loài chim kết hợp vị trí Mặt Trời, sao, địa hình và tín hiệu từ trường để định hướng trên đường dài.",
+      [
+        "bird",
+        "biodiv2"
+      ]
+    ],
+    [
+      "Tiếng hót",
+      "Ở nhiều loài chim hót, chim non nghe tiếng của chim trưởng thành rồi dần điều chỉnh âm thanh do mình tạo ra.",
+      "birds"
+    ],
+    [
+      "Mỏ chim",
+      "Mỏ ngắn khỏe có thể làm vỡ hạt cứng, còn mỏ dài mảnh thuận lợi khi thăm dò hoa hoặc nền bùn. Tuy vậy, chỉ nhìn hình dáng mỏ vẫn chưa đủ để suy ra chính xác chế độ ăn của một loài.",
+      "beak"
+    ],
+    [
+      "Chim ở đất ngập nước",
+      "Chân dài của cò giúp chúng lội kiếm ăn. Màng giữa các ngón chân vịt lại đẩy nước khi bơi.",
+      [
+        "wading",
+        "b44.4"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Cấu trúc lông cánh",
+    "parts": [
+      [
+        "Trục",
+        0,
+        "Trục giữa dày ở gốc và mảnh dần về ngọn. Cấu trúc này vừa đỡ phiến lông vừa cho phép ngọn lông uốn khi chịu lực."
+      ],
+      [
+        "Phiến hẹp",
+        0,
+        "Các nhánh xiên nối nhau thành một mặt. Phiến ở mép trước của nhiều lông cánh sơ cấp hẹp hơn phiến đối diện."
+      ],
+      [
+        "Phiến rộng",
+        0,
+        "Trên mỗi nhánh còn có các nhánh nhỏ hơn với móc li ti. Khi chim rỉa lông, các móc có thể gài lại những chỗ bị tách."
+      ]
+    ]
+  }
+}

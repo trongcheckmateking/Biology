@@ -8,7 +8,7 @@ export default defineConfig({
       preserveEntrySignatures: "exports-only",
       input: {
         ...Object.fromEntries(pages.map((name) => [name, name + ".html"])),
-        exhibit: "src/encyclopedia/interactive.js",
+        exhibit: "src/features/encyclopedia/interactive.js",
       },
       output: {
         entryFileNames: (chunk) =>

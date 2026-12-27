@@ -1,0 +1,62 @@
+{
+  "id": "vandong",
+  "title": "Vận động và cơ sinh học",
+  "intro": "Một bước chân liên quan đến đòn bẩy của xương, lực kéo của cơ và tín hiệu phản hồi từ mặt đất.",
+  "related": [
+    "da",
+    "tim"
+  ],
+  "notes": [
+    [
+      "Đi bộ",
+      "Trong một chu kỳ bước đi, chân luân phiên chịu trọng lượng và đưa về trước. Có lúc cả hai bàn chân cùng tiếp đất.",
+      "work"
+    ],
+    [
+      "Chạy bộ",
+      "Khi chạy thường có một khoảng cả hai chân cùng rời đất. Gân có thể tích trữ rồi giải phóng một phần năng lượng đàn hồi.",
+      "run"
+    ],
+    [
+      "Sức mạnh cơ",
+      "Lực cơ phụ thuộc số đơn vị vận động được huy động, nhịp phát xung thần kinh và cấu trúc của cơ.",
+      [
+        "a10.4",
+        "a10.3"
+      ]
+    ],
+    [
+      "Sức bền",
+      "Khả năng cung cấp và sử dụng oxy của tim, phổi, máu và cơ cùng góp phần duy trì vận động kéo dài.",
+      [
+        "a10.6",
+        "iat"
+      ]
+    ],
+    [
+      "Thích nghi với độ cao",
+      "Ở độ cao lớn, áp suất riêng phần của oxy thấp hơn. Cơ thể có thể thay đổi thông khí và dần điều chỉnh sản xuất hồng cầu.",
+      "a22.6"
+    ]
+  ],
+  "exhibit": {
+    "title": "Sự trượt của các sợi trong cơ",
+    "parts": [
+      [
+        "Hai đĩa Z",
+        2,
+        "Đoạn giữa hai đĩa Z là một sarcomere. Khi nó co ngắn, hai đĩa tiến gần nhau, còn chiều dài của từng sợi protein gần như giữ nguyên."
+      ],
+      [
+        "Sợi mảnh",
+        2,
+        "Sợi actin neo ở đĩa Z và hướng vào giữa. Khi co, phần chồng lấp với sợi dày tăng lên."
+      ],
+      [
+        "Sợi dày",
+        2,
+        "Đầu myosin tạo lực qua những chu kỳ bám và nhả actin có sự tham gia của ATP. Nhiều sarcomere nối tiếp khiến cả sợi cơ ngắn lại."
+      ]
+    ]
+  }
+}

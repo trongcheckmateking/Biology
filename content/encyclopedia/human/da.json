@@ -1,0 +1,65 @@
+{
+  "id": "da",
+  "title": "Da, cơ, xương và khớp",
+  "intro": "Một động tác vươn tay đòi hỏi xương làm đòn bẩy, cơ tạo lực và cảm giác chỉ dẫn vị trí.",
+  "related": [
+    "vandong",
+    "nao"
+  ],
+  "notes": [
+    [
+      "Làn da",
+      "Lớp sừng giúp hạn chế mất nước. Tuyến mồ hôi và mạch máu trong da cùng tham gia điều hòa nhiệt độ.",
+      [
+        "a5.1",
+        "a5.3"
+      ]
+    ],
+    [
+      "Cơ xương",
+      "Khi cơ co, các sợi protein trượt lên nhau làm ngắn đơn vị co cơ và tạo lực truyền qua gân.",
+      "a10.3"
+    ],
+    [
+      "Bộ xương",
+      "Xương liên tục được tái tạo. Phần xương xốp có mạng bè giúp chịu lực với khối lượng vật liệu tương đối nhỏ.",
+      [
+        "a6.1",
+        "a6.3"
+      ]
+    ],
+    [
+      "Sụn khớp",
+      "Lớp sụn trơn ở đầu xương cùng dịch khớp giúp các bề mặt trượt lên nhau với ma sát thấp.",
+      "a9.4"
+    ],
+    [
+      "Gân và dây chằng",
+      "Gân thường nối cơ với xương, còn dây chằng nối các xương với nhau và giúp ổn định khớp.",
+      [
+        "a9.4",
+        "a10.2"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Khớp hoạt dịch ở trạng thái nghỉ",
+    "parts": [
+      [
+        "Đầu xương",
+        2,
+        "Đầu xương bè ra giúp phân bố tải trên diện tích lớn. Phía trong có các bè xương với nhiều khoảng trống."
+      ],
+      [
+        "Sụn khớp",
+        3,
+        "Lớp sụn trơn ở hai mặt đối diện giúp giảm ma sát. Sụn khớp không có mạch máu trực tiếp, chất dinh dưỡng đến nhờ khuếch tán."
+      ],
+      [
+        "Dây chằng",
+        4,
+        "Dây chằng nối xương với xương và giới hạn một số hướng chuyển động. Gân lại truyền lực từ cơ tới xương."
+      ]
+    ]
+  }
+}

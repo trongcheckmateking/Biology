@@ -1,0 +1,59 @@
+{
+  "id": "tebao",
+  "title": "Tế bào và mô",
+  "intro": "Một cơ thể có thể bắt đầu từ một tế bào rồi hình thành hàng trăm kiểu tế bào chuyên biệt.",
+  "related": [
+    "phantu",
+    "taotao"
+  ],
+  "notes": [
+    [
+      "Màng tế bào",
+      "Hai lớp phân tử lipid tạo ranh giới linh hoạt. Protein trên màng tham gia vận chuyển chất và tiếp nhận tín hiệu.",
+      "b5.1"
+    ],
+    [
+      "Nhân tế bào",
+      "Ở sinh vật nhân thực, phần lớn ADN nằm trong nhân. Lỗ trên màng nhân cho phép nhiều phân tử đi qua có chọn lọc.",
+      "b4.3"
+    ],
+    [
+      "Ty thể",
+      "Ty thể tham gia chuyển năng lượng từ chất dinh dưỡng thành ATP, dạng năng lượng hóa học tế bào có thể sử dụng.",
+      [
+        "b4.3",
+        "b7.4"
+      ]
+    ],
+    [
+      "Bộ khung tế bào",
+      "Mạng sợi protein bên trong giúp duy trì hình dáng, di chuyển tế bào và vận chuyển vật chất giữa các vùng.",
+      "b4.5"
+    ],
+    [
+      "Các loại mô",
+      "Biểu mô che phủ bề mặt, mô liên kết nâng đỡ, mô cơ tạo lực và mô thần kinh truyền tín hiệu. Cơ quan thường kết hợp nhiều loại mô.",
+      "b33.2"
+    ]
+  ],
+  "exhibit": {
+    "title": "Ty thể qua một mặt cắt",
+    "parts": [
+      [
+        "Màng ngoài",
+        2,
+        "Màng ngoài bao lấy toàn bộ bào quan. Giữa hai màng có một khoang hẹp, quan trọng với sự chênh lệch nồng độ ion hydro."
+      ],
+      [
+        "Màng trong",
+        2,
+        "Màng trong gấp thành các mào, tăng diện tích cho những phức hợp tham gia hô hấp tế bào. Độ gấp có thể khác nhau giữa các loại mô."
+      ],
+      [
+        "Chất nền",
+        2,
+        "Nhiều phản ứng chuyển hóa diễn ra trong chất nền. Ty thể có ADN riêng, nhưng phần lớn protein của nó được mã hóa bởi các gen trong nhân."
+      ]
+    ]
+  }
+}

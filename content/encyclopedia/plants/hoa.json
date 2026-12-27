@@ -1,0 +1,59 @@
+{
+  "id": "hoa",
+  "title": "Hoa và sự thụ phấn",
+  "intro": "Một bông hoa có thể là nơi kiếm ăn, nơi trú ẩn hoặc một chiếc bẫy đánh lừa côn trùng.",
+  "related": [
+    "contrung",
+    "tienhoa"
+  ],
+  "notes": [
+    [
+      "Hương hoa",
+      "Mùi của hoa là hỗn hợp nhiều phân tử bay hơi. Một số hoa nở về đêm tỏa hương mạnh vào lúc bướm đêm hoạt động.",
+      "floral"
+    ],
+    [
+      "Màu tử ngoại",
+      "Một số hoa có hoa văn phản xạ tia tử ngoại mà ong nhìn thấy được, trong khi mắt người chỉ thấy một màu gần như đồng nhất.",
+      [
+        "b32.2",
+        "uv"
+      ]
+    ],
+    [
+      "Thụ phấn nhờ gió",
+      "Nhiều loài cỏ có hoa nhỏ, ít sặc sỡ nhưng thả lượng lớn hạt phấn theo gió.",
+      "b32.2"
+    ],
+    [
+      "Lan giả côn trùng",
+      "Một số loài lan mô phỏng hình dáng hoặc mùi của côn trùng cái, khiến con đực mang phấn từ hoa này sang hoa khác.",
+      "orchid"
+    ],
+    [
+      "Hoa đơn và cụm hoa",
+      "Phần trông như một bông hướng dương thực ra gồm nhiều hoa nhỏ riêng biệt nằm cạnh nhau trên một đế chung.",
+      "sunflower"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một cụm hướng dương",
+    "parts": [
+      [
+        "Hoa ở rìa",
+        4,
+        "Mỗi phần vàng trông giống một cánh thực ra là tràng của một hoa ở rìa. Các hoa này ở hướng dương thường không tạo quả."
+      ],
+      [
+        "Hoa ở đĩa",
+        4,
+        "Mỗi hoa nhỏ trong đĩa có thể tạo một quả riêng. Các vòng hoa thường nở lần lượt từ phía ngoài vào tâm, trải cơ hội thụ phấn qua nhiều ngày."
+      ],
+      [
+        "Đế cụm hoa",
+        4,
+        "Đổi góc nhìn để thấy nhiều hoa chung một đế. Thứ thường gọi là hạt hướng dương còn cả vỏ thực chất là một quả khô."
+      ]
+    ]
+  }
+}

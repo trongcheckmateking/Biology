@@ -1,0 +1,62 @@
+{
+  "id": "viet",
+  "title": "Cây cỏ Việt Nam",
+  "intro": "Từ ao làng tới rừng ngập mặn, hình dạng của cây kể nhiều điều về nơi chúng sống.",
+  "related": [
+    "rung",
+    "duoc"
+  ],
+  "notes": [
+    [
+      "Sen",
+      "Bề mặt lá sen có những nhú cực nhỏ phủ tinh thể sáp. Giọt nước chạm rất ít vào mặt lá nên dễ lăn và cuốn theo bụi.",
+      "lotus"
+    ],
+    [
+      "Lúa nước",
+      "Những khoảng chứa khí trong mô cây lúa giúp vận chuyển oxy từ phần trên mặt đất tới rễ trong bùn ngập nước.",
+      "rice"
+    ],
+    [
+      "Tre",
+      "Tre thuộc họ Hòa thảo, cùng họ với lúa. Thân tre có đốt, các lóng của nhiều loài rỗng và hóa gỗ cứng.",
+      [
+        "bamboo",
+        "bamboo2"
+      ]
+    ],
+    [
+      "Đước",
+      "Những rễ chống vươn từ thân xuống bùn giúp cây đứng vững trên nền đất ven biển thường xuyên chịu tác động của thủy triều.",
+      [
+        "mang",
+        "mangrove"
+      ]
+    ],
+    [
+      "Cà phê",
+      "Hạt cà phê nằm bên trong một quả thịt. Một quả thường mang hai hạt có một mặt phẳng áp vào nhau.",
+      "coffee"
+    ]
+  ],
+  "exhibit": {
+    "title": "Cành cà phê và quả bổ đôi",
+    "parts": [
+      [
+        "Quả nguyên",
+        4,
+        "Các quả mọc thành nhóm sát cành. Phần thịt bao quanh hạt nằm bên dưới vỏ ngoài của quả."
+      ],
+      [
+        "Vỏ và thịt quả",
+        4,
+        "Phần màu đỏ trong mặt cắt đại diện cho thành quả. Phần dùng để rang nằm sâu hơn bên trong."
+      ],
+      [
+        "Hai hạt",
+        4,
+        "Hai hạt thường ép mặt phẳng vào nhau. Khi chỉ một hạt phát triển, nó có thể tròn hơn, thường được gọi là cà phê culi."
+      ]
+    ]
+  }
+}

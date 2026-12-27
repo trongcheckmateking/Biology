@@ -1,0 +1,59 @@
+{
+  "id": "quang",
+  "title": "Sinh lý thực vật",
+  "intro": "Một thân cây đứng yên vẫn liên tục trao đổi nước, khí và năng lượng với môi trường.",
+  "related": [
+    "hinh",
+    "khihau"
+  ],
+  "notes": [
+    [
+      "Quang hợp",
+      "Lục lạp thu nhận ánh sáng để tạo chất hữu cơ từ CO₂ và nước. Oxy được giải phóng trong quá trình này có nguồn gốc từ nước.",
+      "b8.2"
+    ],
+    [
+      "Dòng nước trong cây",
+      "Khi nước bay hơi ở lá, sức căng được truyền xuống cột nước trong mạch gỗ, góp phần kéo nước từ rễ lên cao.",
+      "b30.5"
+    ],
+    [
+      "Khí khổng",
+      "Các cặp tế bào bao quanh lỗ khí điều chỉnh độ mở, giúp lá cân bằng giữa thu nhận CO₂ và hạn chế mất nước.",
+      [
+        "b30.4",
+        "b30.5"
+      ]
+    ],
+    [
+      "Cây hướng sáng",
+      "Khi hai phía của thân non kéo dài với tốc độ khác nhau, thân có thể cong về phía nguồn sáng.",
+      "b30.6"
+    ],
+    [
+      "Ngủ nghỉ của hạt",
+      "Một số hạt vẫn sống nhưng chưa nảy mầm dù có nước. Trạng thái ngủ giúp chúng chờ điều kiện theo mùa thích hợp hơn.",
+      "b32.2"
+    ]
+  ],
+  "exhibit": {
+    "title": "Khí khổng trên biểu bì lá",
+    "parts": [
+      [
+        "Biểu bì",
+        2,
+        "Nhìn từ trên xuống, các tế bào biểu bì ghép kín như một lớp lát. Lớp sáp bên ngoài giúp hạn chế mất nước."
+      ],
+      [
+        "Tế bào khí khổng",
+        2,
+        "Hai tế bào hình hạt đậu ở nhiều cây hai lá mầm thay đổi hình dạng theo sức trương. Khi căng nước, chúng cong ra hai phía, mở rộng khe ở giữa."
+      ],
+      [
+        "Trao đổi khí",
+        0,
+        "Khi lá quang hợp mạnh, CO₂ thường khuếch tán vào trong, còn hơi nước thoát ra ngoài. Đóng bớt khe giúp tiết kiệm nước nhưng cũng hạn chế lượng CO₂ đi vào."
+      ]
+    ]
+  }
+}

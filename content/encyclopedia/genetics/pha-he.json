@@ -1,0 +1,57 @@
+{
+  "id": "pha-he",
+  "title": "Cách đọc phả hệ y học",
+  "intro": "Nhiều người trong một nhà có cùng đặc điểm. Để tìm hiểu vì sao, ta cần biết họ có quan hệ gì, đặc điểm xuất hiện khi nào và thông tin nào còn thiếu.",
+  "related": [
+    "tien-su",
+    "kieu-di-truyen",
+    "gene"
+  ],
+  "notes": [
+    [
+      "Từ gia phả đến phả hệ",
+      "Gia phả lưu lại các mối quan hệ và câu chuyện của dòng họ. Trong di truyền y học, người lập phả hệ chọn một đặc điểm cụ thể để theo dõi qua các thế hệ. Họ cần phân biệt quan hệ sinh học với quan hệ nuôi dưỡng hay hôn nhân.",
+      "chart"
+    ],
+    [
+      "Đọc từ chú giải",
+      "Trong ví dụ này, hình tô kín cho biết người có đặc điểm đang xét. Dấu hỏi là chưa rõ. Cần đọc chú giải của từng sơ đồ trước khi diễn giải màu tô, ký hiệu mang gen hay dấu gạch chéo.",
+      "symbols"
+    ],
+    [
+      "Theo đường nối",
+      "Số La Mã chỉ thế hệ. Đọc từng hàng từ trái sang phải, rồi lần theo đường đi xuống thế hệ con. Hai người cùng hàng có thể thuộc hai nhánh khác nhau. Xem đường nối để biết họ có chung cha mẹ hay không.",
+      "symbols"
+    ],
+    [
+      "Người được khảo sát",
+      "Mũi tên thường chỉ người được chú ý đầu tiên trong đợt đánh giá. Người đó không nhất thiết là thành viên đầu tiên của gia đình có đặc điểm này.",
+      "symbols"
+    ],
+    [
+      "Đọc ký hiệu một cách thận trọng",
+      "Khuyến nghị cập nhật năm 2022 làm rõ cách mô tả giới và giới tính được ghi nhận khi sinh, cùng cách thể hiện tình trạng mang gen. Không suy ra những thông tin này từ tên, hình đại diện hay cách xưng hô.",
+      "update"
+    ]
+  ],
+  "exhibit": {
+    "title": "Theo đường nối của ba thế hệ",
+    "parts": [
+      [
+        "Thế hệ I",
+        2,
+        "Hai ký hiệu trên cùng là cặp ở thế hệ đầu trong sơ đồ hư cấu. Đường ngang giữa hai người và đường đi xuống con mang ý nghĩa khác nhau."
+      ],
+      [
+        "Thế hệ II",
+        2,
+        "Hai nhánh từ cùng một đường anh chị em dẫn đến hai người con. Người còn lại ở bên phải nối bằng đường bạn đời, dù đứng cùng một hàng."
+      ],
+      [
+        "Thế hệ III",
+        2,
+        "Lần ngược từ hàng cuối đến hàng giữa, rồi tới hàng đầu. Hình khối chỉ giúp nhìn quan hệ, hãy dùng chú giải trên bản phả hệ phẳng bên dưới để đọc đặc điểm."
+      ]
+    ]
+  }
+}

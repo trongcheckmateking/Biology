@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "inheritanceLinks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://[^ /]+"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2,
+        "additionalItems": false
+      },
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "inheritanceLinks"
+  ]
+}

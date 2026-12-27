@@ -1,0 +1,59 @@
+{
+  "id": "virus",
+  "title": "Virus và ranh giới sự sống",
+  "intro": "Virus có vật liệu di truyền nhưng phụ thuộc vào tế bào chủ để tạo ra các hạt virus mới.",
+  "related": [
+    "mien",
+    "visinh"
+  ],
+  "notes": [
+    [
+      "Hạt virus",
+      "Lớp vỏ protein bao quanh vật liệu di truyền. Một số virus có thêm màng lipid bên ngoài.",
+      "b21.1"
+    ],
+    [
+      "Tế bào chủ",
+      "Virus dựa vào nhiều thành phần của tế bào sống để tạo ra bản sao. Chúng không có hệ chuyển hóa độc lập như tế bào.",
+      "b21.2"
+    ],
+    [
+      "Thực khuẩn thể",
+      "Đây là tên chung của virus có vật chủ là vi khuẩn. Chúng là một phần tự nhiên của hệ sinh thái đại dương và đường ruột.",
+      [
+        "b21.1",
+        "lum"
+      ]
+    ],
+    [
+      "Virus và vi khuẩn",
+      "Kháng sinh tác động lên những cấu trúc hoặc hoạt động đặc trưng của vi khuẩn. Chúng không điều trị nhiễm virus.",
+      "microbe"
+    ],
+    [
+      "Dấu vết tiến hóa",
+      "Một số đoạn ADN trong bộ gen người bắt nguồn từ virus cổ đã để lại vật liệu di truyền trong tổ tiên từ rất lâu.",
+      "endog"
+    ]
+  ],
+  "exhibit": {
+    "title": "Kiến trúc của một thực khuẩn thể",
+    "parts": [
+      [
+        "Đầu",
+        0,
+        "Vỏ protein có đối xứng đa diện bao quanh vật liệu di truyền. Hình này minh họa một dạng thực khuẩn thể có đuôi."
+      ],
+      [
+        "Đuôi",
+        2,
+        "Ở một số nhóm, đuôi có dạng ống dài. Nhiều loại virus khác hoàn toàn không có cấu trúc tương ứng."
+      ],
+      [
+        "Sợi đuôi",
+        2,
+        "Các sợi tỏa ra gần đế trông giống chân. Chúng là cấu trúc protein liên quan tới nhận biết bề mặt, không phải chân để đi lại."
+      ]
+    ]
+  }
+}

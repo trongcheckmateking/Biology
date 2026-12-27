@@ -11,7 +11,8 @@
     "build:test": "vite build --mode test",
     "preview": "vite preview",
     "test:e2e": "npm run build:test && python tests/check.py",
-    "standalone": "python tools/standalone.py"
+    "standalone": "python tools/standalone.py",
+    "validate": "node tools/validate.mjs"
   },
   "dependencies": {
     "lucide": "0.468.0",

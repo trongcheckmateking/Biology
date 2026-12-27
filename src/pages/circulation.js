@@ -1,2 +1,2 @@
-import "../icons.js";
-import "../circulation.js";
+import "../ui/icons.js";
+import "../features/atlas/circulation.js";

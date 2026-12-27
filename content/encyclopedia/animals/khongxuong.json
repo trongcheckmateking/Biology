@@ -1,0 +1,62 @@
+{
+  "id": "khongxuong",
+  "title": "Động vật không xương sống dưới nước",
+  "intro": "Từ một con sứa trong suốt đến cả rạn san hô, nhiều hình thái sống dưới biển không có cột sống.",
+  "related": [
+    "bien",
+    "giacquan"
+  ],
+  "notes": [
+    [
+      "Bạch tuộc",
+      "Nhiều tế bào thần kinh nằm trong các cánh tay, cho phép chúng phối hợp những chuyển động phức tạp khi thăm dò vật thể.",
+      [
+        "b28.4",
+        "octopus"
+      ]
+    ],
+    [
+      "Sứa",
+      "Dạng cơ thể như chiếc chuông co bóp để đẩy nước. Nhiều loài còn có một giai đoạn sống bám vào bề mặt.",
+      "b28.2"
+    ],
+    [
+      "San hô",
+      "Nhiều loài san hô tạo rạn gồm hàng nghìn cá thể nhỏ tiết ra bộ xương đá vôi và sống cùng tảo cộng sinh.",
+      [
+        "sanho",
+        "b28.2"
+      ]
+    ],
+    [
+      "Sao biển",
+      "Hệ thống ống chứa dịch điều khiển các chân ống nhỏ, giúp sao biển di chuyển hoặc bám vào đá.",
+      "b28.7"
+    ],
+    [
+      "Trai và hàu",
+      "Nhiều loài hai mảnh vỏ lọc các hạt thức ăn lơ lửng trong nước khi dòng nước đi qua mang.",
+      "b28.4"
+    ]
+  ],
+  "exhibit": {
+    "title": "Sao biển nhìn từ hai mặt",
+    "parts": [
+      [
+        "Mặt lưng",
+        3,
+        "Năm cánh trong ví dụ tỏa ra từ một đĩa giữa. Tính đối xứng tỏa tròn ở con trưởng thành khác với đối xứng hai bên ở ấu trùng."
+      ],
+      [
+        "Mặt miệng",
+        3,
+        "Xoay ngược mẫu để tìm miệng ở giữa mặt dưới. Từ đó, các rãnh chạy dọc theo từng cánh."
+      ],
+      [
+        "Chân ống",
+        3,
+        "Từng chân ống thay đổi chiều dài nhờ dịch của hệ mạch nước và cơ. Nhiều chân nhỏ phối hợp tạo lực bám khi di chuyển."
+      ]
+    ]
+  }
+}

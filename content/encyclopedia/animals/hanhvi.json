@@ -1,0 +1,56 @@
+{
+  "id": "hanhvi",
+  "title": "Tập tính động vật",
+  "intro": "Các cá thể tìm thức ăn, giao tiếp và giải quyết xung đột theo nhiều cách, kể cả khi chúng sống cùng một nơi.",
+  "related": [
+    "chim",
+    "tamly"
+  ],
+  "notes": [
+    [
+      "Sống theo đàn",
+      "Một đàn cá có thể đổi hướng gần như đồng thời khi mỗi con điều chỉnh theo chuyển động của các cá thể lân cận.",
+      "shoal"
+    ],
+    [
+      "Ngụy trang",
+      "Màu sắc và đường nét giống môi trường xung quanh khiến con vật khó bị nhận ra. Chẳng hạn, bọ que có hình dáng giống cành nhỏ, đặc biệt khi nó nằm yên giữa các cành cây.",
+      "b45.6"
+    ],
+    [
+      "Sử dụng công cụ",
+      "Rái cá biển có thể dùng đá để đập vỡ lớp vỏ cứng của con mồi.",
+      "otter"
+    ],
+    [
+      "Chăm con",
+      "Ở chim cánh cụt hoàng đế, con đực giữ trứng trên bàn chân dưới nếp da bụng trong mùa đông Nam Cực.",
+      "penguin"
+    ],
+    [
+      "Ngủ đông",
+      "Một số thú nhỏ hạ sâu mức trao đổi chất và nhiệt độ cơ thể, nhờ đó tiết kiệm năng lượng khi nguồn thức ăn khan hiếm.",
+      "rest"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một đàn cá đổi hướng",
+    "parts": [
+      [
+        "Cá đi trước",
+        0,
+        "Trong ví dụ, một cá thể đã đổi hướng. Vị trí đi trước có thể thay đổi trong suốt lần quay đầu của cả đàn."
+      ],
+      [
+        "Cá lân cận",
+        0,
+        "Cá ở gần có thể phản ứng với hướng di chuyển của nhau. Tín hiệu lan dần khiến nhiều cá thể quay trong khoảng thời gian ngắn."
+      ],
+      [
+        "Phần sau đàn",
+        0,
+        "Những con ở xa vẫn giữ hướng cũ trong khoảnh khắc này. Một ảnh tĩnh không đủ để xác định cá thể nào khởi đầu chuyển động."
+      ]
+    ]
+  }
+}

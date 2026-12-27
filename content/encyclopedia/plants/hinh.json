@@ -1,0 +1,56 @@
+{
+  "id": "hinh",
+  "title": "Hình thái thực vật",
+  "intro": "Cùng là phần mọc dưới mặt đất, cà rốt, gừng và khoai tây lại thuộc những kiểu cấu trúc khác nhau.",
+  "related": [
+    "duoc",
+    "quang"
+  ],
+  "notes": [
+    [
+      "Rễ cây",
+      "Cà rốt tích trữ chất dinh dưỡng trong rễ chính. Những rễ nhỏ hơn tỏa ra hai bên giúp cây hút nước và chất khoáng.",
+      "b30.3"
+    ],
+    [
+      "Thân rễ",
+      "Củ gừng có đốt và chồi vì nó là thân mọc ngầm. Củ khoai tây cũng có nguồn gốc từ thân, với những “mắt” có thể nảy chồi.",
+      "b30.2"
+    ],
+    [
+      "Lá và gân lá",
+      "Mạng gân vừa nâng đỡ phiến lá vừa vận chuyển nước và chất hữu cơ. Trên một chiếc lá khô, mạng lưới ấy thường lộ rõ.",
+      "b30.4"
+    ],
+    [
+      "Hoa và nhị",
+      "Bao phấn nằm ở đầu nhị và chứa hạt phấn. Ở nhiều loài, màu sắc hay mùi hương của hoa thu hút động vật đến thụ phấn.",
+      "b32.1"
+    ],
+    [
+      "Quả và hạt",
+      "Ở cây có hoa, bầu nhụy thường phát triển thành quả, còn noãn phát triển thành hạt. Quả cà chua là một ví dụ quen thuộc.",
+      "b32.2"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một chồi hoa nhìn từ ngoài vào trong",
+    "parts": [
+      [
+        "Lá",
+        2,
+        "Gân chính chia thành các nhánh nhỏ. Nhờ mạng lưới này, mỗi vùng trên phiến lá đều ở gần mô dẫn nước và đường."
+      ],
+      [
+        "Cánh hoa",
+        3,
+        "Một vòng cánh xòe rộng có thể làm điểm đáp cho côn trùng. Cánh hoa và lá đài có thể rất khác nhau giữa các loài."
+      ],
+      [
+        "Nhị và nhụy",
+        3,
+        "Các bao phấn bao quanh nhụy trung tâm. Hạt phấn cần tới đầu nhụy thích hợp trước khi sự thụ tinh có thể diễn ra."
+      ]
+    ]
+  }
+}

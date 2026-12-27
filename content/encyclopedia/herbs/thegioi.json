@@ -1,0 +1,63 @@
+{
+  "id": "thegioi",
+  "title": "Các nền y học trên thế giới",
+  "intro": "Điều kiện tự nhiên, ngôn ngữ và đường giao thương góp phần tạo ra nhiều truyền thống chăm sóc sức khỏe.",
+  "related": [
+    "co",
+    "lichsu"
+  ],
+  "notes": [
+    [
+      "Trung y",
+      "Nhiều văn bản kinh điển Trung Hoa lưu lại những cách lý giải về tạng phủ, kinh lạc, dược liệu và quan hệ giữa người với môi trường.",
+      [
+        "ncc",
+        "tcm",
+        "tea2"
+      ]
+    ],
+    [
+      "Ayurveda",
+      "Đây là một truyền thống y học ở Nam Á với các khái niệm riêng về cơ thể, thực phẩm và lối sống. Chứng cứ hiện đại khác nhau tùy phương pháp.",
+      "ayur"
+    ],
+    [
+      "Kampo",
+      "Kampo phát triển tại Nhật Bản từ quá trình tiếp nhận và điều chỉnh các truyền thống y học có nguồn gốc Trung Hoa.",
+      "herb"
+    ],
+    [
+      "Y học Hy Lạp và Ả Rập",
+      "Các bản dịch, chú giải và trước tác bằng tiếng Ả Rập đóng vai trò quan trọng trong lịch sử trao đổi tri thức y học ở Địa Trung Hải.",
+      "medhist"
+    ],
+    [
+      "Tri thức bản địa",
+      "Khi giới thiệu một cây thuốc gắn với cộng đồng, cần tôn trọng quyền chia sẻ tri thức của cộng đồng và ghi rõ xuất xứ tư liệu.",
+      [
+        "vnplants",
+        "whoherb"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Ba cách ghi lại tri thức y học",
+    "parts": [
+      [
+        "Thẻ tre",
+        0,
+        "Vật mang chữ gợi nhắc truyền thống văn bản Đông Á. Khi đối chiếu các bản dịch, một từ quen thuộc có thể mang nghĩa riêng trong hệ lý luận gốc."
+      ],
+      [
+        "Bản chép",
+        3,
+        "Một phần tri thức y học Hy Lạp được dịch qua tiếng Syriac và tiếng Ả Rập. Dịch giả và người chú giải góp phần định hình thuật ngữ ở mỗi giai đoạn."
+      ],
+      [
+        "Tiêu bản",
+        4,
+        "Một mẫu cây ghi nguồn gốc giúp kết nối tên địa phương với nghiên cứu thực vật. Khi chia sẻ tri thức cộng đồng cần tôn trọng sự đồng thuận và quyền của người cung cấp."
+      ]
+    ]
+  }
+}

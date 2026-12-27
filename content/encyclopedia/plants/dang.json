@@ -1,0 +1,59 @@
+{
+  "id": "dang",
+  "title": "Đa dạng thực vật",
+  "intro": "Rêu, dương xỉ, thông và cây có hoa cho thấy nhiều cách khác nhau để sống trên cạn.",
+  "related": [
+    "tienhoa",
+    "hoa"
+  ],
+  "notes": [
+    [
+      "Rêu",
+      "Rêu không có hệ mạch thật sự như cây gỗ. Nhiều loài hấp thu nước qua bề mặt và tạo thành thảm thấp ở nơi ẩm.",
+      "b25.3"
+    ],
+    [
+      "Dương xỉ",
+      "Các đốm nâu ở mặt dưới nhiều lá dương xỉ là ổ túi bào tử, một phần bình thường trong vòng đời.",
+      [
+        "b25.4",
+        "fern"
+      ]
+    ],
+    [
+      "Cây hạt trần",
+      "Ở thông, hạt hình thành trên vảy nón. Chúng không nằm trong quả như ở các cây có hoa.",
+      "b26.2"
+    ],
+    [
+      "Cây có hoa",
+      "Từ bèo tấm bé xíu đến cây gỗ lớn trong rừng đều có thể thuộc nhóm thực vật có hoa.",
+      "b26.3"
+    ],
+    [
+      "Cây ăn thịt",
+      "Lá biến đổi thành bẫy giúp một số cây ở đất nghèo dinh dưỡng thu thêm khoáng từ con mồi. Chúng vẫn quang hợp.",
+      "b31.3"
+    ]
+  ],
+  "exhibit": {
+    "title": "Mặt dưới lá dương xỉ",
+    "parts": [
+      [
+        "Trục lá",
+        1,
+        "Nhiều phiến nhỏ cùng gắn trên một trục. Toàn bộ cấu trúc phân chia như chiếc lược này có thể chỉ là một lá."
+      ],
+      [
+        "Lá chét",
+        1,
+        "Phiến lá mở rộng diện tích đón sáng. Ở nhiều loài, lá đảm nhiệm cả quang hợp và mang cơ quan tạo bào tử."
+      ],
+      [
+        "Ổ túi bào tử",
+        1,
+        "Các chấm nâu thường xếp theo quy luật. Mỗi ổ chứa nhiều túi, trong đó hình thành bào tử. Bào tử nảy mầm thành một thế hệ có hình dạng rất khác cây lớn."
+      ]
+    ]
+  }
+}

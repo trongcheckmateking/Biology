@@ -1,0 +1,62 @@
+{
+  "id": "bien",
+  "title": "Đại dương",
+  "intro": "Từ mặt biển đầy ánh sáng đến vùng tối sâu hàng kilômét, nguồn năng lượng nuôi sống sinh vật cũng thay đổi.",
+  "related": [
+    "khongxuong",
+    "khihau"
+  ],
+  "notes": [
+    [
+      "Sinh vật phù du",
+      "Những sinh vật trôi theo dòng nước gồm cả loài quang hợp lẫn động vật nhỏ. Chúng là mắt xích quan trọng trong lưới thức ăn biển.",
+      [
+        "b23.4",
+        "b44.4"
+      ]
+    ],
+    [
+      "Rạn san hô",
+      "Khi chịu stress nhiệt, san hô có thể mất tảo cộng sinh và nhạt màu. Nếu điều kiện cải thiện kịp thời, một số rạn có thể phục hồi. Ngoài màu san hô, người ta còn theo dõi quần thể cá trên rạn. Một khảo sát tại Hòn Ông ở Việt Nam ghi nhận mật độ cá cao hơn ở vịnh đã được bảo vệ sáu năm so với hai điểm đối chứng không được bảo vệ.",
+      [
+        "sanho",
+        "reefFishVN"
+      ]
+    ],
+    [
+      "Thảm cỏ biển",
+      "Cỏ biển là cây có hoa sống ngập dưới biển. Thân rễ giữ trầm tích, còn lá tạo nơi trú ẩn cho nhiều sinh vật nhỏ.",
+      "vege"
+    ],
+    [
+      "Biển sâu",
+      "Tại một số miệng phun thủy nhiệt, vi sinh vật khai thác năng lượng hóa học làm nền cho cả cộng đồng sinh vật.",
+      "b44.4"
+    ],
+    [
+      "Phát quang sinh học",
+      "Nhiều sinh vật biển tự tạo ánh sáng bằng phản ứng hóa học để giao tiếp, thu hút con mồi hoặc tránh kẻ săn mồi.",
+      "ocean"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một rạn san hô nhỏ",
+    "parts": [
+      [
+        "San hô cành",
+        1,
+        "Mỗi nhánh có thể do rất nhiều polyp cùng xây dựng. Bộ xương calcium carbonate bên dưới tích lũy qua nhiều thế hệ."
+      ],
+      [
+        "San hô khối",
+        1,
+        "Dạng khối tạo những bề mặt và khe hở khác với dạng cành. Sự đa dạng hình học góp phần tạo nhiều nơi ở trên cùng một rạn."
+      ],
+      [
+        "Cá rạn",
+        1,
+        "Cá nhỏ có thể ẩn trong các khe của rạn. Khi cấu trúc ba chiều bị mất, nơi trú ẩn cũng giảm ngay cả khi nền đá vẫn còn."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "inheritanceLinks": {
+    "vietnam": [
+      "Bệnh viện Nhi Trung ương · Trung tâm Nội tiết, Chuyển hóa, Di truyền và Liệu pháp phân tử",
+      "https://benhviennhitrunguong.gov.vn/trung-tam-noi-tiet-chuyen-hoa-di-truyen-va-lieu-phap-phan-tu.html"
+    ],
+    "family": [
+      "MedlinePlus Genetics · Tiền sử sức khỏe gia đình",
+      "https://medlineplus.gov/genetics/understanding/inheritance/familyhistory/"
+    ],
+    "collect": [
+      "CDC · Thu thập tiền sử gia đình",
+      "https://www.cdc.gov/family-health-history/about/index.html"
+    ],
+    "chart": [
+      "NHGRI · Pedigree",
+      "https://www.genome.gov/genetics-glossary/Pedigree"
+    ],
+    "symbols": [
+      "Bennett và cộng sự, Journal of Genetic Counseling (2008) · Ký hiệu phả hệ",
+      "https://europepmc.org/article/MED/18792771"
+    ],
+    "update": [
+      "Bennett và cộng sự, Journal of Genetic Counseling (2022) · Cập nhật ký hiệu",
+      "https://europepmc.org/article/MED/36106433"
+    ],
+    "patterns": [
+      "MedlinePlus Genetics · Các kiểu di truyền",
+      "https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/"
+    ],
+    "chance": [
+      "MedlinePlus Genetics · Xác suất trong mỗi lần mang thai",
+      "https://medlineplus.gov/genetics/understanding/inheritance/riskassessment/"
+    ],
+    "expression": [
+      "MedlinePlus Genetics · Độ thấm và mức độ biểu hiện",
+      "https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/"
+    ],
+    "thal": [
+      "Viện Huyết học – Truyền máu Trung ương · Tan máu bẩm sinh",
+      "https://vienhuyethoc.vn/co-the-ban-chua-biet-ve-tan-mau-bam-sinh-thalassemia/"
+    ],
+    "local": [
+      "Viện Huyết học – Truyền máu Trung ương · Xét nghiệm gen thalassemia",
+      "https://vienhuyethoc.vn/huong-dan-xet-nghiem-gen-tan-mau-bam-sinh-thalassemia/"
+    ],
+    "beta": [
+      "MedlinePlus Genetics · Beta thalassemia",
+      "https://medlineplus.gov/genetics/condition/beta-thalassemia/"
+    ],
+    "research": [
+      "Xinh và cộng sự, Molecular Biology Reports (2022) · Nghiên cứu 696 người ở miền Nam Việt Nam",
+      "https://europepmc.org/article/MED/35023007"
+    ],
+    "care": [
+      "CDC · Tư vấn di truyền",
+      "https://www.cdc.gov/genomics-and-health/counseling-testing/genetic-counseling.html"
+    ],
+    "testing": [
+      "MedlinePlus Genetics · Diễn giải kết quả xét nghiệm",
+      "https://medlineplus.gov/genetics/understanding/testing/interpretingresults/"
+    ],
+    "limits": [
+      "MedlinePlus Genetics · Giới hạn và rủi ro của xét nghiệm",
+      "https://medlineplus.gov/genetics/understanding/testing/riskslimitations/"
+    ],
+    "cancer": [
+      "Viện Ung thư Quốc gia Hoa Kỳ · Xét nghiệm nguy cơ ung thư di truyền",
+      "https://www.cancer.gov/about-cancer/causes-prevention/genetics/genetic-testing-fact-sheet"
+    ]
+  }
+}

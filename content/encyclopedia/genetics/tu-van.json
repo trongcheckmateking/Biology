@@ -1,0 +1,57 @@
+{
+  "id": "tu-van",
+  "title": "Tư vấn và xét nghiệm di truyền",
+  "intro": "Trước khi xét nghiệm, một câu hỏi hữu ích là “Kết quả này sẽ giúp mình và bác sĩ quyết định điều gì?”",
+  "related": [
+    "tien-su",
+    "bieu-hien",
+    "kham"
+  ],
+  "notes": [
+    [
+      "Khi nào nên trao đổi?",
+      "Tiền sử gia đình có bệnh di truyền, một số ung thư xuất hiện sớm hoặc mong muốn tìm hiểu trước khi có con là những lý do có thể tìm đến tư vấn di truyền.",
+      "care"
+    ],
+    [
+      "Trước buổi tư vấn",
+      "Chuẩn bị câu hỏi, tiền sử bản thân, thông tin người thân đã đồng ý chia sẻ và các báo cáo liên quan nếu có. Chuyên viên có thể giải thích lựa chọn, lợi ích và giới hạn của từng xét nghiệm.",
+      "care"
+    ],
+    [
+      "Kết quả dương tính",
+      "Điều này cho biết phòng xét nghiệm đã phát hiện thay đổi đang tìm kiếm. Ý nghĩa có thể là xác nhận chẩn đoán, xác định tình trạng mang gen hoặc nhận diện nguy cơ tăng, tùy mục đích xét nghiệm.",
+      "testing"
+    ],
+    [
+      "Kết quả âm tính",
+      "Kết quả có ý nghĩa khác nhau tùy việc gia đình đã biết biến thể gây bệnh hay chưa. Không phát hiện biến thể trong phạm vi xét nghiệm không loại trừ mọi nguyên nhân di truyền.",
+      "testing"
+    ],
+    [
+      "Biến thể chưa rõ ý nghĩa",
+      "Khi chưa đủ bằng chứng để phân loại một biến thể, không nên tự xem nó là nguyên nhân gây bệnh. Hãy hỏi người tư vấn cách theo dõi khi có thêm dữ liệu và bảo vệ thông tin của người thân.",
+      "testing"
+    ]
+  ],
+  "exhibit": {
+    "title": "Ba câu hỏi khi đọc kết quả xét nghiệm",
+    "parts": [
+      [
+        "Đã phát hiện gì?",
+        2,
+        "Kết quả dương tính cần được đọc cùng mục đích xét nghiệm. Xác nhận một chẩn đoán và phát hiện tình trạng mang gen là hai câu hỏi khác nhau."
+      ],
+      [
+        "Đã khảo sát gì?",
+        3,
+        "Kết quả âm tính chỉ có ý nghĩa trong phạm vi được kiểm tra. Hãy hỏi xét nghiệm có tìm đúng biến thể đã được ghi nhận trong gia đình không."
+      ],
+      [
+        "Điều gì còn chưa rõ?",
+        4,
+        "Một biến thể chưa rõ ý nghĩa có thể được phân loại lại khi có thêm dữ liệu. Hỏi cơ sở tư vấn về cách nhận thông tin cập nhật và bảo mật kết quả."
+      ]
+    ]
+  }
+}

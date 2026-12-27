@@ -1,0 +1,59 @@
+{
+  "id": "hinhanh",
+  "title": "Chẩn đoán hình ảnh và mô hình 3D",
+  "intro": "Mỗi kỹ thuật tạo hình ảnh từ một đặc tính vật lý riêng. Cùng một cơ quan có thể hiện lên rất khác trên từng loại ảnh.",
+  "related": [
+    "kham",
+    "kinh"
+  ],
+  "notes": [
+    [
+      "X-quang",
+      "Các mô làm suy giảm tia X ở mức khác nhau. Xương thường hiện sáng trên ảnh quy ước vì cản tia nhiều hơn mô mềm xung quanh.",
+      "biom5"
+    ],
+    [
+      "Chụp cắt lớp CT",
+      "Máy ghi nhiều phép chiếu tia X từ các góc khác nhau. Máy tính tái tạo chúng thành lát cắt và có thể dựng hình khối.",
+      "ct"
+    ],
+    [
+      "Cộng hưởng từ MRI",
+      "Từ trường và sóng vô tuyến tạo ra tín hiệu từ cơ thể. Những cách ghi khác nhau có thể làm nổi bật các đặc điểm mô khác nhau.",
+      "mri"
+    ],
+    [
+      "Siêu âm",
+      "Sóng âm tần số cao phản xạ tại ranh giới giữa các mô. Thời gian tín hiệu trở về góp phần xác định độ sâu của cấu trúc.",
+      "us"
+    ],
+    [
+      "Atlas 3D",
+      "Mô hình giải phẫu chọn lọc và giản lược cấu trúc để tiện quan sát. Màu sắc và mặt cắt minh họa khác với ảnh chụp của một người cụ thể.",
+      [
+        "vr",
+        "bioimp"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Từ các lát CT đến một thể tích",
+    "parts": [
+      [
+        "Vòng máy",
+        1,
+        "Nguồn tia X và bộ thu quay quanh vùng khảo sát. Máy tính kết hợp nhiều phép đo suy giảm tia từ những hướng khác nhau để tái tạo ảnh."
+      ],
+      [
+        "Bàn trượt",
+        1,
+        "Vị trí bàn giúp xác định vùng cơ thể được ghi hình. Dữ liệu có thể được thu liên tục khi bàn chuyển động qua vòng máy."
+      ],
+      [
+        "Các lát ảnh",
+        1,
+        "Mỗi lát biểu diễn một phần thể tích có bề dày. Xếp đúng thứ tự và khoảng cách mới giữ được tỷ lệ khi dựng lại trong không gian."
+      ]
+    ]
+  }
+}

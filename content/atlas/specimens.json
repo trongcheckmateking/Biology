@@ -1,0 +1,1180 @@
+{
+  "artery": {
+    "title": "Động mạch cơ",
+    "source": 20.1,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Áo giữa",
+        12011586,
+        "Cơ trơn và các lá đàn hồi điều chỉnh khẩu kính. Lớp này dày hơn ở động mạch cơ so với tĩnh mạch cùng cỡ."
+      ],
+      [
+        "Áo trong",
+        15636088,
+        "Nội mô tiếp xúc trực tiếp với máu, trên lớp mô liên kết mỏng. Nội mô tạo tín hiệu điều hòa trương lực mạch."
+      ],
+      [
+        "Hồng cầu",
+        11280168,
+        "Hồng cầu hình đĩa lõm hai mặt chuyển oxy nhờ hemoglobin. Dòng máu ở động mạch hệ thống đi từ tim về mô."
+      ]
+    ],
+    "action": "Mạch đập",
+    "phases": [
+      "Căng thành",
+      "Đàn hồi",
+      "Giữa hai nhịp"
+    ],
+    "observe": "Nhìn vào đầu ống và kéo thanh thời gian. So độ dày áo giữa với mẫu tĩnh mạch chi.",
+    "topic": 3
+  },
+  "vein": {
+    "title": "Tĩnh mạch chi",
+    "source": 20.1,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Áo giữa",
+        12011586,
+        "Ít cơ trơn hơn ở động mạch cùng cỡ. Mạch dễ biến dạng khi cơ bên ngoài ép vào."
+      ],
+      [
+        "Áo trong",
+        15636088,
+        "Nội mô tiếp xúc trực tiếp với máu, trên lớp mô liên kết mỏng. Nội mô tạo tín hiệu điều hòa trương lực mạch."
+      ],
+      [
+        "Van và hồng cầu",
+        13908805,
+        "Nếp gấp áo trong tạo van ở nhiều tĩnh mạch chi. Van mở theo chiều về tim và khép khi chênh áp đảo chiều."
+      ]
+    ],
+    "action": "Bơm cơ",
+    "phases": [
+      "Ép mạch",
+      "Hồi phục",
+      "Khép van"
+    ],
+    "observe": "Quan sát hai lá van. Khi khép, chúng hạn chế dòng ngược. Hồng cầu là dấu chỉ hướng dòng trong pha mở.",
+    "topic": 3
+  },
+  "Trachea": {
+    "title": "Khí quản · thành trước",
+    "source": 22.1,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Sụn nâng đỡ",
+        15320720,
+        "Sụn trong hình chữ C hở về phía sau, nơi có cơ khí quản. Mẫu này chỉ lấy một phần thành."
+      ],
+      [
+        "Dưới niêm mạc",
+        12811369,
+        "Tuyến thanh dịch và tuyến nhầy bổ sung nước, chất nhầy và protein vào dịch phủ đường thở."
+      ],
+      [
+        "Niêm mạc có lông chuyển",
+        15242111,
+        "Biểu mô trụ giả tầng có tế bào tiết nhầy và tế bào có lông chuyển. Lông chuyển phối hợp đẩy nhầy về phía hầu."
+      ],
+      [
+        "Hạt trong lớp nhầy",
+        15319387,
+        "Hạt vàng đánh dấu bụi bị giữ ở bề mặt. Lớp dịch sát biểu mô giúp lông chuyển chuyển động."
+      ]
+    ],
+    "action": "Thải nhầy",
+    "phases": [
+      "Về phía hầu",
+      "Tiếp tục vận chuyển"
+    ],
+    "observe": "Theo hạt vàng về đầu bên trái của đoạn ống. Chiều vận chuyển chất nhầy này khác với chiều khí đi vào phổi.",
+    "topic": 4
+  },
+  "bronchi": {
+    "title": "Phế quản trong phổi",
+    "source": 22.1,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Sụn nâng đỡ",
+        15320720,
+        "Các mảnh sụn trong nâng đỡ phế quản. Tiểu phế quản không còn sụn."
+      ],
+      [
+        "Cơ trơn",
+        12014667,
+        "Cơ trơn phía trong sụn co làm giảm bán kính, tăng sức cản của đường dẫn khí."
+      ],
+      [
+        "Niêm mạc có lông chuyển",
+        15242111,
+        "Biểu mô trụ giả tầng có tế bào tiết nhầy và tế bào có lông chuyển. Lông chuyển phối hợp đẩy nhầy về phía hầu."
+      ],
+      [
+        "Hạt trong lớp nhầy",
+        15319387,
+        "Hạt vàng đánh dấu bụi bị giữ ở bề mặt. Lớp dịch sát biểu mô giúp lông chuyển chuyển động."
+      ]
+    ],
+    "action": "Thanh thải và co cơ",
+    "phases": [
+      "Hẹp dần",
+      "Giãn trở lại"
+    ],
+    "observe": "Theo hạt vàng về đầu bên trái của đoạn ống. Chiều vận chuyển chất nhầy này khác với chiều khí đi vào phổi.",
+    "topic": 4
+  },
+  "Oesophagus": {
+    "title": "Thực quản · đoạn ngực",
+    "source": 23.3,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Cơ dọc ngoài",
+        11225922,
+        "Các bó cơ chạy dọc trục ống. Khi co, chúng rút ngắn một đoạn và phối hợp với cơ vòng."
+      ],
+      [
+        "Cơ vòng trong",
+        13924190,
+        "Các sợi bao quanh lòng ống. Co cục bộ làm hẹp lòng, giãn ở phía trước giúp dịch đi tiếp."
+      ],
+      [
+        "Dưới niêm mạc",
+        15122318,
+        "Mô liên kết có mạch và đám rối thần kinh dưới niêm mạc, góp phần điều hòa bài tiết tại chỗ."
+      ],
+      [
+        "Niêm mạc lát tầng",
+        15373949,
+        "Biểu mô lát tầng không sừng hóa chống ma sát. Nếp gấp dọc cho phép lòng mở khi có thức ăn đi qua."
+      ],
+      [
+        "Dịch trong lòng",
+        15381330,
+        "Dấu vàng mô tả chiều di chuyển của dịch. Lòng ống là một khoang, không phải một lớp của thành."
+      ]
+    ],
+    "action": "Nuốt",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "Bóc áo ngoài. Theo dấu vàng đi trước vùng co hẹp. Cơ thành thực quản chuyển dần từ cơ vân sang cơ trơn khi đi xuống.",
+    "topic": 5
+  },
+  "Stomach": {
+    "title": "Dạ dày · thành thân vị",
+    "source": 23.4,
+    "layers": [
+      [
+        "Thanh mạc",
+        15510923,
+        "Lá phúc mạc tạng có trung biểu mô và mô liên kết mỏng. Dịch thanh mạc giúp các mặt trượt lên nhau."
+      ],
+      [
+        "Cơ dọc ngoài",
+        11225922,
+        "Các bó cơ chạy dọc trục ống. Khi co, chúng rút ngắn một đoạn và phối hợp với cơ vòng."
+      ],
+      [
+        "Cơ vòng trong",
+        13924190,
+        "Các sợi bao quanh lòng ống. Co cục bộ làm hẹp lòng, giãn ở phía trước giúp dịch đi tiếp."
+      ],
+      [
+        "Cơ chéo trong",
+        9651517,
+        "Các bó cơ đi chếch bổ sung cho cơ vòng và cơ dọc, giúp nhào trộn thức ăn."
+      ],
+      [
+        "Dưới niêm mạc",
+        15122318,
+        "Mô liên kết có mạch và đám rối thần kinh dưới niêm mạc, góp phần điều hòa bài tiết tại chỗ."
+      ],
+      [
+        "Niêm mạc tuyến",
+        14383461,
+        "Hố vị mở vào tuyến vị. Tế bào viền tiết HCl, tế bào chính tiết pepsinogen, tế bào nhầy bảo vệ bề mặt."
+      ],
+      [
+        "Dịch trong lòng",
+        15381330,
+        "Dấu vàng mô tả chiều di chuyển của dịch. Lòng ống là một khoang, không phải một lớp của thành."
+      ]
+    ],
+    "action": "Sóng trộn",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "Tách lần lượt ba lớp cơ. Hình trải thành ống chỉ minh họa sóng co tiến về môn vị, bỏ qua dòng phụt ngược khi môn vị hẹp.",
+    "topic": 5
+  },
+  "Duodenum": {
+    "title": "Tá tràng · đoạn xuống",
+    "source": 23.5,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Cơ dọc ngoài",
+        11225922,
+        "Các bó cơ chạy dọc trục ống. Khi co, chúng rút ngắn một đoạn và phối hợp với cơ vòng."
+      ],
+      [
+        "Cơ vòng trong",
+        13924190,
+        "Các sợi bao quanh lòng ống. Co cục bộ làm hẹp lòng, giãn ở phía trước giúp dịch đi tiếp."
+      ],
+      [
+        "Dưới niêm mạc",
+        15122318,
+        "Tuyến Brunner tiết chất nhầy giàu bicarbonat bảo vệ phần đầu ruột non trước dịch chua."
+      ],
+      [
+        "Niêm mạc",
+        14781042,
+        "Nhung mao ngắn cùng các hốc tuyến tăng diện tích tiếp xúc với dưỡng trấp."
+      ],
+      [
+        "Dịch trong lòng",
+        15381330,
+        "Dấu vàng mô tả chiều di chuyển của dịch. Lòng ống là một khoang, không phải một lớp của thành."
+      ]
+    ],
+    "action": "Sóng co",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "Tìm lớp chứa tuyến Brunner. Vì sao dịch kiềm cần thiết khi thức ăn vừa rời dạ dày?",
+    "topic": 5
+  },
+  "Jejunum": {
+    "title": "Hỗng tràng",
+    "source": 23.5,
+    "layers": [
+      [
+        "Thanh mạc",
+        15510923,
+        "Lá phúc mạc tạng có trung biểu mô và mô liên kết mỏng. Dịch thanh mạc giúp các mặt trượt lên nhau."
+      ],
+      [
+        "Cơ dọc ngoài",
+        11225922,
+        "Các bó cơ chạy dọc trục ống. Khi co, chúng rút ngắn một đoạn và phối hợp với cơ vòng."
+      ],
+      [
+        "Cơ vòng trong",
+        13924190,
+        "Các sợi bao quanh lòng ống. Co cục bộ làm hẹp lòng, giãn ở phía trước giúp dịch đi tiếp."
+      ],
+      [
+        "Dưới niêm mạc",
+        15122318,
+        "Mô liên kết có mạch và đám rối thần kinh dưới niêm mạc, góp phần điều hòa bài tiết tại chỗ."
+      ],
+      [
+        "Niêm mạc",
+        14781042,
+        "Nếp vòng có lõi dưới niêm. Nhung mao trên bề mặt chứa mao mạch và mạch bạch huyết trung tâm."
+      ],
+      [
+        "Dịch trong lòng",
+        15381330,
+        "Dấu vàng mô tả chiều di chuyển của dịch. Lòng ống là một khoang, không phải một lớp của thành."
+      ]
+    ],
+    "action": "Sóng co",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "Tìm nhung mao hướng vào lòng. Đối chiếu với kết tràng và mở bài tiêu hóa để xem đường hấp thu.",
+    "topic": 5
+  },
+  "colon": {
+    "title": "Kết tràng ngang",
+    "source": 23.5,
+    "layers": [
+      [
+        "Thanh mạc",
+        15510923,
+        "Lá phúc mạc tạng có trung biểu mô và mô liên kết mỏng. Dịch thanh mạc giúp các mặt trượt lên nhau."
+      ],
+      [
+        "Cơ dọc · dải cơ",
+        11225922,
+        "Cơ dọc tập trung thành ba dải. Dải ngắn hơn chiều dài ruột góp phần tạo túi phình. Hình lấy đoạn qua một dải."
+      ],
+      [
+        "Cơ vòng trong",
+        13924190,
+        "Các sợi bao quanh lòng ống. Co cục bộ làm hẹp lòng, giãn ở phía trước giúp dịch đi tiếp."
+      ],
+      [
+        "Dưới niêm mạc",
+        15122318,
+        "Mô liên kết có mạch và đám rối thần kinh dưới niêm mạc, góp phần điều hòa bài tiết tại chỗ."
+      ],
+      [
+        "Niêm mạc",
+        14781042,
+        "Niêm mạc không có nhung mao. Các hốc tuyến thẳng có nhiều tế bào hình đài tiết nhầy."
+      ],
+      [
+        "Dịch trong lòng",
+        15381330,
+        "Dấu vàng mô tả chiều di chuyển của dịch. Lòng ống là một khoang, không phải một lớp của thành."
+      ]
+    ],
+    "action": "Sóng co",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "So với hỗng tràng, bề mặt không có nhung mao. Sóng co minh họa vận chuyển, ngoài ra còn có co bóp phân đoạn.",
+    "topic": 5
+  },
+  "Gallbladder": {
+    "title": "Túi mật · thành tự do",
+    "source": 23.6,
+    "layers": [
+      [
+        "Thanh mạc",
+        15510923,
+        "Lá phúc mạc tạng có trung biểu mô và mô liên kết mỏng. Dịch thanh mạc giúp các mặt trượt lên nhau."
+      ],
+      [
+        "Mô quanh cơ",
+        13935199,
+        "Mô liên kết mang mạch máu và mạch bạch huyết bao quanh lớp cơ."
+      ],
+      [
+        "Bó cơ trơn",
+        10315334,
+        "Cơ trơn đan nhiều hướng. CCK sau bữa ăn thúc đẩy co túi mật."
+      ],
+      [
+        "Niêm mạc gấp nếp",
+        11513186,
+        "Biểu mô trụ đơn hấp thu nước và điện giải để cô đặc mật. Thành không có lớp dưới niêm điển hình."
+      ],
+      [
+        "Mật",
+        11521076,
+        "Gan sản xuất mật. Túi mật dự trữ rồi tống mật theo đường mật về tá tràng."
+      ]
+    ],
+    "action": "Tống mật",
+    "phases": [
+      "Co thành",
+      "Thư giãn"
+    ],
+    "observe": "So với ruột, lớp nào không có ở túi mật? Quan sát đoạn thành cuộn khi thể tích giảm.",
+    "topic": 5
+  },
+  "Ureter": {
+    "title": "Niệu quản · đoạn trên",
+    "source": 25.2,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Cơ vòng ngoài",
+        12019284,
+        "Ở đoạn trên, lớp cơ vòng nằm ngoài lớp cơ dọc. Đoạn dưới còn có thêm cơ dọc ngoài."
+      ],
+      [
+        "Cơ dọc trong",
+        14324343,
+        "Cơ dọc phối hợp với cơ vòng để đưa từng lượng nước tiểu xuống bàng quang."
+      ],
+      [
+        "Niêm mạc chuyển tiếp",
+        16038297,
+        "Tế bào dù ở bề mặt có thể dẹt ra khi căng mà vẫn duy trì hàng rào với nước tiểu."
+      ],
+      [
+        "Nước tiểu",
+        14991940,
+        "Điểm sáng đánh dấu chiều vận chuyển của nước tiểu, không biểu diễn lưu lượng đo được."
+      ]
+    ],
+    "action": "Nhu động",
+    "phases": [
+      "Đầu đoạn",
+      "Co lan dọc",
+      "Cuối đoạn"
+    ],
+    "observe": "So vị trí lớp cơ vòng và cơ dọc với thực quản. Sóng co vẫn có thể đẩy nước tiểu khi nằm.",
+    "topic": 6
+  },
+  "Urinary bladder": {
+    "title": "Bàng quang · thành bên",
+    "source": 25.2,
+    "layers": [
+      [
+        "Áo ngoài",
+        14061174,
+        "Mô liên kết neo thành ống vào các mô lân cận. Các mạch nhỏ và dây thần kinh có thể đi qua đây."
+      ],
+      [
+        "Cơ detrusor",
+        11359563,
+        "Bó cơ trơn đan chéo giúp thành giãn khi chứa và co khi đi tiểu."
+      ],
+      [
+        "Lớp đệm",
+        13673337,
+        "Mô liên kết bên dưới biểu mô giàu sợi mềm dẻo và mạch máu."
+      ],
+      [
+        "Niêm mạc chuyển tiếp",
+        16038297,
+        "Tế bào dù ở bề mặt có thể dẹt ra khi căng mà vẫn duy trì hàng rào với nước tiểu."
+      ],
+      [
+        "Nước tiểu",
+        14991940,
+        "Điểm sáng đánh dấu chiều vận chuyển của nước tiểu, không biểu diễn lưu lượng đo được."
+      ]
+    ],
+    "action": "Chứa và tống",
+    "phases": [
+      "Giãn thành",
+      "Tống xuất"
+    ],
+    "observe": "Nhìn khẩu kính đoạn thành khi giãn. Dịch được tống ra ở pha sau, khi cơ detrusor co.",
+    "topic": 6
+  },
+  "Kidney": {
+    "title": "Thận · mặt cắt dọc",
+    "source": 25.3,
+    "layers": [
+      [
+        "Bao xơ",
+        13672572,
+        "Màng mô liên kết mỏng ôm mặt thận, ngăn cách nhu mô với mỡ quanh thận."
+      ],
+      [
+        "Vỏ thận",
+        11948607,
+        "Chứa các tiểu thể thận và nhiều đoạn ống lượn. Vỏ kéo dài giữa các tháp thành cột thận."
+      ],
+      [
+        "Tủy thận · tháp thận",
+        8400436,
+        "Các ống góp hội tụ về nhú ở đỉnh tháp. Quai Henle góp phần tạo chênh lệch thẩm thấu trong tủy."
+      ],
+      [
+        "Đài nhỏ và đài lớn",
+        15316342,
+        "Đài nhỏ hứng nước tiểu từ nhú. Nhiều đài nhỏ hợp thành đài lớn dẫn vào bể thận."
+      ],
+      [
+        "Bể thận và niệu quản",
+        16176018,
+        "Bể thận thu nước tiểu rồi thuôn thành niệu quản. Phần này dẫn lưu sau khi dòng dịch đã qua nephron."
+      ]
+    ],
+    "action": "Dẫn lưu",
+    "phases": [
+      "Ống góp",
+      "Đài thận",
+      "Xuống niệu quản"
+    ],
+    "observe": "Tìm đỉnh mỗi tháp hướng vào đài nhỏ. Dấu vàng bắt đầu trong ống góp. Để học quá trình lọc xảy ra trước đó, mở bài Tiết niệu.",
+    "topic": 6
+  },
+  "adrenal": {
+    "title": "Tuyến thượng thận",
+    "source": 17.6,
+    "layers": [
+      [
+        "Bao tuyến",
+        11696978,
+        "Bao liên kết đưa các nhánh mạch vào vỏ tuyến."
+      ],
+      [
+        "Vỏ · vùng cầu",
+        15249237,
+        "Tế bào thành cụm tiết aldosterone, tham gia giữ natri và điều hòa kali. Angiotensin II và kali là tín hiệu quan trọng."
+      ],
+      [
+        "Vỏ · vùng bó",
+        16305804,
+        "Các dải tế bào giàu lipid tiết cortisol dưới tác động của ACTH. Đây là vùng dày nhất của vỏ."
+      ],
+      [
+        "Vỏ · vùng lưới",
+        12148553,
+        "Dải tế bào đan nhau tạo androgen thượng thận như DHEA."
+      ],
+      [
+        "Tủy thượng thận",
+        8406846,
+        "Tế bào ưa crôm nhận tín hiệu giao cảm và phóng thích adrenaline cùng noradrenaline vào máu."
+      ]
+    ],
+    "action": "Đáp ứng tủy",
+    "phases": [
+      "Xung giao cảm",
+      "Tiết catecholamine",
+      "Vào tĩnh mạch"
+    ],
+    "observe": "Theo đường điện màu vàng đến tủy rồi tìm dấu sáng vào mạch. So sánh đáp ứng này với trục ACTH của vùng bó.",
+    "topic": 8
+  },
+  "Liver": {
+    "title": "Gan · tiểu thùy cổ điển",
+    "source": 23.6,
+    "layers": [
+      [
+        "Bè tế bào gan",
+        12079166,
+        "Tế bào gan xếp thành bè giữa các xoang. Mặt tiếp xúc xoang trao đổi chất với máu, mặt khác tạo vi quản mật."
+      ],
+      [
+        "Bộ ba cửa",
+        7427958,
+        "Góc tiểu thùy có nhánh tĩnh mạch cửa lớn, nhánh động mạch gan nhỏ và ống mật. Màu tím, đỏ, xanh phân biệt ba đường."
+      ],
+      [
+        "Xoang và tĩnh mạch trung tâm",
+        8665414,
+        "Máu từ ngoại vi trộn trong xoang rồi đổ vào tĩnh mạch trung tâm. Tế bào Kupffer tham gia dọn mảnh vụn."
+      ],
+      [
+        "Đường mật",
+        8166469,
+        "Vi quản giữa hai tế bào gan đưa mật ra các ống mật ở ngoại vi. Hệ này tách biệt với lòng xoang máu."
+      ]
+    ],
+    "action": "Máu và mật",
+    "phases": [
+      "Máu vào tâm",
+      "Mật ra ngoại vi"
+    ],
+    "observe": "Đối chiếu dấu đỏ đi từ góc vào tâm và dấu xanh đi ngược ra cửa. Hai dòng tồn tại đồng thời, được tách thời gian để dễ theo dõi.",
+    "topic": 5
+  },
+  "cord": {
+    "title": "Tủy sống · lát ngang",
+    "source": 13.2,
+    "layers": [
+      [
+        "Màng mềm",
+        13861739,
+        "Lớp màng não tủy trong cùng áp sát bề mặt. Hình lược bỏ màng cứng và màng nhện bên ngoài."
+      ],
+      [
+        "Chất trắng",
+        16242337,
+        "Bao quanh chất xám, gồm các bó sợi dẫn truyền lên và xuống. Myelin góp phần tạo màu sáng."
+      ],
+      [
+        "Chất xám và ống trung tâm",
+        10047814,
+        "Sừng sau tiếp nhận thông tin cảm giác. Sừng trước chứa neuron vận động. Ống trung tâm ở giữa chứa dịch não tủy."
+      ],
+      [
+        "Rễ sau và hạch gai",
+        14592608,
+        "Thân neuron cảm giác nằm ở hạch rễ sau. Nhánh trung tâm đưa tín hiệu vào phía sau tủy."
+      ],
+      [
+        "Rễ trước",
+        14055747,
+        "Sợi trục của neuron vận động đi ra qua rễ trước. Rễ trước và rễ sau hợp thành dây thần kinh sống."
+      ]
+    ],
+    "action": "Cung phản xạ",
+    "phases": [
+      "Cảm giác vào",
+      "Qua interneuron",
+      "Vận động ra"
+    ],
+    "observe": "Phía sau ở trên. Theo tín hiệu vàng vào sừng sau, chuyển qua neuron trung gian rồi đi ra rễ trước. Đây là sơ đồ phản xạ đa synapse.",
+    "topic": 7
+  },
+  "Spleen": {
+    "title": "Lách · tủy đỏ và tủy trắng",
+    "source": 21.1,
+    "layers": [
+      [
+        "Bao và bè lách",
+        9458292,
+        "Bao liên kết đưa các bè mang mạch đi sâu vào nhu mô. Lách nhận máu qua động mạch lách."
+      ],
+      [
+        "Tủy đỏ",
+        9648971,
+        "Dây lách và xoang tĩnh mạch tham gia lọc hồng cầu. Hồng cầu kém biến dạng dễ bị giữ lại và được đại thực bào xử lý."
+      ],
+      [
+        "Tủy trắng",
+        14332591,
+        "Bao lympho quanh tiểu động mạch giàu tế bào T. Nang lympho tập trung tế bào B nhận diện kháng nguyên trong máu."
+      ],
+      [
+        "Nhánh động mạch và xoang",
+        13584193,
+        "Tiểu động mạch chạy qua tủy trắng rồi phân nhánh. Máu qua tủy đỏ được thu về hệ tĩnh mạch."
+      ]
+    ],
+    "action": "Tuần hoàn lách",
+    "phases": [
+      "Tiểu động mạch",
+      "Qua tủy đỏ",
+      "Về tĩnh mạch"
+    ],
+    "observe": "Bóc tủy đỏ để thấy các đảo tủy trắng quanh mạch. Lách lọc máu, còn hạch lọc bạch huyết.",
+    "topic": 9
+  },
+  "node": {
+    "title": "Hạch bạch huyết",
+    "source": 21.1,
+    "layers": [
+      [
+        "Bao và mạch đến",
+        8693896,
+        "Nhiều mạch đến đổ vào xoang ngay dưới bao ở mặt lồi. Tế bào trình diện kháng nguyên có thể vào theo dòng này."
+      ],
+      [
+        "Vỏ ngoài · nang lympho",
+        5668466,
+        "Nang giàu lympho B. Khi có đáp ứng phù hợp, tâm mầm hình thành, nơi các dòng tế bào B được chọn lọc."
+      ],
+      [
+        "Vùng cận vỏ",
+        8173216,
+        "Giàu tế bào T, tế bào tua và các tiểu tĩnh mạch nội mô cao, nơi nhiều lympho bào từ máu vào hạch."
+      ],
+      [
+        "Tủy và mạch đi",
+        13941629,
+        "Dây tủy chứa tương bào. Dịch qua xoang tủy rồi rời hạch bằng mạch đi tại rốn hạch."
+      ]
+    ],
+    "action": "Dòng bạch huyết",
+    "phases": [
+      "Qua bao",
+      "Qua xoang",
+      "Rời rốn hạch"
+    ],
+    "observe": "Lần theo các dấu xanh. Tách vùng vỏ để tìm các nang B, rồi so hướng mạch đến và mạch đi với lách.",
+    "topic": 9
+  },
+  "Thyroid gland": {
+    "title": "Tuyến giáp · nang tuyến",
+    "source": 17.4,
+    "layers": [
+      [
+        "Mạng mao mạch",
+        13062216,
+        "Mao mạch bao quanh nang. TSH từ thùy trước tuyến yên đến cực đáy của tế bào nang theo máu."
+      ],
+      [
+        "Biểu mô nang",
+        12348279,
+        "Một hàng tế bào lấy lại thyroglobulin từ chất keo. Sau phân giải, T3 và T4 được đưa ra phía mao mạch."
+      ],
+      [
+        "Chất keo",
+        14788420,
+        "Lòng nang chứa thyroglobulin đã gắn iod. Đây là kho dự trữ ngoại bào của tiền chất hormone giáp."
+      ]
+    ],
+    "action": "Giải phóng T3/T4",
+    "phases": [
+      "Thu nhận chất keo",
+      "Xử lý nội bào",
+      "Đưa vào máu"
+    ],
+    "observe": "Quan sát đường đi từ lòng nang qua tế bào. T3 và T4 được tiết ở phía đối diện với lòng nang.",
+    "topic": 8
+  },
+  "pituitary": {
+    "title": "Tuyến yên · hai đường tiết",
+    "source": 17.3,
+    "layers": [
+      [
+        "Cuống và sợi trục",
+        14925434,
+        "Cuống liên hệ với vùng hạ đồi. ADH và oxytocin được tổng hợp tại thân neuron rồi đi theo sợi trục xuống thùy sau."
+      ],
+      [
+        "Hệ cửa hạ đồi – yên",
+        9586788,
+        "Mạch cửa nối hai mạng mao mạch. Hormone giải phóng hoặc ức chế từ hạ đồi điều khiển thùy trước."
+      ],
+      [
+        "Thùy trước",
+        13134953,
+        "Tế bào tuyến tổng hợp các hormone như TSH, ACTH và GH. TSH điều hòa tế bào nang tuyến giáp."
+      ],
+      [
+        "Thùy sau",
+        14788981,
+        "Các đầu tận thần kinh dự trữ và phóng thích ADH cùng oxytocin vào mao mạch."
+      ]
+    ],
+    "action": "Tín hiệu hạ đồi",
+    "phases": [
+      "Từ hạ đồi",
+      "Đến hai thùy",
+      "Vào máu"
+    ],
+    "observe": "So đường đỏ của hệ cửa đến thùy trước với bó sợi vàng đến thùy sau. Hai thùy khác nhau về nguồn gốc hormone.",
+    "topic": 8
+  },
+  "Pancreas": {
+    "title": "Tụy · nang và đảo tụy",
+    "source": 23.6,
+    "layers": [
+      [
+        "Nang ngoại tiết",
+        13860168,
+        "Tế bào nang xếp quanh một lòng hẹp, phóng thích enzym hoặc tiền enzym vào hệ thống ống."
+      ],
+      [
+        "Ống tụy",
+        13810558,
+        "Tế bào ống tiết dịch giàu bicarbonat. Dịch mang enzym về tá tràng để tham gia tiêu hóa."
+      ],
+      [
+        "Đảo tụy",
+        15970457,
+        "Cụm tế bào nội tiết nằm giữa các nang. Tế bào beta tiết insulin, tế bào alpha tiết glucagon."
+      ],
+      [
+        "Mao mạch đảo tụy",
+        11548231,
+        "Hormone đi thẳng vào máu qua hệ mao mạch dày đặc, tách biệt với hệ thống ống tụy."
+      ]
+    ],
+    "action": "Hai đường bài tiết",
+    "phases": [
+      "Dịch vào ống",
+      "Hormone vào máu"
+    ],
+    "observe": "Theo dấu vàng từ các nang vào ống, rồi dấu xanh từ đảo vào máu. Hai đường được phát lần lượt để phân biệt đích đến.",
+    "topic": 5
+  },
+  "skin": {
+    "title": "Da · tuyến mồ hôi",
+    "source": 5.2,
+    "layers": [
+      [
+        "Lớp sừng",
+        15184254,
+        "Các tế bào sừng đã mất nhân cùng lipid gian bào tạo hàng rào hạn chế mất nước. Ống tuyến mở ra ở bề mặt."
+      ],
+      [
+        "Biểu bì sống",
+        12086864,
+        "Tế bào đáy sinh sản và đẩy tế bào biệt hóa dần ra ngoài. Biểu bì không có mạch máu."
+      ],
+      [
+        "Lớp bì",
+        14255977,
+        "Mạng collagen, sợi đàn hồi, mạch và thần kinh nâng đỡ biểu bì. Mao mạch gần bề mặt giúp điều hòa nhiệt."
+      ],
+      [
+        "Mô dưới da",
+        15776869,
+        "Các tiểu thùy mỡ góp phần cách nhiệt và giảm chấn. Đây là mô nằm dưới da, không thuộc bản thân da."
+      ],
+      [
+        "Tuyến mồ hôi eccrine",
+        7977138,
+        "Phần cuộn tiết dịch, đoạn ống tái hấp thu một phần muối. Nước tới bề mặt và bay hơi giúp tản nhiệt."
+      ]
+    ],
+    "action": "Tiết mồ hôi",
+    "phases": [
+      "Tiết dịch",
+      "Theo ống tuyến",
+      "Bay hơi"
+    ],
+    "observe": "Tách tuyến mồ hôi và theo đường cuộn lên bề mặt. Ghép lại để thấy ống tuyến xuyên qua những lớp nào.",
+    "topic": 0
+  },
+  "heart": {
+    "title": "Tim · thành tâm thất",
+    "source": 19.1,
+    "layers": [
+      [
+        "Ngoại tâm mạc",
+        15049576,
+        "Lá tạng của màng ngoài tim thanh mạc phủ bề mặt tim. Mô mỡ dưới lớp này bao quanh các nhánh mạch vành."
+      ],
+      [
+        "Cơ tim",
+        11222584,
+        "Các bó tế bào phân nhánh liên kết qua đĩa xen. Co rút và dày thành góp phần làm giảm thể tích buồng thất khi tống máu."
+      ],
+      [
+        "Nội tâm mạc",
+        15317149,
+        "Lớp nội mô và mô liên kết lót mặt trong buồng tim, liên tục với nội mạc mạch máu."
+      ],
+      [
+        "Mạng Purkinje dưới nội tâm mạc",
+        16109419,
+        "Sợi dẫn truyền chuyên biệt hoạt hóa nhanh cơ thất từ phía trong. Dấu vàng là hoạt hóa điện, không phải dòng máu."
+      ]
+    ],
+    "action": "Hoạt hóa thất",
+    "phases": [
+      "Dẫn truyền",
+      "Co cơ",
+      "Thư giãn"
+    ],
+    "observe": "So thời điểm dấu vàng lan với lúc cơ dày lên. Mở atlas Tim để xem quan hệ giữa thành và các buồng.",
+    "topic": 3
+  },
+  "brain": {
+    "title": "Não · hồi và rãnh vỏ não",
+    "source": 12.2,
+    "layers": [
+      [
+        "Màng mềm và mạch",
+        13272174,
+        "Màng mềm bám theo các hồi và rãnh, mang các nhánh mạch nhỏ đi vào mô não. Hai lớp màng ngoài được lược bỏ."
+      ],
+      [
+        "Chất xám vỏ não",
+        13333608,
+        "Nhiều thân neuron và synapse. Neuron tháp nhận tín hiệu qua cây dendrite và tích hợp chúng trước khi phát xung."
+      ],
+      [
+        "Chất trắng dưới vỏ",
+        15846560,
+        "Chứa nhiều sợi trục có myelin đi từ vỏ đến vùng khác hoặc trở lại vỏ."
+      ],
+      [
+        "Neuron tháp phóng đại",
+        16305770,
+        "Nếu tổng hợp tín hiệu đạt ngưỡng ở đoạn đầu sợi trục, điện thế hoạt động có thể lan dọc sợi trục."
+      ]
+    ],
+    "action": "Dẫn truyền",
+    "phases": [
+      "Nhận ở sợi nhánh",
+      "Tích hợp",
+      "Phát xung"
+    ],
+    "observe": "So neuron vàng với ranh giới chất xám và chất trắng. Dấu sáng chỉ hướng tín hiệu, không biểu thị một phân tử chạy suốt neuron.",
+    "topic": 7
+  },
+  "bone": {
+    "title": "Xương đặc · osteon",
+    "source": 6.3,
+    "layers": [
+      [
+        "Lá xương đồng tâm",
+        15256994,
+        "Các lá chất nền khoáng hóa xếp quanh ống trung tâm. Hướng collagen thay đổi giữa các lá, giúp chống xoắn."
+      ],
+      [
+        "Ổ xương và vi quản",
+        10316366,
+        "Cốt bào nằm trong các ổ của chất nền. Các nhánh bào tương qua vi quản giúp trao đổi tín hiệu và dưỡng chất."
+      ],
+      [
+        "Ống trung tâm",
+        14264950,
+        "Ống Havers chạy dọc trục osteon, chứa mô liên kết, mạch và thần kinh."
+      ],
+      [
+        "Mạch máu",
+        12862519,
+        "Máu đi dọc hệ mạch. Chất hòa tan trao đổi qua thành mạch và dịch mô để đến cốt bào."
+      ]
+    ],
+    "action": "Nuôi cốt bào",
+    "phases": [
+      "Dòng máu",
+      "Trao đổi",
+      "Qua vi quản"
+    ],
+    "observe": "Bóc lá xương để nhìn mạng vi quản. Dấu xanh chỉ chất hòa tan khuếch tán, hồng cầu không đi qua vi quản.",
+    "topic": 2
+  },
+  "muscle": {
+    "title": "Cơ vân · từ bó đến tơ cơ",
+    "source": 10.2,
+    "layers": [
+      [
+        "Màng ngoài cơ",
+        15318682,
+        "Epimysium là lớp mô liên kết dày bao toàn cơ và liên tục với các cấu trúc truyền lực tới gân."
+      ],
+      [
+        "Bó cơ và màng quanh bó",
+        11945016,
+        "Perimysium bao từng bó. Mạch và thần kinh phân nhánh trong các vách liên kết này."
+      ],
+      [
+        "Sợi cơ",
+        14383451,
+        "Mỗi sợi là một tế bào nhiều nhân, được endomysium bao quanh. Một sợi chứa nhiều tơ cơ song song."
+      ],
+      [
+        "Tơ cơ có vân",
+        10369332,
+        "Tơ cơ gồm nhiều sarcomere nối tiếp nhau. Vân lặp lại do sự sắp xếp actin và myosin."
+      ]
+    ],
+    "action": "Co cơ",
+    "phases": [
+      "Rút ngắn",
+      "Thư giãn"
+    ],
+    "observe": "Quan sát khoảng cách giữa các vân khi bó cơ rút ngắn và dày lên. Bài Hệ cơ minh họa sự trượt của các sợi trong sarcomere.",
+    "topic": 1
+  },
+  "diaphragm": {
+    "title": "Cơ hoành · vùng vòm",
+    "source": 22.3,
+    "layers": [
+      [
+        "Màng phổi thành",
+        15252658,
+        "Phần hoành của màng phổi thành phủ mặt trên. Áp lực khoang màng phổi thay đổi khi thể tích ngực thay đổi."
+      ],
+      [
+        "Phần cơ",
+        11222582,
+        "Sợi cơ từ bờ sườn, ức và cột sống hội tụ về gân trung tâm. Khi co, vòm hạ thấp, làm tăng thể tích ngực."
+      ],
+      [
+        "Gân trung tâm",
+        14927264,
+        "Mô liên kết gân truyền lực từ các bó cơ. Bản thân gân di chuyển thụ động chứ không co như cơ."
+      ],
+      [
+        "Phúc mạc thành",
+        14918255,
+        "Lớp thanh mạc lót phần lớn mặt bụng của cơ hoành. Hình lược bỏ các vùng không có phúc mạc và các lỗ đi qua."
+      ]
+    ],
+    "action": "Hô hấp",
+    "phases": [
+      "Hít vào",
+      "Thở ra"
+    ],
+    "observe": "Xoay ngang để thấy đỉnh vòm hạ trong thì hít vào. Tách gân để kiểm tra bộ phận nào di chuyển nhờ cơ kéo.",
+    "topic": 4
+  },
+  "lung": {
+    "title": "Phổi · chùm phế nang",
+    "source": 22.4,
+    "layers": [
+      [
+        "Lưới mao mạch",
+        10827833,
+        "Máu từ các nhánh động mạch phổi nhận oxy khi qua mao mạch. Phía tím và đỏ minh họa chiều thay đổi mức oxy hóa."
+      ],
+      [
+        "Túi và vách phế nang",
+        15308938,
+        "Tế bào type I tạo phần lớn bề mặt trao đổi. Tế bào type II tiết surfactant để giảm sức căng bề mặt."
+      ],
+      [
+        "Ống phế nang",
+        14988166,
+        "Khí từ vùng tiểu phế quản hô hấp đi vào ống phế nang rồi đến các túi. Vách ống có nhiều phế nang mở vào."
+      ],
+      [
+        "Trao đổi khí",
+        8185820,
+        "Dấu xanh tượng trưng cho oxy khuếch tán về phía máu. Dấu vàng là CO₂ khuếch tán về phía khí phế nang."
+      ]
+    ],
+    "action": "Thông khí",
+    "phases": [
+      "Hít vào",
+      "Thở ra"
+    ],
+    "observe": "Tách mạng mao mạch, rồi ghép lại để theo dõi chiều của hai khí ở phế nang phía trước. Khuếch tán tiếp diễn trong cả hai thì.",
+    "topic": 4
+  },
+  "ovary": {
+    "title": "Buồng trứng · nang noãn",
+    "source": 27.2,
+    "layers": [
+      [
+        "Bề mặt và áo trắng",
+        15252633,
+        "Biểu mô bề mặt nằm trên lớp mô liên kết đặc gọi là áo trắng. Bên dưới là vỏ buồng trứng."
+      ],
+      [
+        "Vỏ và nang nhỏ",
+        13533293,
+        "Vùng vỏ chứa các nang ở nhiều giai đoạn khác nhau. Phần lớn nang đi vào thoái triển."
+      ],
+      [
+        "Tủy và mạch",
+        10702675,
+        "Vùng tủy có nhiều mô liên kết lỏng lẻo, mạch máu và thần kinh đi qua rốn buồng trứng."
+      ],
+      [
+        "Nang trội và noãn",
+        6859687,
+        "Dưới tác động của đỉnh LH, nang trội có thể vỡ và giải phóng noãn bào II cùng các tế bào bao quanh."
+      ],
+      [
+        "Thể vàng",
+        14262578,
+        "Sau phóng noãn, các tế bào còn lại tạo thể vàng tiết progesterone. Nếu không có thai, thể vàng thoái triển."
+      ]
+    ],
+    "action": "Chu kỳ buồng trứng",
+    "phases": [
+      "Nang lớn",
+      "Phóng noãn",
+      "Pha hoàng thể"
+    ],
+    "observe": "Kéo qua từng pha. Theo dõi cùng một vị trí thay đổi từ nang trội sang thể vàng. Mô phỏng không dự báo ngày phóng noãn.",
+    "topic": 10
+  },
+  "testis": {
+    "title": "Tinh hoàn · ống sinh tinh",
+    "source": 27.1,
+    "layers": [
+      [
+        "Mô kẽ và tế bào Leydig",
+        13078374,
+        "Tế bào Leydig nằm ngoài ống sinh tinh, đáp ứng với LH bằng cách sản xuất testosterone."
+      ],
+      [
+        "Màng đáy và tế bào quanh ống",
+        15121297,
+        "Màng đáy nâng đỡ biểu mô. Các tế bào dạng cơ quanh ống góp phần vận chuyển dịch trong lòng ống."
+      ],
+      [
+        "Biểu mô sinh tinh",
+        13208204,
+        "Tinh nguyên bào ở sát đáy. Tế bào dòng tinh trải qua giảm phân và biệt hóa trong các khoang do tế bào Sertoli nâng đỡ."
+      ],
+      [
+        "Khoang lòng ống",
+        8500666,
+        "Tinh trùng mới được giải phóng theo dịch đến lưới tinh rồi mào tinh, nơi tiếp tục trưởng thành."
+      ]
+    ],
+    "action": "Sinh tinh",
+    "phases": [
+      "Sát màng đáy",
+      "Biệt hóa",
+      "Vào lòng ống"
+    ],
+    "observe": "Theo dấu vàng từ màng đáy hướng vào lòng. Các giai đoạn trong nhiều tuần được rút gọn, dấu sáng không mô tả sự bơi của tế bào.",
+    "topic": 10
+  },
+  "uterus": {
+    "title": "Tử cung · thành thân tử cung",
+    "source": 27.2,
+    "layers": [
+      [
+        "Thanh mạc",
+        15970967,
+        "Phúc mạc phủ một phần mặt ngoài tử cung. Mẫu minh họa vùng thân có thanh mạc."
+      ],
+      [
+        "Cơ tử cung",
+        11357765,
+        "Mạng bó cơ trơn dày tạo lực co trong hành kinh và chuyển dạ."
+      ],
+      [
+        "Nội mạc · lớp đáy",
+        9385536,
+        "Phần đáy tồn tại sau hành kinh và là nguồn tái tạo phần chức năng."
+      ],
+      [
+        "Nội mạc · lớp chức năng",
+        15173246,
+        "Estrogen thúc đẩy tăng sinh. Sau phóng noãn, progesterone giúp tuyến chuyển sang chế tiết. Khi các hormone giảm, phần chức năng bong ra."
+      ]
+    ],
+    "action": "Nội mạc",
+    "phases": [
+      "Hành kinh",
+      "Tăng sinh",
+      "Chế tiết"
+    ],
+    "observe": "Quan sát lớp chức năng thay đổi bề dày trong khi lớp đáy được giữ lại. Các pha được trình bày với thời lượng quy ước.",
+    "topic": 10
+  },
+  "mitochondrion": {
+    "title": "Ty thể · hai lớp màng",
+    "source": 3.2,
+    "layers": [
+      [
+        "Màng ngoài",
+        11433554,
+        "Kênh porin cho nhiều chất tan nhỏ đi qua màng ngoài."
+      ],
+      [
+        "Khoang gian màng",
+        15777397,
+        "Chuỗi chuyền electron bơm proton từ chất nền ra phía gian màng, tạo chênh lệch điện hóa."
+      ],
+      [
+        "Màng trong và mào",
+        13200197,
+        "Màng trong gấp nếp tạo mào. Các phức hợp hô hấp và ATP synthase nằm trên màng này."
+      ],
+      [
+        "Chất nền ty thể",
+        14850660,
+        "Nơi diễn ra nhiều bước chuyển hóa như chu trình acid citric. Đầu xúc tác của ATP synthase hướng vào chất nền."
+      ]
+    ],
+    "action": "Dòng proton",
+    "phases": [
+      "Bơm H⁺ ra",
+      "H⁺ trở về"
+    ],
+    "observe": "Dấu xanh mô tả bơm proton, dấu vàng diễn tả dòng trở về qua ATP synthase. Hai dòng được tách thời gian để dễ quan sát.",
+    "topic": 11
+  }
+}

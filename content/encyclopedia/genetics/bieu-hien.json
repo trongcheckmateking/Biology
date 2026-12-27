@@ -1,0 +1,57 @@
+{
+  "id": "bieu-hien",
+  "title": "Vì sao cùng biến thể mà biểu hiện khác nhau?",
+  "intro": "Khi so sánh một nhóm người cùng mang biến thể, có hai câu hỏi riêng. Bao nhiêu người có biểu hiện? Ở những người có biểu hiện, mức độ khác nhau ra sao?",
+  "related": [
+    "kieu-di-truyen",
+    "tu-van",
+    "benh"
+  ],
+  "notes": [
+    [
+      "Độ thấm",
+      "Độ thấm là tỉ lệ người có một biến thể nhất định và biểu hiện đặc điểm liên quan. Độ thấm không hoàn toàn có nghĩa là một số người mang biến thể không có biểu hiện tương ứng.",
+      "expression"
+    ],
+    [
+      "Mức độ biểu hiện",
+      "Hai người có thể đều có dấu hiệu liên quan cùng một biến thể, nhưng một người chỉ có biểu hiện nhẹ trong khi người kia có nhiều cơ quan bị ảnh hưởng. Đây là sự khác biệt về mức độ biểu hiện.",
+      "expression"
+    ],
+    [
+      "Tuổi quan sát",
+      "Có những bệnh thường khởi phát muộn. Một người 25 tuổi chưa có triệu chứng vẫn có thể biểu hiện bệnh sau này. Vì vậy, khi đọc phả hệ, cần xem cả tuổi của từng người tại thời điểm ghi nhận.",
+      "cancer"
+    ],
+    [
+      "Nguy cơ và sự chắc chắn",
+      "Với một số hội chứng ung thư di truyền, kết quả phát hiện biến thể gây bệnh cho thấy nguy cơ tăng, nhưng không cho biết chắc người đó sẽ mắc ung thư hay chính xác khi nào.",
+      "cancer"
+    ],
+    [
+      "Khoảng trống trong phả hệ",
+      "Một thế hệ không ghi nhận biểu hiện có thể có nhiều lời giải thích. Có thể thông tin còn thiếu, người mang biến thể chưa biểu hiện hoặc kiểu di truyền cho phép người mang gen không có triệu chứng.",
+      "patterns"
+    ]
+  ],
+  "exhibit": {
+    "title": "Độ thấm và mức độ biểu hiện",
+    "parts": [
+      [
+        "Chưa có biểu hiện",
+        0,
+        "Trong ví dụ giả định, cả mười người đều mang cùng một biến thể. Bốn người màu xám chưa biểu hiện đặc điểm đang xét tại thời điểm quan sát."
+      ],
+      [
+        "Biểu hiện nhẹ",
+        1,
+        "Bốn người màu vàng có biểu hiện nhẹ. Họ vẫn được tính là có biểu hiện khi tính độ thấm trong ví dụ này."
+      ],
+      [
+        "Biểu hiện rõ",
+        1,
+        "Hai người màu cam biểu hiện rõ hơn. Tổng cộng 6 trên 10 người có biểu hiện, tức 60% trong mẫu giả định. Con số này không áp dụng cho một bệnh cụ thể."
+      ]
+    ]
+  }
+}

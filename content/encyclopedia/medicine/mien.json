@@ -1,0 +1,62 @@
+{
+  "id": "mien",
+  "title": "Miễn dịch và bạch huyết",
+  "intro": "Cơ thể vừa ngăn tác nhân bên ngoài xâm nhập, vừa nhận biết thay đổi bên trong và ghi nhớ một số lần tiếp xúc.",
+  "related": [
+    "tim",
+    "virus"
+  ],
+  "notes": [
+    [
+      "Hàng rào bảo vệ",
+      "Da, chất nhầy và các tế bào biểu mô tạo thành nhiều lớp ngăn cách giữa mô bên trong với môi trường.",
+      [
+        "a21.2",
+        "a22.1"
+      ]
+    ],
+    [
+      "Miễn dịch bẩm sinh",
+      "Nhiều tế bào miễn dịch phản ứng nhanh với dấu hiệu tổn thương hoặc những kiểu phân tử thường gặp ở vi sinh vật.",
+      "a21.2"
+    ],
+    [
+      "Miễn dịch thích ứng",
+      "Tế bào B và T có khả năng nhận biết đặc hiệu. Một phần tế bào tồn tại lâu dài và góp phần tạo trí nhớ miễn dịch.",
+      [
+        "a21.3",
+        "a21.4"
+      ]
+    ],
+    [
+      "Hạch và mạch bạch huyết",
+      "Mạch bạch huyết thu hồi dịch từ mô. Trong hạch, tế bào miễn dịch có cơ hội gặp các thành phần được đưa về từ mô.",
+      "a21.1"
+    ],
+    [
+      "Dị ứng và tự miễn",
+      "Dị ứng liên quan đến phản ứng với tác nhân thường vô hại. Trong bệnh tự miễn, hệ miễn dịch phản ứng với thành phần của chính cơ thể.",
+      "a21.6"
+    ]
+  ],
+  "exhibit": {
+    "title": "Hàng rào biểu mô",
+    "parts": [
+      [
+        "Lớp nhầy",
+        0,
+        "Ở đường hô hấp, lớp nhầy giữ lại nhiều hạt từ không khí. Độ ẩm của lớp này góp phần duy trì khả năng dịch chuyển trên bề mặt."
+      ],
+      [
+        "Lông chuyển",
+        0,
+        "Các lông chuyển nhỏ trên tế bào đập có phối hợp để đưa chất nhầy về phía họng. Lông chuyển khác với vi nhung mao hấp thu ở ruột."
+      ],
+      [
+        "Tế bào biểu mô",
+        0,
+        "Các tế bào nằm sát nhau và có liên kết hạn chế vật chất đi qua khe giữa chúng. Hàng rào này vừa có cấu trúc cơ học vừa có hoạt động sinh học."
+      ]
+    ]
+  }
+}

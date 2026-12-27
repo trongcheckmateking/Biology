@@ -26,3 +26,11 @@ Năm trang khai báo điểm khởi chạy trong `src/pages/`. Vite đóng gói 
 Bộ kiểm thử khởi chạy máy chủ tại `/Biology/` từ `dist/` sau `npm run build:test`. Chỉ chế độ test có `window.__test`. Các getter trả về trạng thái hiện tại ở mỗi lần đọc. Kiểm thử chặn yêu cầu của entry 3D đã đóng gói thay vì đường dẫn mã nguồn cũ. Sau khi kiểm thử, CI tạo mới bản sản xuất trước khi đưa lên Pages.
 
 Bản di động một tệp dùng Vite để tạo gói khép kín cho từng trang. HTML nhúng dữ liệu mô hình và ảnh, giữ một iframe cho mỗi công cụ đã mở. Khi chuyển trang, sự kiện ẩn tạm dừng chuyển động. Liên kết truy vấn mới chỉ cập nhật công cụ tương ứng.
+
+## Từ mã sang dữ liệu
+
+Các trang ở `src/pages` khởi tạo tính năng. Thư mục `src/features` tách bách khoa, gia phả, atlas, bài học, dược liệu và trợ lý. Các tiện ích dùng chung ở `src/core` và `src/ui`. Tính năng gọi tính năng khác qua `index.ts`. Các hàm dựng hình được chia theo lĩnh vực trong `encyclopedia/models`, theo nhóm bài trong `learning/diagrams` và theo cấu trúc trong `atlas/builders`.
+
+Nội dung có cấu trúc nằm ở `content/`. Chạy `node tools/migrate-content.mjs` từ bản sao có đủ lịch sử Git để so từng trường với phiên bản trước khi tách. Lệnh chỉ đọc theo mặc định. Thêm `--write` chỉ để tái tạo tệp bị thiếu từ mốc đó. Việc kiểm tra chuyển đổi một lần khác với kiểm tra nội dung thông thường, vì biên tập viên có thể cập nhật nội dung sau đó.
+
+CI chạy `npm run validate`. AJV kiểm tra lược đồ, sau đó kiểm tra mã trùng, nguồn, bài liên quan, liên kết chủ đề, ảnh, tệp lưới và mục cũ trong `tests/fixtures/inventory.json`. Không tái tạo danh sách mốc mỗi khi dữ liệu thay đổi. Khi cần đổi tên hợp lệ phải rà soát tương thích rồi cập nhật có chủ ý. Kiểm thử trình duyệt lấy số lượng kỳ vọng từ tệp dữ liệu đã kiểm tra, độc lập với trang được dựng.

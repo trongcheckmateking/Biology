@@ -2,6 +2,7 @@
 
 import json
 import shutil
+import subprocess
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,6 +11,10 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "dist"
+COUNTS = json.loads(
+    subprocess.check_output(["node", "tools/validate.mjs", "--counts"], cwd=ROOT.parent)
+)
+INIT = "window.__test={expected:" + json.dumps(COUNTS) + "}"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -46,7 +51,7 @@ def evidence(page):
           linked.add(pmid)
         }
       }
-      return linked.size===39 && linked.size===Object.keys(window.__test.reviews).length
+      return linked.size===window.__test.expected.sources && linked.size===Object.keys(window.__test.reviews).length
     }""")
     page.click("#copy .evidence summary")
     page.wait_for_selector('#copy a[href="https://europepmc.org/article/MED/25834232"]')
@@ -97,7 +102,7 @@ def discovery(page):
     assert page.input_value("#specimen") == "Kidney"
     assert "tháp thận" in page.inner_text("#sectionInfo")
     page.click("#discover")
-    for i in range(12):
+    for i in range(COUNTS["courses"]):
         page.locator("#systems button").nth(i).click()
         page.wait_for_function(
             "!window.__test.dirty && window.__test.$('loading').hidden"
@@ -123,7 +128,7 @@ def discovery(page):
 
 
 def atlas(page):
-    assert page.evaluate("""window.__test.keys.length===27 && Object.keys(window.__test.meshes).length===1 &&
+    assert page.evaluate("""window.__test.keys.length===window.__test.expected.organs && Object.keys(window.__test.meshes).length===1 &&
       performance.getEntriesByType('resource').filter(r=>r.name.includes('/geometry/')).length===1""")
     discovery(page)
     for k in ("muscle", "artery", "vein"):
@@ -150,7 +155,7 @@ def atlas(page):
       const notes=Object.values(window.__test.regionNotes).flatMap(Object.keys)
       const groups=window.__test.keys.flatMap(k=>window.__test.meshes[k].userData.sections
         .filter(s=>s.name && s.name!=="Phần còn lại").map(s=>[k,s.name]))
-      return notes.length===96 && groups.length===notes.length &&
+      return notes.length===window.__test.expected.regions && groups.length===notes.length &&
         groups.every(([k,n])=>window.__test.regionNotes[k]?.[n]?.length>25)
     }""")
     assert page.evaluate("""() => {
@@ -314,7 +319,7 @@ def recognition(page):
        }
        return total
     }""")
-    assert count == 96
+    assert count == COUNTS["regions"]
     page.locator("#modes button").first.click()
     page.click("#reset")
     print(
@@ -403,9 +408,9 @@ def sections(page):
     assert page.input_value("#specimen") == "heart"
     assert page.evaluate("""() => {
       const all=[...window.__test.specimens.values()]
-      return window.__test.keys.every(k=>window.__test.specimens.has(k)) && all.length===32 &&
-        new Set(all.map(s=>s.topic)).size===12 &&
-        all.reduce((n,s)=>n+s.layers.length,0)===148 &&
+      return window.__test.keys.every(k=>window.__test.specimens.has(k)) && all.length===window.__test.expected.models &&
+        new Set(all.map(s=>s.topic)).size===window.__test.expected.courses &&
+        all.reduce((n,s)=>n+s.layers.length,0)===window.__test.expected.layers &&
         all.every(s=>window.__test.readings[s.source] && s.layers.length>=3 && s.layers.every(l=>l[2].length>39))
     }""")
     # Check geometry, real motion and layer selection on every specimen.
@@ -598,7 +603,7 @@ def diagram(page, data):
 
 def lessons(page):
     courses = page.evaluate("window.__test.courses")
-    assert len(courses) == 12
+    assert len(courses) == COUNTS["courses"]
     refs = set()
     for i, course in enumerate(courses):
         page.locator("#topics button").nth(i).click()
@@ -663,8 +668,8 @@ def lessons(page):
             page.inner_text("#courseTitle")
             == courses[course["connection"]["target"]]["title"]
         )
-    assert len(refs) == 55
-    assert page.locator("#topics .complete").count() == 12
+    assert len(refs) == COUNTS["chapters"]
+    assert page.locator("#topics .complete").count() == COUNTS["courses"]
     page.locator("#topics button").last.click()
     page.locator("#levels button").last.click()
     page.click("#forward")
@@ -684,7 +689,7 @@ def lessons(page):
     assert page.inner_text("#reading h1") == courses[1]["steps"][2]["heading"]
     page.reload()
     page.wait_for_selector("#topics button", state="attached")
-    assert page.locator("progress").evaluate("o=>o.value") == 36
+    assert page.locator("progress").evaluate("o=>o.value") == COUNTS["lessons"]
     print(
         "OK · 12 courses, 15 diagrams, 45 pins, 36 lessons and quizzes, 55 source slugs, progress and notes",
         flush=True,
@@ -694,8 +699,8 @@ def lessons(page):
 def encyclopedia(page, url):
     page.goto(url + "/")
     assert page.evaluate("""() => {
-      if (window.__test.groups.length!==10 || window.__test.allTopics.length!==60 ||
-        Object.keys(window.__test.byId).length!==60 || window.__test.allTopics.flatMap(t=>t.notes).length!==300) return false;
+      if (window.__test.groups.length!==window.__test.expected.domains || window.__test.allTopics.length!==window.__test.expected.topics ||
+        Object.keys(window.__test.byId).length!==window.__test.expected.topics || window.__test.allTopics.flatMap(t=>t.notes).length!==window.__test.expected.notes) return false;
       return window.__test.allTopics.every(t=>t.related.every(id=>window.__test.byId[id]) &&
         (t.g===9 || window.__test.referenceIds[t.id].every(id=>window.__test.backgroundLinks[id])) &&
         t.notes.every(([, , ref])=>{
@@ -707,10 +712,10 @@ def encyclopedia(page, url):
     assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
     page.click('.exTop a[href="#3d"]')
     page.wait_for_selector(".exGrid .exCard")
-    assert page.locator(".exGrid .exCard").count() == 60
+    assert page.locator(".exGrid .exCard").count() == COUNTS["topics"]
     page.click('a[href="#3d/3"]')
     page.wait_for_selector('.exFilters a[href="#3d/3"][aria-current]')
-    assert page.locator(".exGrid .exCard").count() == 6
+    assert page.locator(".exGrid .exCard").count() == COUNTS["entries"][3]
     page.click('.exCard[href="#t/gene"]')
     page.wait_for_selector(".exOpen")
     assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
@@ -970,7 +975,7 @@ def family(page):
 def herbs(page):
     page.click("#openHerbs")
     names = page.locator("#herbNames button")
-    assert names.count() == 6
+    assert names.count() == COUNTS["herbs"]
     for button in names.all():
         button.click()
         assert page.inner_text("#herbCards h2") == button.inner_text()
@@ -1046,7 +1051,7 @@ def regression(page):
     page.locator("#modes button").first.click()
     page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")
     baseline = page.evaluate("window.__test.renderer.info.memory.geometries")
-    for i in range(12):
+    for i in range(COUNTS["courses"]):
         page.locator("#topics button").nth(i).click()
         page.wait_for_function(
             "!window.__test.dirty && window.__test.$('loading').hidden"
@@ -1074,7 +1079,7 @@ def regression(page):
     page.evaluate("scrollTo(0,0)")
     for width in (1024, 375, 320):
         page.set_viewport_size({"width": width, "height": 760})
-        for i in range(12):
+        for i in range(COUNTS["courses"]):
             page.click("#menu")
             page.locator("#topics button").nth(i).click()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
@@ -1126,7 +1131,7 @@ def mobile(browser, url):
     page = browser.new_page(
         viewport={"width": 320, "height": 568}, is_mobile=True, has_touch=True
     )
-    page.add_init_script("window.__test={}")
+    page.add_init_script(INIT)
     errors = []
     page.on("pageerror", lambda e: errors.append(e.stack))
     page.set_default_timeout(12000)
@@ -1238,7 +1243,7 @@ def run():
         )
         errors = []
         page = browser.new_page(viewport={"width": 1360, "height": 860})
-        page.add_init_script("window.__test={}")
+        page.add_init_script(INIT)
         page.on(
             "request",
             lambda r: errors.append(r.url) if not r.url.startswith(url + "/") else None,

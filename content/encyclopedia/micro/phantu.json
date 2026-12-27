@@ -1,0 +1,56 @@
+{
+  "id": "phantu",
+  "title": "Phân tử của sự sống",
+  "intro": "Hình dạng và tính chất của các phân tử quyết định cách chúng tương tác trong môi trường nước của tế bào.",
+  "related": [
+    "tebao",
+    "dinhduong"
+  ],
+  "notes": [
+    [
+      "Nước",
+      "Mỗi phân tử nước có hai đầu mang điện tích một phần khác nhau. Tính phân cực giúp nước hòa tan nhiều chất trong cơ thể.",
+      "b2.2"
+    ],
+    [
+      "Protein",
+      "Chuỗi axit amin gấp thành những hình dạng đặc trưng. Sự thay đổi hình dạng có thể ảnh hưởng chức năng của protein.",
+      "b3.4"
+    ],
+    [
+      "Enzyme",
+      "Enzyme làm tăng tốc độ phản ứng bằng cách giảm năng lượng hoạt hóa. Nhiều enzyme chỉ tương tác tốt với một nhóm phân tử nhất định.",
+      "b6.5"
+    ],
+    [
+      "Carbohydrate",
+      "Tinh bột và cellulose đều gồm các đơn vị glucose. Kiểu liên kết khác nhau khiến khả năng tiêu hóa chúng ở người rất khác nhau.",
+      "b3.2"
+    ],
+    [
+      "Lipid",
+      "Một số lipid dự trữ năng lượng. Những loại có đầu ưa nước và đuôi kỵ nước lại phù hợp để tạo nên màng tế bào.",
+      "b3.3"
+    ]
+  ],
+  "exhibit": {
+    "title": "Hai phân tử nước hút nhau",
+    "parts": [
+      [
+        "Oxy",
+        0,
+        "Oxy hút cặp electron chung mạnh hơn hydro, khiến vùng gần oxy mang một phần điện tích âm."
+      ],
+      [
+        "Hydro",
+        0,
+        "Hai liên kết O–H trong mỗi phân tử tạo một góc khoảng 104,5°. Vì phân tử gấp khúc, hai phía của nó phân bố điện tích không đều."
+      ],
+      [
+        "Liên kết hydro",
+        0,
+        "Đường chấm chỉ lực hút giữa hydro của một phân tử và oxy của phân tử bên cạnh. Trong nước lỏng, các liên kết này liên tục hình thành rồi tách ra."
+      ]
+    ]
+  }
+}

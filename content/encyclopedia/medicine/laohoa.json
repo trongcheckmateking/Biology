@@ -1,0 +1,63 @@
+{
+  "id": "laohoa",
+  "title": "Sức khỏe qua các lứa tuổi",
+  "intro": "Nhu cầu sức khỏe thay đổi cùng quá trình phát triển, hoàn cảnh sống và chức năng cơ thể.",
+  "related": [
+    "sinh",
+    "vandong"
+  ],
+  "notes": [
+    [
+      "Sức khỏe thai kỳ",
+      "Thai kỳ đi kèm thay đổi về thể tích máu, hoạt động tim và nhiều hormone. Việc diễn giải kết quả thăm khám cần tính đến giai đoạn thai kỳ.",
+      "a28.4"
+    ],
+    [
+      "Nhi khoa",
+      "Cân nặng và chiều cao của trẻ thường được nhìn theo đường tăng trưởng qua thời gian, thay vì rút kết luận từ một lần đo.",
+      "growth"
+    ],
+    [
+      "Sức khỏe vị thành niên",
+      "Cơ thể, tư duy và quan hệ xã hội cùng thay đổi trong tuổi thiếu niên. Tuổi bắt đầu và tốc độ phát triển có thể khác nhau.",
+      [
+        "teen",
+        "puberty"
+      ]
+    ],
+    [
+      "Sức khỏe người trưởng thành",
+      "Điều kiện lao động, môi trường, vận động, giấc ngủ và quan hệ xã hội đều có thể tác động tới sức khỏe lâu dài.",
+      "adult"
+    ],
+    [
+      "Lão khoa",
+      "Hai người cùng tuổi có thể khác nhau về sức cơ, nhận thức và khả năng tự sinh hoạt. Lão khoa quan tâm đồng thời các mặt này.",
+      [
+        "aging",
+        "a6.3",
+        "bone2"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Sự thay đổi của cấu trúc xương xốp",
+    "parts": [
+      [
+        "Vỏ xương",
+        4,
+        "Lớp đặc ở ngoài và mạng bè xương phía trong cùng chịu tải. Mức độ thay đổi theo tuổi phụ thuộc vào vị trí xương và từng người."
+      ],
+      [
+        "Mạng bè dày",
+        4,
+        "Các thanh xương nhỏ tạo thành đường truyền lực theo nhiều hướng. Ngoài số lượng vật chất, cách các thanh nối với nhau cũng có ý nghĩa."
+      ],
+      [
+        "Mạng bè thưa",
+        4,
+        "Mẫu so sánh có ít cầu nối hơn. Hai hình chỉ minh họa sự khác biệt cấu trúc, không biểu diễn hai độ tuổi cố định hay kết quả đo mật độ xương."
+      ]
+    ]
+  }
+}

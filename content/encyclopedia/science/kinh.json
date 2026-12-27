@@ -1,0 +1,59 @@
+{
+  "id": "kinh",
+  "title": "Kính hiển vi và thế giới nhỏ",
+  "intro": "Phóng to một hình ảnh và phân biệt được hai chi tiết sát nhau là hai khả năng khác nhau của hệ quan sát.",
+  "related": [
+    "tebao",
+    "hinhanh"
+  ],
+  "notes": [
+    [
+      "Kính hiển vi quang học",
+      "Thấu kính tập trung ánh sáng để tạo ảnh. Bước sóng ánh sáng và khả năng thu nhận của vật kính ảnh hưởng tới độ phân giải.",
+      "m2.3"
+    ],
+    [
+      "Kính hiển vi điện tử",
+      "Chùm electron giúp quan sát nhiều chi tiết nhỏ hơn giới hạn của kính quang học thông thường. Ảnh có màu đôi khi được tô sau khi ghi nhận.",
+      "m2.3"
+    ],
+    [
+      "Huỳnh quang",
+      "Một số chất hấp thụ ánh sáng rồi phát ra ánh sáng ở bước sóng khác. Ảnh huỳnh quang có thể làm nổi bật vị trí một thành phần.",
+      "m2.3"
+    ],
+    [
+      "Mô học",
+      "Một ống bị cắt ngang có thể hiện thành vòng tròn trên tiêu bản. Hướng cắt ảnh hưởng đến cách ta nhận ra cấu trúc ba chiều.",
+      [
+        "a4.1",
+        "m2.3"
+      ]
+    ],
+    [
+      "Thước tỉ lệ",
+      "Một vạch ghi 10 micromét cho biết độ dài thật tương ứng trên ảnh. Nó vẫn có giá trị khi ảnh được phóng to cùng vạch đó.",
+      "b4.1"
+    ]
+  ],
+  "exhibit": {
+    "title": "Đường đi ánh sáng qua kính hiển vi",
+    "parts": [
+      [
+        "Nguồn sáng",
+        0,
+        "Trong kính hiển vi truyền qua, ánh sáng đi từ dưới lên qua một mẫu đủ mỏng. Độ tương phản quyết định chi tiết nào nổi lên trên nền."
+      ],
+      [
+        "Vật kính",
+        0,
+        "Vật kính ở gần mẫu thu ánh sáng và tạo ảnh phóng đại ban đầu. Khả năng tách hai điểm gần nhau phụ thuộc bước sóng và khẩu độ số."
+      ],
+      [
+        "Thị kính",
+        0,
+        "Thị kính phóng đại ảnh trung gian để mắt quan sát. Nếu vật kính chưa phân giải được hai chi tiết, tăng phóng đại ở thị kính cũng không tách chúng ra."
+      ]
+    ]
+  }
+}

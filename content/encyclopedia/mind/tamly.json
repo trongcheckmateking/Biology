@@ -1,0 +1,62 @@
+{
+  "id": "tamly",
+  "title": "Tâm lý, trí nhớ và cảm xúc",
+  "intro": "Một mùi hương có thể gợi lại nơi chốn cũ. Một âm thanh bất ngờ có thể kéo sự chú ý khỏi việc đang làm.",
+  "related": [
+    "nao",
+    "giacngu"
+  ],
+  "notes": [
+    [
+      "Chú ý",
+      "Khả năng xử lý có giới hạn khiến ta dễ bỏ qua một thay đổi ngoài dự kiến khi đang tập trung vào nhiệm vụ khác.",
+      "p5.1"
+    ],
+    [
+      "Trí nhớ",
+      "Ký ức có thể được tái tạo từ nhiều mảnh thông tin khi hồi tưởng. Chi tiết của cùng một sự kiện đôi khi thay đổi theo thời gian.",
+      [
+        "p8.1",
+        "p8.3"
+      ]
+    ],
+    [
+      "Cảm xúc",
+      "Nhịp tim, tín hiệu trong cơ thể, bối cảnh và kinh nghiệm đều góp phần vào cách một người trải nghiệm và gọi tên cảm xúc.",
+      "p10.4"
+    ],
+    [
+      "Thói quen",
+      "Một hành động lặp lại trong bối cảnh ổn định có thể dần được gợi ra bởi tín hiệu quen thuộc với ít cân nhắc hơn.",
+      [
+        "p6.3",
+        "convey"
+      ]
+    ],
+    [
+      "Căng thẳng",
+      "Phản ứng căng thẳng ngắn hạn giúp huy động năng lượng. Khi kéo dài, nó có thể ảnh hưởng đến giấc ngủ, sự tập trung và sức khỏe.",
+      "p14.1"
+    ]
+  ],
+  "exhibit": {
+    "title": "Tìm một chi tiết giữa đám đông",
+    "parts": [
+      [
+        "Mục tiêu",
+        0,
+        "Hãy tìm viên màu cam trước khi tách riêng nó. Một đặc điểm khác biệt rõ có thể thu hút chú ý ngay giữa nhiều vật tương tự."
+      ],
+      [
+        "Vật gây nhiễu",
+        0,
+        "Đổi góc nhìn để một số viên chồng lên nhau. Thời gian tìm thấy mục tiêu còn phụ thuộc độ nổi bật và các vật che khuất."
+      ],
+      [
+        "Khung cảnh",
+        1,
+        "Nhắm mắt và thử nhớ góc đặt viên màu cam. Việc nhận ra nó khi nhìn lại và tự nhớ ra vị trí là hai nhiệm vụ khác nhau. Đây là minh họa, không đo trí nhớ."
+      ]
+    ]
+  }
+}

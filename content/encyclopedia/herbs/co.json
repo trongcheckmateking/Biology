@@ -1,0 +1,62 @@
+{
+  "id": "co",
+  "title": "Y học cổ truyền Việt Nam",
+  "intro": "Y thư, tên địa phương và tri thức cộng đồng lưu lại cách người Việt từng mô tả cây thuốc và chăm sóc sức khỏe.",
+  "related": [
+    "thegioi",
+    "duoc"
+  ],
+  "notes": [
+    [
+      "Tuệ Tĩnh",
+      "Tên tuổi Tuệ Tĩnh gắn với truyền thống dùng cây thuốc bản địa và tác phẩm Nam dược thần hiệu. Việc tra cứu nên ghi rõ bản dịch và ấn bản.",
+      "tueTinh"
+    ],
+    [
+      "Hải Thượng Lãn Ông",
+      "Lê Hữu Trác để lại bộ Hải Thượng y tông tâm lĩnh, một nguồn tư liệu để tìm hiểu tư tưởng y học và y đức Việt Nam thế kỷ XVIII.",
+      [
+        "lanOng",
+        "lanOngEthics"
+      ]
+    ],
+    [
+      "Thuốc Nam",
+      "Một tên cây dân gian có thể chỉ nhiều loài tùy vùng. Chuyên luận dược liệu và tên khoa học giúp đối chiếu ý nghĩa giữa các nguồn.",
+      "vnplants"
+    ],
+    [
+      "Từ cây đến vị thuốc",
+      "Sinh khương là tên thường dùng cho thân rễ gừng tươi, can khương chỉ dạng đã làm khô. Tên vị mang thêm thông tin ngoài tên cây.",
+      "wg"
+    ],
+    [
+      "Y học dân gian",
+      "Tri thức truyền miệng có thể thay đổi giữa cộng đồng và thời kỳ. Ghi nhận một tập quán và chứng minh tác dụng lâm sàng là hai việc riêng.",
+      [
+        "vnplants",
+        "who"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Đọc một ghi chép về cây thuốc",
+    "parts": [
+      [
+        "Sách",
+        0,
+        "Một tác phẩm có thể tồn tại dưới nhiều bản chép và bản dịch. Khi trích tên vị thuốc, hãy đối chiếu cả tên tác giả, ấn bản và đoạn văn gốc."
+      ],
+      [
+        "Mẫu cây",
+        2,
+        "Tên gọi tại địa phương có thể thay đổi theo cộng đồng. Đối chiếu tên khoa học và đặc điểm của mẫu giúp giảm nhầm lẫn giữa các loài."
+      ],
+      [
+        "Nhãn tư liệu",
+        4,
+        "Nghiên cứu ở Bắc Hướng Hóa ghi nhận tri thức cây thuốc của người Vân Kiều. Ghi chép một cách dùng truyền thống chưa cho biết lợi ích lâm sàng của nó."
+      ]
+    ]
+  }
+}

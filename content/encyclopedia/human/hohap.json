@@ -1,0 +1,59 @@
+{
+  "id": "hohap",
+  "title": "Hô hấp và giọng nói",
+  "intro": "Một hơi thở có thể đưa oxy đến máu, tạo thành tiếng nói hoặc mang phân tử mùi vào mũi.",
+  "related": [
+    "tim",
+    "giacquan"
+  ],
+  "notes": [
+    [
+      "Đường dẫn khí",
+      "Không khí qua mũi được làm ấm, làm ẩm và giữ lại một phần bụi trước khi tới khí quản và phế quản.",
+      "a22.1"
+    ],
+    [
+      "Cơ hoành",
+      "Khi cơ hoành co và hạ xuống, thể tích lồng ngực tăng. Áp suất trong phổi giảm và không khí đi vào.",
+      "a22.3"
+    ],
+    [
+      "Phế nang",
+      "Oxy khuếch tán qua hàng rào rất mỏng từ không khí phế nang vào máu, còn CO₂ đi theo chiều ngược lại.",
+      [
+        "a22.2",
+        "a22.4"
+      ]
+    ],
+    [
+      "Thanh quản",
+      "Luồng khí từ phổi có thể làm hai nếp thanh âm rung. Lưỡi, môi và khoang miệng tiếp tục định hình âm thanh.",
+      "a22.1"
+    ],
+    [
+      "Điều hòa nhịp thở",
+      "Thân não tiếp nhận tín hiệu liên quan đến CO₂, độ axit và oxy để điều chỉnh nhịp và độ sâu của hơi thở.",
+      "a22.3"
+    ]
+  ],
+  "exhibit": {
+    "title": "Chùm phế nang và mạch máu",
+    "parts": [
+      [
+        "Tiểu phế quản",
+        0,
+        "Không khí đi qua nhiều thế hệ ống nhỏ trước khi đến đoạn đường thở có phế nang. Phân nhánh giúp đưa khí đến nhiều vùng phổi."
+      ],
+      [
+        "Phế nang",
+        2,
+        "Nhiều túi khí nhỏ tạo diện tích bề mặt lớn. Lớp chất hoạt diện làm giảm sức căng của lớp dịch phủ phía trong."
+      ],
+      [
+        "Mao mạch phổi",
+        2,
+        "Oxy và CO₂ khuếch tán theo chênh lệch áp suất riêng phần. Màng ngăn giữa khí và máu rất mỏng nên quãng đường khuếch tán ngắn."
+      ]
+    ]
+  }
+}

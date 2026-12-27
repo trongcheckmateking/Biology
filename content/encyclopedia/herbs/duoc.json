@@ -1,0 +1,67 @@
+{
+  "id": "duoc",
+  "title": "Bộ phận dùng làm dược liệu",
+  "intro": "Tên cây là điểm khởi đầu. Cùng một loài có thể cung cấp nhiều bộ phận khác nhau, với tên gọi và thành phần khác nhau.",
+  "related": [
+    "hinh",
+    "caythuoc",
+    "hinh"
+  ],
+  "notes": [
+    [
+      "Rễ, thân rễ và thân hành",
+      "Nhân sâm thường được nhắc đến với phần rễ, gừng và nghệ với thân rễ, còn tỏi với thân hành. Tên gọi dân gian “củ” có thể chỉ cả ba.",
+      [
+        "ginger",
+        "garlic",
+        "b30.2"
+      ]
+    ],
+    [
+      "Thân và vỏ",
+      "Vỏ quế là ví dụ về phần vỏ thân hoặc cành được dùng. Cần phân biệt loài quế khi đọc tài liệu vì thành phần có thể khác nhau.",
+      "cinnamon"
+    ],
+    [
+      "Lá và ngọn",
+      "Lá trà và lá bạc hà đến từ những cây khác nhau. Cần ghi rõ tên loài và phân biệt lá nguyên với tinh dầu hoặc cao chiết.",
+      [
+        "greenTea",
+        "peppermint"
+      ]
+    ],
+    [
+      "Hoa và nụ",
+      "Một nụ hoa chưa mở khác một cụm hoa đã nở. Khi đọc tài liệu về cúc La Mã, hãy tìm cả tên loài lẫn bộ phận được dùng. Tên “cúc” có thể chỉ nhiều loài khác nhau.",
+      [
+        "chamomile",
+        "b32.1"
+      ]
+    ],
+    [
+      "Quả, hạt và mầm",
+      "Ở cây sen, lá sen, hạt sen và tâm sen được gọi bằng các tên riêng. Tâm sen là phần mầm bên trong hạt.",
+      "embryo"
+    ]
+  ],
+  "exhibit": {
+    "title": "Nhìn kỹ thân rễ gừng",
+    "parts": [
+      [
+        "Thân rễ",
+        0,
+        "Các nhánh phình to nằm ngang dưới đất. Dấu vết của những đốt và khả năng mọc chồi giúp phân biệt thân rễ với rễ dự trữ."
+      ],
+      [
+        "Chồi",
+        0,
+        "Một chồi có thể phát triển thành thân mang lá phía trên mặt đất. Vị trí chồi là một dấu hiệu hình thái hữu ích khi quan sát mẫu nguyên vẹn."
+      ],
+      [
+        "Rễ nhỏ",
+        0,
+        "Các rễ thật mọc ra từ thân rễ. Trong một mẫu đã làm sạch, những phần mảnh này có thể không còn, khiến người quan sát bỏ sót sự khác biệt."
+      ]
+    ]
+  }
+}

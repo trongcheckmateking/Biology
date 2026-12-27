@@ -1,0 +1,62 @@
+{
+  "id": "tienhoa",
+  "title": "Nguồn gốc và tiến hóa",
+  "intro": "Lịch sử sự sống giống một cây nhiều nhánh. Các loài đang sống ngày nay đã trải qua những con đường tiến hóa khác nhau.",
+  "related": [
+    "gene",
+    "lichsu"
+  ],
+  "notes": [
+    [
+      "Sự sống sơ khai",
+      "Những hệ hóa học đầu tiên có khả năng tự duy trì đã hình thành như thế nào? Câu hỏi này vẫn còn bỏ ngỏ. Một số loại đá cổ lưu giữ dấu vết rất sớm của sự sống.",
+      [
+        "origins",
+        "b22.1"
+      ]
+    ],
+    [
+      "Hóa thạch",
+      "Xương, vỏ, dấu chân và cả vết lá có thể được bảo tồn. Chúng cung cấp những kiểu thông tin khác nhau về quá khứ.",
+      "b18.1"
+    ],
+    [
+      "Chọn lọc tự nhiên",
+      "Đặc điểm di truyền giúp cá thể để lại nhiều con cháu hơn trong một môi trường có thể trở nên phổ biến dần qua nhiều thế hệ.",
+      "b19.3"
+    ],
+    [
+      "Tiến hóa hội tụ",
+      "Cá heo và cá mập có dạng thân thuôn giống nhau dù thuộc hai nhánh xa nhau. Cả hai đều thích nghi với việc bơi trong nước.",
+      [
+        "b18.1",
+        "b20.2"
+      ]
+    ],
+    [
+      "Tiến hóa loài người",
+      "Người hiện đại và các loài vượn lớn hiện nay có chung tổ tiên. Nhiều loài người cổ từng cùng tồn tại trên Trái Đất.",
+      "b29.7"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một cây phát sinh có ba nhánh cuối",
+    "parts": [
+      [
+        "Tổ tiên chung",
+        3,
+        "Mỗi chạc biểu thị một tổ tiên chung giả định. Lần ngược từ hai đầu nhánh đến chạc đầu tiên chúng gặp nhau để so sánh độ gần."
+      ],
+      [
+        "Hai nhánh gần",
+        3,
+        "Xoay một chạc không làm thay đổi họ hàng. Thứ tự trái phải của các đầu nhánh có thể đổi, nhưng quan hệ phân nhánh vẫn giữ nguyên."
+      ],
+      [
+        "Nhánh tách sớm",
+        3,
+        "Nhánh này cũng tiếp tục tiến hóa đến hiện tại. Độ dài của các đoạn trong ví dụ không biểu thị số năm hay mức độ tiến bộ."
+      ]
+    ]
+  }
+}

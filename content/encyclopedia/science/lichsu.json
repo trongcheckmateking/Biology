@@ -1,0 +1,59 @@
+{
+  "id": "lichsu",
+  "title": "Lịch sử sinh học và y học",
+  "intro": "Một công cụ mới có thể làm thay đổi cả cách con người hình dung cơ thể và tự nhiên.",
+  "related": [
+    "thegioi",
+    "kinh"
+  ],
+  "notes": [
+    [
+      "Giải phẫu qua tranh vẽ",
+      "Các bản khắc giải phẫu từng giúp người ở nhiều nơi cùng đối chiếu những cấu trúc khó nhìn thấy trên cơ thể sống.",
+      [
+        "anatomy",
+        "anatomy2"
+      ]
+    ],
+    [
+      "Thế giới tế bào",
+      "Robert Hooke dùng từ “cell” khi mô tả những khoang nhỏ trong lát bần vào thế kỷ XVII. Những quan sát sau này mở rộng khái niệm tế bào.",
+      "b4.1"
+    ],
+    [
+      "Thuyết tiến hóa",
+      "Charles Darwin và Alfred Russel Wallace đi tới những ý tưởng về chọn lọc tự nhiên từ các quan sát độc lập trong thế kỷ XIX.",
+      "b18.1"
+    ],
+    [
+      "Mendel và di truyền",
+      "Các quan sát trên đậu Hà Lan giúp Mendel mô tả những quy luật truyền tính trạng. Nhiều tính trạng ở người có cơ chế phức tạp hơn.",
+      "b12.1"
+    ],
+    [
+      "Hình ảnh y khoa",
+      "Việc phát hiện tia X cuối thế kỷ XIX mở ra khả năng quan sát một số cấu trúc bên trong người sống mà không cần phẫu thuật.",
+      "a1.7"
+    ]
+  ],
+  "exhibit": {
+    "title": "Những ô nhỏ trong lát bần",
+    "parts": [
+      [
+        "Vách tế bào",
+        1,
+        "Robert Hooke quan sát lát bần mỏng và nhận ra những khoang lặp lại. Vách của tế bào thực vật vẫn có thể tồn tại sau khi phần sống bên trong mất đi."
+      ],
+      [
+        "Khoang rỗng",
+        1,
+        "Các khoang trong bần trưởng thành trông giống những căn phòng nhỏ. Thuật ngữ “cell” ra đời từ hình ảnh này trước khi người ta hiểu đầy đủ chức năng tế bào."
+      ],
+      [
+        "Chiều sâu",
+        1,
+        "Xoay lát cắt để thấy mỗi ô là một khoang ba chiều. Mặt cắt đi qua cùng một cấu trúc theo các hướng khác nhau có thể tạo ra hình hai chiều khác nhau."
+      ]
+    ]
+  }
+}

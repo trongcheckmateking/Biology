@@ -1,0 +1,57 @@
+{
+  "id": "kieu-di-truyen",
+  "title": "Các kiểu di truyền",
+  "intro": "Một đặc điểm có thể xuất hiện ở nhiều thế hệ liên tiếp hoặc chỉ ở vài anh chị em. Đây là manh mối để tìm hiểu thêm, chưa đủ để xác định cơ chế.",
+  "related": [
+    "bieu-hien",
+    "thalassemia",
+    "gene"
+  ],
+  "notes": [
+    [
+      "Trội trên nhiễm sắc thể thường",
+      "Ở một số bệnh đơn gen, một bản sao mang biến thể gây bệnh có thể đủ để phát sinh biểu hiện. Nếu một bên dị hợp và bên kia không mang biến thể, mỗi con có xác suất 1/2 nhận biến thể từ bên dị hợp.",
+      "chance"
+    ],
+    [
+      "Lặn trên nhiễm sắc thể thường",
+      "Nếu cả hai người đều mang một bản sao có biến thể gây bệnh ở cùng một gen trong mô hình lặn đơn giản, mỗi lần mang thai có xác suất 1/4 nhận cả hai bản sao có biến thể, 1/2 nhận một và 1/4 không nhận bản sao nào có biến thể đó.",
+      "chance"
+    ],
+    [
+      "Liên kết nhiễm sắc thể X",
+      "Trong kiểu di truyền liên kết X điển hình, người cha truyền nhiễm sắc thể X cho con gái và Y cho con trai. Vì thế, một biến thể nằm trên phần đặc hiệu của X không truyền thẳng từ cha sang con trai.",
+      "patterns"
+    ],
+    [
+      "ADN ty thể",
+      "Phần lớn ADN nằm trong nhân tế bào. Một lượng nhỏ nằm trong ty thể và thường được truyền từ mẹ. Nhiều protein của ty thể lại do gen trong nhân mã hóa nên bệnh liên quan ty thể có thể theo những kiểu di truyền khác.",
+      "patterns"
+    ],
+    [
+      "Mỗi lần là một lần mới",
+      "Nếu xác suất ở mỗi lần mang thai là 1/4 trong một mô hình cố định, việc đã có ba con không biểu hiện bệnh không khiến lần thứ tư trở nên chắc chắn. Bảng lai minh họa các khả năng của một lần.",
+      "chance"
+    ]
+  ],
+  "exhibit": {
+    "title": "Bốn tổ hợp trong một bảng lai",
+    "parts": [
+      [
+        "Hai alen từ một bên",
+        1,
+        "Ví dụ giả định cả hai bên có kiểu gen Aa. Theo mô hình Mendel đơn giản, mỗi bên có xác suất bằng nhau truyền A hoặc a."
+      ],
+      [
+        "Hai alen từ bên kia",
+        1,
+        "Đọc dọc hàng và cột để kết hợp hai alen. Hai ô giữa đều tạo kiểu gen dị hợp dù alen a đến từ hai phía khác nhau."
+      ],
+      [
+        "Bốn kết quả",
+        4,
+        "Từ trái qua phải và từ trên xuống là AA, Aa, Aa và aa. Bốn ô đồng khả năng cho một lần thụ tinh, không dự đoán thứ tự bốn người con."
+      ]
+    ]
+  }
+}

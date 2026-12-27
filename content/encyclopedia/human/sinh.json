@@ -1,0 +1,65 @@
+{
+  "id": "sinh",
+  "title": "Sinh sản và phát triển",
+  "intro": "Từ tế bào đầu tiên đến tuổi già, cơ thể liên tục thay đổi về cấu trúc, hormone và khả năng sửa chữa.",
+  "related": [
+    "gene",
+    "laohoa"
+  ],
+  "notes": [
+    [
+      "Hệ sinh sản",
+      "Buồng trứng và tinh hoàn tạo tế bào sinh dục, đồng thời tiết hormone ảnh hưởng tới nhiều mô trong cơ thể.",
+      "b43.3"
+    ],
+    [
+      "Chu kỳ kinh nguyệt",
+      "Nồng độ hormone thay đổi đi cùng sự phát triển của nang trứng và biến đổi ở niêm mạc tử cung. Độ dài chu kỳ có thể khác nhau.",
+      "b43.4"
+    ],
+    [
+      "Thụ tinh và phôi",
+      "Khi giao tử kết hợp, hợp tử bắt đầu phân chia. Về sau các nhóm tế bào dần đảm nhận những vai trò khác nhau.",
+      [
+        "a28.1",
+        "a28.2"
+      ]
+    ],
+    [
+      "Nhau thai",
+      "Oxy, dưỡng chất và chất thải được trao đổi qua nhau thai. Máu mẹ và máu thai thường lưu thông trong hai hệ riêng biệt.",
+      [
+        "a28.2",
+        "a28.3"
+      ]
+    ],
+    [
+      "Dậy thì",
+      "Những thay đổi trong hệ tín hiệu giữa não và tuyến sinh dục thúc đẩy tăng trưởng và trưởng thành sinh dục theo nhịp riêng của mỗi người.",
+      [
+        "a27.3",
+        "puberty"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Gai nhau và hai dòng tuần hoàn",
+    "parts": [
+      [
+        "Gai nhau",
+        3,
+        "Những nhánh nhỏ nhô vào khoang chứa máu mẹ, làm tăng diện tích trao đổi giữa hai hệ tuần hoàn."
+      ],
+      [
+        "Mạch của thai",
+        3,
+        "Các mao mạch thai chạy bên trong gai nhau. Oxy đi qua hàng rào mô trước khi đến máu của thai."
+      ],
+      [
+        "Khoang máu mẹ",
+        3,
+        "Máu mẹ tiếp xúc với mặt ngoài gai nhau. Trong điều kiện bình thường, máu hai bên lưu thông trong các khoang riêng."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "rung",
+  "title": "Rừng và đất",
+  "intro": "Tán cây hứng ánh sáng, còn dưới lớp lá mục, nấm và động vật nhỏ góp phần tái sử dụng vật chất.",
+  "related": [
+    "nam",
+    "viet"
+  ],
+  "notes": [
+    [
+      "Rừng mưa nhiệt đới",
+      "Các tầng lá nhận lượng ánh sáng khác nhau. Cây con dưới tán có thể tận dụng khoảng trống khi một cây lớn đổ.",
+      "b44.3"
+    ],
+    [
+      "Rừng ngập mặn",
+      "Rễ cây làm chậm dòng nước và giữ lại một phần trầm tích, tạo nơi cư trú cho nhiều loài cá và giáp xác non.",
+      [
+        "vntree",
+        "mang"
+      ]
+    ],
+    [
+      "Đất rừng",
+      "Hạt khoáng, chất hữu cơ, nước và không khí cùng tạo ra các khoảng sống cho vi sinh vật, rễ cây và động vật đất.",
+      "b31.2"
+    ],
+    [
+      "Sinh vật phân giải",
+      "Nấm và vi khuẩn phân giải vật chất hữu cơ, góp phần trả lại các nguyên tố dinh dưỡng cho hệ sinh thái.",
+      [
+        "b24.3",
+        "b46.3"
+      ]
+    ],
+    [
+      "Diễn thế sinh thái",
+      "Sau một biến động, các loài đến trước có thể làm thay đổi ánh sáng, đất hoặc độ ẩm, tạo điều kiện cho những loài khác.",
+      "b45.6"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một góc rừng ngập mặn",
+    "parts": [
+      [
+        "Tán rừng",
+        1,
+        "Nhiều cây chịu mặn sống ở vùng triều. Tại Cần Giờ, rừng và lạch nước tạo thành những nơi sống nối liền nhau."
+      ],
+      [
+        "Rễ chống",
+        1,
+        "Các rễ chéo giúp đỡ thân cây trên nền bùn mềm. Khoảng trống giữa các rễ tạo chỗ trú cho nhiều động vật nhỏ."
+      ],
+      [
+        "Bãi bùn",
+        1,
+        "Khi dòng chảy chậm lại quanh rễ, một phần hạt lơ lửng có thể lắng xuống. Khả năng giữ bùn còn phụ thuộc sóng, thủy triều và nguồn trầm tích."
+      ]
+    ]
+  }
+}

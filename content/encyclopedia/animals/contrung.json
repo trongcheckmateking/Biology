@@ -1,0 +1,59 @@
+{
+  "id": "contrung",
+  "title": "Côn trùng và họ hàng",
+  "intro": "Sáu chân, tám chân hay hàng chục chân là manh mối để phân biệt các nhóm động vật chân khớp.",
+  "related": [
+    "hoa",
+    "hanhvi"
+  ],
+  "notes": [
+    [
+      "Ong mật",
+      "Điệu múa lắc của ong thợ truyền thông tin về hướng và khoảng cách tới nguồn thức ăn cho đồng loại trong tổ.",
+      [
+        "beer",
+        "b45.7"
+      ]
+    ],
+    [
+      "Bướm",
+      "Màu cánh có thể đến từ sắc tố hoặc cách các cấu trúc rất nhỏ trên vảy cánh tương tác với ánh sáng.",
+      "wing"
+    ],
+    [
+      "Chuồn chuồn",
+      "Giai đoạn non sống dưới nước và săn các động vật nhỏ. Khi trưởng thành, chuồn chuồn săn mồi trong không trung.",
+      "dragonfly"
+    ],
+    [
+      "Kiến",
+      "Nhiều loài kiến để lại dấu mùi trên đường đi, giúp đồng loại tìm nguồn thức ăn và điều chỉnh tuyến đường.",
+      "ant"
+    ],
+    [
+      "Nhện và bọ cạp",
+      "Chúng thuộc lớp Hình nhện. Con trưởng thành thường có bốn đôi chân, nhiều hơn một đôi so với côn trùng.",
+      "b28.6"
+    ]
+  ],
+  "exhibit": {
+    "title": "Đọc cơ thể một con bướm",
+    "parts": [
+      [
+        "Đầu và râu",
+        4,
+        "Một đôi râu nhận tín hiệu từ môi trường. Ngoài râu, đầu bướm còn có mắt kép và ở nhiều loài có vòi hút cuộn lại được."
+      ],
+      [
+        "Ngực và bụng",
+        4,
+        "Cả ba đôi chân đều gắn với ngực. Phần bụng phía sau chứa phần lớn hệ tiêu hóa và các cơ quan sinh sản."
+      ],
+      [
+        "Hai đôi cánh",
+        1,
+        "Cánh trước và cánh sau cùng gắn vào ngực. Những vảy nhỏ có thể hấp thụ một số bước sóng hoặc phản xạ ánh sáng theo cấu trúc bề mặt."
+      ]
+    ]
+  }
+}

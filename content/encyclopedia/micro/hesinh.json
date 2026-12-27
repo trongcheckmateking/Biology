@@ -1,0 +1,62 @@
+{
+  "id": "hesinh",
+  "title": "Hệ vi sinh và cộng sinh",
+  "intro": "Da, miệng và ruột có nhiệt độ, độ ẩm và nguồn dinh dưỡng khác nhau, tạo ra những cộng đồng vi sinh vật riêng.",
+  "related": [
+    "tieuhoa",
+    "mien"
+  ],
+  "notes": [
+    [
+      "Hệ vi sinh đường ruột",
+      "Một số vi sinh vật phân giải phần chất xơ mà enzyme người không xử lý được và tạo ra các axit béo chuỗi ngắn.",
+      "muc"
+    ],
+    [
+      "Vi sinh vật trên da",
+      "Vùng da nhiều dầu, nếp gấp ẩm và bề mặt khô tạo nên những nơi sống rất khác nhau ngay trên một cơ thể.",
+      [
+        "skin",
+        "a5.2"
+      ]
+    ],
+    [
+      "Khoang miệng",
+      "Bề mặt răng cho phép nhiều loài vi sinh vật bám và hình thành màng sinh học. Nước bọt góp phần điều hòa môi trường này.",
+      "oral"
+    ],
+    [
+      "Cộng sinh ở động vật",
+      "Trong dạ cỏ, cộng đồng vi sinh vật giúp bò khai thác năng lượng từ cellulose của cỏ.",
+      "rumen"
+    ],
+    [
+      "Lên men thực phẩm",
+      "Trong sữa chua, vi khuẩn lactic chuyển một phần đường sữa thành axit lactic. Độ axit thay đổi khiến protein sữa kết thành mạng mềm.",
+      [
+        "b7.5",
+        "dairy"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Những nơi sống khác nhau trên da",
+    "parts": [
+      [
+        "Bề mặt",
+        1,
+        "Nhiệt độ, độ ẩm và bã nhờn tạo ra những môi trường rất khác nhau trên cùng cơ thể. Chênh lệch này góp phần định hình quần xã tại chỗ."
+      ],
+      [
+        "Nang lông",
+        1,
+        "Nang lông lõm sâu dưới bề mặt da và nhận chất tiết từ tuyến bã. Điều kiện ở đó khác với phần da khô lộ ra ngoài."
+      ],
+      [
+        "Cộng đồng",
+        1,
+        "Những hạt màu tượng trưng cho các nhóm vi sinh vật. Màu và số hạt chỉ giúp hình dung sự đa dạng, không thể hiện tỉ lệ thực đo."
+      ]
+    ]
+  }
+}

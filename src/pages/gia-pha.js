@@ -1,2 +1,2 @@
-import "../icons.js";
-import "../family.js";
+import "../ui/icons.js";
+import "../features/family/family.js";

@@ -1,0 +1,62 @@
+{
+  "id": "cong",
+  "title": "Y tế công cộng và dự phòng",
+  "intro": "Khi nhìn ở quy mô dân số, nguồn nước, nhà ở, giao thông và khả năng tiếp cận chăm sóc đều ảnh hưởng tới sức khỏe.",
+  "related": [
+    "khihau",
+    "mien"
+  ],
+  "notes": [
+    [
+      "Dịch tễ học",
+      "Tỉ lệ hiện mắc tại một thời điểm là phần dân số đang có bệnh lúc đó. Khi muốn biết có bao nhiêu người mới mắc trong một giai đoạn, ta chỉ đếm các ca mới xuất hiện.",
+      "epidemiology"
+    ],
+    [
+      "Tiêm chủng",
+      "Vaccine giúp hệ miễn dịch hình thành đáp ứng và trí nhớ với một tác nhân cụ thể. Mức độ và thời gian bảo vệ khác nhau giữa các vaccine.",
+      "cong"
+    ],
+    [
+      "Sàng lọc",
+      "Sàng lọc tìm dấu hiệu nguy cơ ở nhóm chưa có triệu chứng. Một kết quả bất thường thường cần được đánh giá thêm để xác nhận.",
+      [
+        "screening",
+        "vnhospital16"
+      ]
+    ],
+    [
+      "Sức khỏe môi trường",
+      "Không khí, tiếng ồn, chất lượng nước và nhiệt độ có thể ảnh hưởng sức khỏe của cả cộng đồng, với mức phơi nhiễm khác nhau.",
+      [
+        "airVN",
+        "environment"
+      ]
+    ],
+    [
+      "Một sức khỏe",
+      "Cách tiếp cận này xem xét mối liên hệ giữa sức khỏe con người, động vật và hệ sinh thái, chẳng hạn khi chất lượng nguồn nước thay đổi.",
+      "cdcs"
+    ]
+  ],
+  "exhibit": {
+    "title": "Một sức khỏe trong cùng lưu vực",
+    "parts": [
+      [
+        "Khu dân cư",
+        4,
+        "Sức khỏe cộng đồng liên quan đến nguồn nước, thực phẩm và những thay đổi trong sử dụng đất. Chỉ xem số liệu tại cơ sở y tế có thể bỏ sót bối cảnh này."
+      ],
+      [
+        "Động vật",
+        4,
+        "Vật nuôi và động vật hoang dã có thể cùng sử dụng một nguồn nước. Dữ liệu thú y giúp đặt những câu hỏi mà dữ liệu ở người chưa trả lời được."
+      ],
+      [
+        "Môi trường",
+        4,
+        "Dòng nước nối các nơi ở khác nhau. Cách tiếp cận Một sức khỏe kết hợp dữ liệu môi trường, con người và động vật trước khi kết luận về nguyên nhân."
+      ]
+    ]
+  }
+}

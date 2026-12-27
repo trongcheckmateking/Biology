@@ -1,0 +1,234 @@
+{
+  "topics": [
+    "Da và phần phụ",
+    "Hệ cơ",
+    "Bộ xương",
+    "Tuần hoàn",
+    "Hô hấp",
+    "Tiêu hóa",
+    "Tiết niệu",
+    "Thần kinh",
+    "Nội tiết",
+    "Bạch huyết & miễn dịch",
+    "Sinh sản",
+    "Tế bào & phân tử"
+  ],
+  "catalog": {
+    "skin": [
+      0,
+      "Da",
+      "#d59c79",
+      "Biểu bì phủ ngoài lớp bì chứa mạch máu, dây thần kinh và tuyến mồ hôi.",
+      "Bảo vệ, cảm nhận và điều hòa thân nhiệt.",
+      "Khi nóng, mạch máu ở lớp bì giãn. Mồ hôi bay hơi lấy nhiệt khỏi da."
+    ],
+    "muscle": [
+      1,
+      "Cơ vân",
+      "#b14440",
+      "Các bó sợi cơ chứa nhiều tơ cơ với những đơn vị co gọi là sarcomere.",
+      "Tạo lực kéo qua gân, giữ tư thế và sinh nhiệt.",
+      "Ca²⁺ gắn vào troponin, làm lộ vị trí gắn trên actin. Myosin dùng ATP để tạo chu kỳ kéo."
+    ],
+    "bone": [
+      2,
+      "Bộ xương",
+      "#efd8ad",
+      "Mô xương đặc bao quanh vùng xương xốp. Tủy nằm trong các khoang xương.",
+      "Nâng đỡ, bảo vệ và dự trữ khoáng. Tủy đỏ tạo tế bào máu.",
+      "Hủy cốt bào phân giải mô cũ. Tạo cốt bào tổng hợp chất nền mới để tái cấu trúc xương."
+    ],
+    "heart": [
+      3,
+      "Tim",
+      "#cb3945",
+      "Hai tâm nhĩ nhận máu, hai tâm thất đẩy máu. Các van giữ dòng máu đi một chiều.",
+      "Bơm máu qua phổi và đi khắp cơ thể.",
+      "Tâm thất trái tạo áp lực lớn hơn để thắng sức cản tuần hoàn hệ thống nên có thành dày hơn thất phải."
+    ],
+    "artery": [
+      3,
+      "Động mạch",
+      "#e34242",
+      "Thành gồm áo trong, áo giữa nhiều cơ trơn và áo ngoài.",
+      "Dẫn máu rời tim, phân phối máu đến mô.",
+      "Co cơ trơn tiểu động mạch làm giảm bán kính lòng mạch và tăng sức cản dòng máu."
+    ],
+    "vein": [
+      3,
+      "Tĩnh mạch",
+      "#487bc3",
+      "Thành mỏng hơn động mạch cùng cỡ. Nhiều tĩnh mạch chi có van.",
+      "Đưa máu trở về tim và chứa một phần lớn thể tích máu.",
+      "Cơ chân co ép tĩnh mạch. Van hạn chế dòng ngược, hỗ trợ hồi lưu khi đứng."
+    ],
+    "Trachea": [
+      4,
+      "Khí quản",
+      "#84bcb8",
+      "Các vòng sụn chữ C nâng đỡ ống dẫn khí có niêm mạc mang lông chuyển.",
+      "Dẫn khí xuống phế quản và loại bỏ bụi.",
+      "Lông chuyển đẩy lớp nhầy chứa hạt bụi về phía hầu để nuốt hoặc ho ra."
+    ],
+    "bronchi": [
+      4,
+      "Phế quản",
+      "#c7b297",
+      "Từ chỗ chia đôi khí quản, hai phế quản chính đi vào rốn phổi và tách thành các nhánh thùy rồi phân thùy.",
+      "Dẫn và phân phối khí trong hai phổi.",
+      "Sụn nâng đỡ thành phế quản. Cơ trơn điều chỉnh khẩu kính và sức cản. Hình chỉ thể hiện các nhánh lớn, không tới phế nang."
+    ],
+    "lung": [
+      4,
+      "Phổi",
+      "#ee9296",
+      "Phổi phải có ba thùy, phổi trái có hai. Các nhánh dẫn khí tận cùng ở vùng chứa phế nang.",
+      "Trao đổi oxy và CO₂ giữa khí và máu.",
+      "Chênh lệch áp suất riêng phần thúc đẩy khuếch tán. Màng phế nang – mao mạch càng dày, tốc độ trao đổi khí càng giảm."
+    ],
+    "diaphragm": [
+      4,
+      "Cơ hoành",
+      "#b14d42",
+      "Vách cơ hình vòm ngăn khoang ngực và khoang bụng. Các sợi cơ hội tụ về gân trung tâm.",
+      "Hạ vòm khi co, làm tăng thể tích lồng ngực trong thì hít vào.",
+      "Thần kinh hoành xuất phát chủ yếu từ C3–C5. Khi cơ hoành co, áp suất trong khoang màng phổi giảm, giúp phổi nở."
+    ],
+    "Oesophagus": [
+      5,
+      "Thực quản",
+      "#c98871",
+      "Ống cơ sau khí quản nối hầu với dạ dày.",
+      "Đưa thức ăn đã nuốt xuống dạ dày.",
+      "Sóng nhu động phối hợp với sự giãn cơ thắt dưới để thức ăn đi qua."
+    ],
+    "Stomach": [
+      5,
+      "Dạ dày",
+      "#ef886a",
+      "Gồm tâm vị, đáy vị, thân vị và môn vị. Thành có ba lớp cơ chính.",
+      "Chứa và nhào trộn thức ăn, khởi đầu tiêu hóa protein.",
+      "Tế bào viền tiết axit giúp hoạt hóa pepsinogen. Lớp nhầy giàu bicarbonat bảo vệ niêm mạc."
+    ],
+    "Liver": [
+      5,
+      "Gan",
+      "#953943",
+      "Các tiểu thùy chứa bè tế bào gan xen giữa những xoang mạch.",
+      "Chuyển hóa dưỡng chất, dự trữ glycogen và tạo mật.",
+      "Gan nhận máu từ cả tĩnh mạch cửa và động mạch gan. Mật chảy theo chiều ngược dòng máu trong tiểu thùy."
+    ],
+    "Gallbladder": [
+      5,
+      "Túi mật",
+      "#76a553",
+      "Túi nhỏ gồm đáy, thân và cổ ở mặt dưới gan.",
+      "Cô đặc và dự trữ mật do gan tạo ra.",
+      "Chất béo vào tá tràng thúc đẩy tiết CCK, khiến túi mật co để đưa mật vào ruột."
+    ],
+    "Pancreas": [
+      5,
+      "Tụy",
+      "#edac53",
+      "Mô ngoại tiết bao quanh các đảo tụy nội tiết.",
+      "Cung cấp enzym tiêu hóa và điều hòa đường huyết.",
+      "Tế bào beta tiết insulin khi glucose tăng. Tế bào alpha tiết glucagon giúp tăng glucose khi cần."
+    ],
+    "Duodenum": [
+      5,
+      "Tá tràng",
+      "#ebba89",
+      "Đoạn đầu ruột non uốn quanh đầu tụy.",
+      "Trộn dịch từ dạ dày với mật và dịch tụy.",
+      "Dịch chua kích thích tiết secretin, thúc đẩy tụy tiết bicarbonat trung hòa axit."
+    ],
+    "Jejunum": [
+      5,
+      "Hỗng tràng",
+      "#df8976",
+      "Đoạn ruột non sau tá tràng có nếp vòng, nhung mao và vi nhung mao.",
+      "Hấp thu nhiều dưỡng chất và nước.",
+      "Chất vận chuyển SGLT1 dùng chênh lệch nồng độ Na⁺ để đưa glucose vào tế bào biểu mô."
+    ],
+    "colon": [
+      5,
+      "Kết tràng",
+      "#b96c63",
+      "Gồm đoạn lên, ngang, xuống và sigma.",
+      "Hấp thu nước, điện giải và tạo khuôn phân.",
+      "Vi khuẩn lên men chất xơ tạo axit béo chuỗi ngắn. Butyrate là nguồn năng lượng cho tế bào kết tràng."
+    ],
+    "Kidney": [
+      6,
+      "Thận",
+      "#aa4451",
+      "Vỏ và tủy thận chứa các phần của nephron gồm cầu thận và ống thận.",
+      "Lọc máu, cân bằng nước, điện giải và pH.",
+      "Quai Henle góp phần tạo gradient thẩm thấu ở tủy. ADH tăng tính thấm nước của ống góp để cô đặc nước tiểu."
+    ],
+    "Ureter": [
+      6,
+      "Niệu quản",
+      "#dac076",
+      "Hai ống cơ nối bể thận với bàng quang.",
+      "Vận chuyển nước tiểu bằng nhu động.",
+      "Đoạn đi chéo qua thành bàng quang bị ép khi áp lực tăng, giúp hạn chế trào ngược."
+    ],
+    "Urinary bladder": [
+      6,
+      "Bàng quang",
+      "#cc8997",
+      "Túi cơ rỗng lót biểu mô chuyển tiếp có khả năng giãn.",
+      "Tích trữ và tống nước tiểu.",
+      "Tín hiệu căng thành kích hoạt phản xạ đi tiểu. Cơ detrusor co phối hợp với giãn cơ thắt."
+    ],
+    "brain": [
+      7,
+      "Não",
+      "#d48d9b",
+      "Đại não gồm hai bán cầu. Tiểu não và thân não đảm nhiệm các vai trò riêng.",
+      "Tích hợp cảm giác, điều khiển hành vi, vận động và chức năng sống.",
+      "Tiểu não so sánh tín hiệu vận động dự kiến với phản hồi cảm giác để hiệu chỉnh sai lệch. Hai bán cầu được lấy riêng từ cùng một atlas minh họa."
+    ],
+    "cord": [
+      7,
+      "Tủy sống",
+      "#f2d3a1",
+      "Chất xám ở trung tâm, chất trắng bao ngoài. Hình chọn lọc phần chất trắng và các sừng trước, sau.",
+      "Truyền tín hiệu giữa não với ngoại biên và tích hợp nhiều phản xạ.",
+      "Thông tin cảm giác đi vào qua rễ sau. Thân neuron vận động chi phối cơ xương nằm ở sừng trước. Xem rễ trước và rễ sau trong mẫu lát ngang."
+    ],
+    "Thyroid gland": [
+      8,
+      "Tuyến giáp",
+      "#b672bd",
+      "Hai thùy nối qua eo tuyến ở phía trước khí quản. Các nang chứa chất keo.",
+      "Tiết T3 và T4 giúp điều hòa chuyển hóa.",
+      "T3 và T4 tăng sẽ ức chế tiết TSH qua cơ chế phản hồi âm của trục hạ đồi – tuyến yên – tuyến giáp."
+    ],
+    "pituitary": [
+      8,
+      "Tuyến yên",
+      "#d997b6",
+      "Tuyến nằm trong hố yên của xương bướm, dưới vùng hạ đồi. Hai phần chính là thùy trước và thùy sau.",
+      "Điều phối nhiều trục nội tiết và giải phóng hormone điều hòa cân bằng nước.",
+      "Thùy trước tiết TSH dưới tác động của TRH. Thùy sau dự trữ và giải phóng ADH được tổng hợp ở vùng hạ đồi."
+    ],
+    "adrenal": [
+      8,
+      "Tuyến thượng thận",
+      "#dbac66",
+      "Hai tuyến nằm phía trên hai thận. Vỏ bao quanh tủy. Chọn Xem bên trong để phân biệt ba vùng vỏ và tủy.",
+      "Tiết các hormone tham gia điều hòa chuyển hóa, huyết áp và đáp ứng stress.",
+      "Vỏ tiết cortisol và aldosterone từ các vùng khác nhau. Tủy phóng thích catecholamine dưới kích thích của hệ giao cảm."
+    ],
+    "Spleen": [
+      9,
+      "Lách",
+      "#86579b",
+      "Tủy đỏ đan xen với tủy trắng giàu lympho bào.",
+      "Lọc máu và tham gia đáp ứng miễn dịch.",
+      "Đại thực bào ở tủy đỏ loại bỏ hồng cầu già kém biến dạng. Tủy trắng nhận diện kháng nguyên trong máu."
+    ]
+  }
+}

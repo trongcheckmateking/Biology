@@ -1,0 +1,62 @@
+{
+  "id": "taotao",
+  "title": "Công nghệ sinh học và y sinh",
+  "intro": "Sinh học gặp kỹ thuật trong vật liệu thay thế, thiết bị cảm biến và các công cụ phân tích dữ liệu.",
+  "related": [
+    "phantu",
+    "nghien"
+  ],
+  "notes": [
+    [
+      "Vật liệu sinh học",
+      "Một vật liệu dùng trong cơ thể cần được xem xét về độ bền, tính tương thích với mô và thay đổi theo thời gian.",
+      "biom4"
+    ],
+    [
+      "Chi giả và thiết bị hỗ trợ",
+      "Một số bàn tay giả sử dụng tín hiệu điện từ cơ còn hoạt động để điều khiển động tác đóng mở.",
+      [
+        "biom6",
+        "prosthesis"
+      ]
+    ],
+    [
+      "Cảm biến đeo tay",
+      "Một số đồng hồ ước tính nhịp tim từ thay đổi ánh sáng phản xạ ở da. Cử động hoặc tiếp xúc lỏng có thể làm sai lệch số đo.",
+      "ppg"
+    ],
+    [
+      "Tin sinh học",
+      "Dữ liệu về loài, gen hoặc protein có thể được tổ chức trong cơ sở dữ liệu và biểu diễn thành mạng lưới hay cây quan hệ.",
+      "bioinf"
+    ],
+    [
+      "Trí tuệ nhân tạo trong y học",
+      "Hệ thống nhận dạng mẫu trên ảnh có thể hoạt động khác đi khi chuyển sang nhóm người hoặc thiết bị khác với dữ liệu phát triển ban đầu.",
+      [
+        "whoai",
+        "ai"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Một cảm biến quang ở cổ tay",
+    "parts": [
+      [
+        "Đèn phát",
+        2,
+        "Ánh sáng từ mặt sau thiết bị đi vào mô. Một phần bị hấp thụ, phần khác bị tán xạ và có thể quay về phía cảm biến."
+      ],
+      [
+        "Bộ thu",
+        2,
+        "Bộ thu ghi thay đổi cường độ ánh sáng theo thời gian. Tín hiệu dao động theo lượng máu trong mô và có thể được dùng để ước tính nhịp mạch."
+      ],
+      [
+        "Tiếp xúc da",
+        2,
+        "Cử động làm thay đổi khoảng cách và góc giữa da với thiết bị. Một đỉnh trên đường tín hiệu có thể do chuyển động, nên cần đánh giá cả chất lượng phép đo."
+      ]
+    ]
+  }
+}

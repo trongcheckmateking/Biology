@@ -1,0 +1,74 @@
+{
+  "id": "dinhduong",
+  "title": "Dinh dưỡng và thực phẩm",
+  "intro": "Trong bữa cơm, mỗi nguyên liệu cung cấp một tổ hợp dưỡng chất có cách tiêu hóa và sử dụng khác nhau.",
+  "related": [
+    "tieuhoa",
+    "hesinh"
+  ],
+  "notes": [
+    [
+      "Tinh bột và đường",
+      "Cơ thể phân giải phần lớn tinh bột tiêu hóa được thành glucose. Một phần tinh bột kháng có thể đi tới đại tràng.",
+      [
+        "b3.2",
+        "a24.2",
+        "grain"
+      ]
+    ],
+    [
+      "Chất đạm",
+      "Axit amin từ thực phẩm góp phần tạo nên cơ, enzyme và nhiều thành phần của tế bào. Một số loại cần được cung cấp qua thức ăn.",
+      [
+        "b3.4",
+        "a24.4"
+      ]
+    ],
+    [
+      "Chất béo",
+      "Chất béo cung cấp năng lượng và hỗ trợ hấp thu các vitamin A, D, E và K. Thành phần axit béo khác nhau giữa các loại dầu và mỡ.",
+      [
+        "b3.3",
+        "dinh",
+        "grain"
+      ]
+    ],
+    [
+      "Vitamin và khoáng chất",
+      "Sắt tham gia vận chuyển oxy trong hemoglobin. Iốt là thành phần cần thiết để tuyến giáp tạo hormone.",
+      [
+        "a24.7",
+        "dd6"
+      ]
+    ],
+    [
+      "Chất xơ",
+      "Nhiều loại chất xơ giữ nước hoặc làm thay đổi độ đặc của thức ăn trong ruột. Một số còn là nguồn dinh dưỡng của vi sinh vật.",
+      [
+        "fibre",
+        "dd3",
+        "grain"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Từ một hạt đến các thành phần dinh dưỡng",
+    "parts": [
+      [
+        "Lớp cám",
+        4,
+        "Lớp ngoài của hạt ngũ cốc nguyên cám cung cấp chất xơ. Xay xát loại bỏ phần lớn lớp này nên làm thay đổi thành phần của hạt."
+      ],
+      [
+        "Nội nhũ",
+        0,
+        "Nội nhũ dự trữ nhiều tinh bột để nuôi cây con. Khi tiêu hóa, các chuỗi glucose được cắt thành đơn vị nhỏ hơn có thể hấp thu."
+      ],
+      [
+        "Phôi",
+        2,
+        "Phôi chứa lipid và nhiều vi chất dù chỉ chiếm một phần nhỏ. Tỉ lệ các thành phần thay đổi theo loài và giống cây."
+      ]
+    ]
+  }
+}

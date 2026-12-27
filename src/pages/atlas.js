@@ -1,5 +1,5 @@
-import "../icons.js";
-import "../walls.js";
-import "../organs.js";
-import "../microanatomy.js";
-import "../app.js";
+import "../ui/icons.js";
+import "../features/atlas/walls.js";
+import "../features/atlas/organs.js";
+import "../features/atlas/microanatomy.js";
+import "../features/atlas/app.js";

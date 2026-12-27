@@ -1,0 +1,65 @@
+{
+  "id": "thu",
+  "title": "Thú",
+  "intro": "Những loài nuôi con bằng sữa có thể sống dưới biển, bay giữa trời hoặc đào hang sâu trong đất.",
+  "related": [
+    "giacquan",
+    "tienhoa"
+  ],
+  "notes": [
+    [
+      "Cá voi",
+      "Tổ tiên của cá voi từng sống trên cạn. Cá voi vẫn thở bằng phổi và phải ngoi lên mặt nước để lấy không khí.",
+      [
+        "b29.6",
+        "b18.1"
+      ]
+    ],
+    [
+      "Dơi",
+      "Cánh dơi có màng da căng giữa các ngón tay dài. Nhiều loài còn định vị con mồi bằng tiếng vang.",
+      [
+        "bat",
+        "b29.6"
+      ]
+    ],
+    [
+      "Thú đơn huyệt",
+      "Thú mỏ vịt và thú lông nhím đẻ trứng nhưng vẫn tiết sữa nuôi con.",
+      "b29.6"
+    ],
+    [
+      "Linh trưởng",
+      "Nhiều loài linh trưởng có mắt hướng về phía trước và bàn tay có khả năng cầm nắm tốt, hữu ích khi di chuyển trên cành.",
+      "b29.7"
+    ],
+    [
+      "Sao la",
+      "Loài thú móng guốc hiếm này được giới khoa học mô tả từ vùng Trường Sơn. Cặp sừng dài gần song song là đặc điểm nổi bật.",
+      [
+        "saola",
+        "vnsaola"
+      ]
+    ]
+  ],
+  "exhibit": {
+    "title": "Bàn tay biến thành cánh dơi",
+    "parts": [
+      [
+        "Cánh tay",
+        1,
+        "Từ vai tới cổ tay vẫn có cách sắp xếp cơ bản của chi trước thú. Khớp khuỷu và cổ tay giúp gấp cánh khi nghỉ."
+      ],
+      [
+        "Các ngón",
+        1,
+        "Những ngón kéo dài như nan quạt nâng đỡ phần ngoài cánh. Ngón cái ngắn hơn, thường có móng và nằm ngoài phần màng chính."
+      ],
+      [
+        "Màng cánh",
+        1,
+        "Màng da nối các ngón và kéo về thân. Thay đổi góc giữa các ngón có thể làm đổi độ cong của cả mặt cánh."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "nghien",
+  "title": "Cách đọc nghiên cứu",
+  "intro": "Một con số sẽ có nghĩa hơn khi biết ai được quan sát, điều gì được so sánh và kết quả nào thực sự được đo.",
+  "related": [
+    "thuoc",
+    "phuong"
+  ],
+  "notes": [
+    [
+      "Nghiên cứu quan sát",
+      "Hai hiện tượng có thể cùng xuất hiện vì chịu ảnh hưởng của yếu tố thứ ba. Mối liên hệ quan sát được tự nó chưa chứng minh quan hệ nhân quả. Ví dụ, khảo sát ở bốn trường THCS tại Hoàng Mai, Nghệ An ghi nhận 14,2% học sinh được khảo sát bị cận thị. Con số này mô tả nhóm được đo trong năm học 2018–2019, chưa đại diện cho học sinh cả nước.",
+      [
+        "p2.2",
+        "p2.3",
+        "myopiaVN"
+      ]
+    ],
+    [
+      "Thử nghiệm lâm sàng",
+      "Phân nhóm ngẫu nhiên giúp giảm chênh lệch ban đầu giữa các nhóm. Khi đọc kết quả vẫn cần chú ý đối tượng và thời gian theo dõi.",
+      [
+        "trial",
+        "p2.2"
+      ]
+    ],
+    [
+      "Nguy cơ tuyệt đối và tương đối",
+      "Trong ví dụ giả định, từ 2 trên 100 xuống 1 trên 100 là giảm tương đối 50%, tương ứng giảm tuyệt đối 1 điểm phần trăm.",
+      "vrisk"
+    ],
+    [
+      "Tổng quan hệ thống",
+      "Tác giả tìm và đánh giá nhiều nghiên cứu theo tiêu chí xác định trước. Độ tin cậy phụ thuộc chất lượng và sự nhất quán của bằng chứng gốc.",
+      "cochrane2"
+    ],
+    [
+      "Đạo đức nghiên cứu",
+      "Sự đồng thuận tự nguyện, bảo mật thông tin và công khai xung đột lợi ích là những yếu tố cần xem khi đọc nghiên cứu trên người.",
+      "p2.4"
+    ]
+  ],
+  "exhibit": {
+    "title": "Cùng một khác biệt, hai cách diễn đạt",
+    "parts": [
+      [
+        "Nhóm A",
+        2,
+        "Trong ví dụ giả định, 2 trên 100 người ở nhóm A có biến cố. Hai điểm màu đậm đại diện cho hai người ấy trong cùng khoảng thời gian theo dõi."
+      ],
+      [
+        "Nhóm B",
+        2,
+        "Ở nhóm B, 1 trên 100 người có biến cố. Hiệu giữa hai nguy cơ là 2% trừ 1%, tức 1 điểm phần trăm."
+      ],
+      [
+        "Hai mẫu số",
+        2,
+        "So với nhóm A, nguy cơ ở nhóm B thấp hơn 50% theo cách tính tương đối. Cả hai cách tính cùng đúng. Các con số giả định không chứng minh hiệu quả của một can thiệp."
+      ]
+    ]
+  }
+}

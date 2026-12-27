@@ -1,0 +1,59 @@
+{
+  "id": "than",
+  "title": "Thận, nội tiết và cân bằng cơ thể",
+  "intro": "Các vòng phản hồi giúp duy trì lượng nước, nồng độ chất tan và năng lượng trong phạm vi phù hợp.",
+  "related": [
+    "giacngu",
+    "tebao"
+  ],
+  "notes": [
+    [
+      "Thận",
+      "Mỗi đơn vị thận lọc dịch từ máu rồi điều chỉnh thành phần dịch khi nó đi dọc các ống thận.",
+      [
+        "a25.4",
+        "a25.5"
+      ]
+    ],
+    [
+      "Đường tiết niệu",
+      "Niệu quản dùng sóng co đưa nước tiểu xuống bàng quang. Bàng quang chứa nước tiểu trước khi thải qua niệu đạo.",
+      "a25.2"
+    ],
+    [
+      "Tuyến yên",
+      "Nằm dưới não, tuyến yên nhận tín hiệu từ vùng hạ đồi và điều hòa hoạt động của nhiều tuyến nội tiết khác.",
+      "a17.3"
+    ],
+    [
+      "Tuyến giáp",
+      "Hormone tuyến giáp tham gia điều chỉnh tốc độ sử dụng năng lượng của các mô và quá trình phát triển.",
+      "a17.4"
+    ],
+    [
+      "Đường huyết",
+      "Insulin và glucagon phối hợp điều chỉnh lượng glucose trong máu khi ta vừa ăn hoặc giữa các bữa.",
+      "a17.9"
+    ]
+  ],
+  "exhibit": {
+    "title": "Bộ lọc đầu tiên của nephron",
+    "parts": [
+      [
+        "Mạch máu",
+        0,
+        "Máu đến và rời búi mao mạch qua hai tiểu động mạch. Sức cản ở cả hai phía ảnh hưởng tới áp lực lọc."
+      ],
+      [
+        "Cầu thận",
+        0,
+        "Hàng rào lọc cho nước và nhiều phân tử nhỏ đi qua, đồng thời giữ phần lớn protein lớn và tế bào trong máu."
+      ],
+      [
+        "Bao và ống thận",
+        0,
+        "Dịch lọc được hứng vào khoang bao rồi đi vào ống. Trong quá trình đi dọc ống, nhiều chất và phần lớn nước được tái hấp thu."
+      ]
+    ]
+  }
+}

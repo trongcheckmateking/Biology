@@ -1,0 +1,62 @@
+{
+  "id": "ca",
+  "title": "Cá, bò sát và lưỡng cư",
+  "intro": "Mang cá, da ếch và trứng của bò sát cho thấy những cách thích nghi khác nhau với nước và không khí.",
+  "related": [
+    "bien",
+    "nuoc"
+  ],
+  "notes": [
+    [
+      "Cá xương",
+      "Nhiều cá xương dùng bóng hơi để điều chỉnh sức nổi, nhờ đó giữ được độ sâu mà ít phải bơi liên tục.",
+      "b29.2"
+    ],
+    [
+      "Cá mập và cá đuối",
+      "Bộ khung của chúng chủ yếu bằng sụn. Các cơ quan cảm nhận điện giúp phát hiện tín hiệu rất yếu từ con mồi.",
+      [
+        "b29.2",
+        "shark"
+      ]
+    ],
+    [
+      "Ếch nhái",
+      "Ở nhiều loài, nòng nọc thở bằng mang và trải qua biến thái. Ếch trưởng thành còn trao đổi khí qua da ẩm.",
+      "b29.3"
+    ],
+    [
+      "Rắn và thằn lằn",
+      "Rắn dùng lưỡi chẻ đôi thu các phân tử từ môi trường rồi chuyển tới cơ quan cảm nhận hóa học trong miệng.",
+      [
+        "b29.4",
+        "tongue"
+      ]
+    ],
+    [
+      "Rùa biển",
+      "Rùa biển có phổi và trở lên bờ đẻ trứng. Nhiều con cái quay lại vùng bờ biển nơi chúng từng nở.",
+      "tortoise"
+    ]
+  ],
+  "exhibit": {
+    "title": "Bóng hơi của cá xương",
+    "parts": [
+      [
+        "Thân cá",
+        0,
+        "Nước đẩy vật chìm lên bằng một lực phụ thuộc vào thể tích nước bị chiếm chỗ. Cá có thể thay đổi sức nổi mà khối lượng thay đổi rất ít."
+      ],
+      [
+        "Bóng hơi",
+        0,
+        "Khoang khí nằm phía lưng trong xoang cơ thể. Khi cá xuống sâu, áp suất nước tăng lên làm khí có xu hướng bị nén lại."
+      ],
+      [
+        "Vây",
+        0,
+        "Vây góp phần giữ thăng bằng và đổi hướng. Nhiều loài cá xương có bóng hơi, nhưng một số loài sống sát đáy lại không có."
+      ]
+    ]
+  }
+}

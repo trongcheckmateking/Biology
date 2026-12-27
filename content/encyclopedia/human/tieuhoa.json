@@ -1,0 +1,59 @@
+{
+  "id": "tieuhoa",
+  "title": "Tiêu hóa và hấp thu",
+  "intro": "Từ một miếng cơm đến các phân tử đi vào máu là cả chuỗi biến đổi cơ học và hóa học.",
+  "related": [
+    "dinhduong",
+    "hesinh"
+  ],
+  "notes": [
+    [
+      "Miệng và thực quản",
+      "Răng chia nhỏ thức ăn, nước bọt bắt đầu phân giải tinh bột. Những sóng co của thực quản đẩy thức ăn xuống dạ dày.",
+      "a23.3"
+    ],
+    [
+      "Dạ dày",
+      "Cơ thành dạ dày nhào trộn thức ăn với dịch vị. Axit và enzyme tham gia quá trình tiêu hóa protein.",
+      "a23.4"
+    ],
+    [
+      "Gan, mật và tụy",
+      "Gan tạo mật, túi mật dự trữ và cô đặc mật. Tụy tiết nhiều enzyme tiêu hóa vào ruột non.",
+      "a23.6"
+    ],
+    [
+      "Ruột non",
+      "Các nếp gấp, nhung mao và vi nhung mao làm tăng diện tích tiếp xúc. Phần lớn dưỡng chất được hấp thu ở đây.",
+      [
+        "a23.5",
+        "a23.7"
+      ]
+    ],
+    [
+      "Đại tràng",
+      "Nước và một số chất điện giải tiếp tục được hấp thu. Vi sinh vật đường ruột lên men một phần chất xơ còn lại.",
+      "a23.5"
+    ]
+  ],
+  "exhibit": {
+    "title": "Nhung mao trong ruột non",
+    "parts": [
+      [
+        "Biểu mô",
+        3,
+        "Các nếp gấp, nhung mao và vi nhung mao làm tăng diện tích hấp thu ở ba cấp độ. Mẫu này phóng đại một nhung mao."
+      ],
+      [
+        "Mao mạch",
+        3,
+        "Nhiều chất tan như glucose và axit amin đi vào mao mạch. Máu sau đó theo hệ tĩnh mạch cửa về gan."
+      ],
+      [
+        "Mạch bạch huyết",
+        3,
+        "Nhiều chất béo chuỗi dài được đóng gói thành hạt chylomicron rồi đi vào mạch bạch huyết ở giữa, trước khi trở về tuần hoàn máu."
+      ]
+    ]
+  }
+}
