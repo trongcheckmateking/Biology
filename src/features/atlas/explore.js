@@ -1,3 +1,4 @@
+import { cutSurface } from "./cut.js";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/regions.json";
 import { atlas } from "./atlas.js";
@@ -118,28 +119,7 @@ function createExplorer(ctx) {
     resolveTarget();
     return isolated ? area.box : ctx.meshes[ctx.key].geometry.boundingBox;
   }
-  function cut() {
-    const axis = ctx.$("slice").value;
-    const plane = ctx.meshes[ctx.key].material.userData.sectionPlane.value;
-    plane.set(0, 0, 0, -1);
-    ctx.$("cutTools").hidden = axis === "none";
-    if (axis !== "none") {
-      const box = bounds(),
-        fraction = Number(ctx.$("depth").value) / 100;
-      plane[axis] = reverse ? -1 : 1;
-      const location =
-        box.max[axis] - fraction * (box.max[axis] - box.min[axis]);
-      plane.w = -location * plane[axis];
-      ctx.$("cutInfo").textContent =
-        "Độ sâu " +
-        ctx.$("depth").value +
-        "% · Giữ phần " +
-        { x: ["phải", "trái"], y: ["dưới", "trên"], z: ["sau", "trước"] }[axis][
-          Number(reverse)
-        ];
-    }
-    ctx.draw();
-  }
+  const cut = () => cutSurface(ctx, bounds, reverse);
   function apply() {
     if (ctx.mode === 1 || !ctx.meshes[ctx.key]) return;
     resolveTarget();

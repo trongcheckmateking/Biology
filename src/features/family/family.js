@@ -1,92 +1,17 @@
 import { keys, readLocal, saveLocal, clearLocal } from "../../core/storage.ts";
-import { portrait } from "../../ui/portraits.js";
 import { familyCanvas } from "./tree.js";
 import { kinship } from "./kinship.ts";
-import { label, $, dates } from "./family-elements.js";
-function button(title, run) {
-  const el = label("button", title);
-  el.type = "button";
-  el.onclick = run;
-  return el;
-}
-function sampleFamily() {
-  const people = [
-    [
-      1,
-      "An",
-      1948,
-      "m",
-      4,
-      [],
-      2,
-      "Hội An",
-      "Thợ mộc",
-      "Ông đóng chiếc tủ sách đầu tiên trong nhà. Mùa hè, ông hay dạy các cháu làm diều tre.",
-    ],
-    [
-      2,
-      "Bình",
-      1951,
-      "f",
-      5,
-      [],
-      1,
-      "Huế",
-      "Giáo viên",
-      "Bà giữ một cuốn sổ nhỏ ghi lời những bài ru.",
-    ],
-    [
-      3,
-      "Chi",
-      1978,
-      "f",
-      1,
-      [1, 2],
-      4,
-      "Đà Nẵng",
-      "Kiến trúc sư",
-      "Mỗi dịp Tết, Chi lại cùng các con chụp một tấm ảnh dưới gốc mai.",
-    ],
-    [4, "Dương", 1977, "m", 2, [6, 7], 3, "Hà Nội", "Kỹ sư"],
-    [
-      5,
-      "Hà",
-      2005,
-      "f",
-      3,
-      [3, 4],
-      null,
-      "Đà Nẵng",
-      "Sinh viên",
-      "Hà đang gom những tấm ảnh cũ để làm một cuốn album tặng cả nhà.",
-    ],
-    [6, "Minh", 1946, "m", 4, [], 7, "Hà Nội", "Họa sĩ"],
-    [7, "Lan", 1952, "f", 5, [], 6, "Nam Định", "Thủ thư"],
-    [8, "Khánh", 1983, "m", 0, [1, 2], null, "Hội An", "Nhiếp ảnh gia"],
-    [9, "Bảo", 2010, "m", 2, [3, 4], null, "Đà Nẵng", "Học sinh"],
-  ].map(
-    ([id, name, year, gender, style, parents, partner, place, job, bio]) => ({
-      id,
-      name,
-      year,
-      gender,
-      style,
-      parents,
-      partner,
-      place,
-      job,
-      bio,
-    }),
-  );
-  return { version: 2, people, anchor: 5, title: "Gia đình của Hà" };
-}
+import { $ } from "./family-elements.js";
+import { sampleFamily } from "./sample.js";
+import { showProfile } from "./profile.js";
+import { createEditor } from "./editor.js";
+import { createFinder } from "./finder.js";
+import "./punnett.js";
 function initFamily() {
   const key = keys.family,
     remember = $("remember");
   let tree = kinship.validate(sampleFamily()),
     active = 1,
-    editing = null,
-    style = 0,
     dirty = false,
     example = true;
   const graph = familyCanvas(select);
@@ -155,96 +80,25 @@ function initFamily() {
   };
   function select(id, center = false) {
     active = id;
-    const p = tree.byId.get(id),
-      base = tree.byId.get(tree.anchor);
-    const box = $("profile"),
-      personal = $("personal");
-    box.parentElement.scrollTop = 0;
-    box.replaceChildren();
-    personal.replaceChildren();
-    $("noProfile").hidden = !!p;
-    $("addressPane").hidden = !p;
-    quickProfile.hidden = !p;
-    $("termsForm").hidden = true;
-    if (!p) return;
-    const r = kinship.relation(tree, tree.anchor, id);
-    graph.highlight(tree.anchor, active, r?.path ?? []);
-    if (center) graph.center(id);
-    const header = document.createElement("div");
-    header.className = "bioHead";
-    header.innerHTML = portrait(p.style, id % 6);
-    const names = document.createElement("div");
-    names.append(
-      label("h2", p.name),
-      label("span", [dates(p), "#" + id].filter(Boolean).join(" · ")),
-    );
-    const edit = button("Sửa", () => editor(p));
-    edit.id = "editPerson";
-    header.append(names, edit);
-    box.append(header);
-    const same = base.id === id;
-    const call = same ? "Bản thân" : (r?.call ?? "Chưa rõ quan hệ");
-    quickProfile.firstElementChild.textContent = p.name + " · " + call;
-    $("address").replaceChildren(
-      label(
-        "small",
-        same ? "Người làm mốc" : base.name + " gọi " + p.name + " là",
-      ),
-      label("strong", call),
-    );
-    if (!same && r)
-      $("address").append(
-        label("span", "Xưng " + r.self + (r.manual ? " · Theo gia đình" : "")),
-      );
-    $("setTerms").hidden = same;
-    $("trail").replaceChildren();
-    const steps = r?.path ?? [];
-    if (steps.length > 1)
-      for (const n of steps) {
-        const relative = tree.byId.get(n);
-        const link = button(relative.name, () => select(n, true));
-        link.title = optionName(relative);
-        $("trail").append(link);
-      }
-    $("explain").textContent = same
-      ? "Chọn người khác trên cây để xem gợi ý xưng hô."
-      : !r
-        ? "Kiểm tra liên kết cha mẹ, bạn đời hoặc tự đặt cách gọi."
-        : r.manual
-          ? "Cách gọi riêng chỉ áp dụng cho chiều đang xem."
-          : r.branch
-            ? "Gợi ý theo thứ bậc nhánh của cha mẹ. Mỗi nhà có thể gọi khác nhau."
-            : r.marriage
-              ? "Gợi ý theo quan hệ bạn đời. Có thể đặt lại theo nếp nhà."
-              : "Gợi ý theo quan hệ và năm sinh. Có thể sửa theo nếp nhà.";
-    if (!same)
-      personal.append(
-        button("Lấy " + p.name + " làm mốc", () => setAnchor(id)),
-      );
-    const add = button("Thêm con", () => editor(null, id));
-    add.id = "addChild";
-    personal.append(add);
-    for (const [title, content] of [
-      ["Quê quán", p.place],
-      ["Nghề nghiệp", p.job],
-      ["Kỷ niệm", p.bio],
-    ])
-      if (content) personal.append(label("h3", title), label("p", content));
-    for (const [title, ids] of [
-      ["Cha mẹ", p.parents],
-      ["Bạn đời", p.partner ? [p.partner] : []],
-      ["Con", tree.children.get(id)],
-    ]) {
-      if (!ids.length) continue;
-      personal.append(label("h3", title));
-      for (const n of ids) {
-        const relative = tree.byId.get(n),
-          link = button(relative.name, () => select(n, true));
-        link.title = optionName(relative);
-        personal.append(link);
-      }
-    }
+    showProfile({
+      tree,
+      id,
+      center,
+      graph,
+      select,
+      setAnchor,
+      editor,
+      optionName,
+    });
   }
+  const hideList = createFinder(() => tree, optionName, select);
+  const editor = createEditor({
+    getTree: () => tree,
+    fill,
+    record,
+    commit,
+    graph,
+  });
   function setAnchor(id) {
     if (!tree.byId.has(id)) return;
     tree.anchor = id;
@@ -296,144 +150,6 @@ function initFamily() {
       (t) => t.from !== tree.anchor || t.to !== active,
     );
     commit(data);
-  };
-  const list = $("peopleList"),
-    find = $("findPerson");
-  function hideList() {
-    list.hidden = true;
-    find.value = "";
-    list.replaceChildren();
-  }
-  function search() {
-    const plain = (s) =>
-      s
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/\p{M}/gu, "")
-        .replaceAll("đ", "d");
-    const q = plain(find.value.trim());
-    const results = [...tree.byId.values()]
-      .filter((p) => plain(optionName(p)).includes(q))
-      .slice(0, 30);
-    list.hidden = false;
-    list.replaceChildren(
-      ...results.map((p) =>
-        button(optionName(p), () => {
-          hideList();
-          select(p.id, true);
-        }),
-      ),
-    );
-    if (!results.length) list.textContent = "Chưa có thành viên phù hợp.";
-  }
-  find.oninput = find.onfocus = search;
-  find.onkeydown = (e) => {
-    if (e.key === "Enter") list.querySelector("button")?.click();
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      list.querySelector("button")?.focus();
-    }
-  };
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !list.hidden) {
-      hideList();
-      find.blur();
-    }
-  });
-  for (const event of ["pointerdown", "focusin"])
-    document.addEventListener(event, (e) => {
-      if (!list.hidden && !e.target.closest(".lookup")) hideList();
-    });
-  const fields = ["alias", "year", "died", "gender", "place", "job", "bio"];
-  for (const id of ["year", "died"]) $(id).max = new Date().getFullYear();
-  function nextId() {
-    let n = Math.max(0, ...tree.byId.keys()) + 1;
-    if (n > 1e9) {
-      n = 1;
-      while (tree.byId.has(n)) n++;
-    }
-    return n;
-  }
-  function editor(p = null, parent = null) {
-    editing = p?.id ?? null;
-    style = p?.style ?? 0;
-    $("formError").textContent = "";
-    $("editing").textContent = p ? "Sửa hồ sơ #" + p.id : "Thêm thành viên";
-    $("storePerson").textContent = p ? "Lưu thay đổi" : "Thêm vào cây";
-    $("removePerson").hidden = !p;
-    for (const key of fields)
-      $(key).value = p?.[key === "alias" ? "name" : key] ?? "";
-    fill($("parent1"), parent ?? p?.parents[0], editing ?? 0);
-    fill($("parent2"), p?.parents[1], editing ?? 0);
-    fill($("partner"), p?.partner, editing ?? 0, true);
-    function paint() {
-      for (const [i, el] of [...$("looks").children].entries())
-        el.setAttribute("aria-pressed", style === i);
-    }
-    $("looks").replaceChildren(
-      ...Array.from({ length: 6 }, (_, i) => {
-        const b = button("", () => {
-          style = i;
-          paint();
-        });
-        b.setAttribute("aria-label", "Chân dung " + (i + 1));
-        b.innerHTML = portrait(i, (editing ?? nextId()) % 6);
-        return b;
-      }),
-    );
-    paint();
-    $("editor").showModal();
-    $("editor").scrollTop = 0;
-  }
-  $("newPerson").onclick = $("startTree").onclick = () => editor();
-  $("cancelEdit").onclick = () => $("editor").close();
-  $("personForm").onsubmit = (e) => {
-    e.preventDefault();
-    const id = editing ?? nextId(),
-      partner = Number($("partner").value) || null;
-    const entry = {
-      id,
-      style,
-      partner,
-      parents: [$("parent1"), $("parent2")]
-        .map((el) => Number(el.value))
-        .filter(Boolean),
-    };
-    for (const k of fields)
-      entry[k === "alias" ? "name" : k] = ["year", "died"].includes(k)
-        ? Number($(k).value) || null
-        : $(k).value.trim();
-    const data = record();
-    data.people = data.people.map((p) => {
-      if (p.id === id) return entry;
-      if (p.id === partner) return { ...p, partner: id };
-      if (p.partner === id) return { ...p, partner: null };
-      return p;
-    });
-    if (!editing) data.people.push(entry);
-    try {
-      commit(data, id);
-      $("editor").close();
-      graph.center(id);
-    } catch (error) {
-      $("formError").textContent = error.message;
-    }
-  };
-  $("removePerson").onclick = () => {
-    if (tree.children.get(editing)?.length) {
-      $("formError").textContent = "Hãy gỡ liên kết với các con trước khi xóa.";
-      return;
-    }
-    if (!confirm("Xóa người này cùng các cách gọi liên quan?")) return;
-    const data = record();
-    data.people = data.people
-      .filter((p) => p.id !== editing)
-      .map((p) => (p.partner === editing ? { ...p, partner: null } : p));
-    data.terms = data.terms.filter(
-      (t) => t.from !== editing && t.to !== editing,
-    );
-    commit(data, tree.anchor, true);
-    $("editor").close();
   };
   $("rename").onclick = () => {
     const title = prompt("Tên gia phả (tối đa 80 ký tự)", tree.title)?.trim();
@@ -538,33 +254,6 @@ function initFamily() {
   render();
 }
 initFamily();
-function cross() {
-  const a = $("geneA").value,
-    b = $("geneB").value,
-    counts = { AA: 0, Aa: 0, aa: 0 },
-    table = $("punnett");
-  table.replaceChildren();
-  for (const x of ["", ...a]) {
-    const row = table.insertRow();
-    for (const y of ["", ...b]) {
-      const pair = [x, y].sort().join("");
-      if (x && y) counts[pair]++;
-      const cell = document.createElement(x && y ? "td" : "th");
-      cell.textContent = pair;
-      row.append(cell);
-    }
-  }
-  $("outcomes").textContent = Object.entries(counts)
-    .map(([k, n]) => k + " " + n * 25 + "%")
-    .join(" · ");
-}
-$("geneA").onchange = $("geneB").onchange = cross;
-cross();
-if (location.hash === "#bang-lai") {
-  $("alleles").open = true;
-  $("alleles").scrollIntoView({ block: "start" });
-}
-
 if (import.meta.env.MODE === "test")
   Object.defineProperties((window.__test ??= {}), {
     kinship: { get: () => kinship },

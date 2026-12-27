@@ -1,0 +1,90 @@
+import { icon } from "./icons.js";
+export function bindPlayback(physiology, panel, draw, focus = () => {}) {
+  panel.innerHTML = `
+   <div class="cycleTitle"><b></b><span></span></div>
+   <div class="transport">
+     <button class="run" aria-pressed="false" type="button"></button>
+     <input type="range" min="0" max="1000" value="0" aria-label="Vị trí trong chu kỳ">
+     <select aria-label="Tốc độ mô phỏng"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1">1×</option><option value="2">2×</option></select>
+     <button type="button" class="rewind" title="Về đầu chu kỳ" aria-label="Về đầu chu kỳ"></button>
+   </div>`;
+  const find = (s) => panel.querySelector(s),
+    run = find(".run"),
+    slider = find("input"),
+    speed = find("select"),
+    label = find("span");
+  let mesh,
+    cycle,
+    phase = 0,
+    id = null,
+    last = 0;
+  const rewind = find(".rewind");
+  icon(rewind, "rotate-ccw", "");
+  function pause() {
+    cancelAnimationFrame(id);
+    id = null;
+    run.setAttribute("aria-pressed", "false");
+    icon(run, "play", "Phát");
+  }
+  function paint() {
+    const name = cycle.phases.findLast((p) => p[0] <= phase)[1];
+    if (label.textContent !== name) label.textContent = name;
+    slider.value = Math.round(1000 * phase);
+    slider.setAttribute(
+      "aria-valuetext",
+      name + " · " + Math.round(phase * 100) + "%",
+    );
+  }
+  function apply() {
+    if (mesh.seek) mesh.seek(phase);
+    else physiology.move(mesh, phase);
+    paint();
+    draw();
+  }
+  function frame(now) {
+    if (now - last >= 1000 / 36) {
+      phase = (phase + ((now - last) * Number(speed.value)) / cycle.period) % 1;
+      last = now;
+      apply();
+    }
+    id = requestAnimationFrame(frame);
+  }
+  run.onclick = () => {
+    if (id !== null) return pause();
+    focus();
+    if (!mesh) return;
+    apply();
+    last = performance.now();
+    run.setAttribute("aria-pressed", "true");
+    icon(run, "pause", "Dừng");
+    id = requestAnimationFrame(frame);
+  };
+  slider.oninput = () => {
+    pause();
+    focus();
+    phase = Number(slider.value) / 1000;
+    apply();
+  };
+  rewind.onclick = () => {
+    pause();
+    phase = 0;
+    apply();
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+  });
+  function show(next) {
+    if (next === mesh) return;
+    pause();
+    if (mesh?.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
+    phase = 0;
+    cycle = next?.cycle ?? physiology.cycles[next?.name];
+    mesh = cycle ? next : null;
+    panel.hidden = !mesh;
+    if (!mesh) return;
+    find("b").textContent = cycle.title + " · mô phỏng";
+    speed.value = mesh.name === "heart" ? ".5" : "1";
+    paint();
+  }
+  return { show, pause };
+}

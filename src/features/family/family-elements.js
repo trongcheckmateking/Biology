@@ -14,3 +14,10 @@ function dates(p) {
 }
 
 export { $, label, dates };
+
+export function button(title, run) {
+  const el = label("button", title);
+  el.type = "button";
+  el.onclick = run;
+  return el;
+}
