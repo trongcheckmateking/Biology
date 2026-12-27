@@ -6,7 +6,6 @@ import { lightScene } from "./ui.js";
 import * as THREE from "three";
 const legend = document.getElementById("legend"),
   info = document.getElementById("info"),
-  result = document.getElementById("result"),
   heart = document.getElementById("heart"),
   cell = document.getElementById("cell"),
   reset = document.getElementById("reset"),
@@ -74,6 +73,16 @@ const data = [
     "Cơ thể → tĩnh mạch chủ → tâm nhĩ phải",
   ],
 ];
+info.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const action = button.dataset;
+  if ("lesson" in action) lesson(Number(action.lesson));
+  else if ("answer" in action) answer(Number(action.answer));
+  else if ("review" in action) lesson(i);
+  else if ("quiz" in action || action.next === "quiz") quiz();
+  else if (action.next === "lesson") lesson(i + 1);
+});
 function lesson(n, orient = true) {
   i = n;
   if (!mode) {
@@ -92,7 +101,7 @@ function lesson(n, orient = true) {
   }
   draw();
   info.innerHTML = mode
-    ? '<small>VI THỂ / 02</small><h2>Hồng cầu</h2><p>Hồng cầu trưởng thành ở người có dạng đĩa lõm hai mặt. Hemoglobin bên trong tế bào gắn oxy ở phổi và giải phóng oxy tại mô.</p><aside>Kéo theo chiều dọc để nhìn cạnh đĩa. So sánh độ dày ở tâm và vành ngoài.</aside><button onclick="quiz()">Tự kiểm tra →</button>'
+    ? "<small>VI THỂ / 02</small><h2>Hồng cầu</h2><p>Hồng cầu trưởng thành ở người có dạng đĩa lõm hai mặt. Hemoglobin bên trong tế bào gắn oxy ở phổi và giải phóng oxy tại mô.</p><aside>Kéo theo chiều dọc để nhìn cạnh đĩa. So sánh độ dày ở tâm và vành ngoài.</aside><button data-quiz>Tự kiểm tra →</button>"
     : "<small>BUỒNG TIM　0" +
       (i + 1) +
       " / 04</small><h2>" +
@@ -107,15 +116,15 @@ function lesson(n, orient = true) {
           (d, j) =>
             '<button class="' +
             (j === i ? "on" : "") +
-            '" onclick="lesson(' +
+            '" data-lesson="' +
             j +
-            ')">' +
+            '">' +
             d[0] +
             "</button>",
         )
         .join("") +
-      '</nav><p>Nhĩ trái nằm phía sau nên góc nhìn sẽ đổi khi chuyển buồng. Màu đánh dấu vùng đang học. Mẫu chỉ có một phần lá van và mạch lớn.</p><button id="chamber" aria-pressed="false">Tách buồng</button> <button class=on onclick="' +
-      (i === 3 ? "quiz()" : "lesson(i+1)") +
+      '</nav><p>Nhĩ trái nằm phía sau nên góc nhìn sẽ đổi khi chuyển buồng. Màu đánh dấu vùng đang học. Mẫu chỉ có một phần lá van và mạch lớn.</p><button id="chamber" aria-pressed="false">Tách buồng</button> <button class=on data-next="' +
+      (i === 3 ? "quiz" : "lesson") +
       '">' +
       (i === 3 ? "Tự kiểm tra" : "Bước tiếp") +
       " →</button>";
@@ -146,12 +155,12 @@ function quiz() {
     (mode ? "Phần nào của hồng cầu mỏng hơn?" : "Buồng nào bơm máu đến phổi?") +
     "</h2>" +
     (mode ? ["Vành ngoài", "Vùng tâm"] : data.map((d) => d[0]))
-      .map((d, j) => '<button onclick="answer(' + j + ')">' + d + "</button> ")
+      .map((d, j) => '<button data-answer="' + j + '">' + d + "</button> ")
       .join("") +
-    '<p id=result></p><button onclick="lesson(i)">← Xem lại</button>';
+    "<p id=result></p><button data-review>← Xem lại</button>";
 }
 function answer(j) {
-  result.textContent =
+  document.getElementById("result").textContent =
     j === 1
       ? mode
         ? "Đúng! Hai mặt lõm khiến vùng tâm mỏng hơn vành."
