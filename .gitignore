@@ -1,0 +1,22 @@
+# Local tools and dependency caches
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+# Generated bundles and reports
+dist/
+coverage/
+playwright-report/
+test-results/
+BioRoots*.html
+BioRoots*.zip
+*.log
+# Personal exports
+gia-pha*.json
