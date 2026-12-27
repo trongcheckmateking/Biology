@@ -11,7 +11,7 @@ import * as T from "three";
 // Stylized teaching diagrams. Coordinates are local to each model, not anatomical units.
 function createLab(ctx, topic, alternate = false, level = 0) {
   const root = new T.Group(),
-    parts = [0, 1, 2].map((i) => {
+    parts = [0, 1, 2].map((_i) => {
       const part = new T.Group();
       root.add(part);
       return part;

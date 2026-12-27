@@ -1,6 +1,6 @@
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/herbs/profiles.json";
-import { normalizeText } from "../../core/normalize.js";
+import { normalizeText } from "../../core/normalize.ts";
 const { topics } = content1;
 const { herbs } = content2;
 import { element } from "../../ui/element.js";

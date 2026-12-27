@@ -1,3 +1,4 @@
+import { keys, readLocal, saveLocal } from "../../core/storage.ts";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/courses/lessons.json";
 import { sourcePanel } from "../../ui/sources.js";
@@ -10,7 +11,7 @@ const { courses, observations } = content2;
 import * as THREE from "three";
 // Study diagrams share the atlas renderer. Keep at most one diagram in memory.
 function createStudy(ctx) {
-  const storageKey = "bioroots.study.v1";
+  const storageKey = keys.study;
   const done = new Set();
   const count = courses.length * 3;
   let persistent = true,
@@ -22,7 +23,7 @@ function createStudy(ctx) {
   const vector = new THREE.Vector3();
   const titles = ["Cơ bản", "Cấu tạo", "Nâng cao"];
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey));
+    const stored = readLocal(storageKey);
     if (Array.isArray(stored))
       for (const id of stored)
         if (Number.isInteger(id) && id >= 0 && id < count) done.add(id);
@@ -47,7 +48,7 @@ function createStudy(ctx) {
   function mark(id) {
     done.add(id);
     try {
-      localStorage.setItem(storageKey, JSON.stringify([...done]));
+      saveLocal(storageKey, [...done]);
     } catch {
       persistent = false;
     }

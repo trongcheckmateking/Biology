@@ -87,7 +87,7 @@ export function makeHerbs(env) {
       );
     }
     disk(0, sand, 0, 1.05, 0, 0.27, 1.28);
-    around(9, (u, v, a) =>
+    around(9, (u, v, _a) =>
       o(
         1,
         ivory,

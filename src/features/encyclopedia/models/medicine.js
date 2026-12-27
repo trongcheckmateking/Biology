@@ -105,7 +105,7 @@ export function makeMedicine(env) {
     o(1, 0xd6bce2, 0, 0, 0, 0.753);
     for (const x of [-1, 0, 1])
       o(1, plum, x * 0.32, 0.12 * cos(3 * x), 0.6, 0.22, 0.28, 0.14);
-    around(11, (u, v, a, j) =>
+    around(11, (u, v, a, _j) =>
       o(
         2,
         gold,

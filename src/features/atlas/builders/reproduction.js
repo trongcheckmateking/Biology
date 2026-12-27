@@ -3,7 +3,7 @@ import { specimen } from "../specimens.js";
 import { contour, radial, sliceStack } from "./profiles.js";
 import { stratify } from "./layers.js";
 specimen("ovary", (s) => {
-  const { oval, cells, tube, random, tau, track } = s;
+  const { oval, cells, tube, random, track } = s;
   sliceStack(
     s,
     contour(2, 1.32, (a) => 1 + 0.045 * Math.sin(4 * a)),
@@ -60,7 +60,7 @@ specimen("ovary", (s) => {
   });
 });
 specimen("testis", (s) => {
-  const { tau, cells, oval, plate, tube, flow } = s;
+  const { tau, cells, oval, tube, flow } = s;
   sliceStack(s, contour(1.74, 1.74), [1, 0.93, 0.863, 0.387], 0.18);
   const pool = [];
   for (let j = 0; j < 26; j++) {

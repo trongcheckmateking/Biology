@@ -1,8 +1,8 @@
 """Render the article previews directly from the local Three.js scenes."""
 
 import base64
-import shutil
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path

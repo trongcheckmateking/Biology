@@ -284,7 +284,7 @@ export function makePlants(env) {
     around(48, (x, z, a) =>
       o(2, sand, x * 0.73, 0.65, z * 0.73, 0.72, 0.139, 0.036, 0, -a),
     );
-    around(12, (x, z, a, j) =>
+    around(12, (x, z, a, _j) =>
       o(2, ivory, 0.85 * x, 1.42, 0.85 * z, 0.1, 0.038, 0.11, 0, -a, -0.43),
     );
   }

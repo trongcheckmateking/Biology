@@ -12,7 +12,11 @@
     "preview": "vite preview",
     "test:e2e": "npm run build:test && python tests/check.py",
     "standalone": "python tools/standalone.py",
-    "validate": "node tools/validate.mjs"
+    "validate": "node tools/validate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src tools tests/unit *.js && prettier --check src tools/*.mjs tools/*.js tests/unit *.js *.html",
+    "check": "npm run validate && npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "lucide": "0.468.0",

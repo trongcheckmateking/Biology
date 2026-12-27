@@ -34,3 +34,9 @@ Các trang ở `src/pages` khởi tạo tính năng. Thư mục `src/features` t
 Nội dung có cấu trúc nằm ở `content/`. Chạy `node tools/migrate-content.mjs` từ bản sao có đủ lịch sử Git để so từng trường với phiên bản trước khi tách. Lệnh chỉ đọc theo mặc định. Thêm `--write` chỉ để tái tạo tệp bị thiếu từ mốc đó. Việc kiểm tra chuyển đổi một lần khác với kiểm tra nội dung thông thường, vì biên tập viên có thể cập nhật nội dung sau đó.
 
 CI chạy `npm run validate`. AJV kiểm tra lược đồ, sau đó kiểm tra mã trùng, nguồn, bài liên quan, liên kết chủ đề, ảnh, tệp lưới và mục cũ trong `tests/fixtures/inventory.json`. Không tái tạo danh sách mốc mỗi khi dữ liệu thay đổi. Khi cần đổi tên hợp lệ phải rà soát tương thích rồi cập nhật có chủ ý. Kiểm thử trình duyệt lấy số lượng kỳ vọng từ tệp dữ liệu đã kiểm tra, độc lập với trang được dựng.
+
+## Kiểu và kiểm thử
+
+`src/core/*.ts` quản lý phân tích đường dẫn, tìm kiếm, chuẩn hóa tiếng Việt và truy cập dữ liệu lưu trên máy. `family/records.ts` nhận dữ liệu chưa tin cậy, kiểm tra kiểu và liên kết rồi tạo cây. `ancestry.ts` tìm tổ tiên chung gần nhất. `kinship.ts` áp dụng vai vế, vùng miền và cách gọi riêng từng chiều. Cả ba tệp đều độc lập với DOM.
+
+`npm run check` kiểm tra dữ liệu, TypeScript strict, ESLint, định dạng và Vitest. Các tệp JS cũ vẫn có thể dùng cùng module TS. `npm run test:e2e` tạo bản kiểm thử và chạy `tests/check.py`. Mỗi nhóm nằm trong `tests/e2e` theo tính năng và dùng chung máy chủ loopback. Chuỗi kiểm thử giữ thứ tự vì một số thao tác tiếp tục trên cùng cảnh atlas.

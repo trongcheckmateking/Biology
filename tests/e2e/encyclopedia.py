@@ -1,0 +1,105 @@
+from .support import COUNTS
+
+
+def encyclopedia(page, url):
+    page.goto(url + "/")
+    assert page.evaluate("""() => {
+      if (window.__test.groups.length!==window.__test.expected.domains || window.__test.allTopics.length!==window.__test.expected.topics ||
+        Object.keys(window.__test.byId).length!==window.__test.expected.topics || window.__test.allTopics.flatMap(t=>t.notes).length!==window.__test.expected.notes) return false;
+      return window.__test.allTopics.every(t=>t.related.every(id=>window.__test.byId[id]) &&
+        (t.g===9 || window.__test.referenceIds[t.id].every(id=>window.__test.backgroundLinks[id])) &&
+        t.notes.every(([, , ref])=>{
+          if(!ref||![ref].flat().length) return false
+          const sources=t.g===9 ? window.__test.inheritanceLinks : window.__test.backgroundLinks
+          return [ref].flat().every(key=>sources[key]?.[1].startsWith('https://'))
+        }) && window.__test.reading(t).includes(t.title))
+    }""")
+    assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
+    page.click('.exTop a[href="#3d"]')
+    page.wait_for_selector(".exGrid .exCard")
+    assert page.locator(".exGrid .exCard").count() == COUNTS["topics"]
+    page.click('a[href="#3d/3"]')
+    page.wait_for_selector('.exFilters a[href="#3d/3"][aria-current]')
+    assert page.locator(".exGrid .exCard").count() == COUNTS["entries"][3]
+    page.click('.exCard[href="#t/gene"]')
+    page.wait_for_selector(".exOpen")
+    assert not page.evaluate("typeof window.__test.THREE !== 'undefined'")
+    page.click(".exOpen")
+    page.wait_for_selector(".exStage canvas")
+    page.click('[data-part="1"]')
+    assert page.locator(".exText").inner_text().startswith("Cặp A–T")
+    page.click('[data-op="solo"]')
+    assert page.inner_text('[data-op="solo"]') == "Ghép lại"
+    page.click('[data-op="home"]')
+    assert not page.locator(".exText a").count()
+    assert page.evaluate("""() => {
+       if(Object.keys(window.__test.exhibits).length!==window.__test.allTopics.length) return false
+       return window.__test.allTopics.every(t=>{
+         const e=window.__test.exhibits[t.id]
+         if(e.parts.length!==3||!e.parts.every(([name,n,desc])=>name&&t.notes[n]&&desc.length>60)) return false
+         if(!window.__test.reading(t).includes(e.title))return false
+         const model=window.__test.buildExhibit(t.id)
+         const used=new Set()
+         const valid=model.children.length===3 && model.children.every(g=>{
+          const palette=new Set(g.children.map(mesh=>mesh.material))
+          for(const m of palette) {
+            if(used.has(m))return false
+            used.add(m)
+          }
+          const b=new window.__test.THREE.Box3().setFromObject(g)
+          return g.children.length>0 && !b.isEmpty() && b.min.toArray().concat(b.max.toArray()).every(Number.isFinite)
+         })
+         model.traverse(o=>{
+           if(o.isInstancedMesh)o.dispose()
+           if(o.isMesh){o.geometry.dispose();o.material.dispose()}
+         })
+         return valid
+       })
+    }""")
+    assert page.evaluate("""async()=>{
+      for (const t of window.__test.allTopics) {
+        const img = new Image()
+        img.src='previews/'+t.id+'.webp'
+        await img.decode()
+        if(img.naturalWidth!==960||img.naturalHeight!==540)return false
+      }
+      return true
+    }""")
+    page.click('[data-part="2"]')
+    page.click(".exText a")
+    page.wait_for_selector(".article .hit .citation a")
+    assert not page.locator("canvas").count()
+    print(
+        "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",
+        flush=True,
+    )
+    for term, target in [
+        ("gia pha", "gia-pha.html"),
+        ("tam that trai", "atlas.html?organ=heart"),
+        ("gung", "atlas.html?herb="),
+        ("thalassemia", "#t/thalassemia"),
+    ]:
+        page.fill("#q", term)
+        page.wait_for_selector(f'.more a[href^="{target}"]')
+    page.locator('.more a[href^="#t/thalassemia"]').first.click()
+    page.wait_for_selector('.citation a[href*="vienhuyethoc.vn"]')
+    assert page.locator(".citation a").count() == 5
+    page.goto(url + "/#t/kham")
+    page.wait_for_selector('.citation a[href*="vienhuyethoc.vn"]')
+    assert page.locator(".citation").count() == 5
+    page.fill("#q", "tam that trai")
+    page.locator('.more a[href^="atlas.html?organ=heart"]').first.click()
+    page.wait_for_selector("#selection")
+    assert page.locator("#area option:checked").inner_text() == "Tâm thất trái"
+    page.goto(url + "/atlas.html?herb=gung")
+    page.wait_for_selector("#herbCards h2")
+    assert page.inner_text("#herbCards h2") == "Gừng"
+    page.goto(url + "/atlas.html?part=11&view=1")
+    page.wait_for_selector("#diagramName")
+    assert page.inner_text("#diagramName") == "ADN xoắn kép"
+    page.goto(url + "/atlas.html?sheet=Kidney")
+    page.wait_for_selector("#peel")
+    assert page.input_value("#specimen") == "Kidney"
+    print(
+        "OK · encyclopedia, 60 topics, 300 notes, citations and deep links", flush=True
+    )

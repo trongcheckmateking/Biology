@@ -3,7 +3,7 @@ import content2 from "../../../content/atlas/regions.json";
 import content3 from "../../../content/atlas/catalog.json";
 import content4 from "../../../content/genetics/references.json";
 import content5 from "../../../content/encyclopedia/references.json";
-import { portableAsset } from "../../core/portable.js";
+import { portableAsset } from "../../core/portable.ts";
 const lotusImage =
   import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
 import { exhibits } from "./data.js";
@@ -14,7 +14,8 @@ const { inheritanceLinks } = content4;
 const { referenceIds, backgroundLinks } = content5;
 import { portrait } from "../../ui/portraits.js";
 import { createGallery } from "./gallery.js";
-import { normalizeText } from "../../core/normalize.js";
+import { createSearch } from "../../core/search.ts";
+import { parseHash } from "../../core/router.ts";
 import { groups } from "./data.js";
 ("use strict");
 const page = document.getElementById("page");
@@ -91,7 +92,7 @@ const arrow =
   '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>';
 const chev =
   '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg>';
-const normal = normalizeText;
+
 const esc = (s) =>
   s
     .replaceAll("&", "&amp;")
@@ -563,35 +564,10 @@ for (const t of allTopics) {
     }),
   );
 }
-for (const e of entries) {
-  e.name = normal(e.title);
-  e.keywords = normal(e.terms);
-  e.full = normal([e.title, e.terms, e.summary].join(" "));
-}
+const searchEntries = createSearch(entries);
 function results(q) {
-  const term = normal(q),
-    words = term.split(" ").filter(Boolean);
-  if (!words.length) return home();
-  const found = [];
-  for (const e of entries) {
-    if (!words.every((word) => e.full.includes(word))) continue;
-    const priority =
-      e.name === term
-        ? 9
-        : e.name.startsWith(term)
-          ? 7
-          : e.name.includes(term)
-            ? 6
-            : e.keywords.includes(term)
-              ? 5
-              : words.every((w) => e.name.includes(w))
-                ? 4
-                : e.full.includes(term)
-                  ? 3
-                  : 1;
-    found.push({ e, priority });
-  }
-  found.sort((a, b) => b.priority - a.priority);
+  const found = searchEntries(q);
+  if (!found) return home();
   const list = found
     .slice(0, 60)
     .map(({ e }) => block(e.url, e.title, e.summary, e.tag))
@@ -610,14 +586,7 @@ function results(q) {
   );
 }
 function render(keepText = false) {
-  const [kind, id, hit] = location.hash.slice(1).split("/");
-  let q = "";
-  if (kind === "s") {
-    try {
-      q = decodeURIComponent(id || "");
-    } catch {}
-  }
-  q = q.slice(0, 120);
+  const { kind, id, hit, q } = parseHash(location.hash);
   if (!keepText) search.value = q;
   let html, headline;
   if (kind === "3d") {

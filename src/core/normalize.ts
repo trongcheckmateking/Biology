@@ -1,4 +1,4 @@
-function normalizeText(value) {
+function normalizeText(value: string) {
   return value
     .toLowerCase()
     .normalize("NFD")

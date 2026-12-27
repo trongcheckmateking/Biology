@@ -1,7 +1,7 @@
 import { highlights } from "./highlights.js";
 import { groups } from "./data.js";
 import { exhibits } from "./data.js";
-import { portableAsset } from "../../core/portable.js";
+import { portableAsset } from "../../core/portable.ts";
 // The catalogue stays usable on devices without a WebGL context.
 function createGallery({ allTopics, arrow, byId, crumb }) {
   const poster = (id) =>

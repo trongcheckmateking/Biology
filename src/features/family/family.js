@@ -1,6 +1,7 @@
+import { keys, readLocal, saveLocal, clearLocal } from "../../core/storage.ts";
 import { portrait } from "../../ui/portraits.js";
 import { familyCanvas } from "./tree.js";
-import { kinship } from "./kinship.js";
+import { kinship } from "./kinship.ts";
 import { label, $, dates } from "./family-elements.js";
 function button(title, run) {
   const el = label("button", title);
@@ -80,7 +81,7 @@ function sampleFamily() {
   return { version: 2, people, anchor: 5, title: "Gia đình của Hà" };
 }
 function initFamily() {
-  const key = "bioroots.family.v2",
+  const key = keys.family,
     remember = $("remember");
   let tree = kinship.validate(sampleFamily()),
     active = 1,
@@ -100,7 +101,7 @@ function initFamily() {
       return;
     }
     try {
-      localStorage.setItem(key, JSON.stringify(record()));
+      saveLocal(key, record());
       dirty = false;
       $("saveState").textContent = "Đã lưu trong trình duyệt này";
     } catch {
@@ -505,7 +506,7 @@ function initFamily() {
         return;
       }
       try {
-        localStorage.removeItem(key);
+        clearLocal(key);
         dirty = true;
         persist();
       } catch {
@@ -522,9 +523,9 @@ function initFamily() {
     }
   });
   try {
-    const cached = localStorage.getItem(key);
+    const cached = readLocal(key);
     if (cached) {
-      tree = kinship.validate(JSON.parse(cached));
+      tree = kinship.validate(cached);
       active = tree.anchor;
       example = false;
       remember.checked = true;

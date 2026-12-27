@@ -2,7 +2,7 @@ import * as T from "three";
 import { specimen } from "../specimens.js";
 import { stratify } from "./layers.js";
 specimen("skin", (s) => {
-  const { cells, tube, oval, flow, random, track, tau } = s;
+  const { cells, tube, oval, flow, random, track } = s;
   const spread = stratify(s, [1.39, 1.24, 0.91, -0.62, -1.3], (i, x) =>
     i === 2 ? 0.109 * Math.sin(12 * x) : 0.034 * Math.sin(x * 5),
   );

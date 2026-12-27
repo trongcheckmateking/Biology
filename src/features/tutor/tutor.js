@@ -9,7 +9,7 @@ const { herbs } = content1;
 const { regionNotes } = content2;
 const { topics, catalog } = content3;
 const { courses } = content4;
-import { normalizeText } from "../../core/normalize.js";
+import { normalizeText } from "../../core/normalize.ts";
 // Local, extractive study assistant. Index only published learning material.
 // Weighted nearest neighbours over Vietnamese words and adjacent word pairs.
 function initTutor(ctx) {

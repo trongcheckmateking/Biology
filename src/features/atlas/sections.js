@@ -129,7 +129,7 @@ function createSections(ctx) {
       () => false,
       (i) => select(i),
     );
-    def.layers.forEach(([name, color], i) => {
+    def.layers.forEach(([_name, color], i) => {
       const row = ctx.$("sheetList").children[i],
         chip = document.createElement("i");
       chip.style.background = "#" + color.toString(16).padStart(6, "0");

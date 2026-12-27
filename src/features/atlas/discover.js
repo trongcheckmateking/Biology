@@ -8,7 +8,7 @@ const { regionNotes } = content1;
 import { specimens } from "./specimens.js";
 const { featured } = content2;
 const { catalog, topics } = content3;
-import { normalizeText } from "../../core/normalize.js";
+import { normalizeText } from "../../core/normalize.ts";
 import discovery from "../../../content/atlas/discovery.json";
 const { curiosities } = discovery;
 function createDiscovery(ctx) {

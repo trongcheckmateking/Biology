@@ -2,7 +2,7 @@ import * as T from "three";
 import { specimen } from "../specimens.js";
 import { wallShell } from "../walls.js";
 specimen("bone", (s) => {
-  const { tube, tau, flow, sample, cells, mesh } = s;
+  const { tube, flow, sample, cells, mesh } = s;
   sample.rotation.set(0.41, -0.42, 0);
   for (let i = 0; i < 6; i++) {
     mesh(

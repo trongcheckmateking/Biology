@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
-      - run: npm run validate
+      - run: npm run check
       - run: npm run test:e2e
       - run: npm run standalone -- "$RUNNER_TEMP/BioRoots.html"
       - run: npm run build

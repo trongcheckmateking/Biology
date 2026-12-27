@@ -88,7 +88,7 @@ specimen("Kidney", (s) => {
   return s.groups.map((_, i) => [(i - 2) * 0.37, 0, (i - 2) * 0.45]);
 });
 specimen("adrenal", (s) => {
-  const { tube, flow, oval, cells, random, tau } = s;
+  const { tube, flow, cells, random, tau } = s;
   const shape = (a) => 1 - 0.102 * Math.sin(3 * a) + 0.04 * Math.sin(5 * a);
   sliceStack(s, contour(2, 1.55, shape), [1, 0.945, 0.831, 0.54, 0.42], 0.18);
   const f = (a, r, z) => [
@@ -149,7 +149,7 @@ specimen("adrenal", (s) => {
   );
 });
 specimen("Liver", (s) => {
-  const { tau, plate, tube, oval, flow, cells, random, sample } = s;
+  const { tau, plate, tube, flow, cells, sample } = s;
   sample.rotation.set(0.46, -0.12, 0.15);
   const hepatocytes = [],
     nuclei = [];

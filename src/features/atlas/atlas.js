@@ -1,5 +1,5 @@
 import content1 from "../../../content/atlas/catalog.json";
-import { portableAsset } from "../../core/portable.js";
+import { portableAsset } from "../../core/portable.ts";
 import { tissue } from "../../ui/tissue.js";
 const { catalog } = content1;
 import * as THREE from "three";

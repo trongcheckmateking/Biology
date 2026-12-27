@@ -36,7 +36,7 @@ function wallShell(x0, x1, inner, outer, gap, relief, segments = 40, arc = 72) {
   return geo;
 }
 function hollow(s) {
-  const { groups, id, mesh, track, sample, oval, pulse, flow, tau, cells } = s;
+  const { groups, id, mesh, track, sample, oval, pulse, tau, cells } = s;
   sample.rotation.set(0.04, -0.57, 0.35, "ZXY");
   const blood = id === "artery" || id === "vein",
     air = id === "Trachea" || id === "bronchi";

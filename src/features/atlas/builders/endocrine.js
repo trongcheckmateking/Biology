@@ -36,7 +36,7 @@ specimen("Thyroid gland", (s) => {
   }
 });
 specimen("pituitary", (s) => {
-  const { tube, oval, flow, cells, random } = s;
+  const { tube, oval, flow } = s;
   oval(2, [-0.67, -0.73, 0], [1.21, 1.04, 0.9]);
   oval(3, [0.85, -0.65, 0.02], [0.84, 0.95, 0.75]);
   tube(
@@ -96,7 +96,7 @@ specimen("pituitary", (s) => {
   ];
 });
 specimen("Pancreas", (s) => {
-  const { cells, tube, flow, oval, tau, random } = s;
+  const { cells, tube, flow, tau, random } = s;
   const acini = [],
     islets = [],
     nuclei = [];
