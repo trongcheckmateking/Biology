@@ -216,10 +216,16 @@ function update() {
     m.visible = solo
       ? k === key || breathing.includes(k)
       : visible[group(k)] || ghost;
-    m.material.transparent = ghost;
+    // Three compiles opacity and sidedness into the shader. A previously
+    // rendered opaque lung must change programs when the airways appear.
+    const side = ghost ? T.FrontSide : T.DoubleSide;
+    if (m.material.transparent !== ghost || m.material.side !== side) {
+      m.material.transparent = ghost;
+      m.material.side = side;
+      m.material.needsUpdate = true;
+    }
     m.material.opacity = glass ? 0.38 : ghost ? 0.215 : 1;
     m.material.depthWrite = !ghost;
-    m.material.side = ghost ? T.FrontSide : T.DoubleSide;
     m.material.emissive.setHex(k === key && !ghost && !solo ? 0x321509 : 0);
   }
   buttons(

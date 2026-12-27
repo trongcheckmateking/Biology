@@ -53,8 +53,13 @@ def recognition(page):
 
 def breathing(page):
     page.select_option("#pick", "lung")
+    page.wait_for_function("window.__test.meshes.lung?.visible && !window.__test.dirty")
+    program = "window.__test.meshes.lung.material.version"
+    opaque = page.evaluate(program)
     page.click("#breathTogether")
     page.wait_for_selector('#breathTogether[aria-pressed="true"]')
+    glass = page.evaluate(program)
+    assert glass > opaque
     assert page.evaluate("""() => {
       const {meshes,$}=window.__test, slider=$("cycle").querySelector("input");
       const phase=value=>{slider.value=value;slider.dispatchEvent(new Event('input'))}
@@ -70,6 +75,7 @@ def breathing(page):
       return true
     }""")
     page.click("#breathTogether")
+    assert page.evaluate(program) > glass
     assert page.evaluate("""() => {
        const {lung,bronchi,Trachea,diaphragm}=window.__test.meshes;
        return !lung.material.transparent && lung.material.depthWrite &&
