@@ -1,0 +1,1 @@
+const t={family:"bioroots.family.v2",study:"bioroots.study.v1"};function e(o){const a=localStorage.getItem(o);return a===null?null:JSON.parse(a)}function l(o,a){localStorage.setItem(o,JSON.stringify(a))}function s(o){localStorage.removeItem(o)}export{s as c,t as k,e as r,l as s};

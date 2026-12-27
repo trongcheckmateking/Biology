@@ -8,9 +8,15 @@
       name="description"
       content="Bách khoa sinh học tiếng Việt với atlas cơ thể người 3D, cây gia phả tương tác, di truyền y học, thực vật và động vật."
     />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>BioRoots · Bách khoa sự sống</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="src/encyclopedia/site.css" />
+    <script type="module" crossorigin src="./assets/index-mcpUvtuM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
+    <link rel="modulepreload" crossorigin href="./assets/portraits-BmXa8HM8.js">
+    <link rel="modulepreload" crossorigin href="./assets/assemble-Dlgp95x9.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BYHFjAFj.css">
   </head>
   <body>
     <header>
@@ -83,19 +89,17 @@
         chẩn đoán hay điều trị.
       </p>
       <div>
+        <a href="giao-vien.html">Giáo viên</a>　
         <a href="#nguon">Nguồn tra cứu</a>　
         <a href="credits.html">Ghi công và giấy phép</a>
       </div>
+      <div id="offlineTools" hidden>
+        <button id="offlineSave" type="button">Lưu để đọc ngoại tuyến</button
+        ><span id="offlineStatus" role="status">
+          Các lưới giải phẫu được lưu sau khi mở.</span
+        >
+      </div>
     </footer>
-    <script src="src/content.js"></script>
-    <script src="src/regions.js"></script>
-    <script src="src/library.js"></script>
-    <script src="src/encyclopedia/catalog.js"></script>
-    <script src="src/encyclopedia/genetics.js"></script>
-    <script src="src/encyclopedia/references.js"></script>
-    <script src="src/portraits.js"></script>
-    <script src="src/encyclopedia/exhibits.js"></script>
-    <script src="src/encyclopedia/gallery.js"></script>
-    <script src="src/encyclopedia/site.js"></script>
+
   </body>
 </html>
