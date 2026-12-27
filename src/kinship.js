@@ -162,8 +162,7 @@ const kinship = (() => {
   const term = (p, m, f, unknown) =>
     p.gender === "m" ? m : p.gender === "f" ? f : unknown;
   const compare = (a, b) => (a.year && b.year ? Math.sign(a.year - b.year) : 0);
-  function collateral(parent, other, south) {
-    const older = compare(other, parent);
+  function collateral(parent, other, south, older) {
     if (parent.gender === "f") {
       if (!south && older < 0) return "bác";
       if (!south && !older)
@@ -183,18 +182,23 @@ const kinship = (() => {
     }
     return "anh chị em của cha/mẹ";
   }
-  function nameOf(tree, r) {
-    const { up: u, down: d, path } = r,
-      people = path.map((id) => tree.byId.get(id));
-    const a = people[0],
-      b = people.at(-1),
+  function nameOf(tree, r, reversed = false) {
+    const { path } = r;
+    const u = reversed ? r.down : r.up,
+      d = reversed ? r.up : r.down;
+    const person = (index) =>
+      tree.byId.get(path[reversed ? path.length - 1 - index : index]);
+    const b = person(u + d),
       southern = tree.region === "south";
+    // The two children immediately below the common ancestor establish branch rank.
+    // For siblings these are the people themselves. Missing or tied years stay ambiguous.
+    const branchOrder = () => compare(person(u + 1), person(u - 1));
     if (!u && !d) return "bản thân";
     if (!d) {
       if (u === 1) return term(b, southern ? "ba" : "bố", "mẹ", "cha/mẹ");
       if (u === 2)
         return (
-          term(b, "ông", "bà", "ông/bà") + term(people[1], " nội", " ngoại", "")
+          term(b, "ông", "bà", "ông/bà") + term(person(1), " nội", " ngoại", "")
         );
       if (u === 3) return southern ? term(b, "ông cố", "bà cố", "cố") : "cụ";
       if (u === 4) return "kỵ";
@@ -202,30 +206,26 @@ const kinship = (() => {
     }
     if (!u) {
       if (d === 1) return "con";
-      if (d === 2) return "cháu" + term(people[1], " nội", " ngoại", "");
+      if (d === 2) return "cháu" + term(person(1), " nội", " ngoại", "");
       return d === 3 ? "chắt" : d === 4 ? "chút" : "hậu duệ cách " + d + " đời";
     }
     if (u === d) {
-      // The order of the parents' branches often takes precedence over age.
-      const order =
-        u === 1 ? compare(b, a) : compare(people[u + 1], people[u - 1]);
+      const order = branchOrder();
       const suffix = u > 1 ? " họ" : "";
       if (!order)
         return term(b, "anh hoặc em", "chị hoặc em", "anh/chị/em") + suffix;
       return (order < 0 ? term(b, "anh", "chị", "anh/chị") : "em") + suffix;
     }
-    if (u === 2 && d === 1) return collateral(people[1], b, southern);
-    if (u === 1 && d === 2) return "cháu";
-    if (u === d + 1) return collateral(people[1], b, southern) + " họ";
-    if (d === u + 1) return "cháu họ";
+    if (u === d + 1)
+      return (
+        collateral(person(1), b, southern, branchOrder()) + (d > 1 ? " họ" : "")
+      );
+    if (d === u + 1) return u > 1 ? "cháu họ" : "cháu";
     if (u === d + 2) return term(b, "ông", "bà", "ông/bà") + " họ";
     if (d === u + 2) return "cháu họ";
     return (
       (u > d ? "bề trên" : "bề dưới") + " cách " + Math.abs(u - d) + " đời"
     );
-  }
-  function reverse(r) {
-    return { up: r.down, down: r.up, path: [...r.path].reverse() };
   }
   function relation(tree, a, b) {
     const A = tree.byId.get(a),
@@ -244,16 +244,19 @@ const kinship = (() => {
     else {
       const blood = common(tree, a, b);
       if (blood) {
-        let self = nameOf(tree, reverse(blood));
-        if (!blood.up && blood.down === 2)
-          self = term(A, "ông", "bà", "ông/bà");
-        if (!blood.down && blood.up === 2) self = "cháu";
-        if (blood.up === blood.down) self = self.replace(/ họ$/, "");
+        const { up, down, path } = blood;
+        // Direct address uses "cháu", "chú", "ông" etc. The label keeps "họ".
+        const self =
+          !up && down === 2
+            ? term(A, "ông", "bà", "ông/bà")
+            : !down && up === 2
+              ? "cháu"
+              : nameOf(tree, blood, true).replace(/ họ$/, "");
         result = {
           call: nameOf(tree, blood),
           self,
-          path: blood.path,
-          branch: blood.up === blood.down && blood.up > 1,
+          path,
+          branch: Math.min(up, down) > 1 && Math.abs(up - down) <= 1,
         };
       } else {
         const spousePath = A.partner && common(tree, A.partner, b);

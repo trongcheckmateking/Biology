@@ -753,9 +753,61 @@ def encyclopedia(page, url):
     )
 
 
+def collateral_terms(page):
+    # Synthetic family. The two cousins' own ages deliberately conflict with branch rank.
+    page.evaluate("""() => {
+      const person=(id,gender,year,parent)=>({
+        id,name:'P'+id,gender,year,parents:parent?[parent]:[]
+      })
+      function sample(region, parent, cousin, elder=1930, younger=1934) {
+        return kinship.validate({version:2,region,people:[
+            person(1,'f',1900),person(2,'m',elder,1),person(3,'m',younger,1),
+            person(4,parent,1960,2),person(5,cousin,1956,3),
+            person(6,'f',1990,4),person(7,'m',1980,5),person(8,'f',2010,6)
+        ]})
+      }
+      function expect(tree,a,b,call,self){
+        const r=kinship.relation(tree,a,b)
+        if(r?.call!==call || r?.self!==self)
+          throw Error(JSON.stringify({region:tree.region,a,b,call,self,got:r}))
+      }
+      for(const region of ['north','south']){
+        for(const sex of ['m','f']){
+          const tree=sample(region,'m',sex)
+          const uncle=sex==='m'?'chú':'cô'
+          expect(tree,6,5,uncle+' họ','cháu')
+          expect(tree,5,6,'cháu họ',uncle)
+          expect(tree,6,3,'ông họ','cháu')
+          expect(tree,3,6,'cháu họ','ông')
+          expect(tree,4,3,'chú','cháu')
+          expect(tree,4,5,'em họ','anh')
+          expect(tree,8,7,'cậu họ','cháu')
+          expect(tree,8,5,(sex==='m'?'ông':'bà')+' họ','cháu')
+          expect(sample(region,'f',sex),6,5,(sex==='m'?'cậu':'dì')+' họ','cháu')
+          const swapped=sample(region,'m',sex,1934,1930)
+          expect(swapped,6,5,region==='south'&&sex==='f'?'cô họ':'bác họ','cháu')
+          expect(sample(region,'f',sex,1934,1930),6,5,
+            region==='north'?'bác họ':sex==='m'?'cậu họ':'dì họ','cháu')
+        }
+        for (const year of [null,1934])
+          expect(sample(region,'m','m',year),6,5,'bác hoặc chú họ','cháu')
+        const saved=kinship.serialize(sample(region,'m','m'))
+        saved.terms=[{from:6,to:5,call:'chú Ba',self:'con'}]
+        const custom=kinship.validate(saved)
+        expect(custom,6,5,'chú Ba','con')
+        expect(custom,5,6,'cháu họ','chú')
+      }
+    }""")
+    print(
+        "OK · branch order, northern and southern kinship, self-address and overrides",
+        flush=True,
+    )
+
+
 def family(page):
     page.click("#openFamily")
     page.wait_for_selector(".node")
+    collateral_terms(page)
     assert page.evaluate("""() => {
         const member=(id,gender,year,parents=[],partner=null)=>({id,name:String(id),gender,year,parents,partner})
         const family=[
