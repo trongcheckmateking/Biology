@@ -38,7 +38,7 @@ export function emailLogin(
  <button class="plain" data-mode="verify">Gửi lại thư xác minh</button>`
      : '<button class="plain" data-mode="login">Quay lại đăng nhập</button>'
  }
- <p class="fine">Firebase xử lý email và mật khẩu. Chỉ đồng bộ tên, ảnh, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.</p>`;
+ <p class="fine">Firebase xử lý email và mật khẩu. Đồng bộ tên, ảnh, liên hệ, chiều cao, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.</p>`;
   const form = field<HTMLFormElement>(panel, "emailForm");
   const address = field(panel, "email");
   address.value = email;

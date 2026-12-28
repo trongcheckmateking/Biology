@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { active } from "../cloud/state.ts";
 import { message } from "../personal/forms.ts";
 import { icon } from "../../ui/icons.js";
@@ -132,7 +133,7 @@ export function createBookmarks(page, byId) {
     }
     if (active && e.target.closest("#copySaved")) {
       if (
-        confirm(
+        confirmAction(
           "Thêm dấu trang chung trên trình duyệt này vào tài khoản? Kiểm tra thiết bị dùng chung trước khi nhập. Bản gốc vẫn được giữ trên máy.",
         )
       ) {

@@ -13,6 +13,7 @@ def local_login(page):
 def health(page):
     page.click('[data-tab="suc-khoe"]')
     page.click('.journalHeading a[href="#bmi"]')
+    page.wait_for_selector("#calculate")
     assert not page.is_visible("#loginForm") and not page.is_visible("#measure")
     page.fill("#bmiHeight", "170")
     page.fill("#bmiWeight", "63,5")
@@ -22,6 +23,7 @@ def health(page):
     page.click('#calculate [type=reset]')
     assert not page.input_value("#bmiWeight")
     page.click('[data-tab="suc-khoe"]')
+    page.wait_for_selector("#invite")
     assert not page.locator("#bmi").count() and not page.is_visible("#loginForm")
     page.click("#invite")
     local_login(page)
@@ -57,6 +59,7 @@ def health(page):
     page.wait_for_selector(".accountFirst")
     assert page.input_value("#displayName") == "Người dùng mẫu"
     page.click('[data-tab="suc-khoe"]')
+    page.wait_for_selector("#measure")
     assert page.input_value("#height") == "170"
     assert not page.is_visible("#profileForm")
     page.fill("#weight", "63,5")
@@ -158,7 +161,7 @@ def health(page):
     for btn in page.locator(".filters button").all():
         btn.click()
         for story in page.locator(".stories article").all():
-            assert len(story.locator("p[lang=vi]").inner_text()) >= 50
+            assert len(story.locator("p.newsSummary").inner_text()) >= 50
             assert "Đọc bài gốc" in story.locator("a").inner_text()
         if "Việt Nam" in btn.inner_text():
             continue

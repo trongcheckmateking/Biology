@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { portrait } from "../../ui/portraits.js";
 import { $, button } from "./family-elements.js";
 export function createEditor({ getTree, fill, record, commit, graph }) {
@@ -97,7 +98,7 @@ export function createEditor({ getTree, fill, record, commit, graph }) {
       $("formError").textContent = "Hãy gỡ liên kết với các con trước khi xóa.";
       return;
     }
-    if (!confirm("Xóa người này cùng các cách gọi liên quan?")) return;
+    if (!confirmAction("Xóa người này cùng các cách gọi liên quan?")) return;
     const data = record();
     data.people = data.people
       .filter((p) => p.id !== editing)

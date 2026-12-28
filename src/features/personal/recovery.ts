@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { field, handle } from "./forms.ts";
 import { openProfile, type Session } from "./vault.ts";
 
@@ -73,7 +74,9 @@ export function recoveryTools(panel: HTMLElement, session: Session) {
     input.value = "";
     if (
       session.recoverable &&
-      !confirm("Tạo mã mới sẽ làm mất hiệu lực mã cũ trên hồ sơ này. Tiếp tục?")
+      !confirmAction(
+        "Tạo mã mới sẽ làm mất hiệu lực mã cũ trên hồ sơ này. Tiếp tục?",
+      )
     ) {
       status.textContent = "Đã giữ mã cũ.";
       return;

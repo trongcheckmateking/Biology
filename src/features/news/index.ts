@@ -65,7 +65,7 @@ function story(item: Story) {
   const row = document.createElement("article");
   title.textContent = brief?.[0] ?? item.title;
   const summary = document.createElement("p");
-  summary.lang = "vi";
+  summary.className = "newsSummary";
   summary.textContent =
     brief?.[1] ??
     "Bài mới từ Europe PMC, chưa có bản tóm tắt tiếng Việt của BioRoots.";

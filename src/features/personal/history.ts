@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { message } from "./forms.ts";
 import { bmi, type Entry } from "./metrics.ts";
 import type { Session } from "./vault.ts";
@@ -70,13 +71,11 @@ export function history(panel: HTMLElement, session: Session) {
   if (entries.length > 1) {
     list.before(trend(entries));
     const diff = last.weight - entries[1].weight;
-    status.textContent =
-      "So với lần trước, cân nặng " +
-      (diff === 0
-        ? "không đổi."
-        : (diff > 0 ? "tăng " : "giảm ") +
-          Math.abs(diff).toLocaleString("vi-VN") +
-          " kg.");
+    status.replaceChildren(
+      "So với lần trước, cân nặng ",
+      diff === 0 ? "không đổi." : diff > 0 ? "tăng " : "giảm ",
+      diff === 0 ? "" : Math.abs(diff).toLocaleString("vi-VN") + " kg.",
+    );
   }
   for (const e of entries) {
     const item = document.createElement("li"),
@@ -96,7 +95,7 @@ export function history(panel: HTMLElement, session: Session) {
     del.className = "danger";
     del.setAttribute("aria-label", "Xóa số đo ngày " + day.textContent);
     del.onclick = async () => {
-      if (!confirm("Xóa số đo ngày " + day.textContent + "?")) return;
+      if (!confirmAction("Xóa số đo ngày " + day.textContent + "?")) return;
       try {
         await session.save({
           ...session.data,

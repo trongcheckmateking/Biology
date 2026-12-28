@@ -46,17 +46,30 @@ export function showProfile({
   const same = base.id === id;
   const call = same ? "Bản thân" : (r?.call ?? "Chưa rõ quan hệ");
   quickProfile.firstElementChild.textContent = p.name + " · " + call;
-  $("address").replaceChildren(
-    label(
-      "small",
-      same ? "Người làm mốc" : base.name + " gọi " + p.name + " là",
-    ),
-    label("strong", call),
-  );
-  if (!same && r)
-    $("address").append(
-      label("span", "Xưng " + r.self + (r.manual ? " · Theo gia đình" : "")),
+  const context = label("small", same ? "Người làm mốc" : "");
+  if (!same) {
+    const pair = label("span", base.name + " → " + p.name);
+    pair.translate = false;
+    context.append(
+      "Cách gọi bằng tiếng Việt",
+      document.createElement("br"),
+      pair,
     );
+  }
+  const term = label("strong", call);
+  if (!same && r) {
+    term.translate = false;
+    term.lang = "vi";
+  }
+  $("address").replaceChildren(context, term);
+  if (!same && r) {
+    const self = label("span", "");
+    const word = label("bdi", r.self);
+    word.translate = false;
+    word.lang = "vi";
+    self.append("Xưng ", word, r.manual ? " · Theo gia đình" : "");
+    $("address").append(self);
+  }
   $("setTerms").hidden = same;
   $("trail").replaceChildren();
   const steps = r?.path ?? [];

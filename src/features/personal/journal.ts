@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { history } from "./history.ts";
 import { field, handle } from "./forms.ts";
 import { localDay, measurement, type Entry } from "./metrics.ts";
@@ -84,7 +85,7 @@ export function journal(panel: HTMLElement, session?: Session) {
     const entries = session.data.entries.filter((e) => e.day !== entry.day);
     if (
       entries.length !== session.data.entries.length &&
-      !confirm("Thay thế toàn bộ số đo đã lưu ngày này?")
+      !confirmAction("Thay thế toàn bộ số đo đã lưu ngày này?")
     )
       throw Error("Đã giữ số đo cũ.");
     await session.save({

@@ -1,3 +1,4 @@
+import { confirmAction, translate } from "../../core/language.ts";
 import { keys, readLocal, saveLocal, clearLocal } from "../../core/storage.ts";
 import { familyCanvas } from "./tree.js";
 import { kinship } from "./kinship.ts";
@@ -61,7 +62,7 @@ function initFamily() {
   }
   function render() {
     $("treeGuide").hidden = !example;
-    $("treeTitle").translate = example;
+    $("treeTitle").translate = example || tree.title === "Gia phả gia đình";
     $("treeTitle").textContent = tree.title;
     $("treeInfo").textContent =
       (example ? "Cây mẫu · " : "") +
@@ -156,7 +157,10 @@ function initFamily() {
     commit(data);
   };
   $("rename").onclick = () => {
-    const title = prompt("Tên gia phả (tối đa 80 ký tự)", tree.title)?.trim();
+    const title = prompt(
+      translate("Tên gia phả (tối đa 80 ký tự)"),
+      tree.title,
+    )?.trim();
     if (!title) return;
     try {
       commit({ ...record(), title });
@@ -167,7 +171,9 @@ function initFamily() {
   function replaceTree(data) {
     if (
       (!tree.byId.size && !dirty) ||
-      confirm("Thay cây hiện tại? Hãy xuất bản sao trước nếu muốn giữ cây cũ.")
+      confirmAction(
+        "Thay cây hiện tại? Hãy xuất bản sao trước nếu muốn giữ cây cũ.",
+      )
     ) {
       commit(data, data.anchor, true);
     }
@@ -207,7 +213,7 @@ function initFamily() {
   remember.onchange = () => {
     if (remember.checked) {
       if (
-        !confirm(
+        !confirmAction(
           "Lưu gia phả không mã hóa trong trình duyệt này? Người cùng dùng trình duyệt có thể đọc được.",
         )
       ) {
@@ -218,7 +224,7 @@ function initFamily() {
       persist();
     } else {
       if (
-        !confirm(
+        !confirmAction(
           "Xóa bản lưu trên máy? Cây đang mở vẫn còn cho đến khi rời trang.",
         )
       ) {

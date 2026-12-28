@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { field, handle } from "../personal/forms.ts";
 import { openProfile, type Profile } from "../personal/vault.ts";
 import type { Reader } from "./reader.ts";
@@ -45,7 +46,7 @@ export function bindTools(
     const secret = password.value;
     password.value = "";
     if (
-      !confirm(
+      !confirmAction(
         "Xóa vĩnh viễn tài khoản đồng bộ cùng hồ sơ và dấu trang trên mọi thiết bị?",
       )
     ) {

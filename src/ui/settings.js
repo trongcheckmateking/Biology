@@ -1,3 +1,4 @@
+import { confirmAction } from "../core/language.ts";
 import { active, signOut } from "../features/cloud/state.ts";
 import { icon } from "./icons.js";
 const root = document.documentElement;
@@ -217,7 +218,7 @@ export function setupSettings(bookmarks) {
   find(".closePrefs").onclick = () => dialog.close();
   find(".clearSaved").onclick = () => {
     if (
-      confirm(
+      confirmAction(
         active
           ? "Xóa tất cả dấu trang đồng bộ trên mọi thiết bị?"
           : "Xóa tất cả dấu trang trên trình duyệt này?",

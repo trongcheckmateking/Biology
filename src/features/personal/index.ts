@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { active, signOut } from "../cloud/state.ts";
 import { account, login } from "./account.ts";
 import { calculator } from "./calculator.ts";
@@ -71,7 +72,7 @@ export function mount(page: HTMLElement, kind: string) {
       invite.nextElementSibling!.textContent =
         "Số đo chỉ lưu trong hồ sơ trên máy. Bạn cần đăng xuất tài khoản đồng bộ để mở nhật ký riêng.";
       invite.onclick = () => {
-        if (!confirm("Đăng xuất tài khoản đồng bộ để mở hồ sơ trên máy?"))
+        if (!confirmAction("Đăng xuất tài khoản đồng bộ để mở hồ sơ trên máy?"))
           return;
         signOut();
         location.hash = "ho-so";

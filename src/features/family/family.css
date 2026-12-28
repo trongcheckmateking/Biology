@@ -387,12 +387,21 @@ aside {
     0 0 0 4px #f6c07540,
     0 4px 14px #ae4b081c;
 }
+html:lang(en) {
+  --reference-label: "Base";
+}
+html:lang(zh) {
+  --reference-label: "参照";
+}
+html:lang(ru) {
+  --reference-label: "Отсчёт";
+}
 .node.origin {
   border-color: #21836b;
   background: #e3f5eb;
 }
 .node.origin::after {
-  content: "Mốc";
+  content: var(--reference-label, "Mốc");
   position: absolute;
   top: -8px;
   right: -4px;

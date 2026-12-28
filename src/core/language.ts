@@ -2,7 +2,7 @@ type Topic = {
   id: string;
   title: string;
   intro?: string;
-  exhibit: { title: string; parts?: string[][] };
+  exhibit?: { title: string; parts?: string[][] };
 };
 interface Dictionary {
   ui: Record<string, string>;
@@ -32,27 +32,58 @@ export function registerTopics(topics: Topic[]) {
     const local = pack?.topics[id];
     if (!local) continue;
     messages.set(title, local.title);
-    messages.set(exhibit.title, local.model);
+    if (exhibit) messages.set(exhibit.title, local.model);
     if (intro) messages.set(intro, local.intro);
-    exhibit.parts?.forEach(([part], i) => messages.set(part, local.parts[i]));
+    exhibit?.parts?.forEach(([part], i) => messages.set(part, local.parts[i]));
   }
 }
 export function translate(text: string): string {
   if (!pack) return text;
   const value = text.trim().replace(/\s+/g, " ");
+  if (
+    (language === "en" || language === "zh") &&
+    /^(?:BMI )?(?:< )?\d+,\d+(?: (?:kg(\/m²)?|cm))?$/u.test(value)
+  )
+    return text.replace(",", ".");
   let local = messages.get(value);
   if (!local) {
     const action = value.match(/^(Lưu|Bỏ lưu) chủ đề (.+)$/u);
-    if (/^\d+ chủ đề đã lưu$/.test(value))
+    const count = value.match(/^(\d+(?:\/\d+)?) (.+)$/u);
+    const unit = value.match(
+      /^(\d+) (người|tầng|nhịp\/phút|lần đo gần đây|bài đã trả lời đúng|mô hình|mục trọng tâm)$/u,
+    );
+    const step = value.match(
+      /^(Bài|Sửa hồ sơ #|Chân dung|BUỒNG TIM|Xóa số đo ngày|Cân nặng qua)\s*([\d/]+)(.*)$/u,
+    );
+    const keys = value.match(
+      /^(Đúng rồi\.|Thử lại nhé\.|Xưng|Đối chiếu với) (.*)$/u,
+    );
+    if (unit) local = unit[1] + " " + translate(unit[2]);
+    else if (step)
+      local = translate(step[1]) + " " + step[2] + translate(step[3]);
+    else if (keys) local = translate(keys[1]) + " " + translate(keys[2]);
+    else if (count && messages.has(count[2]))
+      local = count[1] + " " + translate(count[2]);
+    else if (/^\d+ chủ đề đã lưu$/.test(value))
       local = value.split(" ")[0] + " " + translate("chủ đề đã lưu");
     else if (action)
       local = translate(action[1]) + " · " + translate(action[2]);
-    else if (value.includes(". Hình minh họa gồm "))
-      local = translate(value.split(". Hình minh họa gồm ")[0]);
-    else if (value.endsWith(" · BioRoots"))
+    else if (value.includes(". Hình minh họa gồm ")) {
+      const [name, parts] = value.split(". Hình minh họa gồm ");
+      local =
+        translate(name) +
+        translate(". Hình minh họa gồm") +
+        " " +
+        parts.split(", ").map(translate).join(", ");
+    } else if (value.endsWith(" · BioRoots"))
       local = translate(value.slice(0, -11)) + " · BioRoots";
-    else if (value.includes(". Dùng phím mũi tên"))
-      local = value.split(". ").map(translate).join(". ");
+    else if (
+      value.endsWith(". Dùng phím mũi tên để xoay, cộng trừ để thu phóng.")
+    ) {
+      const suffix = ". Dùng phím mũi tên để xoay, cộng trừ để thu phóng.";
+      local = translate(value.slice(0, -suffix.length)) + translate(suffix);
+    } else if (value.endsWith(" →"))
+      local = translate(value.slice(0, -2)) + " →";
     else if (value.includes(" / "))
       local = value.split(" / ").map(translate).join(" / ");
     else if (value.includes(" · "))
@@ -61,6 +92,9 @@ export function translate(text: string): string {
   return local ? text.replace(text.trim(), () => local) : text;
 }
 
+export function confirmAction(message: string) {
+  return window.confirm(translate(message));
+}
 let change = 0;
 export function installLanguages() {
   const fields = document.querySelectorAll<HTMLSelectElement>("[data-locale]");
@@ -105,7 +139,7 @@ export function installLanguages() {
     else node.nodeValue = rendered;
   }
   const ignore =
-    'script, style, svg, textarea, [contenteditable], [translate="no"], option:not([value]), #notes, #readout, #quiz, #answers, #drillChoices, #nickname, #miniAvatar, #avatar, #cloudEmail, #history, #code, #generated, .citation, .stories [lang], [data-section], .points, .exText [lang]';
+    'script, style, svg, [contenteditable], [translate="no"], option:not([value]), #nickname, #miniAvatar, #avatar, #cloudEmail, #code, #generated, .citation, .stories [lang], #personal p, #peopleList button, .node strong';
   function localize(node: Node) {
     if (node.nodeType === Node.TEXT_NODE) {
       if (node.nodeValue?.trim()) update(node, "", node.nodeValue);
@@ -116,7 +150,8 @@ export function installLanguages() {
       const current = node.getAttribute(attr);
       if (current) update(node, attr, current);
     }
-    for (const child of node.childNodes) localize(child);
+    if (!(node instanceof HTMLTextAreaElement))
+      for (const child of node.childNodes) localize(child);
   }
   const observer = new MutationObserver((records) => {
     for (const r of records) {

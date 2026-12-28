@@ -1,3 +1,4 @@
+import { confirmAction } from "../../core/language.ts";
 import { measurement } from "./metrics.ts";
 import { recover, recoveryTools } from "./recovery.ts";
 import { available } from "../cloud/firebase.ts";
@@ -97,7 +98,7 @@ export function account(
  <button class="plain" type="button" id="removePhoto">Gỡ ảnh</button>
  <div role="status"></div>
  <button type="submit" class="primary">Lưu hồ sơ</button></form>
- <p class="fine">${cloud ? "Tự khóa khi tải lại trang, sau tối đa 29 phút hoặc khi không hoạt động." : "Tự khóa khi rời mục Sức khỏe."} Bạn có thể chỉnh thời gian tự khóa trong Cài đặt → Tài khoản.</p>
+ <p class="fine">${cloud ? "Tự khóa khi tải lại trang, sau tối đa 29 phút hoặc khi không hoạt động." : "Tự khóa khi rời khu vực cá nhân."}</p><p class="fine">Bạn có thể chỉnh thời gian tự khóa trong Cài đặt → Tài khoản.</p>
  ${cloud ? "" : '<p id="recoveryInfo" class="fine" role="status"></p>'}
  <div class="accountActions"><button id="logout">Đăng xuất</button>${cloud ? "" : '<button id="deleteProfile" class="danger">Xóa tài khoản</button>'}</div>${cloud ? cloudTools : ""}`;
   const name = field(panel, "displayName"),
@@ -216,7 +217,7 @@ export function account(
     });
     const reload = field(panel, "reloadProfile");
     reload.onclick = () => {
-      if (!dirty || confirm("Bỏ thay đổi chưa lưu và nạp bản mới?"))
+      if (!dirty || confirmAction("Bỏ thay đổi chưa lưu và nạp bản mới?"))
         account(panel, session, logout);
     };
     const update = () => {
@@ -237,7 +238,11 @@ export function account(
   }
   recoveryTools(panel, session);
   field(panel, "deleteProfile").onclick = () => {
-    if (!confirm("Xóa vĩnh viễn hồ sơ và tất cả số đo trên trình duyệt này?"))
+    if (
+      !confirmAction(
+        "Xóa vĩnh viễn hồ sơ và tất cả số đo trên trình duyệt này?",
+      )
+    )
       return;
     try {
       session.remove();
