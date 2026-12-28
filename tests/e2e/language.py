@@ -42,6 +42,22 @@ def languages(page, base):
         card = page.locator('.more a[href="#t/tim"] h2').first
         card.wait_for()
         assert term in card.inner_text().lower()
+    page.goto(base + "atlas.html?organ=lung")
+    page.wait_for_selector("#inside")
+    page.click("#menu")
+    page.select_option("[data-locale]", "en")
+    page.wait_for_selector("html[lang=en]")
+    assert page.inner_text("#lesson h1") == "Lungs"
+    assert "oxygen" in page.inner_text("#purpose")
+    page.keyboard.press("Escape")
+    page.fill("#findPart","left upper lobe")
+    page.locator("#suggestions button").first.click()
+    page.wait_for_function("document.querySelector('#pick').value==='lung'")
+    page.wait_for_function("document.querySelector('#area').selectedOptions[0]?.textContent==='Left upper lobe'")
+    page.click("#menu")
+    page.select_option("[data-locale]", "vi")
+    page.wait_for_selector("html[lang=vi]")
+    assert page.inner_text("#lesson h1") == "Phổi"
     page.goto(base + "#ho-so")
     local_login(page)
     page.fill("#username", "Tài khoản")

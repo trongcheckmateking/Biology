@@ -123,6 +123,12 @@ let keys;
 for (const code of ["en", "zh", "ru"]) {
   const language = read("src/i18n/" + code + ".json");
   const labels = Object.keys(language.ui).sort();
+  for (const label of [
+    ...systems,
+    ...Object.values(catalog).flatMap((item) => [item[1], item[4]]),
+    ...Object.values(regionNotes).flatMap((regions) => Object.keys(regions)),
+  ])
+    has(language.ui, label);
   keys ??= labels;
   assert.deepEqual(labels, keys, code + " interface");
   assert(

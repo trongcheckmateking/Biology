@@ -53,6 +53,8 @@ export function translate(text: string): string {
       local = translate(value.slice(0, -11)) + " · BioRoots";
     else if (value.includes(". Dùng phím mũi tên"))
       local = value.split(". ").map(translate).join(". ");
+    else if (value.includes(" / "))
+      local = value.split(" / ").map(translate).join(" / ");
     else if (value.includes(" · "))
       local = value.split(" · ").map(translate).join(" · ");
   }
@@ -96,7 +98,7 @@ export function installLanguages() {
     else node.nodeValue = rendered;
   }
   const ignore =
-    'script, style, svg, textarea, [contenteditable], [translate="no"], option:not([value]), #nickname, #miniAvatar, #avatar, #cloudEmail, #history, #code, #generated, .citation, .stories [lang], [data-section], .points, .exText [lang]';
+    'script, style, svg, textarea, [contenteditable], [translate="no"], option:not([value]), #notes, #readout, #quiz, #answers, #drillChoices, #nickname, #miniAvatar, #avatar, #cloudEmail, #history, #code, #generated, .citation, .stories [lang], [data-section], .points, .exText [lang]';
   function localize(node: Node) {
     if (node.nodeType === Node.TEXT_NODE) {
       if (node.nodeValue?.trim()) update(node, "", node.nodeValue);

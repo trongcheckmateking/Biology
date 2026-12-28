@@ -20,6 +20,7 @@ def evidence(page):
     page.click("#copy .evidence summary")
     page.wait_for_selector('#copy a[href="https://europepmc.org/article/MED/25834232"]')
     assert page.locator('#copy .evidence a[href*="doi.org"]').count() == 3
+    assert page.locator("#copy .evidence div:has(a[href*='doi.org']) > p").count() == 3
     page.click("#inside")
     page.click("#sectionSources summary")
     page.wait_for_selector('#sectionSources a[href*="openstax.org"]')

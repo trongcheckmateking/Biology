@@ -438,3 +438,29 @@
   font-size: 16px;
   line-height: 1.5;
 }
+.atlasLocale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 15px;
+  padding: 0 7px 10px;
+}
+.atlasLocale select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  width: auto;
+  max-width: 63%;
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  border: 1px solid #839e9280;
+}
+.atlasLocale option {
+  color: CanvasText;
+  background: Canvas;
+}
+#sidebar #systems button {
+  overflow-wrap: anywhere;
+}

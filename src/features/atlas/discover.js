@@ -8,6 +8,7 @@ const { regionNotes } = content1;
 import { specimens } from "./specimens.js";
 const { featured } = content2;
 const { catalog, topics } = content3;
+import { translate } from "../../core/language.ts";
 import { normalizeText } from "../../core/normalize.ts";
 import discovery from "../../../content/atlas/discovery.json";
 const { curiosities } = discovery;
@@ -61,6 +62,11 @@ function createDiscovery(ctx) {
   for (const [k, areas] of Object.entries(regionNotes))
     for (const area of Object.keys(areas))
       add(area, catalog[k][1], () => visit(k, area));
+  document.addEventListener("localechange", () => {
+    for (const record of records)
+      record.local = normalizeText(translate(record.label));
+    if (!list.hidden) find();
+  });
   function dismiss() {
     list.hidden = true;
     input.value = "";
@@ -69,10 +75,14 @@ function createDiscovery(ctx) {
   function find() {
     const term = normalizeText(input.value);
     const scores = (r) =>
-      r.text === term ? 0 : r.text.startsWith(term) ? 1 : 2;
+      r.local === term || r.text === term
+        ? 0
+        : r.text.startsWith(term) || r.local?.startsWith(term)
+          ? 1
+          : 2;
     const results = term
       ? records
-          .filter((r) => r.text.includes(term))
+          .filter((r) => r.text.includes(term) || r.local?.includes(term))
           .sort((a, b) => scores(a) - scores(b))
           .slice(0, 8)
       : ["heart", "brain", "lung", "Kidney", "Liver"].map(
