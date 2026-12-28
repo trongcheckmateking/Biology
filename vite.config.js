@@ -17,12 +17,13 @@ export default defineConfig({
       preserveEntrySignatures: "exports-only",
       input: {
         ...Object.fromEntries(pages.map((name) => [name, name + ".html"])),
+        article: "src/pages/article.js",
         exhibit: "src/features/encyclopedia/interactive.js",
       },
       output: {
         entryFileNames: (chunk) =>
-          chunk.name === "exhibit"
-            ? "assets/exhibit.js"
+          ["exhibit", "article"].includes(chunk.name)
+            ? "assets/[name].js"
             : "assets/[name]-[hash].js",
         manualChunks(id) {
           if (id.includes("node_modules/three/")) return "three";

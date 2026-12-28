@@ -26,12 +26,21 @@ def languages(page, base):
     canvas = page.query_selector(".exCanvas canvas")
     page.click('[data-part="1"]')
     page.click('[data-op="solo"]')
+    diffusion = {
+        "vi": "Oxy khuếch tán", "en": "Oxygen diffuses",
+        "ru": "Кислород диффундирует", "zh": "氧从肺泡扩散",
+    }
+    descriptions = set()
     for code, label in [("zh", "肺泡"), ("ru", "Альвеолы"), ("vi", "Phế nang"), ("en", "Alveoli")]:
         switch(code)
         assert page.inner_text(".exText strong") == label
         assert page.get_attribute('[data-op="solo"]', "aria-pressed") == "true"
         assert canvas.evaluate("e=>e===document.querySelector('.exCanvas canvas')")
-        assert page.locator("[data-section][lang=vi]").count() == 5
+        assert page.locator("[data-section]").count() == 5
+        assert diffusion[code] in page.inner_text("[data-section='2'] > p:first-of-type")
+        assert page.locator("[data-section] .citation a").count() >= 5
+        descriptions.add(page.inner_text(".exText p span"))
+    assert len(descriptions) == 4
     page.click(".expandScene")
     page.wait_for_selector(".sceneDialog[open] canvas")
     assert page.evaluate("document.querySelector('.sceneDialog').scrollWidth<=innerWidth")
@@ -54,6 +63,12 @@ def languages(page, base):
     page.locator("#suggestions button").first.click()
     page.wait_for_function("document.querySelector('#pick').value==='lung'")
     page.wait_for_function("document.querySelector('#area').selectedOptions[0]?.textContent==='Left upper lobe'")
+    assert "cardiac notch" in page.text_content("#areaInfo")
+    if page.is_disabled("#hideArea"):
+        page.click("#focus")
+    page.click("#hideArea")
+    assert page.inner_text("#showAll") == "Show all (1)"
+    page.click("#showAll")
     page.click("#inside")
     page.wait_for_selector("#sheetList button")
     assert "Alveolar duct" in page.inner_text("#sheetList")
@@ -62,6 +77,21 @@ def languages(page, base):
     page.wait_for_function("+document.querySelector('#sectionCycle input').value > 20")
     page.click("#sectionCycle .run")
     page.click("#toOrgan")
+    for code, herb in [("en", "Garlic"), ("zh", "大蒜"), ("ru", "Чеснок")]:
+        page.click("#menu")
+        page.select_option("[data-locale]", code)
+        page.wait_for_selector(f'html[lang^="{code}"]')
+        page.click("#openHerbs")
+        page.fill("#herbQuery", herb.lower())
+        assert page.inner_text("#herbNames") == herb
+        assert page.inner_text("#herbCards h2") == herb
+        page.click("#herbDialog form button")
+        page.click("#menu")
+        page.click("#openTutor")
+        page.fill("#ask", herb)
+        page.press("#ask", "Enter")
+        assert herb in page.locator("#matches h3").first.inner_text()
+        page.click("#tutor form button")
     page.click("#menu")
     page.select_option("[data-locale]", "vi")
     page.wait_for_selector("html[lang=vi]")
@@ -72,5 +102,32 @@ def languages(page, base):
     switch("en")
     assert page.input_value("#username") == "Tài khoản"
     switch("vi")
+    page.goto(base + "#bmi")
+    page.click("#themeToggle")
+    page.wait_for_selector('html[data-mode="dark"]')
+    assert page.locator(".scale").evaluate("el => getComputedStyle(el).backgroundImage.startsWith('linear-gradient')")
+    page.click("#themeToggle")
+    page.wait_for_selector('html[data-mode="light"]')
+    page.fill("#bmiHeight", "170")
+    page.fill("#bmiWeight", "63,5")
+    for code, number in [("en", "22.0"), ("ru", "22,0"), ("zh", "22.0"), ("vi", "22,0")]:
+        switch(code)
+        assert page.input_value("#bmiWeight") == "63,5"
+        assert number in page.inner_text("#bmi")
+        assert not page.is_visible("#loginForm") and not page.is_visible("#weight")
+
+    page.goto(base + "chu-de/tim/")
+    refs = page.locator(".references a")
+    urls = refs.evaluate_all("links => links.map(a => a.href)")
+    assert len(urls) >= 5
+    for code, term in [
+        ("en", "left atrium"), ("zh", "左心房"),
+        ("ru", "левое предсердие"), ("vi", "tâm nhĩ trái"),
+    ]:
+        page.select_option("[data-locale]", code)
+        page.wait_for_selector(f'html[lang^="{code}"]')
+        assert term in page.inner_text("#muc-3 > p:first-of-type")
+        assert refs.evaluate_all("links => links.map(a => a.href)") == urls
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.goto(base)
     print("OK · offline language selection, search, private inputs and 3D selection in four languages")

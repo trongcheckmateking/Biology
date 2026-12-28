@@ -22,12 +22,13 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
   }
 
   function progress() {
-    ctx.$("count").textContent =
-      done.size +
-      " / " +
-      count +
-      " bài đã trả lời đúng" +
-      (persistent ? "" : " · phiên này");
+    ctx
+      .$("count")
+      .replaceChildren(
+        done.size + " / " + count,
+        " bài đã trả lời đúng",
+        persistent ? "" : " · phiên này",
+      );
     ctx.$("progress").querySelector("progress").value = done.size;
     Array.from(ctx.$("topics").children).forEach((button, i) => {
       const n = [0, 1, 2].filter((j) => done.has(3 * i + j)).length;
@@ -62,16 +63,17 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
         const b = ctx.$("options").children[i];
         b.classList.add(correct ? "right" : "wrong");
         b.disabled = true;
-        ctx.$("feedback").textContent = correct
-          ? "Đúng rồi. " + why
-          : "Chưa đúng. Hãy đối chiếu với phần thực hành rồi thử lại.";
-        if (correct) {
-          mark(id, level);
-          for (const btn of ctx.$("options").children) btn.disabled = true;
-          if (done.size === count)
-            ctx.$("feedback").textContent +=
-              " Bạn đã trả lời đúng cả " + count + " bài.";
+        const feedback = ctx.$("feedback");
+        if (!correct) {
+          feedback.textContent =
+            "Chưa đúng. Hãy đối chiếu với phần thực hành rồi thử lại.";
+          return;
         }
+        feedback.replaceChildren("Đúng rồi. ", why);
+        mark(id, level);
+        for (const btn of ctx.$("options").children) btn.disabled = true;
+        if (done.size === count)
+          feedback.append(" Bạn đã trả lời đúng cả ", String(count), " bài.");
       },
     );
   }
@@ -84,7 +86,7 @@ export function createLessonPanel(ctx, goLevel, openCourse) {
     ctx.$("solution").textContent = explanation;
     panel.querySelector("details").open = false;
     const button = ctx.$("linkedTopic");
-    button.textContent = "Đối chiếu với " + topics[target] + " →";
+    button.replaceChildren("Đối chiếu với ", topics[target], " →");
     button.onclick = () => openCourse(target, 2);
   }
   function showSheet(topic, level, alternate) {

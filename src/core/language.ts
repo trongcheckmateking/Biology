@@ -12,9 +12,12 @@ interface Dictionary {
   >;
 }
 const loaders = {
-  en: () => import("../i18n/en.json"),
-  zh: () => import("../i18n/zh.json"),
-  ru: () => import("../i18n/ru.json"),
+  en: () =>
+    Promise.all([import("../i18n/en.json"), import("../i18n/reading/en.json")]),
+  zh: () =>
+    Promise.all([import("../i18n/zh.json"), import("../i18n/reading/zh.json")]),
+  ru: () =>
+    Promise.all([import("../i18n/ru.json"), import("../i18n/reading/ru.json")]),
 };
 const key = "bioroots.language.v1";
 const labels = { vi: "VI", en: "EN", zh: "中文", ru: "RU" };
@@ -177,8 +180,13 @@ export function installLanguages() {
     const revision = ++change;
     if (status) status.textContent = "";
     let data: Dictionary | undefined;
+    let reading: Record<string, string> = {};
     try {
-      if (next !== "vi") data = (await loaders[next]()).default;
+      if (next !== "vi") {
+        const [ui, content] = await loaders[next]();
+        data = ui.default;
+        reading = content.default;
+      }
     } catch {
       if (revision !== change) return;
       reflect();
@@ -192,6 +200,8 @@ export function installLanguages() {
     pack = data;
     messages.clear();
     if (pack) {
+      for (const [k, v] of Object.entries(reading))
+        messages.set(k.trim().replace(/\s+/g, " "), v);
       for (const [k, v] of Object.entries(pack.ui)) messages.set(k, v);
       registerTopics([...source.values()]);
     }

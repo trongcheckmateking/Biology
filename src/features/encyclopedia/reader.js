@@ -177,7 +177,7 @@ export function createReader({
     );
     const summary = `<details class="quickIndex">
       <summary>${t.notes.length} mục trọng tâm</summary>
-      <div lang="vi" class="points">${index.join("")}</div></details>`;
+      <div class="points">${index.join("")}</div></details>`;
     const note = t.notes
       .map(([name, body, ref], i) => {
         const selected = String(i) === hit ? ' class="hit"' : "";
@@ -185,7 +185,7 @@ export function createReader({
           t.id === "viet" && i === 0
             ? '<a class="textlink" href="#sen">Đọc câu chuyện về lá sen →</a>'
             : "";
-        return `<section lang="vi" data-section="${i}"${selected}>
+        return `<section data-section="${i}"${selected}>
           <h2><a href="${url}/${i}"><span>${i + 1}</span>${name}</a></h2>
           <p>${body}</p>${citations(ref, t.g)}${story}</section>`;
       })
@@ -207,7 +207,7 @@ export function createReader({
       <article class="article topicReader" data-topic="${t.id}">
         <div class="eyebrow">${titles[t.g]}</div>
         <h1>${t.title}</h1>
-        <p class="intro">${t.intro}</p><p class="languageHelp">Chi tiết và chú thích chuyên sâu bằng tiếng Việt.</p>
+        <p class="intro">${t.intro}</p><p class="languageHelp">Bản dịch có hỗ trợ tự động. Chọn tiếng Việt để đối chiếu bản gốc.</p>
         <div class="reviewBar">
           <button data-save="${t.id}" type="button"></button>
           <span>${esc(reviewText(t.review))}</span>${plain}

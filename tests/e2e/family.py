@@ -95,6 +95,9 @@ def family(page):
     assert page.locator(".node").count() == 9
     assert page.inner_text("#address strong") == "ông ngoại"
     assert page.inner_text("#address span") == "Xưng cháu"
+    page.click("#addChild")
+    assert "1" in [page.input_value("#parent1"), page.input_value("#parent2")]
+    page.click("#cancelEdit")
     page.click('.node[value="6"]')
     assert page.inner_text("#address strong") == "ông nội"
     page.click('.node[value="8"]')
@@ -109,6 +112,12 @@ def family(page):
     page.fill("#self", "con")
     page.click("#termsForm button[type=submit]")
     assert page.inner_text("#address strong") == "tía"
+    for code in ["en", "zh", "ru", "vi"]:
+        page.select_option("[data-locale]", code)
+        page.wait_for_selector(f'html[lang^="{code}"]')
+        assert page.inner_text("#address strong") == "tía"
+        assert page.inner_text("#address > span bdi") == "con"
+        assert page.inner_text("#profile h2") == "Dương"
     page.click("#newPerson")
     page.fill("#alias", "Mai")
     page.fill("#year", "1990")

@@ -1,3 +1,4 @@
+import { checkTranslations } from "./check-translations.mjs";
 import Ajv from "ajv";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -191,6 +192,20 @@ for (const group of bulletin.groups)
   assert(
     group.label && /^[a-z ]+$/.test(group.term) && group.papers.length >= 2,
   );
+checkTranslations({
+  topics,
+  courses,
+  observations,
+  catalog,
+  regionNotes,
+  curiosities,
+  specimens,
+  chambers,
+  herbs,
+  reviews,
+  atlasNotes,
+  briefs,
+});
 const baseline = read("tests/fixtures/inventory.json");
 const inventory = {
   domains: [...sections],

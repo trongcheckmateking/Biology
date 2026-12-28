@@ -169,15 +169,15 @@ function createGallery({ groups, allTopics, arrow, byId }) {
           ? ""
           : "<p><strong>" +
             name +
-            '</strong> · <span lang="vi">' +
+            "</strong> · <span>" +
             desc +
             '</span></p><a class="textlink" href="#t/' +
             t.id +
             "/" +
             n +
-            '"><span>Đọc và xem nguồn</span> · ' +
+            '"><span>Đọc và xem nguồn</span> · <span>' +
             t.notes[n][0] +
-            " ↓</a>";
+            "</span> ↓</a>";
     }
     tabs.forEach((tab, i) => (tab.onclick = () => pick(i === index ? -1 : i)));
     if (/^[0-2]$/.test(initial)) pick(+initial);

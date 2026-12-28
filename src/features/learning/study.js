@@ -19,6 +19,17 @@ function createStudy(ctx) {
     selected = 0;
   const vector = new THREE.Vector3();
   let animation = null;
+  // Keep translated text in place between frames. Only the original lab
+  // output determines whether the readout needs to change.
+  let previousReading;
+  function readout(label) {
+    const parts = Array.isArray(label) ? label : [label];
+    const value = parts.join("");
+    if (previousReading !== value) {
+      previousReading = value;
+      ctx.$("readout").replaceChildren(...parts);
+    }
+  }
   function stop() {
     cancelAnimationFrame(animation);
     animation = null;
@@ -42,9 +53,7 @@ function createStudy(ctx) {
         clock += elapsed / period;
         if (lab.animate) {
           clock %= 1;
-          const label = lab.animate(clock);
-          if (ctx.$("readout").textContent !== label)
-            ctx.$("readout").textContent = label;
+          readout(lab.animate(clock));
           ctx.draw();
         } else {
           clock = cycle ? clock % 1 : Math.min(1, clock);
@@ -147,9 +156,7 @@ function createStudy(ctx) {
     });
   }
   function adjust(dt = 0) {
-    const label = lab.adjust(Number(ctx.$("amount").value) / 100, dt);
-    if (ctx.$("readout").textContent !== label)
-      ctx.$("readout").textContent = label;
+    readout(lab.adjust(Number(ctx.$("amount").value) / 100, dt));
     lab.highlight(selected);
     ctx.draw();
   }

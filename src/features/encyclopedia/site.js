@@ -140,14 +140,16 @@ function results(q) {
   if (!found) return home();
   const list = found
     .slice(0, 60)
-    .map(({ e }) => block(e.url, e.title, e.summary, e.tag))
+    .map(({ e }) =>
+      block(e.url, esc(e.title), esc(e.summary), esc(e.tag ?? "")),
+    )
     .join("");
   return (
     crumb("Tìm kiếm") +
     '<h1 class="pageTitle"><span>Tìm</span> “<span translate="no">' +
     esc(q) +
     '</span>”</h1><p role="status">' +
-    (found.length > 60 ? "60 kết quả đầu trong số " : "") +
+    (found.length > 60 ? "<span>60 kết quả đầu trong số </span>" : "") +
     found.length +
     ' <span>kết quả</span></p><div class="more">' +
     (list ||
@@ -233,14 +235,9 @@ async function render(keepText = false) {
     html = home();
     headline = "Bách khoa sự sống";
   }
+  const active =
+    personal || ["3d", "tin", "nguon", "da-luu"].includes(kind) ? kind : "home";
   document.querySelectorAll("[data-tab]").forEach((el) => {
-    const active = ["3d", "tin", "suc-khoe", "bmi", "nguon", "da-luu"].includes(
-      kind,
-    )
-      ? kind
-      : kind === "ho-so"
-        ? "ho-so"
-        : "home";
     if (el.dataset.tab === active) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });

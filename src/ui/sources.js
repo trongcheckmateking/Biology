@@ -38,7 +38,6 @@ function sourcePanel(id) {
     for (const pmid of ids) {
       const [scope, title, author, journal, year, doi] = reviews[pmid];
       const entry = document.createElement("div");
-      entry.lang = "vi";
       entry.append(
         element("strong", scope),
         element("p", notes[pmid]),

@@ -24,7 +24,7 @@ export function mountTeacher() {
     open.href = path;
     link.value = new URL(path, base).href;
     feedback.textContent = "";
-    field("meta").textContent = "Bài " + (j + 1) + " · " + levels[j];
+    field("meta").replaceChildren("Bài ", String(j + 1), " · ", levels[j]);
     for (const key of ["heading", "task", "question"] as const)
       field(key).textContent = step[key];
     field("options").replaceChildren(
@@ -37,7 +37,7 @@ export function mountTeacher() {
         }),
     );
     field<HTMLDetailsElement>("key").open = false;
-    field("answer").textContent = step.answers[0] + ". " + step.why;
+    field("answer").replaceChildren(step.answers[0], ". ", step.why);
   }
   function change() {
     const c = lessons.courses[course.selectedIndex];

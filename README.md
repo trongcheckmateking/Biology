@@ -4,7 +4,7 @@
 
 BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn khám phá một câu hỏi rồi tìm hiểu tiếp theo sở thích. Có 10 lĩnh vực, 60 chủ đề và 300 mục ngắn. Không cần tài khoản hay khóa API.
 
-- Chọn **VI** trên thanh đầu trang hoặc mở **Cài đặt → Giao diện → Ngôn ngữ**. Tiếng Việt, Anh, Trung giản thể và Nga có sẵn cho điều hướng chính, tìm kiếm, giới thiệu của 60 chủ đề và nhãn mô hình. Trong Atlas, bộ chọn nằm ở thanh bên. Chọn tiếng Anh rồi thử tìm “left ventricle”. Lựa chọn được nhớ trên trình duyệt. Các bài chuyên sâu, bản tin, gia phả và một phần công cụ vẫn dùng tiếng Việt.
+- Chọn **VI** ở thanh đầu trang hoặc **Cài đặt → Giao diện → Ngôn ngữ**. Ngoài bản gốc tiếng Việt, có thể đọc bằng tiếng Anh, Trung giản thể hoặc Nga. Bộ chọn của Atlas nằm trong menu. Các bản dịch có hỗ trợ tự động và chưa được chuyên gia y sinh thẩm định độc lập. Hãy đối chiếu bản tiếng Việt và tài liệu gốc. Tên riêng, cách xưng hô tiếng Việt, tiêu đề bài báo gốc và dữ liệu bạn nhập được giữ nguyên.
 - Chọn **Con người và sức khỏe**, **Thiên nhiên** hoặc **Di truyền và nghiên cứu** để lọc các lĩnh vực. Nút **Xem 60 chủ đề** trên trang chủ mở toàn bộ danh sách khi chọn **Tất cả**.
 - Thử vào [Cơ thể người](https://trongcheckmateking.github.io/Biology/#g/2), chọn [Hô hấp và giọng nói](https://trongcheckmateking.github.io/Biology/#t/hohap) rồi bấm [Phế nang](https://trongcheckmateking.github.io/Biology/#t/hohap/2) trong mục lục. Mỗi bài có năm mục kèm nguồn. Chuyển mục trong cùng bài vẫn giữ góc xoay và phần đang tách của mô hình 3D.
 - Trên điện thoại, nút ở góc trên bên trái mở mục lục. Trong bài có thể mở **5 mục trọng tâm** ngay phía trên hình. Chọn **Tất cả lĩnh vực** để đổi nhánh, hoặc **Quay lại mục đang đọc** để trở về.
@@ -24,8 +24,9 @@ BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn kh�
 
 ## Sức khỏe và nghiên cứu
 
-- [Tính BMI](https://trongcheckmateking.github.io/Biology/#suc-khoe) bằng cm và kg cho người từ 20 tuổi. Xem [phân nhóm của CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html). Không dùng để chẩn đoán, đánh giá thai kỳ hoặc trẻ em.
-- [Tạo hồ sơ trên trình duyệt](https://trongcheckmateking.github.io/Biology/#ho-so) để lưu tên, ảnh và nhóm máu tự khai nếu muốn. Mỗi ngày có thể ghi chiều cao, cân nặng, huyết áp và nhịp tim. Biểu đồ hiển thị tối đa 30 lần đo gần nhất. Thay số đo cùng ngày cần xác nhận.
+- [Tính BMI](https://trongcheckmateking.github.io/Biology/#bmi) bằng cm và kg cho người từ 20 tuổi. Xem [phân nhóm của CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html). Không dùng để chẩn đoán, đánh giá thai kỳ hoặc trẻ em.
+- [Tạo hồ sơ trên trình duyệt](https://trongcheckmateking.github.io/Biology/#ho-so) để lưu tên, ảnh, email liên hệ, số điện thoại, chiều cao và nhóm máu tự khai. Các trường này đều tùy chọn. Email liên hệ không dùng để đăng nhập hoặc khôi phục mật khẩu.
+- [Nhật ký sức khỏe](https://trongcheckmateking.github.io/Biology/#suc-khoe) mở bằng hồ sơ cục bộ. Mỗi ngày có thể ghi chiều cao, cân nặng, huyết áp và nhịp tim. Máy tính BMI riêng không ghi vào nhật ký. Biểu đồ hiển thị tối đa 30 lần đo gần nhất. Thay số đo cùng ngày cần xác nhận.
 - Mật khẩu mở hồ sơ mã hóa trên trình duyệt hiện tại. Chọn **Mã khôi phục** khi còn nhớ mật khẩu để lấy mã dùng một lần. Nếu quên mật khẩu, chọn **Quên mật khẩu?** và nhập mã trên trình duyệt gốc. Xóa dữ liệu trang hoặc mất cả mật khẩu và mã sẽ làm mất quyền truy cập. Phiên tự khóa khi rời khu vực sức khỏe hoặc sau khoảng thời gian đã chọn (1, 5 hoặc 10 phút, mặc định 10 phút). Nên dùng trang HTTPS trên thiết bị cá nhân. Gia phả có tùy chọn lưu riêng và không được mã hóa. [Chi tiết quyền riêng tư](docs/adr/0002-personal-news.md).
 - [Bản tin](https://trongcheckmateking.github.io/Biology/#tin) có bản lưu từ báo Sức khỏe & Đời sống và các bài tổng quan từ Europe PMC. Mỗi mục có đoạn diễn giải bằng tiếng Việt và liên kết **Đọc bài gốc**. Các bài mới lấy trực tiếp từ Europe PMC có thể chỉ có tóm tắt gốc và được ghi rõ khi chưa có bản tiếng Việt. Chỉ nút **Cập nhật từ Europe PMC** gửi truy vấn theo chủ đề cố định tới API. Dịch vụ thấy IP và chủ đề. Tin Việt Nam được làm mới khi biên tập bản web.
 - [Quan sát nhịp thở](https://trongcheckmateking.github.io/Biology/atlas.html?organ=lung&breath=1) với phổi trong suốt, khí quản, phế quản và cơ hoành. Có thể tạm dừng rồi kéo thanh thời gian để xem chuyển động.
@@ -152,11 +153,11 @@ Tiến độ chỉ lưu mã các bài đã trả lời đúng trong `localStorag
 
 ### Dữ liệu gia phả
 
-Bắt đầu từ một người bất kỳ, chọn **Thêm con** hoặc sửa liên kết cha mẹ khi có thêm người. Hồ sơ có năm sinh, năm mất, quê quán, nghề nghiệp, kỷ niệm và ảnh minh họa. Mỗi người có tối đa hai liên kết cha mẹ và một bạn đời. Tầng trong hình phụ thuộc vào nhánh đã nhập. Với gia phả lớn, các đường có thể chồng lên nhau. Chọn người để xem chuỗi liên hệ.
+Chọn một người để mở hồ sơ, rồi dùng **Thêm cha mẹ**, **Thêm bạn đời** hoặc **Thêm con** để nối thành viên mới. Chọn **Sửa** để liên kết với người đã có trong cây. Hồ sơ có năm sinh, năm mất, quê quán, nghề nghiệp, kỷ niệm và ảnh minh họa. Mỗi người có tối đa hai liên kết cha mẹ và một bạn đời. Tầng trong hình phụ thuộc vào nhánh đã nhập. Với gia phả lớn, các đường có thể chồng lên nhau. Chọn người để xem chuỗi liên hệ.
 
 Gợi ý xưng hô miền Bắc và miền Nam dựa vào liên kết, danh xưng, năm sinh và thứ bậc nhánh. Khi thiếu dữ liệu hoặc gặp quan hệ chưa được hỗ trợ, hãy dùng **Đặt cách gọi riêng**. Cách gọi chỉ có hiệu lực từ người làm mốc tới người đang chọn. Cây không xác minh huyết thống hoặc dự đoán bệnh.
 
-Mặc định, tải lại hoặc rời trang có thể làm mất chỉnh sửa. Dùng **Xuất JSON** để sao lưu và **Nhập JSON** để khôi phục. Nếu bật **Lưu tự động trên máy này**, ứng dụng dùng `localStorage` của trình duyệt. Tắt tùy chọn này và xác nhận để xóa bản lưu, cây vẫn còn trong trang đang mở. Chế độ riêng tư, giới hạn lưu trữ và việc xóa dữ liệu trang có thể làm mất bản lưu.
+Mặc định, tải lại hoặc rời trang có thể làm mất chỉnh sửa. Dùng **Tải bản sao JSON** để sao lưu và **Nhập tệp JSON** để khôi phục. Nếu bật **Lưu tự động trên máy này**, ứng dụng dùng `localStorage` của trình duyệt. Tắt tùy chọn này và xác nhận để xóa bản lưu, cây vẫn còn trong trang đang mở. Chế độ riêng tư, giới hạn lưu trữ và việc xóa dữ liệu trang có thể làm mất bản lưu.
 
 Ứng dụng không gửi cây lên máy chủ. Cả bản lưu và tệp JSON đều không mã hóa. Những người cùng dùng trình duyệt và các trang cùng nguồn web có thể truy cập bản lưu. Hãy xin phép trước khi ghi thông tin của người khác, ưu tiên bí danh, tránh ghi bệnh án và không đưa tệp cá nhân vào Git.
 

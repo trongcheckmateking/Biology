@@ -94,11 +94,11 @@ export function makeHormones(env) {
     return (t) => {
       control.material.emissive.setRGB(0, 1 - t, 1 - t);
       feedback.material.emissive.setRGB(0.1 * t, 0.65 * t, t);
-      return (
-        "TSH " +
-        (t < 0.34 ? "tăng ↑" : t > 0.66 ? "giảm ↓" : "ở mức trung gian") +
-        " · Phản hồi âm"
-      );
+      return [
+        "TSH ",
+        t < 0.34 ? "tăng ↑" : t > 0.66 ? "giảm ↓" : "ở mức trung gian",
+        " · Phản hồi âm",
+      ];
     };
   }
   function node() {

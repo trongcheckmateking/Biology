@@ -84,12 +84,12 @@ export function makeCirculation(env) {
         o.geometry.computeVertexNormals();
         o.geometry.computeBoundingSphere();
       });
-      return (
-        "Bán kính " +
-        Math.round(100 * r) +
-        "% · Sức cản ×" +
-        (r ** -4).toLocaleString("vi-VN", { maximumFractionDigits: 2 })
-      );
+      return [
+        "Bán kính ",
+        String(Math.round(100 * r)),
+        "% · Sức cản ×",
+        (r ** -4).toLocaleString("vi-VN", { maximumFractionDigits: 2 }),
+      ];
     };
   }
   function lungs() {

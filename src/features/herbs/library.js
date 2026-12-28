@@ -1,3 +1,4 @@
+import { translate } from "../../core/language.ts";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/herbs/profiles.json";
 import { normalizeText } from "../../core/normalize.ts";
@@ -5,7 +6,8 @@ const { topics } = content1;
 const { herbs } = content2;
 import { element } from "../../ui/element.js";
 function herbSource(item) {
-  const link = element("a", "NCCIH · " + item.name + " ↗");
+  const link = document.createElement("a");
+  link.append("NCCIH · ", item.name, " ↗");
   link.target = "_blank";
   link.rel = "noopener";
   link.href = "https://www.nccih.nih.gov/health/" + item.slug;
@@ -38,7 +40,8 @@ function initHerbs(ctx) {
       ]) {
         card.append(element("h3", heading), element("p", body));
       }
-      const go = element("button", "Học về " + topics[h.topic] + " →");
+      const go = document.createElement("button");
+      go.append("Học về ", topics[h.topic], " →");
       go.onclick = () => {
         ctx.$("herbDialog").close();
         ctx.study.openCourse(h.topic);
@@ -53,7 +56,9 @@ function initHerbs(ctx) {
       .map((item, i) => [item, i])
       .filter(([h]) =>
         normalizeText(
-          [h.name, h.latin, h.compound, h.caution, h.evidence].join(" "),
+          [h.name, h.latin, h.form, h.compound, h.caution, h.evidence]
+            .flatMap((text) => [text, translate(text)])
+            .join(" "),
         ).includes(q),
       );
     ctx.$("herbContent").hidden = found.length === 0;
@@ -75,6 +80,7 @@ function initHerbs(ctx) {
     show();
   }
   ctx.$("herbQuery").oninput = filter;
+  document.addEventListener("localechange", filter);
   compare.onchange = show;
   filter();
 }

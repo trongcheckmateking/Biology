@@ -1,3 +1,4 @@
+import { language, translate } from "../../core/language.ts";
 import content1 from "../../../content/herbs/profiles.json";
 import content2 from "../../../content/atlas/regions.json";
 import content3 from "../../../content/atlas/catalog.json";
@@ -11,10 +12,10 @@ const { topics, catalog } = content3;
 const { courses } = content4;
 import { normalizeText } from "../../core/normalize.ts";
 // Local, extractive study assistant. Index only published learning material.
-// Weighted nearest neighbours over Vietnamese words and adjacent word pairs.
+// Index the current translation only when the user asks a question.
 function initTutor(ctx) {
   const ignored = new Set(
-    "la gi vi sao hay giai thich ve cho toi biet the nao ra co the khong va cua trong khi thi nhu mot lam tai nhung neu".split(
+    "la gi vi sao hay giai thich ve cho toi biet the nao ra co the khong va cua trong khi thi nhu mot lam tai nhung neu what is how do a an the of to for and in на и как что это с в".split(
       " ",
     ),
   );
@@ -22,7 +23,8 @@ function initTutor(ctx) {
     const terms = normalizeText(text)
       .replace(/\bdna\b/g, "adn")
       .replace(/\bhoc mon\b/g, "hormone")
-      .split(" ");
+      .replace(/(\p{Script=Han})/gu, " $1 ")
+      .split(/\s+/);
     const counts = new Map();
     function add(token) {
       counts.set(token, (counts.get(token) || 0) + 1);
@@ -39,11 +41,10 @@ function initTutor(ctx) {
   function add(title, text, source, open, tag) {
     passages.push({
       title,
-      text,
+      parts: Array.isArray(text) ? text : [text],
       source,
       open,
       tag,
-      terms: features(title + " " + text),
     });
   }
   courses.forEach((course, i) =>
@@ -81,7 +82,7 @@ function initTutor(ctx) {
     }
     add(
       name + " · " + topics[i] + " · Atlas",
-      structure + " " + role + " " + deep,
+      [structure, role, deep],
       null,
       () => {
         ctx.mode = 0;
@@ -94,7 +95,7 @@ function initTutor(ctx) {
   for (const h of herbs) {
     add(
       h.name + " · " + h.latin,
-      h.compound + ". " + h.evidence + " " + h.caution,
+      [h.compound, ".", h.evidence, h.caution],
       h,
       () => {
         ctx.$("openHerbs").click();
@@ -106,9 +107,7 @@ function initTutor(ctx) {
     );
   }
   const frequency = new Map();
-  for (const p of passages)
-    for (const term of p.terms.keys())
-      frequency.set(term, (frequency.get(term) || 0) + 1);
+  let indexed;
   function vectorize(terms) {
     const weights = new Map();
     let square = 0;
@@ -123,15 +122,36 @@ function initTutor(ctx) {
     for (const [term, w] of weights) weights.set(term, w / Math.sqrt(square));
     return weights;
   }
-  for (const p of passages) p.terms = vectorize(p.terms);
+  function index() {
+    if (indexed === language) return;
+    indexed = language;
+    frequency.clear();
+    for (const p of passages) {
+      const segments = [p.title, ...p.parts];
+      const corpus =
+        language === "vi"
+          ? segments
+          : [...segments, ...segments.map(translate)];
+      p.terms = features(corpus.join(" "));
+      for (const term of p.terms.keys())
+        frequency.set(term, (frequency.get(term) || 0) + 1);
+    }
+    for (const p of passages) p.terms = vectorize(p.terms);
+  }
   function find(question) {
+    index();
     const query = vectorize(features(question));
     const normalized = normalizeText(question);
     const ranked = passages
       .map((p) => {
         let score = 0;
         for (const [term, w] of query) score += w * (p.terms.get(term) || 0);
-        if (normalized && normalizeText(p.title.split(" · ")[0]) === normalized)
+        const title = p.title.split(" · ")[0];
+        if (
+          normalized &&
+          (normalizeText(title) === normalized ||
+            normalizeText(translate(title)) === normalized)
+        )
           score += 1;
         return { p, score };
       })
@@ -152,7 +172,12 @@ function initTutor(ctx) {
     ctx.$("matches").replaceChildren();
     for (const p of matches) {
       const card = document.createElement("div");
-      card.append(element("h3", p.title), element("p", p.text));
+      const body = document.createElement("p");
+      p.parts.forEach((part, i) => {
+        if (i && part !== ".") body.append(" ");
+        body.append(part);
+      });
+      card.append(element("h3", p.title), body);
       if (Array.isArray(p.source)) {
         for (const ref of p.source) card.append(readingLink(ref));
       } else if (p.source) card.append(herbSource(p.source));

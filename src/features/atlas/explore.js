@@ -44,8 +44,9 @@ function createExplorer(ctx) {
       .shuffled(questions.filter((s) => s !== area))
       .slice(0, 2);
     const choices = ctx.shuffled([area, ...others]);
-    ctx.$("drillCount").textContent =
-      "NHẬN DIỆN 3D · " + (step + 1) + " / " + questions.length;
+    ctx
+      .$("drillCount")
+      .replaceChildren("NHẬN DIỆN 3D · ", step + 1 + " / " + questions.length);
     ctx.$("drillFeedback").textContent = "";
     ctx.$("drillNext").textContent =
       step + 1 === questions.length ? "Xem kết quả" : "Vùng tiếp →";
@@ -68,8 +69,9 @@ function createExplorer(ctx) {
         if (first) drill.score++;
         selected.classList.add("right");
         for (const b of ctx.$("drillChoices").children) b.disabled = true;
-        ctx.$("drillFeedback").textContent =
-          "Chính xác! " + regionNotes[ctx.key][area.name];
+        ctx
+          .$("drillFeedback")
+          .replaceChildren("Chính xác! ", regionNotes[ctx.key][area.name]);
         ctx.$("drillNext").disabled = false;
       },
     );
@@ -79,12 +81,12 @@ function createExplorer(ctx) {
   ctx.$("drillNext").onclick = () => {
     if (drill.step === drill.questions.length) return startDrill();
     if (++drill.step < drill.questions.length) return ask();
-    ctx.$("drillFeedback").textContent =
-      "Đã hoàn thành. Số vùng nhận diện đúng ngay lần đầu là " +
-      drill.score +
-      " / " +
-      drill.questions.length +
-      ".";
+    ctx
+      .$("drillFeedback")
+      .replaceChildren(
+        "Đã hoàn thành. Số vùng nhận diện đúng ngay lần đầu là ",
+        drill.score + " / " + drill.questions.length + ".",
+      );
     ctx.$("drillNext").textContent = "Luyện lại";
   };
   ctx.$("drillStop").onclick = () => {
@@ -141,34 +143,40 @@ function createExplorer(ctx) {
     ctx.$("hideArea").disabled =
       !area || isolated || peeled.length >= sections.length - 1;
     ctx.$("undoHide").hidden = ctx.$("showAll").hidden = !peeled.length;
-    ctx.$("showAll").textContent = "Hiện tất cả (" + peeled.length + ")";
+    ctx.$("showAll").replaceChildren("Hiện tất cả (", peeled.length + ")");
     ctx.$("areaControls").hidden = Boolean(drill) || sections.length < 2;
     ctx.$("drill").hidden = !drill;
     ctx.$("drillFocus").textContent = isolated ? "Ghép lại" : "Tách vùng";
     ctx.$("area").value = area?.index ?? "";
     if (area) ctx.$("advanced").open = true;
-    ctx.$("areaInfo").textContent = area
-      ? regionNotes[ctx.key]?.[area.name] ||
-        "Đang chọn " +
-          area.name.toLowerCase() +
-          ". Xoay hoặc tách riêng để quan sát."
+    const description = area
+      ? regionNotes[ctx.key]?.[area.name]
       : "Chọn vùng trong danh sách hoặc chạm trực tiếp lên mô hình.";
+    const details = description
+      ? [description]
+      : ["Đang chọn ", area.name, ". Xoay hoặc tách riêng để quan sát."];
+    ctx.$("areaInfo").replaceChildren(...details);
     const selection = ctx.$("selection");
     selection.hidden = ctx.mode !== 0 || !area;
     if (!selection.hidden) {
       selection.querySelector("strong").textContent = area.name;
-      selection.querySelector("p").textContent = ctx.$("areaInfo").textContent;
+      selection.querySelector("p").replaceChildren(...details);
     }
-    ctx.$("hint").textContent = drill
-      ? "Nhận diện 3D · Tìm vùng màu vàng"
-      : area
-        ? catalog[ctx.key][1] +
-          " · " +
-          area.name +
-          (isolated ? " · Đã tách" : "")
-        : peeled.length
-          ? "Đã ẩn " + peeled.length + " vùng · Chạm để chọn lớp tiếp theo"
-          : "Kéo xoay · Chụm thu phóng · Chạm đúp để tách";
+    const hint = ctx.$("hint");
+    if (drill) hint.textContent = "Nhận diện 3D · Tìm vùng màu vàng";
+    else if (area)
+      hint.textContent =
+        catalog[ctx.key][1] +
+        " · " +
+        area.name +
+        (isolated ? " · Đã tách" : "");
+    else if (peeled.length)
+      hint.replaceChildren(
+        "Đã ẩn ",
+        String(peeled.length),
+        " vùng · Chạm để chọn lớp tiếp theo",
+      );
+    else hint.textContent = "Kéo xoay · Chụm thu phóng · Chạm đúp để tách";
     ctx.$("focus").disabled = !area;
     icon(
       ctx.$("focus"),

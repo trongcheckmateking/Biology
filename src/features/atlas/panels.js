@@ -60,9 +60,8 @@ function showOrgan(ctx, explore, discover, topic) {
   let copy = $("copy");
   if (mode === 2) {
     copy.innerHTML =
-      "<h3>Chức năng nào thuộc về " +
-      name.toLowerCase() +
-      '?</h3><div id="answers"></div><p id="result"></p><button id="next">Câu tiếp →</button>';
+      '<h3></h3><div id="answers"></div><p id="result"></p><button id="next">Câu tiếp →</button>';
+    copy.querySelector("h3").append("Chức năng nào thuộc về ", name, "?");
     const a = shuffled([
       key,
       keys[(keys.indexOf(key) + 5) % keys.length],
@@ -72,11 +71,14 @@ function showOrgan(ctx, explore, discover, topic) {
       "answers",
       a.map((k) => catalog[k][4]),
       () => false,
-      (i) =>
-        ($("result").textContent =
-          a[i] === key
-            ? "Chính xác! " + deep
-            : "Thử lại nhé. Gợi ý về cấu tạo – " + structure),
+      (i) => {
+        if (a[i] === key) $("result").replaceChildren("Chính xác! ", deep);
+        else
+          $("result").replaceChildren(
+            "Thử lại nhé. Gợi ý về cấu tạo – ",
+            structure,
+          );
+      },
     );
     copy.hidden = explore.testing;
     if (regionNotes[key]) {

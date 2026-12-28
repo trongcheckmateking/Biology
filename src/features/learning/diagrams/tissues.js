@@ -159,11 +159,11 @@ export function makeTissues(env) {
         head.instanceMatrix.needsUpdate = true;
       }
       for (const [side, obj] of ends) obj.position.x = side * (2.24 - 0.7 * t);
-      return (
-        "Khoảng Z–Z còn " +
-        Math.round((100 * (2.24 - 0.7 * t)) / 2.24) +
-        "% chiều dài ban đầu"
-      );
+      return [
+        "Khoảng Z–Z còn ",
+        String(Math.round((100 * (2.24 - 0.7 * t)) / 2.24)),
+        "% chiều dài ban đầu",
+      ];
     };
   }
   function bone() {
