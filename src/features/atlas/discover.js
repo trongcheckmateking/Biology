@@ -201,12 +201,10 @@ function createDiscovery(ctx) {
     );
     const more = element("button", "");
     more.id = "more";
-    icon(
-      more,
-      "arrow-right",
-      "Đọc thêm về " + topics[topic].toLowerCase(),
-      true,
-    );
+    icon(more, "arrow-right", "");
+    const label = element("span", "Đọc thêm về ");
+    label.append(topics[topic]);
+    more.prepend(label);
     more.onclick = () => ctx.study.openCourse(topic);
     const next = element("button", "");
     next.id = "randomPart";

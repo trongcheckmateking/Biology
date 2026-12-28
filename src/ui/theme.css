@@ -237,7 +237,7 @@
 }
 [data-mode="dark"]
   .portal
-  :is(.exParts button:not([aria-pressed="true"]), .scale, .sheet) {
+  :is(.exParts button:not([aria-pressed="true"]), .sheet) {
   background: var(--surface);
   color: var(--ink);
 }

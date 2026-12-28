@@ -32,7 +32,7 @@ function settings() {
       <section data-pane="appearance">
         <h3>Giao diện</h3>
         <label class="settingLine"><b>Ngôn ngữ</b><select data-locale aria-label="Ngôn ngữ"></select></label>
-        <p class="languageHelp">Giao diện, giới thiệu chủ đề và nhãn 3D có bốn ngôn ngữ. Bài chuyên sâu, bản tin và một số công cụ dùng tiếng Việt.</p>
+        <p class="languageHelp">Bản dịch có hỗ trợ tự động. Chọn tiếng Việt để đối chiếu bản gốc.</p>
         <div class="modes" role="group" aria-label="Chế độ hiển thị">${choices.map(([id, symbol, label]) => `<button data-theme="${id}"><span class="sample"></span><span data-icon="${symbol}">${label}</span></button>`).join("")}</div>
         <div class="settingLine"><b>Màu nhấn</b><div class="accents" role="group" aria-label="Màu nhấn">${colors.map(([id, label]) => `<button data-accent="${id}" data-icon="check" title="${label}" aria-label="${label}"></button>`).join("")}</div></div>
         <label class="settingLine"><b>Giảm chuyển động giao diện</b><input type="checkbox" role="switch" name="motion"></label>

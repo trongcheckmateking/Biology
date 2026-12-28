@@ -78,6 +78,7 @@ function story(item: Story) {
       : "Tiêu đề gốc";
     const text = document.createElement("p");
     text.lang = "en";
+    text.translate = false;
     text.textContent =
       item.title + (item.abstract ? " — " + item.abstract : "");
     original.append(label, text);
@@ -99,7 +100,7 @@ export function mount(page: HTMLElement) {
   root.className = "bulletin";
   root.innerHTML = `<div class="eyebrow">Thư viện / Tin và bài báo</div>
  <h1>Bản tin y tế</h1>
- <p>Chọn một chủ đề để đọc tóm tắt tiếng Việt. Mỗi bài có đường dẫn để bạn đối chiếu với nguồn gốc.</p>
+ <p>Chọn chủ đề để đọc tóm tắt và mở bài gốc từ từng mục.</p>
  <div class="filters" role="group" aria-label="Chuyên mục"></div>
  <div class="sheet">
  <div class="feedHead"><h2></h2><button class="primary" id="refresh">Cập nhật từ Europe PMC</button></div>
