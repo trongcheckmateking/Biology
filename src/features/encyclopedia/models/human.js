@@ -25,6 +25,8 @@ export function makeHuman(env) {
     pebble,
   } = env;
   function capillary() {
+    env.pitch = 0.13;
+    env.yaw = -0.14;
     for (const d of sides) {
       const i = d > 0 ? 2 : 0,
         c = i ? blue : red;
@@ -46,59 +48,122 @@ export function makeHuman(env) {
       const pts = [];
       for (let k = -4; k <= 4; k++)
         pts.push([k * 0.34, j * 0.38 + 0.11 * sin(j + k), 0.26 * cos(k + j)]);
-      pts[0] = [-1.2, j < 0 ? -0.78 : 0.78, 0];
-      pts[8] = [1.2, j < 0 ? -0.78 : 0.78, 0];
-      pipe(1, 0xa55578, pts, 0.053);
+      pts[0] = [-1.15, j < 0 ? -0.78 : 0.78, 0];
+      pts[8] = [1.15, j < 0 ? -0.78 : 0.78, 0];
+      // Shared branch points keep every anastomosis connected when rotated.
+      for (let n = 0; n < 3; n++) {
+        const path = pts.slice(n * 3, n * 3 + 4);
+        pipe(1, [0xc64357, 0x9e4366, 0x625788][n], path, 0.053);
+        for (const [x, y, z] of path.slice(0, -1))
+          o(1, [0xc64357, 0x9e4366, 0x625788][n], x, y, z, 0.055);
+      }
       if (j < 3)
-        stick(
-          1,
-          0xac4e6f,
-          pts[4],
-          [0, (j + 1) * 0.38 + 0.11 * sin(j + 1), 0.26 * cos(j + 1)],
-          0.049,
-        );
+        for (const k of [-2, 1]) {
+          const start = pts[k + 4],
+            end = [
+              k * 0.34,
+              (j + 1) * 0.38 + 0.11 * sin(j + 1 + k),
+              0.26 * cos(k + j + 1),
+            ];
+          pipe(
+            1,
+            k < 0 ? 0xb13a58 : 0x815582,
+            [
+              start,
+              [
+                start[0] + 0.08 * cos(j),
+                (start[1] + end[1]) / 2,
+                (start[2] + end[2]) / 2,
+              ],
+              end,
+            ],
+            0.033,
+          );
+        }
     }
+    // Smooth-muscle bands around the arterial segment.
+    for (let n = 0; n < 7; n++)
+      env.ring(0, 0xb63340, -2.44 + n * 0.078, 0, 0, 0.248, 0.023, 0, PI / 2);
   }
   function alveoli() {
-    pipe(
-      0,
-      sand,
-      [
-        [-1.5, 1.8, -0.32],
-        [-0.54, 0.96, 0],
-        [0, 0.67, 0],
-      ],
-      0.34,
-    );
-    for (let j = 0; j < 3; j++) {
-      const x = (j - 1) * 0.95,
-        y = j === 1 ? -0.87 : -0.19,
-        z = j === 1 ? 0.62 : 0;
-      stick(0, sand, [0, 0.7, 0], [x, y, z], 0.24);
-      o(1, pink, x, y, z, 0.66);
-      around(8, (u, v, a, k) =>
-        o(
-          1,
-          k % 2 ? 0xf2ac91 : 0xf3b9aa,
-          x + u * 0.55,
-          y + v * 0.53,
-          z + 0.18,
-          0.4,
-        ),
-      );
-      for (const d of sides)
+    env.pitch = 0.16;
+    env.yaw = -0.2;
+    const fork = [0, 0.81, -0.07];
+    pipe(0, sand, [[-1.45, 1.95, -0.33], [-0.63, 1.1, -0.17], fork], 0.275);
+    o(0, sand, ...fork, 0.276);
+    const sacs = [
+      [-1.14, -0.02, -0.17],
+      [0.03, -0.99, 0.56],
+      [1.12, 0.04, -0.13],
+    ];
+    for (const [x, y, z] of sacs) {
+      const stem = [x * 0.72, y + 0.62, z - 0.19];
+      pipe(0, sand, [fork, stem, [x, y, z]], 0.164);
+      // A branching airway and rounded sacs, with fine capillary arcs over
+      // their anterior faces. The two colours distinguish inflow and return.
+      o(1, pink, x, y, z, 0.61, 0.55, 0.49);
+      around(9, (u, v, a, k) => {
+        const r = 0.33 + 0.04 * cos(3 * a),
+          cx = x + u * 0.54,
+          cy = y + v * 0.51,
+          cz = z + 0.095 + 0.1 * sin(2 * a);
+        o(1, [0xe79181, 0xf4b29f, 0xf1a291][k % 3], cx, cy, cz, r, r, r);
+        const arcs = Array.from({ length: 13 }, (_, t) => {
+          const b = PI * (t / 12 - 0.5);
+          return [
+            cx + r * (0.1 * u - v * sin(b)),
+            cy + r * (0.1 * v + u * sin(b)),
+            cz + r * cos(b),
+          ];
+        });
+        // Link both ends to the same vascular loop around the cluster.
+        const junction = (angle) => [
+          x + 0.73 * cos(angle),
+          y + 0.67 * sin(angle),
+          z + 0.39 + 0.055 * cos(3 * angle),
+        ];
+        pipe(
+          2,
+          k % 2 ? 0xa54e6a : 0x995679,
+          [junction(a - 0.45), ...arcs, junction(a + 0.45)],
+          0.022,
+        );
+      });
+      for (const d of sides) {
+        const route = Array.from({ length: 13 }, (_, k) => {
+          const t = (k * PI) / 12;
+          return [
+            x + 0.73 * cos(t),
+            y + d * 0.67 * sin(t),
+            z + 0.39 + 0.055 * cos(3 * t),
+          ];
+        });
+        pipe(2, d > 0 ? blue : red, route, 0.049);
         pipe(
           2,
           d > 0 ? blue : red,
           [
-            [x - 0.85, y, z + 0.41],
-            [x - 0.41, y + d * 0.46, z + 0.55],
-            [x + 0.11, y + d * 0.44, z + 0.58],
-            [x + 0.71, y + d * 0.17, z + 0.47],
-            [x + 0.81, y + 0.29, z],
+            [d * 0.32, 1.28, -0.46],
+            [x + d * 0.94, y + 0.66, z - 0.29],
+            [x + d * 0.84, y + 0.13, z + 0.15],
+            route[d > 0 ? 0 : 12],
           ],
-          0.054,
+          0.063,
         );
+        for (const k of [3, 6, 9]) {
+          const a = route[k];
+          pipe(
+            2,
+            0x9a5579,
+            [
+              a,
+              [a[0] * 0.92 + 0.08 * x, y + 0.35 * d, z + 0.422],
+              [a[0], y, z + 0.5],
+            ],
+            0.021,
+          );
+        }
+      }
     }
   }
   function villus() {
@@ -116,6 +181,18 @@ export function makeHuman(env) {
           0.185,
           0.19,
           0.18,
+        );
+      });
+    // A brush border on the apical side of the epithelium.
+    for (let row = 0; row < 15; row++)
+      around(36, (u, v) => {
+        if (v > 0.34) return;
+        stick(
+          0,
+          ivory,
+          [u * 0.954, row * 0.19 - 1.51, v * 0.954],
+          [u * 1.052, row * 0.19 - 1.51, v * 1.052],
+          0.014,
         );
       });
     o(0, pink, 0, 1.57, 0, 0.53, 0.23, 0.53);

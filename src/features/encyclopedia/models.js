@@ -1,7 +1,7 @@
 import { buildTopic } from "./registry.js";
 import * as THREE from "three";
 // Three selectable layers per exhibit. Coordinates and proportions are illustrative.
-function buildExhibit(id) {
+function buildExhibit(id, coat) {
   const T = THREE,
     PI = Math.PI,
     TAU = PI * 2,
@@ -33,10 +33,10 @@ function buildExhibit(id) {
     cyan = 0x249697,
     violet = 0x8562ae,
     plum = 0x613e76;
-  const sphere = new T.SphereGeometry(1, 24, 16),
+  const sphere = new T.SphereGeometry(1, 36, 24),
     cube = new T.BoxGeometry(),
-    cylinder = new T.CylinderGeometry(1, 1, 1, 20),
-    cone = new T.ConeGeometry(1, 1, 20);
+    cylinder = new T.CylinderGeometry(1, 1, 1, 36),
+    cone = new T.ConeGeometry(1, 1, 36);
   const Y = new T.Vector3(0, 1, 0),
     vec = (p) => new T.Vector3(...p);
   let pitch = 0.29,
@@ -62,19 +62,31 @@ function buildExhibit(id) {
     parts[i].add(mesh);
     return mesh;
   }
+  const surface = {
+    hohap: "lung",
+    tim: "artery",
+    tieuhoa: "Jejunum",
+    da: "bone",
+    than: "Kidney",
+    sinh: "vein",
+    nao: "brain",
+    vandong: "muscle",
+    benh: "bronchi",
+    mien: "skin",
+  };
   // Highlighting one layer must not tint another layer that uses the same color.
   const palettes = parts.map(() => new Map());
   function material(i, c) {
     const materials = palettes[i];
-    if (!materials.has(c))
-      materials.set(
-        c,
-        new T.MeshStandardMaterial({
-          color: c,
-          roughness: 0.68,
-          side: T.DoubleSide,
-        }),
-      );
+    if (!materials.has(c)) {
+      const mat = new T.MeshStandardMaterial({
+        color: c,
+        roughness: 0.52,
+        side: T.DoubleSide,
+      });
+      if (coat && surface[id]) coat(mat, surface[id], 0.023);
+      materials.set(c, mat);
+    }
     return materials.get(c);
   }
   const o = (i, c, ...p) => add(i, c, sphere, ...p),
@@ -85,7 +97,7 @@ function buildExhibit(id) {
       add(
         i,
         c,
-        new T.TorusGeometry(r, t, 12, 48),
+        new T.TorusGeometry(r, t, 16, 72),
         x,
         y,
         z,
@@ -117,7 +129,13 @@ function buildExhibit(id) {
     return add(
       i,
       c,
-      new T.TubeGeometry(curve, Math.max(12, points.length * 3), r, 9, false),
+      new T.TubeGeometry(
+        curve,
+        Math.max(20, points.length * 5),
+        r,
+        r > 0.075 ? 20 : 12,
+        false,
+      ),
     );
   }
   function face(i, c, pts, depth = 0.04) {
@@ -126,7 +144,7 @@ function buildExhibit(id) {
       depth,
       bevelThickness: 0.016,
       bevelSize: 0.012,
-      bevelSegments: 2,
+      bevelSegments: 4,
     });
     shape.translate(0, 0, -depth / 2);
     return add(i, c, shape);

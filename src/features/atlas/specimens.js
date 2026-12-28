@@ -41,8 +41,8 @@ function makeSpecimen(def) {
   const random = () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   const vec = (p) => new T.Vector3(...p);
-  const unit = new T.SphereGeometry(1, 32, 22);
-  const small = new T.SphereGeometry(1, 12, 9);
+  const unit = new T.SphereGeometry(1, 44, 30);
+  const small = new T.SphereGeometry(1, 16, 12);
   function material(i, color = def.layers[i][1], kind = def.id) {
     const key = [i, color, kind].join(":");
     if (!materials.has(key)) {
@@ -88,9 +88,9 @@ function makeSpecimen(def) {
     const path = new T.CatmullRomCurve3(points.map(vec), closed);
     const geo = new T.TubeGeometry(
       path,
-      Math.max(10, points.length * 4),
+      Math.max(18, points.length * 5),
       r,
-      r > 0.09 ? 16 : 8,
+      r > 0.09 ? 24 : 12,
       closed,
     );
     return mesh(i, geo, null, c, k);
@@ -106,7 +106,7 @@ function makeSpecimen(def) {
       bevelEnabled: bevel > 0,
       bevelSize: bevel,
       bevelThickness: bevel,
-      bevelSegments: 3,
+      bevelSegments: 5,
     });
     return mesh(i, geo, [0, 0, z], c, k);
   }

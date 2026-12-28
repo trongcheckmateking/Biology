@@ -43,6 +43,15 @@ def encyclopedia(page, url):
     assert page.locator(".exText").inner_text().startswith("Cặp A–T")
     page.click('[data-op="solo"]')
     assert page.inner_text('[data-op="solo"]') == "Ghép lại"
+    canvas = page.query_selector(".exCanvas canvas")
+    page.click(".expandScene")
+    page.wait_for_selector("dialog.sceneDialog[open] canvas")
+    page.click('[data-op="in"]')
+    page.locator("dialog canvas").press("ArrowLeft")
+    page.keyboard.press("Escape")
+    page.wait_for_selector(".readerModel .exCanvas canvas")
+    assert canvas.evaluate("el => el === document.querySelector('.readerModel canvas')")
+    assert page.locator('[data-op="solo"]').get_attribute("aria-pressed") == "true"
     page.click('[data-op="home"]')
     assert not page.locator(".exText a").count()
     assert page.evaluate("""() => {

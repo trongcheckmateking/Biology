@@ -1,3 +1,4 @@
+import { detailRatio } from "../../ui/resolution.ts";
 import { atlas } from "./atlas.js";
 import { attachGestures, offsetAtPointer } from "../../ui/gestures.js";
 import { tissue } from "../../ui/tissue.js";
@@ -47,7 +48,7 @@ function home() {
 new ResizeObserver(() => {
   cam.aspect = c.clientWidth / c.clientHeight;
   cam.updateProjectionMatrix();
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.setPixelRatio(detailRatio(c.clientWidth, c.clientHeight, devicePixelRatio));
   r.setSize(c.clientWidth, c.clientHeight, false);
   draw();
 }).observe(c);

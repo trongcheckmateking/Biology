@@ -71,6 +71,22 @@ export function makeMicro(env) {
         ],
         0.073,
       );
+      for (const side of sides) {
+        const wall = new T.PlaneGeometry(0.68, 1, 12, 10);
+        const pos = wall.attributes.position;
+        for (let k = 0; k < pos.count; k++) {
+          const depth = 0.5 - pos.getY(k),
+            along = pos.getX(k) / 0.68;
+          pos.setXYZ(
+            k,
+            j * 0.39 + side * (0.102 - 0.06 * depth) + 0.032 * sin(4 * along),
+            0.103 - 0.58 * depth,
+            d * z * (0.2 + 1.41 * along),
+          );
+        }
+        wall.computeVertexNormals();
+        add(1, coral, wall, 0, 0, 0);
+      }
       o(2, bark, j * 0.39, 0.052, d * z * 0.61, 0.044);
     }
   }
@@ -92,30 +108,35 @@ export function makeMicro(env) {
   function dna() {
     env.yaw = -0.5;
     env.pitch = 0.15;
-    const helix = (k, d) => [
-      (k - 9) * 0.29,
-      d * 0.79 * cos(k * 0.598),
-      d * 0.79 * sin(k * 0.598),
-    ];
-    for (const d of sides)
+    // A schematic right-handed turn every 10.5 base pairs. Offset the
+    // backbones to show unequal grooves; bridges count hydrogen bonds.
+    const strand = (k, d) => {
+      const a = (k * TAU) / 10.5 + (d < 0 ? PI * 0.79 : 0);
+      return [(k - 9) * 0.29, 0.86 * cos(a), 0.86 * sin(a)];
+    };
+    for (const d of sides) {
       pipe(
         0,
         pine,
-        Array.from({ length: 19 }, (_, i) => helix(i, d)),
-        0.088,
+        Array.from({ length: 73 }, (_, i) => strand(i / 4, d)),
+        0.066,
       );
+      for (let i = 0; i < 18; i++) o(0, 0x68bba6, ...strand(i + 0.5, d), 0.083);
+    }
     for (let j = 0; j < 19; j++) {
       const i = j % 3 === 0 || j % 5 === 0 ? 2 : 1;
-      for (const d of sides) {
-        const p = helix(j, d);
-        o(0, cyan, ...p, 0.124);
-        stick(
-          i,
-          i === 2 ? (d > 0 ? ruby : coral) : d < 0 ? amber : gold,
-          p,
-          helix(j, d * 0.04),
-          0.087,
-        );
+      const a = new T.Vector3(...strand(j, j % 2 ? 1 : -1));
+      const b = new T.Vector3(...strand(j, j % 2 ? -1 : 1));
+      const at = (t) => a.clone().lerp(b, t).toArray();
+      for (const d of [0, 1]) o(0, cyan, ...at(d), 0.108);
+      stick(i, i === 2 ? ruby : amber, at(0), at(0.487), 0.099);
+      stick(i, i === 2 ? coral : gold, at(0.648), at(1), 0.099);
+      for (let n = 0; n <= i; n++) {
+        const start = at(0.48),
+          end = at(0.66);
+        start[0] += (n - i / 2) * 0.056;
+        end[0] = start[0];
+        stick(i, 0x50576b, start, end, 0.011);
       }
     }
   }

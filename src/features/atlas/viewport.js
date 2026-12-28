@@ -1,3 +1,4 @@
+import { detailRatio } from "../../ui/resolution.ts";
 import * as T from "three";
 import { stopView } from "../../ui/ui.js";
 export function createViewport(ctx) {
@@ -15,7 +16,6 @@ export function createViewport(ctx) {
     }
   }
   const renderer = createRenderer();
-  renderer.setPixelRatio(Math.min(1.6, devicePixelRatio));
   function draw() {
     if (dirty) return;
     dirty = true;
@@ -30,6 +30,8 @@ export function createViewport(ctx) {
     let w = canvas.clientWidth,
       h = canvas.clientHeight,
       ratio = w / h;
+    const sampling = detailRatio(w, h, devicePixelRatio);
+    if (renderer.getPixelRatio() !== sampling) renderer.setPixelRatio(sampling);
     if (
       canvas.width !== Math.floor(w * renderer.getPixelRatio()) ||
       canvas.height !== Math.floor(h * renderer.getPixelRatio())

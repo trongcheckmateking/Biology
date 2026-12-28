@@ -1,3 +1,5 @@
+import { tissue } from "../../ui/tissue.js";
+import { detailRatio } from "../../ui/resolution.ts";
 import { exhibits } from "./data.js";
 import { buildExhibit } from "./models.js";
 import * as THREE from "three";
@@ -14,10 +16,10 @@ export function createStudio() {
     source.position.set(x, y, z);
     scene.add(source);
   };
-  scene.add(new T.HemisphereLight(0xfffdf8, 0xf2e8e2, 1.58));
-  light(0xffefd5, 2.08, -3, 6, 4);
-  light(0xd9f9ff, 1.56, 2, 2, -4);
-  light(0xffffff, 0.69, 6, -2, 1);
+  scene.add(new T.HemisphereLight(0xfffdf8, 0xbac6cb, 1.27));
+  light(0xfff2df, 2.32, -4, 6, 5);
+  light(0xd9f9ff, 2.1, 2, 2, -4);
+  light(0xffffff, 0.75, 6, -2, 1);
   const muted = new T.Color(0xb8c6be);
   let model,
     palettes,
@@ -27,10 +29,17 @@ export function createStudio() {
     frame,
     host,
     alone = false;
+  let isolate = -1;
+  const center = new T.Vector3(),
+    oriented = new T.Vector3(),
+    whole = new T.Vector3(),
+    pan = new T.Vector2();
   const ray = new T.Raycaster(),
     pointers = new Map();
   const draw = () => {
     if (!model) return;
+    oriented.copy(center).applyQuaternion(model.quaternion);
+    model.position.set(pan.x - oriented.x, pan.y - oriented.y, -oriented.z);
     const aspect = canvas.width / canvas.height;
     const h = (Math.max(base.y, base.x / aspect) * 0.57) / zoom;
     camera.left = -h * aspect;
@@ -60,7 +69,7 @@ export function createStudio() {
       resize(
         host.clientWidth,
         host.clientHeight,
-        Math.min(1.75, devicePixelRatio),
+        detailRatio(host.clientWidth, host.clientHeight, devicePixelRatio),
       );
   });
   function clear() {
@@ -89,7 +98,13 @@ export function createStudio() {
     clear();
     alone = false;
     zoom = 1;
-    model = buildExhibit(id);
+    center.setScalar(0);
+    pan.setScalar(0);
+    isolate = -1;
+    model = buildExhibit(
+      id,
+      renderer.capabilities.isWebGL2 ? tissue.coat : undefined,
+    );
     palettes = model.children.map((group) => {
       const colors = new Map();
       for (const { material } of group.children)
@@ -98,10 +113,28 @@ export function createStudio() {
     });
     home = model.rotation.clone();
     base = new T.Box3().setFromObject(model, true).getSize(new T.Vector3());
+    whole.copy(base);
     scene.add(model);
   }
   function show(index, solo) {
     alone = solo && index >= 0;
+    const next = alone ? index : -1;
+    if (next !== isolate) {
+      isolate = next;
+      pan.setScalar(0);
+      zoom = 1;
+      if (alone) {
+        // Measure once, then rotate around the selected structure's own centre.
+        model.position.setScalar(0);
+        model.updateMatrixWorld(true);
+        const box = new T.Box3().setFromObject(model.children[index], true);
+        box.getSize(base);
+        model.worldToLocal(box.getCenter(center));
+      } else {
+        center.setScalar(0);
+        base.copy(whole);
+      }
+    }
     model.children.forEach((group, i) => {
       group.visible = !alone || i === index;
       for (const [material, color] of palettes[i]) {
@@ -113,11 +146,12 @@ export function createStudio() {
     schedule();
   }
   function magnify(f) {
-    zoom = Math.min(3, Math.max(0.48, zoom * f));
+    zoom = Math.min(7, Math.max(0.48, zoom * f));
     schedule();
   }
   function reset() {
     zoom = 1;
+    pan.setScalar(0);
     model.rotation.copy(home);
     show(-1, false);
   }
@@ -145,8 +179,15 @@ export function createStudio() {
       ([id]) => id !== e.pointerId,
     )?.[1];
     pointers.set(e.pointerId, p);
-    if (other) magnify(distance(p, other) / distance(old, other));
-    else rotate((p.x - old.x) * 0.012, (p.y - old.y) * 0.012);
+    if (other || e.shiftKey) {
+      const scale =
+        ((2 * camera.top) / Math.max(1, canvas.clientHeight)) *
+        (other ? 0.5 : 1);
+      pan.x += (p.x - old.x) * scale;
+      pan.y -= (p.y - old.y) * scale;
+      if (other) magnify(distance(p, other) / distance(old, other));
+      else schedule();
+    } else rotate((p.x - old.x) * 0.012, (p.y - old.y) * 0.012);
   };
   canvas.onpointerup = (e) => {
     if (!pointers.delete(e.pointerId) || moved || !model) return;
@@ -214,13 +255,17 @@ export function createStudio() {
     );
     host.append(canvas);
     observer.observe(host);
-    resize(el.clientWidth, el.clientHeight, Math.min(1.75, devicePixelRatio));
+    resize(
+      el.clientWidth,
+      el.clientHeight,
+      detailRatio(host.clientWidth, host.clientHeight, devicePixelRatio),
+    );
   }
   // Render printable, local previews with the exact same camera and geometry.
   function poster(id, small = false) {
     load(id);
     resize(small ? 288 : 960, small ? 162 : 540);
-    return canvas.toDataURL("image/webp", small ? 0.72 : 0.91);
+    return canvas.toDataURL("image/webp", small ? 0.84 : 0.94);
   }
   return { mount, clear, show, reset, magnify, rotate, poster };
 }

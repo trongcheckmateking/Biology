@@ -45,6 +45,21 @@ export function makeMind(env) {
           true,
         );
     }
+    for (let j = -2; j <= 2; j++) {
+      const x = -1.73 - 0.95 * cos(j * 0.81),
+        y = 1.03 * sin(j * 0.81);
+      for (const d of sides)
+        for (const branch of sides) {
+          const tip = [x - 0.46, y + d * 0.32, d * 0.34];
+          const end = [
+            tip[0] - 0.24,
+            tip[1] + 0.145 * branch,
+            tip[2] + branch * 0.205,
+          ];
+          stick(0, violet, tip, end, 0.018);
+          o(0, violet, ...end, 0.028);
+        }
+    }
     stick(1, amber, [-1.51, 0, 0], [1.98, 0, 0], 0.048);
     for (let j = 0; j < 5; j++)
       o(1, j % 2 ? cyan : sage, -0.82 + j * 0.59, 0, 0, 0.26, 0.166, 0.166);

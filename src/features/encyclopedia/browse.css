@@ -575,3 +575,72 @@
     font-size: 21px;
   }
 }
+.exStage .expandScene {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--dark);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 3px 10px #12201819;
+}
+body:has(.sceneDialog[open]) {
+  overflow: hidden;
+}
+.sceneDialog {
+  margin: auto;
+  border: 0;
+  border-radius: 21px;
+  color: var(--ink);
+  background: var(--surface);
+  width: min(1320px, 96vw);
+  max-width: 100vw;
+  max-height: 96dvh;
+  overscroll-behavior: contain;
+  padding: clamp(10px, 1.8vw, 22px);
+}
+.sceneDialog::backdrop {
+  background: #071c1dc7;
+}
+.sceneDialog .exFrame {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sceneDialog .exTop {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sceneDialog .exStage {
+  height: clamp(310px, 65dvh, 900px);
+  aspect-ratio: auto;
+}
+.sceneDialog .exParts {
+  justify-content: center;
+}
+.sceneDialog .exText {
+  max-width: 840px;
+  margin-inline: auto;
+}
+@media (max-width: 620px) {
+  .sceneDialog {
+    width: 100vw;
+    max-height: 100dvh;
+    border-radius: 10px;
+  }
+  .sceneDialog .exStage {
+    height: 57dvh;
+  }
+}
+@media (max-height: 500px) {
+  .sceneDialog .exStage {
+    height: 90dvh;
+  }
+  .sceneDialog .exTop {
+    display: none;
+  }
+}

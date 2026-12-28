@@ -1,3 +1,4 @@
+import { icon } from "../../ui/icons.js";
 import { highlights } from "./highlights.js";
 import { portableAsset } from "../../core/portable.ts";
 // The catalogue stays usable on devices without a WebGL context.
@@ -80,6 +81,7 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
    <div class="exStage">
     <img width="960" height="540" src="${poster(t.id)}" alt="${e.title}. Hình minh họa gồm ${e.parts.map((p) => p[0].toLowerCase()).join(", ")}."/>
     <div class="exCanvas"></div>
+    <button class="expandScene" aria-label="Phóng rộng mô hình" title="Phóng rộng mô hình" hidden></button>
     <button class="exOpen" type="button">${cube} Mở mô hình 3D</button>
     <div class="exControls" hidden>
      <button type="button" data-op="out" aria-label="Thu nhỏ">−</button>
@@ -93,7 +95,37 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
    <div class="exText" aria-live="polite"></div>
    </figure>`;
   }
-  let studio;
+  let studio, closeViewer;
+  function expand(frame, button) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "sceneDialog";
+    dialog.setAttribute("aria-label", frame.querySelector("h2").textContent);
+    const home = frame.parentNode;
+    const moveBack = () => {
+      if (closeViewer !== moveBack) return;
+      closeViewer = null;
+      dialog.close();
+      home.append(frame);
+      dialog.remove();
+      setExpand(button, false);
+      button.focus({ preventScroll: true });
+    };
+    closeViewer = moveBack;
+    setExpand(button, true);
+    document.body.append(dialog);
+    dialog.append(frame);
+    dialog.onclose = moveBack;
+    dialog.onclick = (e) => {
+      if (e.target === dialog || e.target.closest("a")) moveBack();
+    };
+    dialog.showModal();
+    button.focus({ preventScroll: true });
+  }
+  function setExpand(button, open) {
+    button.title = open ? "Thu gọn mô hình" : "Phóng rộng mô hình";
+    button.setAttribute("aria-label", button.title);
+    icon(button, open ? "minimize-2" : "maximize-2", "");
+  }
   let attempts = 0;
   async function preload() {
     if (import.meta.env.MODE === "portable") return import("./interactive.js");
@@ -112,6 +144,7 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
   }
   function bind(frame, t, initial) {
     const e = t.exhibit,
+      expandButton = frame.querySelector(".expandScene"),
       btn = frame.querySelector(".exOpen"),
       holder = frame.querySelector(".exCanvas"),
       controls = frame.querySelector(".exControls"),
@@ -159,8 +192,13 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
         active = true;
         frame.classList.add("interactive");
         controls.hidden = false;
+        expandButton.hidden = false;
+        setExpand(expandButton, false);
+        expandButton.onclick = () =>
+          closeViewer ? closeViewer() : expand(frame, expandButton);
         btn.hidden = true;
-        hint.textContent = "Kéo để xoay, chụm để thu phóng. Chạm để chọn.";
+        hint.textContent =
+          "Kéo để xoay, chụm để thu phóng. Dùng hai ngón hoặc Shift và kéo để di chuyển.";
         pick(index);
         holder.querySelector("canvas").focus({ preventScroll: true });
       } catch {
@@ -191,7 +229,17 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
         studio.magnify(op === "out" ? 1 / 1.22 : 1.22);
     };
   }
-  return { card, strip, collection, panel, bind, clear: () => studio?.clear() };
+  return {
+    card,
+    strip,
+    collection,
+    panel,
+    bind,
+    clear: () => {
+      closeViewer?.();
+      studio?.clear();
+    },
+  };
 }
 
 export { createGallery };
