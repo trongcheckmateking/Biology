@@ -81,7 +81,7 @@ export function directory(groups, mark, chev) {
           const active = hit === String(n) ? ' aria-current="location"' : "";
           return `<a href="${url}/${n}" data-point="${n}"${active}><span>${n + 1}</span>${title}</a>`;
         });
-        return `<div class="openTopic">${link}<div class="points">${points.join("")}</div></div>`;
+        return `<div class="openTopic">${link}<div class="points" lang="vi">${points.join("")}</div></div>`;
       });
       return `<div class="sectionName">${name}</div>${links.join("")}`;
     });

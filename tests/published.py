@@ -11,6 +11,7 @@ from threading import Thread
 from urllib.parse import urljoin, urlsplit
 
 from e2e.health import health
+from e2e.language import languages
 from e2e.navigation import navigate
 from e2e.settings import preferences
 from e2e.support import COUNTS, ROOT, Handler
@@ -145,6 +146,7 @@ def browser_checks(pw, base):
     assert base + "geometry/lung.js" in page.evaluate(keys)
     page.context.set_offline(True)
     page.goto(base)
+    languages(page, base)
     preferences(page, base)
     navigate(page, base)
     health(page)

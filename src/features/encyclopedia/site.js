@@ -1,3 +1,4 @@
+import { installLanguages, registerTopics } from "../../core/language.ts";
 import { createBookmarks } from "./bookmarks.js";
 import { setupSettings } from "../../ui/settings.js";
 import { createNavigator } from "./navigator.js";
@@ -85,6 +86,11 @@ const updateNavigator = createNavigator(groups);
 const showShelves = bindShelves(page);
 const bookmarks = createBookmarks(page, byId);
 setupSettings(bookmarks);
+registerTopics(allTopics);
+installLanguages();
+document.addEventListener("localechange", () => {
+  if (parseHash(location.hash).q) render(true);
+});
 const { home, lotus } = landing({
   groups,
   allTopics,
@@ -138,12 +144,12 @@ function results(q) {
     .join("");
   return (
     crumb("Tìm kiếm") +
-    '<h1 class="pageTitle">Tìm “' +
+    '<h1 class="pageTitle"><span>Tìm</span> “<span translate="no">' +
     esc(q) +
-    '”</h1><p role="status">' +
+    '</span>”</h1><p role="status">' +
     (found.length > 60 ? "60 kết quả đầu trong số " : "") +
     found.length +
-    ' kết quả</p><div class="more">' +
+    ' <span>kết quả</span></p><div class="more">' +
     (list ||
       '<p>Thử từ ngắn hơn như “tim”, “sen” hay “di truyền”.</p><a class="textlink" href="#home">Mở danh mục →</a>') +
     "</div>"

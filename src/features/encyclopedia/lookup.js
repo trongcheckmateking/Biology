@@ -118,4 +118,27 @@ for (const t of allTopics) {
     }),
   );
 }
-export const searchEntries = createSearch(entries);
+import { language, translate } from "../../core/language.ts";
+let indexed, lookup;
+export function searchEntries(query) {
+  if (indexed !== language) {
+    indexed = language;
+    lookup = createSearch(
+      language === "vi"
+        ? entries
+        : entries.map((entry) => ({
+            ...entry,
+            title: translate(entry.title),
+            summary: translate(entry.summary),
+            tag: translate(entry.tag),
+            terms: [
+              entry.terms,
+              entry.title,
+              translate(entry.tag),
+              entry.summary,
+            ].join(" "),
+          })),
+    );
+  }
+  return lookup(query);
+}

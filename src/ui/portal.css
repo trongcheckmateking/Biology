@@ -778,3 +778,99 @@ html {
       color 0.18s;
   }
 }
+.languageMenu {
+  position: relative;
+  min-width: 54px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 12px;
+}
+.languageMenu::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-bottom: 3px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+.languageMenu:hover,
+.languageMenu:focus-within {
+  background: var(--hover);
+}
+.languageMenu:focus-within {
+  outline: 2px solid var(--dark);
+}
+.languageMenu select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+#localeStatus:empty,
+html:lang(vi) .languageHelp {
+  display: none;
+}
+#localeStatus:not(:empty) {
+  position: fixed;
+  top: 65px;
+  right: 12px;
+  max-width: min(350px, 90vw);
+  padding: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: normal;
+}
+.portal .languageHelp {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--dim);
+  margin: 5px 0 12px;
+}
+:lang(zh) .finder h1 {
+  letter-spacing: normal;
+  word-spacing: -0.22em;
+}
+@media (max-width: 480px) {
+  .toplinks .atlas {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-inline: 2px;
+  }
+  .toplinks .atlas svg {
+    display: block;
+  }
+  .toplinks {
+    gap: 1px;
+  }
+  .bar {
+    column-gap: 2px;
+  }
+}
+@media (max-width: 360px) {
+  .toplinks .atlas {
+    display: none;
+  }
+  .languageMenu {
+    min-width: 46px;
+  }
+  .toplinks {
+    gap: 0;
+  }
+  .logo svg {
+    width: 22px;
+  }
+}

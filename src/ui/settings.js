@@ -30,6 +30,8 @@ function settings() {
     <div class="prefBody">
       <section data-pane="appearance">
         <h3>Giao diện</h3>
+        <label class="settingLine"><b>Ngôn ngữ</b><select data-locale aria-label="Ngôn ngữ"></select></label>
+        <p class="languageHelp">Giao diện, giới thiệu chủ đề và nhãn 3D có bốn ngôn ngữ. Bài chuyên sâu, bản tin và một số công cụ dùng tiếng Việt.</p>
         <div class="modes" role="group" aria-label="Chế độ hiển thị">${choices.map(([id, symbol, label]) => `<button data-theme="${id}"><span class="sample"></span><span data-icon="${symbol}">${label}</span></button>`).join("")}</div>
         <div class="settingLine"><b>Màu nhấn</b><div class="accents" role="group" aria-label="Màu nhấn">${colors.map(([id, label]) => `<button data-accent="${id}" data-icon="check" title="${label}" aria-label="${label}"></button>`).join("")}</div></div>
         <label class="settingLine"><b>Giảm chuyển động giao diện</b><input type="checkbox" role="switch" name="motion"></label>
@@ -103,6 +105,7 @@ export function setupSettings(bookmarks) {
       if (image) avatar.replaceChildren(image.cloneNode());
       else avatar.textContent = name[0].toUpperCase();
     } else icon(avatar, "user", "");
+    for (const id of ["accountName", "currentUser"]) get(id).translate = !name;
     get("accountName").textContent = name || "Tài khoản";
     const action = name ? "Quản lý hồ sơ" : "Đăng nhập / Đăng ký";
     icon(get("profileLink"), "circle-user", action);
@@ -201,6 +204,7 @@ export function setupSettings(bookmarks) {
       if (btn.dataset[key]) pref({ [key]: btn.dataset[key] });
   };
   dialog.onchange = ({ target }) =>
+    target.name &&
     pref({
       [target.name]:
         target.name === "motion"

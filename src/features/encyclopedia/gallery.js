@@ -169,13 +169,13 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
           ? ""
           : "<p><strong>" +
             name +
-            "</strong> · " +
+            '</strong> · <span lang="vi">' +
             desc +
-            '</p><a class="textlink" href="#t/' +
+            '</span></p><a class="textlink" href="#t/' +
             t.id +
             "/" +
             n +
-            '">Đọc và xem nguồn · ' +
+            '"><span>Đọc và xem nguồn</span> · ' +
             t.notes[n][0] +
             " ↓</a>";
     }

@@ -119,6 +119,34 @@ for (const [id, s] of Object.entries(specimens)) {
   for (const key of refs.book) has(readings, key);
   if (refs.guide) has(healthGuides, refs.guide);
 }
+let keys;
+for (const code of ["en", "zh", "ru"]) {
+  const language = read("src/i18n/" + code + ".json");
+  const labels = Object.keys(language.ui).sort();
+  keys ??= labels;
+  assert.deepEqual(labels, keys, code + " interface");
+  assert(
+    Object.values(language.ui).every((value) => value.trim()),
+    code,
+  );
+  assert.deepEqual(
+    new Set(Object.keys(language.topics)),
+    ids,
+    code + " topic IDs",
+  );
+  for (const topic of topics) {
+    const t = language.topics[topic.id];
+    assert(
+      t.title.trim() && t.intro.trim() && t.model.trim(),
+      code + ":" + topic.id,
+    );
+    assert.equal(t.parts.length, topic.exhibit.parts.length);
+    assert(
+      t.parts.every((label) => label.trim()),
+      code + ":" + topic.id,
+    );
+  }
+}
 const atlasNotes = read("content/atlas-summaries.json");
 for (const pmid of Object.keys(reviews)) {
   assert(
