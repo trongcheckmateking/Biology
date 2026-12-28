@@ -29,9 +29,19 @@ jobs:
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
       - run: npm run check
+      - name: Test account sync and Firestore rules on loopback
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-fund --no-audit firebase-tools@14.27.0
+          npm run test:cloud | sed '/oobCode=/d'
+        shell: bash
       - run: npm run test:e2e
       - run: npm run standalone -- "$RUNNER_TEMP/BioRoots.html"
       - run: npm run build
+        env:
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
       - run: python -B tests/published.py
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES_VIA_ACTIONS == 'true'
         uses: actions/upload-pages-artifact@v4
