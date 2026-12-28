@@ -9,14 +9,15 @@
     <script src="./appearance.js" ></script>
     <title>Gia phả · BioRoots</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/gia-pha-BASCCvrV.js"></script>
+    <script type="module" crossorigin src="./assets/gia-pha-B9mvQhFR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-DZRMXEZN.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-FSuhfuWh.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-Ddu0xl8j.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="modulepreload" crossorigin href="./assets/portraits-BmXa8HM8.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
-    <link rel="stylesheet" crossorigin href="./assets/gia-pha-B1Uuqfd6.css">
-    <link rel="stylesheet" crossorigin href="./assets/tool-theme-Dv4DIYov.css">
+    <link rel="stylesheet" crossorigin href="./assets/gia-pha-jLUizLs3.css">
+    <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
     <header class="top">
@@ -40,6 +41,7 @@
         >
         <a class="home" href="index.html" data-icon="arrow-left">Bách khoa</a>
         <nav>
+          <select class="toolLocale" data-locale aria-label="Ngôn ngữ"></select>
           <a href="index.html#t/pha-he" data-icon="book-open">Phả hệ y học</a>
           <a class="atlas" data-icon="box" href="atlas.html">Atlas 3D</a>
         </nav>
@@ -50,29 +52,25 @@
         <div>
           <div id="treeInfo"></div>
           <div class="titleRow">
-            <h1 id="treeTitle"></h1>
+            <h1 id="treeTitle" translate="no"></h1>
             <button id="rename">Đổi tên</button>
           </div>
         </div>
         <div class="actions">
-          <button id="blank">Cây mới</button
-          ><button id="importTree">Nhập JSON</button
-          ><input
-            id="treeFile"
-            type="file"
-            accept=".json,application/json"
-            hidden
-          />
-          <button id="exportTree" data-icon="download">Xuất JSON</button>
+          <button id="blank" data-icon="git-fork">Cây mới</button>
           <button id="newPerson" class="primary" data-icon="plus">
             Thêm người
           </button>
         </div>
       </div>
+      <p id="treeGuide">
+        Chọn một người để xem hồ sơ và thêm người thân. Chọn Cây mới để bắt đầu
+        với gia đình bạn.
+      </p>
       <div class="workspace">
         <div class="canvasPanel">
           <div class="toolbar">
-            <label for="anchor">Xưng hô từ</label
+            <label for="anchor">Người làm mốc</label
             ><select id="anchor"></select>
             <div class="lookup">
               <span data-icon="search"></span
@@ -139,7 +137,7 @@
             aria-controls="profile"
             hidden
           >
-            <strong></strong><span>Hồ sơ ↓</span>
+            <strong translate="no"></strong><span>Hồ sơ ↓</span>
           </button>
           <div class="viewbar">
             <span class="hint"
@@ -160,9 +158,10 @@
               lại cha mẹ trong hồ sơ để nối các nhánh.
             </p>
           </div>
+          <div id="relations" hidden></div>
           <div id="addressPane">
             <div id="address" aria-live="polite"></div>
-            <div id="trail"></div>
+            <div id="trail" translate="no"></div>
             <label class="compact"
               >Cách gọi gợi ý<select id="region">
                 <option value="north">Miền Bắc</option>
@@ -188,6 +187,16 @@
         </aside>
       </div>
       <div class="storage">
+        <div class="actions">
+          <button id="importTree">Nhập tệp JSON</button
+          ><input
+            id="treeFile"
+            type="file"
+            accept=".json,application/json"
+            hidden
+          />
+          <button id="exportTree" data-icon="download">Tải bản sao JSON</button>
+        </div>
         <label
           ><input id="remember" type="checkbox" /> Lưu tự động trên máy
           này</label
@@ -205,8 +214,8 @@
         <p>
           Chọn <b>Cây mới</b> để thay dữ liệu mẫu. Thêm một người rồi chọn
           <b>Thêm con</b> trên hồ sơ, hoặc thêm tổ tiên và sửa hai ô cha mẹ của
-          con. Có thể chọn một bạn đời. Liên kết bạn đời và quan hệ cha mẹ được
-          ghi riêng.
+          con. Để thêm cha hoặc mẹ cho người đang chọn, bấm Thêm cha mẹ. Có thể
+          chọn một bạn đời. Liên kết bạn đời và quan hệ cha mẹ được ghi riêng.
         </p>
         <p>
           Đường liền đi từ cha mẹ xuống con. Nét đứt nối bạn đời. Đường màu cam

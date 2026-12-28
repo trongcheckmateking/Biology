@@ -34,7 +34,7 @@
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute(
         "content",
-        root.dataset.mode === "dark" ? "#191b1b" : "#ffffff",
+        root.dataset.mode === "dark" ? "#000000" : "#ffffff",
       );
     document.dispatchEvent(new Event("appearancechange"));
   }

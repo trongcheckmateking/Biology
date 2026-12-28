@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;overflow-wrap:anywhere;background:#faf9f4;color:#193c36;font:20px/1.6 "Times New Roman","Liberation Serif",serif}
+body{margin:0;overflow-wrap:anywhere;background:#ffffff;color:#193c36;font:20px/1.6 "Times New Roman","Liberation Serif",serif}
 main,nav,footer{width:min(810px,90%);margin:auto}
 nav,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}
 nav{padding:22px 0;border-bottom:1px solid #cedbd1}
@@ -24,7 +24,7 @@ ol{padding-left:25px}
 ol li{margin-top:6px}
 footer{margin-block:34px 60px;padding-top:22px;border-top:1px solid #cedbd1}
 @media(max-width:600px){body{font-size:18px}nav{font-size:16px}.brand{font-size:23px}figcaption{font-size:16px}}
-[data-mode=dark] body{background:#191b1b;color:#e9efed}
+[data-mode=dark] body{background:#000000;color:#e9efed}
 [data-mode=dark] :is(a,.eyebrow){color:#92dbbf}
 [data-mode=dark] :is(.intro,figcaption,small,.references){color:#bdccc5}
 [data-mode=dark] .launch{color:white}
@@ -32,3 +32,8 @@ footer{margin-block:34px 60px;padding-top:22px;border-top:1px solid #cedbd1}
 [data-font=sans] body{font-family:system-ui,sans-serif}
 [data-size=large] body{font-size:22px}
 [data-size=larger] body{font-size:25px}
+
+[data-mode=dark] figure img{background:#121516}
+nav select{font:inherit;padding:8px;border-radius:12px;border:1px solid currentColor;color:inherit;background:inherit}
+html:lang(vi) .languageHelp{display:none}
+.languageHelp{font-size:16px}
