@@ -7,12 +7,12 @@ Phiên bản GitHub Pages chỉ hiện **Đồng bộ** khi bản phát hành c�
 | Dữ liệu | Trên máy hoặc khách | Đồng bộ |
 | --- | --- | --- |
 | Danh tính | Tên đăng nhập cục bộ | Email đã xác minh bằng Firebase Authentication |
-| Hồ sơ | Mã hóa bằng mật khẩu trên trình duyệt này | Tên hiển thị, ảnh JPEG và nhóm máu tự khai nếu người dùng chọn lưu |
+| Hồ sơ | Mã hóa bằng mật khẩu trên trình duyệt này | Tên hiển thị, ảnh JPEG, email liên hệ, số điện thoại, chiều cao và nhóm máu tự khai nếu người dùng chọn lưu |
 | Dấu trang | Dùng chung trong trình duyệt, không mã hóa | Tách theo tài khoản, chỉ gồm mã chủ đề |
 | Nhật ký, số đo, gia phả, tiến độ, giao diện | Giữ trên máy theo thiết lập từng mục | Không gửi tới Firebase |
 | Quên mật khẩu | Cần mã đã tạo trước và dữ liệu trình duyệt gốc | Dùng liên kết trong email của Firebase |
 
-Để mang hồ sơ cũ sang thiết bị khác, đăng ký bằng email và mở liên kết xác minh. Đăng nhập trên máy cũ, chọn **Nhập hồ sơ từ máy này**, nhập thông tin cục bộ và kiểm tra bản xem trước. Chỉ nhấn **Lưu hồ sơ** nếu muốn thay thế tên, ảnh và nhóm máu trong tài khoản. Vào **Đã lưu** để nhập thêm dấu trang trên máy nếu cần. Đăng nhập cùng email trên thiết bị còn lại. Thao tác nhập giữ nguyên bản cục bộ, kể cả dấu trang mà người khác dùng chung trình duyệt có thể nhìn thấy.
+Để mang hồ sơ cũ sang thiết bị khác, đăng ký bằng email và mở liên kết xác minh. Đăng nhập trên máy cũ, chọn **Nhập hồ sơ từ máy này**, nhập thông tin cục bộ và kiểm tra bản xem trước. Chỉ nhấn **Lưu hồ sơ** nếu muốn thay thế tên, ảnh, thông tin liên hệ, chiều cao và nhóm máu trong tài khoản. Vào **Đã lưu** để nhập thêm dấu trang trên máy nếu cần. Đăng nhập cùng email trên thiết bị còn lại. Thao tác nhập giữ nguyên bản cục bộ, kể cả dấu trang mà người khác dùng chung trình duyệt có thể nhìn thấy.
 
 Mở **Quên mật khẩu?** trong đúng chế độ. Firebase gửi thư liên kết một lần đến email đã đăng ký. Đặt mật khẩu trên trang do Firebase quản lý, sau đó đăng nhập lại. Với hồ sơ trên máy, khi còn nhớ mật khẩu hãy vào **Mã khôi phục** để tạo và cất mã riêng. Dùng mã một lần sẽ đổi khóa và giữ nội dung. Tạo mã mới sau khi đổi mật khẩu. Không thể khôi phục nếu xóa dữ liệu trình duyệt, hoặc mất cả mã lẫn mật khẩu cục bộ.
 

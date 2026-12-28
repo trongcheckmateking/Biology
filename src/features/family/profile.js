@@ -48,7 +48,7 @@ export function showProfile({
   quickProfile.firstElementChild.textContent = p.name + " · " + call;
   const context = label("small", same ? "Người làm mốc" : "");
   if (!same) {
-    const pair = label("span", base.name + " → " + p.name);
+    const pair = label("bdi", base.name + " → " + p.name);
     pair.translate = false;
     context.append(
       "Cách gọi bằng tiếng Việt",
