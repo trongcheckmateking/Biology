@@ -1,3 +1,4 @@
+import { active, signOut } from "../cloud/state.ts";
 import { account, login } from "./account.ts";
 import { journal } from "./journal.ts";
 import type { Session } from "./vault.ts";
@@ -39,6 +40,21 @@ export function mount(page: HTMLElement, kind: string) {
   function reset() {
     stop();
     journal(body);
+    if (active) {
+      account(panel, active, signOut);
+      const invite = body.querySelector<HTMLButtonElement>("#invite")!;
+      invite.textContent = "Mở nhật ký trên máy";
+      invite.nextElementSibling!.textContent =
+        "Số đo chỉ lưu trong hồ sơ trên máy. Bạn cần đăng xuất tài khoản đồng bộ để mở nhật ký riêng.";
+      invite.onclick = () => {
+        if (!confirm("Đăng xuất tài khoản đồng bộ để mở hồ sơ trên máy?"))
+          return;
+        signOut();
+        location.hash = "ho-so";
+        panel.querySelector<HTMLButtonElement>("#localMode")?.click();
+      };
+      return;
+    }
     login(panel, (session) => {
       current = session;
       lastActive = Date.now();
@@ -59,18 +75,32 @@ export function mount(page: HTMLElement, kind: string) {
   );
   observer.observe(panel, { childList: true, subtree: true });
   reset();
+  const update = () => panel.dispatchEvent(new Event("readerdata"));
+  document.addEventListener("readerchange", reset);
+  document.addEventListener("readerdata", update);
   for (const type of ["pointerdown", "keydown", "input"])
     root.addEventListener(type, touch);
   document.addEventListener("appearancechange", scheduleLock);
   document.addEventListener("visibilitychange", scheduleLock);
+  const checkLocal = () => {
+    try {
+      if (current?.stale) reset();
+    } catch {
+      reset();
+    }
+  };
+  window.addEventListener("storage", checkLocal);
   window.addEventListener("pagehide", reset);
   return () => {
     stop();
+    document.removeEventListener("readerchange", reset);
+    document.removeEventListener("readerdata", update);
     observer.disconnect();
     document.removeEventListener("appearancechange", scheduleLock);
     document.removeEventListener("visibilitychange", scheduleLock);
     panel.replaceChildren();
     document.dispatchEvent(new Event("identitychange"));
+    window.removeEventListener("storage", checkLocal);
     window.removeEventListener("pagehide", reset);
   };
 }

@@ -21,3 +21,8 @@ BioRoots*.zip
 # Personal exports
 gia-pha*.json
 BioRoots-gia-pha*.json
+
+# Firebase emulator state and diagnostics
+.firebase/
+.runtimeconfig.json
+dist-emulator/

@@ -330,3 +330,78 @@
   margin: 0;
   accent-color: var(--action);
 }
+
+.loginSwitch {
+  display: flex;
+  gap: 4px;
+  background: var(--rail-bg);
+  border-radius: 14px;
+  padding: 4px;
+  margin: 0 0 22px;
+}
+.loginSwitch button {
+  flex: 1;
+  min-height: 42px;
+  font-weight: bold;
+  color: var(--ink);
+  border-radius: 11px;
+}
+.loginSwitch [aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--dark);
+  box-shadow: 0 1px 4px #112d2221;
+}
+.loginLinks,
+.syncLinks {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.loginLinks button,
+.syncLinks button {
+  color: var(--dark);
+  min-height: 44px;
+  font-weight: bold;
+}
+.syncLinks {
+  justify-content: start;
+  gap: 20px;
+}
+.cloudTools {
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+.cloudTools summary {
+  cursor: pointer;
+  padding-block: 6px;
+  color: var(--dark);
+  font-weight: bold;
+}
+#cloudEmail {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.accountHead > div + div {
+  min-width: 0;
+}
+#syncNotice:empty {
+  display: none;
+}
+#generated textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  background: var(--rail-bg);
+  color: var(--ink);
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 16px/1.45 monospace;
+  overflow-wrap: anywhere;
+}
+#recoveryInfo:empty {
+  display: none;
+}

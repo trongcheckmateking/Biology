@@ -3,6 +3,13 @@
 from .support import ROOT
 
 
+def local_login(page):
+    page.wait_for_selector("#loginForm, #localMode")
+    if page.is_visible("#localMode"):
+        page.click("#localMode")
+    page.wait_for_selector("#loginForm")
+
+
 def health(page):
     page.click('[data-tab="suc-khoe"]')
     page.fill("#height", "170")
@@ -11,6 +18,7 @@ def health(page):
     private = """()=>Object.keys(localStorage).filter(k=>k.startsWith("bioroots.private.")).map(k=>[k,localStorage[k]])"""
     assert not page.evaluate(private)
     page.click("#invite")
+    local_login(page)
     page.click("#toggleSignup")
     page.fill("#username", "testguest")
     password = "OnlyForTests00"
@@ -62,9 +70,10 @@ def health(page):
     assert page.inner_text("#accountName") == "Tài khoản"
     assert not page.locator("#miniAvatar img").count()
     page.click("#invite")
-    page.wait_for_selector("#loginForm")
+    local_login(page)
     assert not page.input_value("#weight")
     page.reload()
+    local_login(page)
     page.fill("#username", "testguest")
     page.fill("#password", "wrongpassword")
     page.click("#loginForm .primary")
@@ -76,6 +85,26 @@ def health(page):
         page.input_value("#blood") == "B+"
         and page.inner_text("#nickname") == "Người dùng mẫu"
     )
+    page.click(".identity details summary")
+    page.fill("#confirmPassword", password)
+    page.click("#codeForm .plain")
+    page.wait_for_selector("#code")
+    code = page.input_value("#code")
+    assert len(code) == 71 and code not in str(page.evaluate(private))
+    page.click("#hideCode")
+    assert not page.input_value("#code")
+    page.click("#logout")
+    local_login(page)
+    page.click("#forgotLocal")
+    password = "New-Test-Password-00"
+    page.fill("#username", "testguest")
+    page.fill("#password", password)
+    page.fill("#repeat", password)
+    page.fill("#recoveryCode", code)
+    page.click("#recoverForm .primary")
+    page.wait_for_selector("#avatar img")
+    assert "Đã đổi mật khẩu" in page.inner_text("#recoveryInfo")
+    assert page.input_value("#blood") == "B+"
     page.clock.install()
     page.click("#accountLink")
     page.click("[data-settings]")
@@ -84,7 +113,7 @@ def health(page):
     page.select_option('[name="lock"]', "1")
     page.keyboard.press("Escape")
     page.clock.fast_forward(61000)
-    page.wait_for_selector("#loginForm")
+    local_login(page)
     assert not page.locator("#avatar img, #miniAvatar img").count()
     assert page.inner_text("#accountName") == "Tài khoản"
     page.fill("#username", "testguest")
@@ -102,7 +131,7 @@ def health(page):
     page.once("dialog", lambda d: d.accept())
     page.click('.healthNav [href="#ho-so"]')
     page.click("#deleteProfile")
-    page.wait_for_selector("#loginForm")
+    local_login(page)
     assert not page.evaluate(private)
     page.click('[data-tab="tin"]')
     page.wait_for_selector('.stories a[href^="https://suckhoedoisong.vn/"]')
@@ -116,5 +145,5 @@ def health(page):
         )
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     print(
-        "OK · offline BMI, encrypted profile, login, photo, journal validation, deletion and research filters"
+        "OK · offline BMI, encrypted profile, recovery, login, photo, journal validation, deletion and research filters"
     )

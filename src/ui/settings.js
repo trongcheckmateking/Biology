@@ -1,3 +1,4 @@
+import { active, signOut } from "../features/cloud/state.ts";
 import { icon } from "./icons.js";
 const root = document.documentElement;
 const pref = (detail) =>
@@ -44,14 +45,14 @@ function settings() {
         <h3>Tài khoản</h3>
         <p id="currentUser"></p>
         <a id="manageAccount" href="#ho-so"></a>
-        <p>Tên, ảnh và nhật ký sức khỏe được mã hóa trên trình duyệt này. Rời mục Sức khỏe sẽ khóa hồ sơ.</p>
+        <p id="accountInfo"></p>
         <label class="settingLine">Tự khóa khi không hoạt động<select name="lock"><option value="1">1 phút</option><option value="5">5 phút</option><option value="10">10 phút</option></select></label>
         <button class="endSession">Đăng xuất</button>
       </section>
       <section data-pane="data">
-        <h3>Dữ liệu trên thiết bị</h3>
+        <h3>Quản lý dữ liệu</h3>
         <div class="settingLine"><b id="bookCount"></b><button class="clearSaved">Xóa dấu trang</button></div>
-        <p>Dấu trang và tùy chọn hiển thị được lưu trên trình duyệt này, dùng chung cho người sử dụng thiết bị. Xóa dấu trang vẫn giữ nguyên hồ sơ và gia phả.</p>
+        <p id="savedInfo"></p>
         <div class="settingLine"><b>Đọc ngoại tuyến</b><button class="saveOffline">Lưu thư viện</button></div>
         <p class="libraryStatus" role="status"></p>
       </section>
@@ -71,15 +72,33 @@ export function setupSettings(bookmarks) {
   const trigger = get("accountLink"),
     menu = get("accountMenu"),
     theme = get("themeToggle");
-  const logout = () => get("logout")?.click();
+  const logout = () => (active ? signOut() : get("logout")?.click());
   const dismiss = () => {
     menu.hidden = true;
     trigger.setAttribute("aria-expanded", "false");
   };
   function identity() {
-    const name = get("nickname")?.textContent;
+    const name = active
+      ? active.data.name || "Hồ sơ của tôi"
+      : get("nickname")?.textContent;
+    get("accountInfo").textContent = active
+      ? active.warning ||
+        "Đồng bộ hồ sơ và dấu trang qua Firebase. Tải lại trang sẽ kết thúc phiên."
+      : "Hồ sơ trên máy được mã hóa bằng mật khẩu. Rời mục Sức khỏe sẽ khóa hồ sơ này.";
+    get("savedInfo").textContent = active
+      ? "Dấu trang thuộc tài khoản đang mở. Xóa ở đây sẽ xóa trên các thiết bị đồng bộ. Bản lưu riêng trên máy vẫn được giữ."
+      : "Dấu trang và tùy chọn hiển thị dùng chung trên trình duyệt này. Xóa dấu trang vẫn giữ nguyên hồ sơ và gia phả.";
+    counts();
     const avatar = get("miniAvatar"),
-      image = get("avatar")?.querySelector("img");
+      image = active
+        ? active.data.photo
+          ? new Image()
+          : null
+        : get("avatar")?.querySelector("img");
+    if (active && image) {
+      image.src = active.data.photo;
+      image.alt = "";
+    }
     if (name) {
       if (image) avatar.replaceChildren(image.cloneNode());
       else avatar.textContent = name[0].toUpperCase();
@@ -193,7 +212,13 @@ export function setupSettings(bookmarks) {
   find(".resetView").onclick = () => pref({ reset: true });
   find(".closePrefs").onclick = () => dialog.close();
   find(".clearSaved").onclick = () => {
-    if (confirm("Xóa tất cả dấu trang trên trình duyệt này?")) {
+    if (
+      confirm(
+        active
+          ? "Xóa tất cả dấu trang đồng bộ trên mọi thiết bị?"
+          : "Xóa tất cả dấu trang trên trình duyệt này?",
+      )
+    ) {
       bookmarks.clear();
       counts();
     }
@@ -227,6 +252,8 @@ export function setupSettings(bookmarks) {
       "Bộ nhớ bị chặn. Tùy chọn chỉ áp dụng trong trang này.";
   });
   document.addEventListener("identitychange", identity);
+  document.addEventListener("readerchange", identity);
+  document.addEventListener("readerdata", identity);
   window.addEventListener("hashchange", () => {
     dismiss();
     if (dialog.open) dialog.close();

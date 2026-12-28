@@ -16,15 +16,57 @@ function base64(bytes: Uint8Array) {
 function bytes(value: string) {
   return Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
 }
+async function derive(
+  password: string,
+  salt: Uint8Array<ArrayBuffer>,
+  exportable = false,
+) {
+  const source = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"],
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", iterations: 600000, salt, hash: "SHA-256" },
+    source,
+    { name: "AES-GCM", length: 256 },
+    exportable,
+    ["encrypt", "decrypt"],
+  );
+}
+async function unwrap(code: string, wrapped: string) {
+  const clean = code.replace(/[\s-]/g, "").toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(clean) || !wrapped) throw Error();
+  const raw = Uint8Array.from(clean.match(/../g)!, (v) =>
+    Number.parseInt(v, 16),
+  );
+  const wrapping = await crypto.subtle.importKey("raw", raw, "AES-KW", false, [
+    "unwrapKey",
+  ]);
+  return crypto.subtle.unwrapKey(
+    "raw",
+    bytes(wrapped),
+    wrapping,
+    "AES-KW",
+    "AES-GCM",
+    false,
+    ["decrypt"],
+  );
+}
 export async function openProfile(
   user: string,
   password: string,
   signup: boolean,
   store: Storage = localStorage,
+  recoveryCode?: string,
 ) {
+  const reset = recoveryCode !== undefined;
+  if (reset && signup) throw Error("Hãy chọn hồ sơ đã có.");
   const alias = user.trim().toLowerCase().normalize("NFC");
   if (!alias || !password) throw Error("Hãy nhập tên đăng nhập và mật khẩu.");
-  if (signup && password.length < 10)
+  if ((signup || reset) && password.length < 10)
     throw Error("Dùng ít nhất 10 ký tự cho mật khẩu.");
   if (!globalThis.crypto?.subtle)
     throw Error("Hãy mở BioRoots qua HTTPS để sử dụng hồ sơ.");
@@ -41,23 +83,12 @@ export async function openProfile(
   if (!signup && !previous)
     throw Error("Không tìm thấy hồ sơ trên trình duyệt này.");
   const record = previous ? JSON.parse(previous) : null;
-  const salt = record
-    ? bytes(record.salt)
-    : crypto.getRandomValues(new Uint8Array(16));
-  const source = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  const key = await crypto.subtle.deriveKey(
-    { name: "PBKDF2", iterations: 600000, salt, hash: "SHA-256" },
-    source,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"],
-  );
+  const salt =
+    record && !reset
+      ? bytes(record.salt)
+      : crypto.getRandomValues(new Uint8Array(16));
+  const key = await derive(password, salt);
+  let recovery: string | undefined = reset ? undefined : record?.recovery;
   const params = (iv: Uint8Array<ArrayBuffer>) => ({
     name: "AES-GCM",
     additionalData: encoder.encode(id),
@@ -68,11 +99,15 @@ export async function openProfile(
     try {
       const plain = await crypto.subtle.decrypt(
         params(bytes(record.iv)),
-        key,
+        reset ? await unwrap(recoveryCode, record.recovery) : key,
         bytes(record.cipher),
       );
       profile = JSON.parse(new TextDecoder().decode(plain));
     } catch {
+      if (reset)
+        throw Error(
+          "Mã khôi phục không đúng, chưa được tạo hoặc đã hết hiệu lực.",
+        );
       throw Error("Mật khẩu chưa đúng hoặc hồ sơ đã hỏng.");
     }
   }
@@ -88,6 +123,53 @@ export async function openProfile(
     lock() {
       locked = true;
     },
+    get stale() {
+      return store.getItem(id) !== previous;
+    },
+    get recoverable() {
+      return !!recovery;
+    },
+    async createRecovery(secret: string) {
+      check();
+      if (locked || !previous) throw Error("Hồ sơ đã khóa.");
+      const original = previous;
+      const current = JSON.parse(original);
+      // Only this short-lived, re-authenticated copy can be wrapped.
+      const copy = await derive(secret, salt, true);
+      try {
+        await crypto.subtle.decrypt(
+          params(bytes(current.iv)),
+          copy,
+          bytes(current.cipher),
+        );
+      } catch {
+        throw Error("Mật khẩu hiện tại chưa đúng.");
+      }
+      const raw = crypto.getRandomValues(new Uint8Array(32));
+      const wrapping = await crypto.subtle.importKey(
+        "raw",
+        raw,
+        "AES-KW",
+        false,
+        ["wrapKey"],
+      );
+      const wrapped = base64(
+        new Uint8Array(
+          await crypto.subtle.wrapKey("raw", copy, wrapping, "AES-KW"),
+        ),
+      );
+      const next = JSON.stringify({ ...current, recovery: wrapped });
+      if (locked || original !== previous)
+        throw Error("Hồ sơ đã khóa hoặc vừa thay đổi.");
+      check();
+      store.setItem(id, next);
+      previous = next;
+      recovery = wrapped;
+      return Array.from(raw, (n) => n.toString(16).padStart(2, "0"))
+        .join("")
+        .match(/.{8}/g)!
+        .join("-");
+    },
     async save(next: Profile) {
       const original = previous;
       const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -98,6 +180,7 @@ export async function openProfile(
       );
       const serialized = JSON.stringify({
         salt: base64(salt),
+        recovery,
         iv: base64(iv),
         cipher: base64(new Uint8Array(cipher)),
       });
@@ -116,7 +199,7 @@ export async function openProfile(
       locked = true;
     },
   };
-  if (signup) await session.save(profile);
+  if (signup || reset) await session.save(profile);
   return session;
 }
 export type Session = Awaited<ReturnType<typeof openProfile>>;

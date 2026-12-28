@@ -69,7 +69,8 @@ Xem [quyết định về trang tĩnh](adr/0001-static.md).
 | Điểm vào | Thành phần phụ trách |
 | --- | --- |
 | `encyclopedia/site.js` | `landing.js` dựng trang đầu, `reader.js` và `lookup.js` tải khi cần. Hai nhánh mới nhập động `personal/index.ts` và `news/index.ts` rồi dọn phiên hoặc hủy yêu cầu khi rời mục. |
-| `personal/index.ts` | `account.ts` và `photo.ts` quản lý hồ sơ. `journal.ts` dùng `metrics.ts` và `history.ts`. Chỉ `vault.ts` đọc ghi hồ sơ mã hóa. |
+| `personal/index.ts` | `account.ts` và `photo.ts` quản lý hồ sơ. `journal.ts` dùng `metrics.ts` và `history.ts`. Chỉ `vault.ts` đọc ghi hồ sơ mã hóa trên máy. `recovery.ts` quản lý thao tác tạo mã và đặt lại mật khẩu. |
+| `cloud/state.ts` | Quản lý phiên trong bộ nhớ. `login.ts` và `profile.ts` xử lý giao diện. `reader.ts` đồng bộ và kiểm tra xung đột, `firebase.ts` gọi Auth và Firestore. [Thiết lập và kiểm thử](accounts.md). |
 | `atlas/app.js` | `controls.js`, `navigation.js` và `viewport.js` điều khiển giao diện và khung nhìn. `breathing.js` đồng bộ cử động theo đồng hồ phát, tải thêm ba lưới khi bật và hủy trạng thái khi đổi cơ quan. |
 | `family/family.js` | `editor.js`, `finder.js`, `profile.js` và `punnett.js` xử lý từng bảng. |
 | `learning/study.js` | `lesson-panel.js` xử lý bài, mức độ và biến thể. `labs.js` điều phối cảnh. |

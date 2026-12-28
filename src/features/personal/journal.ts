@@ -56,7 +56,9 @@ export function journal(panel: HTMLElement, session?: Session) {
     form.onsubmit = (e) => e.preventDefault();
     field(panel, "invite").onclick = () => {
       location.hash = "ho-so";
-      requestAnimationFrame(() => document.getElementById("username")?.focus());
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLInputElement>("#email,#username")?.focus(),
+      );
     };
     return;
   }

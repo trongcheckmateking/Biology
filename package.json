@@ -17,7 +17,8 @@
     "test": "vitest run",
     "lint": "eslint src tools tests/unit *.js && prettier --check src tools/*.mjs tools/*.js tests/unit *.js *.html",
     "check": "npm run validate && npm run typecheck && npm run lint && npm test",
-    "news:refresh": "python tools/refresh-news.py"
+    "news:refresh": "python tools/refresh-news.py",
+    "test:cloud": "vite build --mode emulator --outDir dist-emulator && firebase emulators:exec --only auth,firestore --project demo-bioroots \"python -Bu tests/cloud.py\""
   },
   "dependencies": {
     "lucide": "0.468.0",
