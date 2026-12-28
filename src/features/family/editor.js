@@ -1,7 +1,8 @@
 import { portrait } from "../../ui/portraits.js";
 import { $, button } from "./family-elements.js";
 export function createEditor({ getTree, fill, record, commit, graph }) {
-  let editing = null,
+  let child = null,
+    editing = null,
     style = 0;
   const fields = ["alias", "year", "died", "gender", "place", "job", "bio"];
   for (const id of ["year", "died"]) $(id).max = new Date().getFullYear();
@@ -13,18 +14,29 @@ export function createEditor({ getTree, fill, record, commit, graph }) {
     }
     return n;
   }
-  function editor(p = null, parent = null) {
+  function editor(p = null, link) {
+    child = link?.child ?? null;
+    const parent = link?.parent;
+
     editing = p?.id ?? null;
     style = p?.style ?? 0;
     $("formError").textContent = "";
-    $("editing").textContent = p ? "Sửa hồ sơ #" + p.id : "Thêm thành viên";
+    $("editing").textContent = p
+      ? "Sửa hồ sơ #" + p.id
+      : child
+        ? "Thêm cha mẹ"
+        : parent
+          ? "Thêm con"
+          : link?.partner
+            ? "Thêm bạn đời"
+            : "Thêm thành viên";
     $("storePerson").textContent = p ? "Lưu thay đổi" : "Thêm vào cây";
     $("removePerson").hidden = !p;
     for (const key of fields)
       $(key).value = p?.[key === "alias" ? "name" : key] ?? "";
     fill($("parent1"), parent ?? p?.parents[0], editing ?? 0);
     fill($("parent2"), p?.parents[1], editing ?? 0);
-    fill($("partner"), p?.partner, editing ?? 0, true);
+    fill($("partner"), link?.partner ?? p?.partner, editing ?? 0, true);
     function paint() {
       for (const [i, el] of [...$("looks").children].entries())
         el.setAttribute("aria-pressed", style === i);
@@ -65,9 +77,11 @@ export function createEditor({ getTree, fill, record, commit, graph }) {
     const data = record();
     data.people = data.people.map((p) => {
       if (p.id === id) return entry;
-      if (p.id === partner) return { ...p, partner: id };
-      if (p.partner === id) return { ...p, partner: null };
-      return p;
+      const partnerId =
+        p.id === partner ? id : p.partner === id ? null : p.partner;
+      if (p.id === child)
+        return { ...p, parents: [...p.parents, id], partner: partnerId };
+      return partnerId === p.partner ? p : { ...p, partner: partnerId };
     });
     if (!editing) data.people.push(entry);
     try {

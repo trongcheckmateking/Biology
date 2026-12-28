@@ -3,7 +3,7 @@
   --green: #145f4b;
   --muted: #526d62;
   --line: #d7e0d6;
-  --paper: #fffefa;
+  --paper: #fff;
   --gold: #a85125;
 }
 * {
@@ -14,7 +14,7 @@
 }
 body {
   margin: 0;
-  background: #faf9f4;
+  background: #fff;
   font:
     17px/1.42 "Times New Roman",
     "Liberation Serif",
@@ -848,7 +848,7 @@ form .actions {
   }
   .toolbar label {
     white-space: normal;
-    width: 55px;
+    width: auto;
     line-height: 1.1;
   }
   .lookup {
@@ -863,7 +863,7 @@ form .actions {
   }
   .heading .actions {
     display: grid;
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .heading .actions svg {
     display: none;
@@ -972,5 +972,96 @@ form .actions {
   .node .portrait {
     width: 62px;
     height: 62px;
+  }
+}
+
+#treeGuide {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 72ch;
+}
+#relations {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 16px 16px;
+}
+#relations button {
+  flex: 1 1 80px;
+  line-height: 1.15;
+  padding: 10px 6px;
+  font-size: 15px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--green) 7%, var(--paper));
+  border: 1px solid var(--line);
+  color: var(--green);
+}
+#relations button:hover {
+  border-color: var(--green);
+}
+#treeTitle {
+  font-size: clamp(26px, 3vw, 38px);
+  overflow-wrap: anywhere;
+}
+.heading .actions button {
+  min-height: 42px;
+}
+.heading {
+  margin: 20px 0 12px;
+}
+.storage {
+  gap: 12px 20px;
+}
+.storage .actions {
+  order: 1;
+  margin-left: auto;
+}
+#personal:empty {
+  display: none;
+}
+@media (max-width: 720px) {
+  .heading .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .heading .actions button {
+    width: 100%;
+    justify-content: center;
+  }
+  #treeGuide {
+    font-size: 15px;
+    margin: 0 0 12px;
+  }
+  .storage .actions {
+    margin: 0;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .storage .actions button {
+    font-size: 15px;
+    justify-content: center;
+    padding-inline: 4px;
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .toolbar .lookup {
+    grid-row: 1;
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  #anchor {
+    width: 100%;
+    max-width: 100%;
+  }
+  .toolbar label {
+    font-size: 16px;
   }
 }

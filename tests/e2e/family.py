@@ -162,6 +162,24 @@ def family(page):
     assert page.locator(".node").count() == 1
     page.uncheck("#remember")
     assert not page.evaluate('localStorage.getItem("bioroots.family.v2")')
+    page.click("#addParent")
+    page.fill("#alias","Hà")
+    page.click("#storePerson")
+    assert page.locator(".node").count()==2
+    page.click("#addPartner")
+    assert page.input_value("#partner")=="2"
+    page.fill("#alias","Nam")
+    page.click("#storePerson")
+    assert not page.locator("#addPartner").count()
+    page.click("#addChild")
+    assert page.input_value("#parent1")=="3"
+    page.fill("#alias","Lan")
+    page.click("#storePerson")
+    assert page.locator(".node").count()==4
+    page.click("#personal button:text-is('Nam')")
+    assert 'Lan' in page.inner_text("#personal")
+    page.click("#personal button:text-is('Hà')")
+    assert 'An' in page.inner_text("#personal")
     page.click("#alleles summary")
     assert "Aa 50%" in page.inner_text("#outcomes")
     page.select_option("#geneA", "AA")

@@ -19,6 +19,9 @@ export function showProfile({
   box.parentElement.scrollTop = 0;
   box.replaceChildren();
   personal.replaceChildren();
+  const actions = $("relations");
+  actions.replaceChildren();
+  actions.hidden = !p;
   $("noProfile").hidden = !!p;
   $("addressPane").hidden = !p;
   quickProfile.hidden = !p;
@@ -35,6 +38,7 @@ export function showProfile({
     label("h2", p.name),
     label("span", [dates(p), "#" + id].filter(Boolean).join(" · ")),
   );
+  names.translate = false;
   const edit = button("Sửa", () => editor(p));
   edit.id = "editPerson";
   header.append(names, edit);
@@ -74,11 +78,15 @@ export function showProfile({
           : r.marriage
             ? "Gợi ý theo quan hệ bạn đời. Có thể đặt lại theo nếp nhà."
             : "Gợi ý theo quan hệ và năm sinh. Có thể sửa theo nếp nhà.";
-  if (!same)
-    personal.append(button("Lấy " + p.name + " làm mốc", () => setAnchor(id)));
-  const add = button("Thêm con", () => editor(null, id));
-  add.id = "addChild";
-  personal.append(add);
+  function connect(key, title, link) {
+    const add = button(title, () => editor(null, link));
+    add.id = key;
+    actions.append(add);
+  }
+  if (p.parents.length < 2) connect("addParent", "Thêm cha mẹ", { child: id });
+  if (!p.partner) connect("addPartner", "Thêm bạn đời", { partner: id });
+  connect("addChild", "Thêm con", { parent: id });
+  if (!same) personal.append(button("Chọn làm mốc", () => setAnchor(id)));
   for (const [title, content] of [
     ["Quê quán", p.place],
     ["Nghề nghiệp", p.job],
@@ -96,6 +104,7 @@ export function showProfile({
       const relative = tree.byId.get(n),
         link = button(relative.name, () => select(n, true));
       link.title = optionName(relative);
+      link.translate = false;
       personal.append(link);
     }
   }

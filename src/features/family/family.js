@@ -52,12 +52,16 @@ function initFamily() {
     for (const p of tree.byId.values()) {
       if (p.id === exclude) continue;
       if (partner && p.partner && p.partner !== exclude) continue;
-      options.push(new Option(optionName(p), p.id));
+      const opt = new Option(optionName(p), p.id);
+      opt.translate = false;
+      options.push(opt);
     }
     select.replaceChildren(...options);
     select.value = selected ?? "";
   }
   function render() {
+    $("treeGuide").hidden = !example;
+    $("treeTitle").translate = example;
     $("treeTitle").textContent = tree.title;
     $("treeInfo").textContent =
       (example ? "Cây mẫu · " : "") +
