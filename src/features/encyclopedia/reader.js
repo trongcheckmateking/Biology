@@ -209,6 +209,7 @@ export function createReader({
         <h1>${t.title}</h1>
         <p class="intro">${t.intro}</p>
         <div class="reviewBar">
+          <button data-save="${t.id}" type="button"></button>
           <span>${esc(reviewText(t.review))}</span>${plain}
           <a target="_blank" rel="noopener noreferrer" href="${esc(reportUrl(t))}">Báo lỗi ${outbound}</a>
         </div>

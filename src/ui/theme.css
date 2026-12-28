@@ -1,0 +1,229 @@
+[data-accent="green"] {
+  --swatch: #16604c;
+  --highlight: #87ddbc;
+}
+[data-accent="blue"] {
+  --swatch: #265db0;
+  --highlight: #98c3ff;
+}
+[data-accent="purple"] {
+  --swatch: #7c449f;
+  --highlight: #d6afff;
+}
+[data-accent="amber"] {
+  --swatch: #955019;
+  --highlight: #f9bc79;
+}
+.portal {
+  --action: var(--swatch, #16604c);
+  --dark: var(--action);
+}
+[data-font="sans"] {
+  --serif: system-ui, sans-serif;
+}
+[data-size="large"] {
+  --reading: 22px;
+}
+[data-size="larger"] {
+  --reading: 25px;
+}
+[data-size]:not([data-size="normal"])
+  :is(.article section p:not(.citation), .typePreview, .article .intro) {
+  font-size: var(--reading);
+  line-height: 1.6;
+}
+[data-size]:not([data-size="normal"]) .article section h2 a {
+  font-size: calc(var(--reading) * 1.17);
+}
+[data-mode="dark"] .portal {
+  --paper: #191b1b;
+  --surface: #1e2121;
+  --rail-bg: #131515;
+  --hover: #2b3030;
+  --ink: #f1f4f2;
+  --dim: #b3c2bd;
+  --line: #373e3b;
+  --dark: var(--highlight);
+  --active: color-mix(in srgb, var(--dark) 16%, var(--surface));
+}
+.portal
+  :is(
+    .sheet button.primary,
+    .filters [aria-pressed="true"],
+    .exFilters [aria-current],
+    .exOpen,
+    .exParts button[aria-pressed="true"],
+    .exControls button[aria-pressed="true"],
+    .topicReader .hit h2 a > span
+  ),
+#contents .points [aria-current] {
+  background: var(--action);
+  color: white;
+  border-color: var(--action);
+}
+.portal :is(.exOpen, .sheet button.primary):hover {
+  background: color-mix(in srgb, var(--action) 85%, black);
+}
+.portal
+  :is(
+    .eyebrow,
+    .article .hit h2,
+    .textlink,
+    .source a,
+    footer a,
+    .stories a:after,
+    .topicReader section:not(.hit) h2 a > span
+  ),
+#bmi,
+#contents .branchTitle {
+  color: var(--dark);
+}
+.portal
+  :is(
+    .quickIndex,
+    .article .hit,
+    .exText:not(:empty),
+    .extra,
+    .result,
+    .weightTrend,
+    .domainIntro,
+    .classroom
+  ) {
+  background: var(--active);
+}
+.portal .fieldTopics a,
+.row + .row,
+.shortcuts,
+.accountActions,
+.exFilters a,
+.exParts button,
+.sheet input,
+.sheet select,
+.filters button {
+  border-color: var(--line);
+}
+.portal .shelfFilters button {
+  color: var(--dim);
+}
+.portal .shelfFilters [aria-pressed="true"] {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+@media (max-width: 740px) {
+  .portal .shelfFilters button {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  .portal .shelfFilters [aria-pressed="true"] {
+    background: var(--action);
+    color: white;
+    border-color: var(--action);
+  }
+}
+[data-mode="dark"]
+  .portal
+  :is(
+    p,
+    .fine,
+    .exFrame figcaption,
+    .shortcuts small,
+    .crumb,
+    .shelfName,
+    .sectionName
+  ) {
+  color: var(--dim);
+}
+[data-mode="dark"] .article section p:not(.citation) {
+  color: #dce4e1;
+}
+[data-mode="dark"]
+  .portal
+  :is(
+    .sheet input,
+    .sheet select,
+    .asidebox,
+    .drawerHead button,
+    .extra a,
+    .filters button:not([aria-pressed="true"]),
+    .exControls button:not([aria-pressed="true"]),
+    .topicReader section:not(.hit) h2 a > span,
+    .points a > span
+  ) {
+  background: var(--rail-bg);
+}
+[data-mode="dark"]
+  .portal
+  :is(
+    .fine a,
+    .extra a,
+    .article a:hover,
+    .shortcuts .arrow,
+    .stories a:hover,
+    .row[aria-current],
+    .domainLink:hover,
+    a:hover:not(.atlas),
+    button:hover:not(
+        .primary,
+        .exOpen,
+        [aria-pressed="true"],
+        #searchbar button
+      )
+  ) {
+  color: var(--dark);
+}
+[data-mode="dark"] #contents :is(a, button):not([aria-current]),
+[data-mode="dark"] .points a {
+  color: var(--ink);
+}
+[data-mode="dark"] #contents :is(.shelfName, .sectionName) {
+  color: var(--dim);
+}
+[data-mode="dark"] #contents .openTopic,
+[data-mode="dark"] #contents > a[aria-current] {
+  background: var(--active);
+  color: var(--dark);
+}
+[data-mode="dark"] #contents .topicLink[aria-current] {
+  color: var(--dark);
+}
+[data-mode="dark"] #contents a:hover:not([aria-current]),
+[data-mode="dark"] #contents button:hover,
+[data-mode="dark"] .points a:hover,
+[data-mode="dark"] .shortcuts a:hover {
+  background: var(--hover);
+}
+[data-mode="dark"] :is(.domainIntro, #contents) .mark {
+  color: var(--dark);
+  background: none;
+}
+[data-mode="dark"] .genePanel {
+  background: #3b3027;
+}
+[data-mode="dark"] .genePanel :is(.eyebrow, strong),
+[data-mode="dark"] .sheet [role="status"]:not(:empty) {
+  color: #ffc78e;
+}
+[data-mode="dark"] .sheet .danger {
+  color: #ffac9d;
+}
+[data-mode="dark"] .pedDemo figcaption {
+  color: #254337;
+}
+[data-mode="dark"] .exCard div,
+[data-mode="dark"] .exStage {
+  background: radial-gradient(ellipse at 50% 38%, #474f4d, #333937);
+}
+[data-mode="dark"] .plate {
+  opacity: 0.91;
+}
+[data-mode="dark"] .scale i {
+  background: white;
+  border-color: #142d24;
+}
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

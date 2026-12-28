@@ -23,7 +23,7 @@ export function createNavigator(groups) {
   toggle.type = "button";
   icon(toggle, "panel-left");
   document.querySelector(".bar").prepend(toggle);
-  icon(start, "compass", "Trang chủ");
+  icon(start, "compass", "Khám phá");
 
   function label() {
     const expanded = mobile.matches
@@ -43,16 +43,24 @@ export function createNavigator(groups) {
     const box = point.getBoundingClientRect();
     const area = container.getBoundingClientRect();
     const offset = box.top - area.top;
-    if (offset < 84 || offset + box.height > area.height - 12)
+    if (
+      offset < (mobile.matches ? 68 : 0) ||
+      offset + box.height > area.height - 12
+    )
       container.scrollTop += offset - Math.max(88, area.height * 0.3);
   }
 
+  function placeMenu() {
+    if (mobile.matches) return;
+    if (branch) start.after(menu);
+    else rail.querySelector(".extraNav").before(menu);
+  }
   function layout() {
     if (mobile.matches) {
       drawer.append(menu);
     } else {
       if (drawer.open) drawer.close();
-      start.after(menu);
+      placeMenu();
     }
     label();
     reveal();
@@ -110,6 +118,7 @@ export function createNavigator(groups) {
     menu.innerHTML = branch || tree.all;
     if (branch) start.removeAttribute("aria-current");
     rail.scrollTop = 0;
+    placeMenu();
     reveal();
     const button = document.querySelector(".openDirectory");
     if (button) {

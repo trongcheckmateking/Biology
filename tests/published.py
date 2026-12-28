@@ -12,6 +12,7 @@ from urllib.parse import urljoin, urlsplit
 
 from e2e.health import health
 from e2e.navigation import navigate
+from e2e.settings import preferences
 from e2e.support import COUNTS, ROOT, Handler
 from playwright.sync_api import sync_playwright
 
@@ -25,7 +26,7 @@ def transfer(name, extras, ceiling):
     files = [page, *(ROOT / f for f in assets), *extras]
     size = sum(
         len(gzip.compress(p.read_bytes(), compresslevel=9))
-        if p.suffix != ".webp"
+        if p.suffix not in (".webp", ".avif")
         else p.stat().st_size
         for p in files
     )
@@ -144,6 +145,7 @@ def browser_checks(pw, base):
     assert base + "geometry/lung.js" in page.evaluate(keys)
     page.context.set_offline(True)
     page.goto(base)
+    preferences(page, base)
     navigate(page, base)
     health(page)
     page.goto(base + "#t/hoa")
@@ -182,10 +184,10 @@ def browser_checks(pw, base):
 if __name__ == "__main__":
     transfer(
         "index.html",
-        [ROOT / "sen.svg", *(ROOT / "previews/small").glob("*.webp")],
+        [ROOT / "plates.avif", ROOT / "appearance.js", *(ROOT / "previews/small").glob("*.webp")],
         130000,
     )
-    transfer("atlas.html", [ROOT / "geometry/heart.js"], 1000000)
+    transfer("atlas.html", [ROOT / "geometry/heart.js", ROOT / "appearance.js"], 1000000)
     articles()
     with (
         ThreadingHTTPServer(

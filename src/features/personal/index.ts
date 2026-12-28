@@ -4,7 +4,7 @@ import type { Session } from "./vault.ts";
 export function mount(page: HTMLElement, kind: string) {
   const root = document.createElement("div");
   root.className = "wellness" + (kind === "ho-so" ? " accountFirst" : "");
-  root.innerHTML = `<h1>${kind === "ho-so" ? "Hồ sơ cá nhân" : "Sức khỏe của tôi"}</h1><div class="healthGrid"><div class="journal"></div><aside class="identity sheet"></aside></div>`;
+  root.innerHTML = `<h1>${kind === "ho-so" ? "Hồ sơ cá nhân" : "Sức khỏe của tôi"}</h1><div class="healthNav"><a href="#suc-khoe">BMI &amp; nhật ký</a><a href="#ho-so">Hồ sơ cá nhân</a></div><div class="healthGrid"><div class="journal"></div><aside class="identity sheet"></aside></div>`;
   page.append(root);
   const panel = root.querySelector<HTMLElement>(".identity")!,
     body = root.querySelector<HTMLElement>(".journal")!;
@@ -14,16 +14,34 @@ export function mount(page: HTMLElement, kind: string) {
     current?.lock();
     current = undefined;
   }
-  function touch() {
+  let lastActive = 0;
+  function remaining() {
+    const choice = document.documentElement.dataset.lock;
+    const minutes = choice === "1" || choice === "5" ? Number(choice) : 10;
+    return minutes * 60000 - (Date.now() - lastActive);
+  }
+  function scheduleLock() {
     if (!current) return;
     clearTimeout(timer);
-    timer = window.setTimeout(reset, 600000);
+    const delay = remaining();
+    if (delay <= 0) reset();
+    else timer = window.setTimeout(reset, delay);
+  }
+  function touch() {
+    if (!current) return;
+    if (remaining() <= 0) {
+      reset();
+      return;
+    }
+    lastActive = Date.now();
+    scheduleLock();
   }
   function reset() {
     stop();
     journal(body);
     login(panel, (session) => {
       current = session;
+      lastActive = Date.now();
       const h = body.querySelector<HTMLInputElement>("#height")!.value,
         w = body.querySelector<HTMLInputElement>("#weight")!.value;
       journal(body, session);
@@ -36,12 +54,23 @@ export function mount(page: HTMLElement, kind: string) {
       panel.scrollIntoView({ block: "nearest" });
     });
   }
+  const observer = new MutationObserver(() =>
+    document.dispatchEvent(new Event("identitychange")),
+  );
+  observer.observe(panel, { childList: true, subtree: true });
   reset();
   for (const type of ["pointerdown", "keydown", "input"])
     root.addEventListener(type, touch);
+  document.addEventListener("appearancechange", scheduleLock);
+  document.addEventListener("visibilitychange", scheduleLock);
   window.addEventListener("pagehide", reset);
   return () => {
     stop();
+    observer.disconnect();
+    document.removeEventListener("appearancechange", scheduleLock);
+    document.removeEventListener("visibilitychange", scheduleLock);
+    panel.replaceChildren();
+    document.dispatchEvent(new Event("identitychange"));
     window.removeEventListener("pagehide", reset);
   };
 }

@@ -101,6 +101,7 @@ def build():
     assets = {
         "index": {
             "sen": image(public / "sen.svg", "image/svg+xml"),
+            "plates": image(public / "plates.avif", "image/avif"),
             **{
                 p.stem: image(p, "image/webp")
                 for p in (public / "previews").glob("*.webp")
@@ -111,7 +112,13 @@ def build():
     }
 
     def embed(name):
-        source = read(name + ".html")
+        source = read(name + ".html").replace(
+            '<script src="./appearance.js" vite-ignore></script>',
+            "<script>" + read("public/appearance.js") + "</script>",
+        )
+        source = source.replace(
+            'href="./icon.svg"', 'href="' + image(public / "icon.svg", "image/svg+xml") + '"'
+        )
         source = re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>', "", source)
         source = re.sub(
             r'<link rel="stylesheet" href="([^"]+)"\s*/?>',

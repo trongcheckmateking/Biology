@@ -53,7 +53,7 @@ for (const [index, domain] of domains.entries()) {
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t.title)} · BioRoots</title><meta name="description" content="${esc(t.intro)}">
 <link rel="canonical" href="${esc(new URL(path, base))}"><link rel="icon" href="../../icon.svg">
-<link rel="stylesheet" href="../../article.css"></head><body>
+<script src="../../appearance.js"></script><link rel="stylesheet" href="../../article.css"></head><body>
 <nav><a class="brand" href="../../">BioRoots</a><a href="../../#g/${index}">${esc(domain.name)} →</a></nav>
 <main><article><span class="eyebrow">Bách khoa sự sống</span><h1>${esc(t.title)}</h1><p class="intro">${esc(t.intro)}</p>
 <figure><img width="960" height="540" src="../../previews/${id}.webp" alt="${esc(t.exhibit.title)}"><figcaption>${esc(t.exhibit.title)} · Minh họa giản lược, không theo tỉ lệ.</figcaption>

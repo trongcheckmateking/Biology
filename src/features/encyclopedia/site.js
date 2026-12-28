@@ -1,3 +1,5 @@
+import { createBookmarks } from "./bookmarks.js";
+import { setupSettings } from "../../ui/settings.js";
 import { createNavigator } from "./navigator.js";
 import { bindShelves, fieldGuide } from "./browse.js";
 import { landing } from "./landing.js";
@@ -14,6 +16,24 @@ const files = import.meta.glob("../../../content/encyclopedia/*/*.json", {
 const { groups, allTopics, byId } = assemble(files);
 const page = document.getElementById("page");
 const search = document.getElementById("q");
+const finder = document.querySelector(".finder");
+const compact = matchMedia("(max-width: 410px)");
+function placeholder() {
+  search.placeholder = compact.matches
+    ? "Tìm trong bách khoa…"
+    : "Tìm chủ đề, cơ quan, loài sinh vật…";
+}
+compact.addEventListener("change", placeholder);
+placeholder();
+function arrangeSearch(home) {
+  document.body.classList.toggle("start", home);
+  const host = document.querySelector(home ? "#homeSearch" : ".bar");
+  if (finder.parentElement !== host) {
+    const typing = document.activeElement === search;
+    host.append(finder);
+    if (typing) search.focus({ preventScroll: true });
+  }
+}
 const esc = (s) =>
   s
     .replaceAll("&", "&amp;")
@@ -63,6 +83,8 @@ const sources = (i) =>
   "</div>";
 const updateNavigator = createNavigator(groups);
 const showShelves = bindShelves(page);
+const bookmarks = createBookmarks(page, byId);
+setupSettings(bookmarks);
 const { home, lotus } = landing({
   groups,
   allTopics,
@@ -152,6 +174,7 @@ async function render(keepText = false) {
     gallery.clear();
     unmount?.();
     unmount = undefined;
+    arrangeSearch(false);
     page.innerHTML =
       '<p role="alert">Chưa tải được nội dung. Kiểm tra kết nối rồi thử lại.</p><button type="button">Tải lại</button>';
     page.querySelector("button").onclick = () => location.reload();
@@ -177,6 +200,9 @@ async function render(keepText = false) {
           ? "Hồ sơ cá nhân"
           : "Sức khỏe của tôi";
     html = "";
+  } else if (kind === "da-luu") {
+    html = bookmarks.view();
+    headline = "Đã lưu";
   } else if (kind === "3d") {
     html = gallery.collection(id);
     headline = "Bộ sưu tập 3D";
@@ -210,8 +236,13 @@ async function render(keepText = false) {
   gallery.clear();
   unmount?.();
   page.innerHTML = html;
+  arrangeSearch(
+    !!page.querySelector(".front") ||
+      (!!q && document.body.classList.contains("start")),
+  );
+  bookmarks.refresh();
   document.querySelectorAll("[data-tab]").forEach((el) => {
-    const active = ["3d", "tin", "suc-khoe", "nguon"].includes(kind)
+    const active = ["3d", "tin", "suc-khoe", "nguon", "da-luu"].includes(kind)
       ? kind
       : kind === "ho-so"
         ? "suc-khoe"
@@ -220,7 +251,7 @@ async function render(keepText = false) {
     else el.removeAttribute("aria-current");
   });
   page
-    .querySelectorAll(".shortcuts [data-icon]")
+    .querySelectorAll("[data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));
   unmount = mount?.(page, kind);
   updateNavigator({ kind, id, hit, topic });
@@ -241,6 +272,10 @@ function find() {
 search.addEventListener("input", find);
 document.getElementById("searchbar").onsubmit = (e) => {
   e.preventDefault();
+  if (!search.value.trim()) {
+    search.focus();
+    return;
+  }
   find();
   search.blur();
 };

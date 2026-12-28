@@ -13,11 +13,18 @@ BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn kh�
 - Mở [phả hệ ba thế hệ](https://trongcheckmateking.github.io/Biology/#t/pha-he) để đọc sơ đồ hư cấu. Bài về [tan máu bẩm sinh ở Việt Nam](https://trongcheckmateking.github.io/Biology/#t/thalassemia) giải thích cách đọc kết quả của một nghiên cứu có nhóm người tham gia được chọn trước.
 - Atlas có khu vực học tập tùy chọn gồm 36 bài và 15 sơ đồ tương tác.
 
+## Tài khoản, cài đặt và dấu trang
+
+- Mở **Tài khoản** dưới cùng thanh bên trên máy tính hoặc chạm ảnh đại diện ở góc trên bên phải trên điện thoại. Chọn **Cài đặt**. Có thể dùng `Ctrl + ,` hoặc `⌘ + ,` khi con trỏ ở ngoài ô nhập liệu. Dùng `Ctrl + K` hoặc `⌘ + K` để tìm kiếm.
+- **Giao diện** cho phép chọn sáng, tối hoặc theo hệ thống, chọn màu nhấn và giảm chuyển động của giao diện. Nút mặt trăng hoặc mặt trời ở đầu trang chuyển nhanh chế độ. **Đọc bài** cho phép đổi phông chữ và xem trước ba cỡ chữ.
+- Bấm biểu tượng dấu trang trên thẻ gợi ý hoặc **Lưu** trong bài. Mở **Đã lưu** từ thanh bên hoặc menu tài khoản để xem lại. Dấu trang được lưu riêng trên trình duyệt, người dùng chung thiết bị có thể nhìn thấy. **Cài đặt → Dữ liệu** cho phép xóa dấu trang hoặc lưu thư viện đọc ngoại tuyến.
+- **Cài đặt → Tài khoản** cho phép mở hồ sơ, đăng xuất hoặc thay đổi thời gian tự khóa. Khi hồ sơ bị khóa, tên và ảnh đại diện được ẩn.
+
 ## Sức khỏe và nghiên cứu
 
 - [Tính BMI](https://trongcheckmateking.github.io/Biology/#suc-khoe) bằng cm và kg cho người từ 20 tuổi. Xem [phân nhóm của CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html). Không dùng để chẩn đoán, đánh giá thai kỳ hoặc trẻ em.
 - [Tạo hồ sơ trên trình duyệt](https://trongcheckmateking.github.io/Biology/#ho-so) để lưu tên, ảnh và nhóm máu tự khai nếu muốn. Mỗi ngày có thể ghi chiều cao, cân nặng, huyết áp và nhịp tim. Biểu đồ hiển thị tối đa 30 lần đo gần nhất. Thay số đo cùng ngày cần xác nhận.
-- Mật khẩu mở hồ sơ mã hóa trên trình duyệt hiện tại. Không có đồng bộ máy chủ hoặc đặt lại mật khẩu. Mất mật khẩu hoặc xóa dữ liệu trang sẽ mất quyền truy cập. Phiên tự khóa sau 10 phút không hoạt động hoặc khi rời khu vực sức khỏe. Nên dùng trang HTTPS trên thiết bị cá nhân. Gia phả có tùy chọn lưu riêng và không được mã hóa. [Chi tiết quyền riêng tư](docs/adr/0002-personal-news.md).
+- Mật khẩu mở hồ sơ mã hóa trên trình duyệt hiện tại. Không có đồng bộ máy chủ hoặc đặt lại mật khẩu. Mất mật khẩu hoặc xóa dữ liệu trang sẽ mất quyền truy cập. Phiên tự khóa khi rời khu vực sức khỏe hoặc sau khoảng thời gian đã chọn (1, 5 hoặc 10 phút, mặc định 10 phút). Nên dùng trang HTTPS trên thiết bị cá nhân. Gia phả có tùy chọn lưu riêng và không được mã hóa. [Chi tiết quyền riêng tư](docs/adr/0002-personal-news.md).
 - [Bản tin](https://trongcheckmateking.github.io/Biology/#tin) có bản lưu từ báo Sức khỏe & Đời sống và các bài tổng quan từ Europe PMC. Chỉ nút **Cập nhật từ Europe PMC** gửi truy vấn theo chủ đề cố định tới API. Dịch vụ thấy IP và chủ đề. Tin Việt Nam được làm mới khi biên tập bản web.
 - [Quan sát nhịp thở](https://trongcheckmateking.github.io/Biology/atlas.html?organ=lung&breath=1) với phổi trong suốt, khí quản, phế quản và cơ hoành. Có thể tạm dừng rồi kéo thanh thời gian để xem chuyển động.
 

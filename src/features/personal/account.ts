@@ -6,20 +6,32 @@ export function login(
   ready: (session: Session) => void,
   signup = false,
 ) {
-  panel.innerHTML = `<div class="eyebrow">Chỉ trên trình duyệt này</div>
+  panel.innerHTML = `<div class="eyebrow">Tài khoản trên thiết bị</div>
  <h2>${signup ? "Tạo tài khoản" : "Đăng nhập"}</h2>
  <p>Lưu tên, ảnh, nhóm máu và nhật ký sức khỏe của bạn.</p>
  <form id="loginForm">
  <label>Tên đăng nhập<input id="username" autocomplete="username" maxlength="60" required></label>
  <label>Mật khẩu<input id="password" type="password" autocomplete="${signup ? "new" : "current"}-password" maxlength="256" required></label>
  ${signup ? '<label>Nhập lại mật khẩu<input id="repeat" type="password" autocomplete="new-password" maxlength="256" required></label><p>Chọn mật khẩu riêng, ít nhất 10 ký tự. Quên mật khẩu hoặc xóa dữ liệu trang sẽ làm mất quyền truy cập hồ sơ.</p>' : ""}
+ <label class="revealPassword"><input id="reveal" type="checkbox">Hiện mật khẩu</label>
  <div role="status"></div>
  <button type="submit" class="primary">${signup ? "Tạo hồ sơ" : "Đăng nhập"}</button>
  </form>
  <button id="toggleSignup" class="plain">${signup ? "Đã có hồ sơ? Đăng nhập" : "Tạo tài khoản trên thiết bị này"}</button>
  <p class="fine">Hồ sơ được mã hóa bằng mật khẩu, lưu trong trình duyệt và không đồng bộ giữa các thiết bị. Gia phả được lưu riêng.</p>`;
+  const reveal = field(panel, "reveal");
+  function showPassword() {
+    panel
+      .querySelectorAll<HTMLInputElement>("#password,#repeat")
+      .forEach((input) => {
+        input.type = reveal.checked ? "text" : "password";
+      });
+  }
+  reveal.onchange = showPassword;
   field(panel, "toggleSignup").onclick = () => login(panel, ready, !signup);
   handle(field(panel, "loginForm"), async () => {
+    reveal.checked = false;
+    showPassword();
     const form = field(panel, "loginForm");
     const password = field(panel, "password").value;
     if (signup && field(panel, "repeat").value !== password)
@@ -40,7 +52,7 @@ export function account(
 ) {
   panel.innerHTML = `<div class="accountHead"><div id="avatar" aria-hidden="true"></div>
  <div><div class="eyebrow">Hồ sơ trên máy</div><h2 id="nickname"></h2></div></div>
- <form id="profileForm" autocomplete="off">
+ <a class="journalLink" href="#suc-khoe">Mở nhật ký sức khỏe →</a><form id="profileForm" autocomplete="off">
  <label>Tên hiển thị<input id="displayName" maxlength="60" placeholder="Tùy chọn"></label>
  <label>Nhóm máu tự khai<select id="blood"><option value="">Chưa biết / Để trống</option></select></label>
  <p class="fine">Không dùng thông tin này để quyết định truyền máu.</p>
@@ -48,7 +60,7 @@ export function account(
  <button class="plain" type="button" id="removePhoto">Gỡ ảnh</button>
  <div role="status"></div>
  <button type="submit" class="primary">Lưu hồ sơ</button></form>
- <p class="fine">Tự khóa khi rời khu vực sức khỏe hoặc sau 10 phút không hoạt động.</p>
+ <p class="fine">Tự khóa khi rời mục Sức khỏe. Bạn có thể chỉnh thời gian tự khóa trong Cài đặt → Tài khoản.</p>
  <div class="accountActions"><button id="logout">Đăng xuất</button><button id="deleteProfile" class="danger">Xóa tài khoản</button></div>`;
   const name = field(panel, "displayName"),
     select = field<HTMLSelectElement>(panel, "blood");

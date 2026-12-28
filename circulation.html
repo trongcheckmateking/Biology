@@ -6,10 +6,18 @@
   /><link rel="icon" href="data:," /><link
     rel="manifest"
     href="./manifest.webmanifest"
-  /><link rel="apple-touch-icon" href="./icon-192.png" /><title>
-    BioRoots • Tuần hoàn
-  </title>
+  /><link rel="apple-touch-icon" href="./icon-192.png" />
+  <script src="./appearance.js" vite-ignore></script>
+  <title>BioRoots • Tuần hoàn</title>
   <style>
+    [data-mode="dark"] :is(#info, details, button:not(.on, #reset)) {
+      background: #212525;
+      color: #e6eeeb;
+      border-color: #3c4743;
+    }
+    [data-mode="dark"] strong {
+      color: #91dcbf;
+    }
     * {
       box-sizing: border-box;
     }
@@ -154,6 +162,7 @@
     }
   </style>
   <link rel="stylesheet" href="src/ui/ui.css" />
+  <link rel="stylesheet" href="src/ui/tool-theme.css" />
   <header>
     <a data-icon="arrow-left" href="atlas.html">Atlas BioRoots</a
     ><small>PHÒNG HỌC Y SINH / 01</small>

@@ -16,6 +16,10 @@ def health(page):
     password = "OnlyForTests00"
     page.fill("#password", password)
     page.fill("#repeat", password)
+    page.check("#reveal")
+    assert page.get_attribute("#password","type") == "text"
+    page.uncheck("#reveal")
+    assert page.get_attribute("#repeat","type") == "password"
     page.click("#loginForm .primary")
     page.wait_for_selector("#displayName")
     assert page.input_value("#weight") == "63,5"
@@ -26,6 +30,9 @@ def health(page):
     page.click("#profileForm .primary")
     page.wait_for_selector('#profileForm :text("Đã lưu hồ sơ")')
     page.click("#accountLink")
+    page.wait_for_selector("#miniAvatar img")
+    assert page.inner_text("#accountName") == "Người dùng mẫu"
+    page.click("#profileLink")
     page.wait_for_selector(".accountFirst")
     assert page.input_value("#displayName") == "Người dùng mẫu"
     page.click('[data-tab="suc-khoe"]')
@@ -50,7 +57,11 @@ def health(page):
     assert len(data) == 1
     for plain in ["testguest", password, "Người dùng mẫu", "jpeg", "systolic", "blood"]:
         assert plain not in str(data)
-    page.click("#logout")
+    page.click("#accountLink")
+    page.click("#signOut")
+    assert page.inner_text("#accountName") == "Tài khoản"
+    assert not page.locator("#miniAvatar img").count()
+    page.click("#invite")
     page.wait_for_selector("#loginForm")
     assert not page.input_value("#weight")
     page.reload()
@@ -65,6 +76,22 @@ def health(page):
         page.input_value("#blood") == "B+"
         and page.inner_text("#nickname") == "Người dùng mẫu"
     )
+    page.clock.install()
+    page.click("#accountLink")
+    page.click("[data-settings]")
+    page.click('[data-panel="account"]')
+    assert page.inner_text("#currentUser") == "Người dùng mẫu"
+    page.select_option('[name="lock"]', "1")
+    page.keyboard.press("Escape")
+    page.clock.fast_forward(61000)
+    page.wait_for_selector("#loginForm")
+    assert not page.locator("#avatar img, #miniAvatar img").count()
+    assert page.inner_text("#accountName") == "Tài khoản"
+    page.fill("#username", "testguest")
+    page.fill("#password", password)
+    page.click("#loginForm .primary")
+    page.wait_for_selector("#avatar img")
+    page.click(".journalLink")
     assert "63,5 kg" in page.inner_text(".records")
     page.once("dialog", lambda d: d.accept())
     page.locator(".records button").first.click()
@@ -73,6 +100,7 @@ def health(page):
     page.click(".records button")
     page.wait_for_selector(".records li", state="detached")
     page.once("dialog", lambda d: d.accept())
+    page.click('.healthNav [href="#ho-so"]')
     page.click("#deleteProfile")
     page.wait_for_selector("#loginForm")
     assert not page.evaluate(private)

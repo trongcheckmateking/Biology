@@ -3,6 +3,7 @@ import { mark, chev } from "./symbols.js";
 import { portableAsset } from "../../core/portable.ts";
 const lotusImage =
   import.meta.env.MODE === "portable" ? portableAsset("sen") : "sen.svg";
+import { featured } from "./suggestions.js";
 import { portrait } from "../../ui/portraits.js";
 import { arrow, external, outbound } from "./symbols.js";
 export function landing({
@@ -47,20 +48,16 @@ export function landing({
     );
     const cards = shelves.flatMap((s) => s.ids.map(field));
     return `<div class="front">
-    <div class="hero"><div class="herocopy">
-      <div class="eyebrow">Câu chuyện nổi bật</div>
-      <h1>Vì sao giọt nước lăn tròn trên lá sen?</h1>
-      <p>Khám phá bề mặt tự làm sạch của lá sen dưới kính hiển vi.</p>
-      <a class="go" href="#sen">Đọc câu chuyện ${arrow}</a>
-    </div><img src="${lotusImage}" alt="Hoa sen, chuồn chuồn và những giọt nước đọng trên mặt lá"></div>
+    ${featured(byId)}
     <div class="libraryHead">
-      <div><div class="eyebrow">Bách khoa sự sống</div><h2>Khám phá theo lĩnh vực</h2></div>
+      <div><h2>Duyệt theo lĩnh vực</h2></div>
       <button id="listMode" type="button" aria-pressed="false">Xem ${allTopics.length} chủ đề</button>
     </div>
     <div class="shelfFilters" role="group" aria-label="Nhóm lĩnh vực">
       <button data-shelf="all" aria-pressed="true">Tất cả (${groups.length})</button>${tabs.join("")}
     </div>
     <div class="fieldCards">${cards.join("")}</div>
+    <a class="lotusStory" href="#sen"><span data-icon="leaf"></span>Vì sao giọt nước lăn tròn trên lá sen? ${arrow}</a>
     ${gallery.strip()}
     <div class="shortcuts">
     <a href="atlas.html?organ=lung&amp;breath=1"><span data-icon="activity"></span><span><b>Quan sát nhịp thở</b><small>Phổi và cơ hoành 3D</small></span>${arrow}</a>

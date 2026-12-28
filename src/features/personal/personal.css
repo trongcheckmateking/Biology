@@ -10,11 +10,7 @@
   margin: 6px 0 14px;
 }
 .healthGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
-  gap: 24px;
-  align-items: start;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 .sheet {
   background: #fffefa;
@@ -71,9 +67,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-.identity {
-  background: #eff4ec;
-}
+
 .primary,
 .plain,
 .accountActions button,
@@ -221,15 +215,6 @@
   padding: 12px 0;
 }
 @media (max-width: 1020px) {
-  .healthGrid {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 14px;
-    gap: 18px;
-  }
-  .accountFirst .identity {
-    grid-row: 1;
-  }
-  .wellness,
   .bulletin {
     max-width: 760px;
   }
@@ -276,4 +261,72 @@
 .weightTrend div {
   display: flex;
   justify-content: space-between;
+}
+.wellness {
+  max-width: 640px;
+}
+.wellness.accountFirst {
+  max-width: 508px;
+}
+.wellness h1 {
+  text-align: center;
+  font-size: 37px;
+}
+
+.accountFirst .journal,
+.wellness:not(.accountFirst) .identity {
+  display: none;
+}
+.healthNav {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--rail-bg);
+  border: 1px solid var(--line);
+  max-width: 400px;
+  margin: 19px auto;
+}
+.healthNav a {
+  padding: 9px 6px;
+  line-height: 1.3;
+  text-align: center;
+  flex: 1;
+  border-radius: 26px;
+  font-size: 16px;
+}
+.accountFirst .healthNav a:last-child,
+.wellness:not(.accountFirst) .healthNav a:first-child {
+  background: var(--active);
+  color: var(--dark);
+  font-weight: bold;
+}
+.wellness .identity {
+  background: var(--surface);
+}
+.journalLink {
+  display: inline-block;
+  margin: 16px 0 0;
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sheet .revealPassword {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.3;
+  font-size: 16px;
+  font-weight: 400;
+  min-height: 36px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.sheet #reveal {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--action);
 }

@@ -10,16 +10,20 @@
     />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script src="./appearance.js" vite-ignore></script>
     <title>BioRoots · Bách khoa sự sống</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="./icon.svg" />
     <link rel="stylesheet" href="src/features/encyclopedia/site.css" />
     <link rel="stylesheet" href="src/ui/portal.css" />
     <link rel="stylesheet" href="src/features/personal/personal.css" />
     <link rel="stylesheet" href="src/features/news/news.css" />
     <link rel="stylesheet" href="src/ui/directory.css" />
     <link rel="stylesheet" href="src/features/encyclopedia/browse.css" />
+    <link rel="stylesheet" href="src/features/encyclopedia/explore.css" />
+    <link rel="stylesheet" href="src/ui/settings.css" />
+    <link rel="stylesheet" href="src/ui/theme.css" />
   </head>
-  <body>
+  <body class="portal">
     <header>
       <div class="wrap bar">
         <a href="#home" class="logo" aria-label="BioRoots, trang chủ">
@@ -39,50 +43,94 @@
             /></svg
           >BioRoots
         </a>
-        <form id="searchbar" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10" cy="10" r="6.8" />
-            <path d="M15 15L21 21" />
-          </svg>
-          <input
-            type="search"
-            autocomplete="off"
-            aria-label="Tìm trong bách khoa"
-            placeholder="Tìm cơ quan, loài, dược liệu, BMI…"
-            id="q"
-          />
-        </form>
+        <span class="siteTitle" data-icon="book-open">Bách khoa sinh học</span>
         <div class="toplinks">
           <button
             type="button"
-            id="random"
-            data-icon="shuffle"
-            aria-label="Chủ đề ngẫu nhiên"
-            title="Chủ đề ngẫu nhiên"
+            id="themeToggle"
+            aria-label="Chuyển giao diện"
+            data-icon="moon"
           ></button>
-          <a href="atlas.html" class="atlas" data-icon="box">Atlas 3D</a>
           <a
-            id="accountLink"
-            aria-label="Hồ sơ cá nhân"
-            data-icon="circle-user"
-            href="#ho-so"
-            >Hồ sơ</a
+            href="atlas.html"
+            class="atlas"
+            title="Atlas 3D"
+            aria-label="Atlas 3D"
+            data-icon="box"
+            >Atlas 3D</a
           >
+          <div class="accountDock">
+            <button
+              type="button"
+              id="accountLink"
+              aria-label="Tài khoản và cài đặt"
+              aria-controls="accountMenu"
+              aria-expanded="false"
+            >
+              <span id="miniAvatar" data-icon="user"></span>
+              <span class="accountLabel"
+                ><span id="accountName">Tài khoản</span
+                ><small>Hồ sơ và cài đặt</small></span
+              >
+              <span data-icon="ellipsis"></span>
+            </button>
+            <div id="accountMenu" hidden>
+              <a id="profileLink" href="#ho-so" data-icon="circle-user"
+                >Đăng nhập / Đăng ký</a
+              >
+              <a href="#da-luu" data-icon="bookmark">Đã lưu</a>
+              <button
+                type="button"
+                data-settings="appearance"
+                data-icon="settings"
+              >
+                Cài đặt
+              </button>
+              <button type="button" id="signOut" hidden data-icon="log-out">
+                Đăng xuất
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="finder">
+          <h1>Bạn muốn <em>khám&nbsp;phá</em> gì hôm nay?</h1>
+          <form id="searchbar" role="search">
+            <span data-icon="search"></span>
+            <input
+              type="search"
+              autocomplete="off"
+              aria-label="Tìm trong bách khoa"
+              placeholder="Tìm chủ đề, cơ quan, loài sinh vật…"
+              maxlength="120"
+              id="q"
+            />
+            <button
+              type="submit"
+              aria-label="Tìm kiếm"
+              data-icon="arrow-right"
+            ></button>
+          </form>
+          <div class="suggestions">
+            <a href="#t/hohap" data-icon="activity">Hô hấp</a>
+            <a href="#t/quang" data-icon="leaf">Quang hợp</a>
+            <a href="#t/pha-he" data-icon="git-fork">Phả hệ</a>
+            <button type="button" id="random" data-icon="shuffle">
+              Ngẫu nhiên
+            </button>
+          </div>
         </div>
       </div>
     </header>
     <nav id="rail" aria-label="Điều hướng chính">
-      <span class="navLabel">Khám phá</span>
-      <a data-tab="home" href="#home" data-icon="compass">Bách khoa</a>
-      <a data-tab="3d" href="#3d" data-icon="rotate-3d">Mô hình 3D</a>
+      <a data-tab="home" href="#home" data-icon="compass">Khám phá</a>
+      <a data-tab="3d" href="#3d" data-icon="box">Mô hình 3D</a>
       <a class="familyNav" href="gia-pha.html" data-icon="git-fork">Gia phả</a>
-      <span class="navLabel">Của bạn</span>
       <a data-tab="suc-khoe" href="#suc-khoe" data-icon="heart-pulse"
         >Sức khỏe</a
       >
       <a data-tab="tin" href="#tin" data-icon="newspaper">Bản tin</a>
+      <a data-tab="da-luu" href="#da-luu" data-icon="bookmark">Đã lưu</a>
       <div class="extraNav">
-        <a href="atlas.html?herb=ginger" data-icon="leaf">Dược liệu</a>
         <a href="giao-vien.html" data-icon="notebook-pen">Giáo viên</a>
         <a data-tab="nguon" href="#nguon" data-icon="book-open"
           >Nguồn tra cứu</a
@@ -90,6 +138,7 @@
         <a href="credits.html" data-icon="layers">Ghi công</a>
       </div>
     </nav>
+    <div id="homeSearch" class="wrap"></div>
     <main class="wrap" id="page"></main>
     <footer class="wrap">
       <div><a href="#home">BioRoots</a>　·　Bách khoa sự sống</div>

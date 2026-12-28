@@ -49,7 +49,7 @@ Sau khi Vite chạy, `tools/build-pages.mjs` sinh HTML có thể đọc không c
 
 Chỉ bản sản xuất đăng ký service worker. Bộ nhớ đệm được phân biệt theo phạm vi và phiên bản. Worker chỉ xử lý GET cho tệp trong danh sách bản build, bỏ tham số truy vấn và phần sau dấu thăng khi đặt khóa. Các tham số vẫn được trang xử lý tại chỗ. Lần mở đầu, trang thông báo đường dẫn tài nguyên đã tải trước khi worker kiểm soát trang. Khi người dùng lưu thư viện, tối đa bốn yêu cầu tải chạy cùng lúc, loại trừ `geometry/`. Lưới được lưu khi mở. Phiên bản mới dọn bộ nhớ đệm cũ trong cùng phạm vi khi kích hoạt. Dữ liệu gia đình và ghi chú nằm riêng trong trình duyệt.
 
-Bản sản xuất được kiểm tra bằng `python -B tests/published.py`. Ngân sách dùng byte thập phân, gzip mức 9 từng tệp văn bản tải đồng bộ. Tính thêm ảnh sen và cả năm WebP gợi ý cho trang chủ, lưới tim cho atlas. Không tính tiêu đề HTTP, tệp trình duyệt tùy chọn, worker nền hoặc lần người dùng chủ động tải thư viện.
+Bản sản xuất được kiểm tra bằng `python -B tests/published.py`. Ngân sách dùng byte thập phân, gzip mức 9 từng tệp văn bản tải đồng bộ. Tính thêm `appearance.js` cho cả hai trang, tệp hình minh họa `plates.avif` và cả năm hình WebP trên trang chủ, lưới tim cho atlas. Chỉ tải hình sen khi mở câu chuyện. Không tính tiêu đề HTTP, tệp trình duyệt tùy chọn, worker nền hoặc lần người dùng chủ động tải thư viện.
 
 Xem [quyết định về trang tĩnh](adr/0001-static.md).
 
@@ -59,6 +59,10 @@ Xem [quyết định về trang tĩnh](adr/0001-static.md).
 - `landing.js` dựng các thẻ lĩnh vực. `browse.js` quản lý bộ lọc và tạo trang lĩnh vực. `navigator.js` di chuyển cùng một cây liên kết giữa thanh bên và hộp thoại ở ngưỡng 860 px. Nút quay lại danh sách chỉ đổi mục lục, giữ nguyên bài đang mở.
 - `site.js` cập nhật tiêu điểm và mục được chọn khi chỉ đổi đoạn trong một bài. Trình xem 3D vẫn giữ góc máy và phần đã tách. Rời bài sẽ dọn trình xem. Các đường dẫn mở trực tiếp một bộ phận như `#t/hohap/p1` vẫn đi qua bước khởi tạo bộ phận.
 - `tests/e2e/navigation.py` kiểm tra các thao tác trên bản phát hành ngoại tuyến, so khớp danh sách lĩnh vực, chủ đề và liên kết từng mục với nội dung đã dựng. `tests/e2e/encyclopedia.py` kiểm tra mô hình được giữ khi xem nguồn và được dọn khi rời bài.
+
+## Hiển thị và cài đặt
+
+`public/appearance.js` áp dụng chế độ hiển thị trước khi vẽ trang, kể cả bản đọc tĩnh. `src/ui/settings.js` xử lý bảng cài đặt và menu tài khoản. Nội dung tên và ảnh chỉ lấy từ hồ sơ đang mở. `bookmarks.js` lọc mã chủ đề theo danh mục hiện tại. `suggestions.js` dùng sáu ô cùng kích thước của một ảnh AVIF để đổi gợi ý tại chỗ. `tests/e2e/settings.py` kiểm tra đường dẫn hình, thay đổi chế độ theo hệ thống, lưu dấu trang, cỡ chữ, phím tắt và bản đọc ngoại tuyến.
 
 ## Điều phối và dữ liệu cá nhân
 

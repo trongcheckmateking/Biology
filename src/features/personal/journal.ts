@@ -54,8 +54,10 @@ export function journal(panel: HTMLElement, session?: Session) {
   compute();
   if (!session) {
     form.onsubmit = (e) => e.preventDefault();
-    field(panel, "invite").onclick = () =>
-      document.getElementById("username")?.focus();
+    field(panel, "invite").onclick = () => {
+      location.hash = "ho-so";
+      requestAnimationFrame(() => document.getElementById("username")?.focus());
+    };
     return;
   }
   const day = field(panel, "measureDay"),
