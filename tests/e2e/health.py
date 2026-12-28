@@ -12,11 +12,17 @@ def local_login(page):
 
 def health(page):
     page.click('[data-tab="suc-khoe"]')
-    page.fill("#height", "170")
-    page.fill("#weight", "63,5")
+    page.click('.journalHeading a[href="#bmi"]')
+    assert not page.is_visible("#loginForm") and not page.is_visible("#measure")
+    page.fill("#bmiHeight", "170")
+    page.fill("#bmiWeight", "63,5")
     assert "22,0" in page.inner_text("#bmi")
     private = """()=>Object.keys(localStorage).filter(k=>k.startsWith("bioroots.private.")).map(k=>[k,localStorage[k]])"""
     assert not page.evaluate(private)
+    page.click('#calculate [type=reset]')
+    assert not page.input_value("#bmiWeight")
+    page.click('[data-tab="suc-khoe"]')
+    assert not page.locator("#bmi").count() and not page.is_visible("#loginForm")
     page.click("#invite")
     local_login(page)
     page.click("#toggleSignup")
@@ -30,7 +36,14 @@ def health(page):
     assert page.get_attribute("#repeat","type") == "password"
     page.click("#loginForm .primary")
     page.wait_for_selector("#displayName")
-    assert page.input_value("#weight") == "63,5"
+    assert not page.is_visible("#measure")
+    assert not page.input_value("#weight")
+    page.fill("#phone","012")
+    page.click("#profileForm .primary")
+    page.wait_for_selector('#profileForm :text("7 đến 15")')
+    page.fill("#phone","+1 202 555 0114")
+    page.fill("#contactEmail","reader@example.test")
+    page.fill("#profileHeight","170")
     page.fill("#displayName", "Người dùng mẫu")
     page.select_option("#blood", "B+")
     page.set_input_files("#photo", str(ROOT / "icon-192.png"))
@@ -44,6 +57,9 @@ def health(page):
     page.wait_for_selector(".accountFirst")
     assert page.input_value("#displayName") == "Người dùng mẫu"
     page.click('[data-tab="suc-khoe"]')
+    assert page.input_value("#height") == "170"
+    assert not page.is_visible("#profileForm")
+    page.fill("#weight", "63,5")
     page.fill("#sys", "118")
     page.click("#measure .primary")
     page.wait_for_selector('#measure :text("Điền cả hai")')
@@ -63,7 +79,7 @@ def health(page):
     assert "giảm 0,5 kg" in page.inner_text("#history")
     data = page.evaluate(private)
     assert len(data) == 1
-    for plain in ["testguest", password, "Người dùng mẫu", "jpeg", "systolic", "blood"]:
+    for plain in ["testguest", password, "Người dùng mẫu", "jpeg", "systolic", "blood","reader@example.test","555 0114"]:
         assert plain not in str(data)
     page.click("#accountLink")
     page.click("#signOut")
@@ -71,7 +87,7 @@ def health(page):
     assert not page.locator("#miniAvatar img").count()
     page.click("#invite")
     local_login(page)
-    assert not page.input_value("#weight")
+    assert not page.locator("#weight").count()
     page.reload()
     local_login(page)
     page.fill("#username", "testguest")
@@ -85,6 +101,9 @@ def health(page):
         page.input_value("#blood") == "B+"
         and page.inner_text("#nickname") == "Người dùng mẫu"
     )
+    assert page.input_value("#contactEmail")=="reader@example.test"
+    assert page.input_value("#phone")=="+1 202 555 0114"
+    assert page.input_value("#profileHeight")=="170"
     page.click(".identity details summary")
     page.fill("#confirmPassword", password)
     page.click("#codeForm .plain")
@@ -129,7 +148,8 @@ def health(page):
     page.click(".records button")
     page.wait_for_selector(".records li", state="detached")
     page.once("dialog", lambda d: d.accept())
-    page.click('.healthNav [href="#ho-so"]')
+    page.click("#accountLink")
+    page.click("#profileLink")
     page.click("#deleteProfile")
     local_login(page)
     assert not page.evaluate(private)

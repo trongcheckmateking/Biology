@@ -69,8 +69,8 @@ def rules():
         api(path, {"fields": data["fields"]}, foreign, "PATCH", 403)
         api(path, token=foreign, method="DELETE", expected=403)
         if part == "profiles":
-            assert set(data["fields"]) == {"name", "photo", "blood"}
-            for key, bad in [("name", "a" * 61), ("blood", "Z+"), ("entries", "[]"),
+            assert set(data["fields"]) == {"name", "photo", "blood", "phone", "contactEmail", "height"}
+            for key, bad in [("name", "a" * 61), ("blood", "Z+"), ("height","281"), ("phone","<x>"), ("contactEmail","invalid"), ("entries", "[]"),
                              ("photo", "https://invalid.test/avatar.jpg")]:
                 fields = dict(data["fields"])
                 fields[key] = {"stringValue": bad}
@@ -120,6 +120,9 @@ def devices(desktop, mobile, base):
     desktop.click("#loginForm .primary")
     desktop.fill("#displayName", "Thảo")
     desktop.select_option("#blood", "B+")
+    desktop.fill("#phone", "+1 202 555 0113")
+    desktop.fill("#contactEmail", "reader@example.test")
+    desktop.fill("#profileHeight", "163,5")
     desktop.set_input_files("#photo", str(ROOT.parent / "dist-emulator/icon-192.png"))
     desktop.wait_for_selector("#avatar img")
     desktop.click("#profileForm .primary")
@@ -160,6 +163,9 @@ def devices(desktop, mobile, base):
     mobile.wait_for_selector("#avatar img")
     assert mobile.input_value("#displayName") == "Thảo"
     assert mobile.input_value("#blood") == "B+"
+    assert mobile.input_value("#phone") == "+1 202 555 0113"
+    assert mobile.input_value("#contactEmail") == "reader@example.test"
+    assert mobile.input_value("#profileHeight") == "163.5"
     no_leak(mobile)
     mobile.click(".journalLink")
     mobile.wait_for_selector(".savedRow [data-save=gene]")

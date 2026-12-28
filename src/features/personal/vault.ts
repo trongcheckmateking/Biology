@@ -3,6 +3,9 @@ export type Profile = {
   name: string;
   blood: string;
   photo: string;
+  phone?: string;
+  contactEmail?: string;
+  height?: string;
   entries: Entry[];
 };
 export const bloodGroups = ["A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"];

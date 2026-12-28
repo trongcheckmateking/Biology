@@ -4,7 +4,7 @@ import type { Reader } from "./reader.ts";
 
 export const cloudTools = `
  <details class="cloudTools"><summary>Nhập hồ sơ từ máy này</summary>
- <p class="fine">Mở hồ sơ cũ để xem trước tên, ảnh và nhóm máu. Chỉ khi chọn Lưu hồ sơ, các trường này mới thay thế bản đồng bộ. Giữ nguyên hồ sơ cũ và số đo trên máy.</p>
+ <p class="fine">Mở hồ sơ cũ để xem trước tên, ảnh, liên hệ, chiều cao và nhóm máu. Chỉ khi chọn Lưu hồ sơ, các trường này mới thay thế bản đồng bộ. Giữ nguyên hồ sơ cũ và số đo trên máy.</p>
  <form id="importForm">
  <label>Tên trên máy<input required maxlength="60" id="localUser" autocomplete="off"></label>
  <label>Mật khẩu trên máy<input id="localPassword" type="password" required maxlength="256" autocomplete="off"></label>

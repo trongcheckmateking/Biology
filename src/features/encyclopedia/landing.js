@@ -61,7 +61,8 @@ export function landing({
     ${gallery.strip()}
     <div class="shortcuts">
     <a href="atlas.html?organ=lung&amp;breath=1"><span data-icon="activity"></span><span><b>Quan sát nhịp thở</b><small>Phổi và cơ hoành 3D</small></span>${arrow}</a>
-    <a href="#suc-khoe"><span data-icon="heart-pulse"></span><span><b>Sức khỏe của tôi</b><small>BMI, cân nặng và huyết áp</small></span>${arrow}</a>
+    <a href="#bmi"><span data-icon="calculator"></span><span><b>Tính BMI</b><small>Chỉ số khối cơ thể ở người lớn</small></span>${arrow}</a>
+    <a href="#suc-khoe"><span data-icon="heart-pulse"></span><span><b>Sức khỏe của tôi</b><small>Cân nặng, huyết áp và nhịp tim</small></span>${arrow}</a>
     <a href="#tin"><span data-icon="newspaper"></span><span><b>Đọc nghiên cứu</b><small>Tin y tế và bài báo khoa học</small></span>${arrow}</a>
     </div>
     <div class="extrasGrid">${familyPanel()}

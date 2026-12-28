@@ -166,10 +166,10 @@ async function render(keepText = false) {
   const current = ++generation;
   const { kind, id, hit, q } = parseHash(location.hash);
   if (!keepText) search.value = q;
+  const personal = ["bmi", "suc-khoe", "ho-so"].includes(kind);
   let html, headline, topic, mount;
   try {
-    if (kind === "suc-khoe" || kind === "ho-so")
-      mount = (await import("../personal/index.ts")).mount;
+    if (personal) mount = (await import("../personal/index.ts")).mount;
     if (kind === "tin") mount = (await import("../news/index.ts")).mount;
     if (kind === "t" && Object.hasOwn(byId, id))
       topic = (await loadReader()).byId[id];
@@ -204,7 +204,9 @@ async function render(keepText = false) {
         ? "Bản tin y tế"
         : kind === "ho-so"
           ? "Hồ sơ cá nhân"
-          : "Sức khỏe của tôi";
+          : kind === "bmi"
+            ? "Tính BMI"
+            : "Nhật ký sức khỏe";
     html = "";
   } else if (kind === "da-luu") {
     html = bookmarks.view();
@@ -231,10 +233,20 @@ async function render(keepText = false) {
     html = home();
     headline = "Bách khoa sự sống";
   }
+  document.querySelectorAll("[data-tab]").forEach((el) => {
+    const active = ["3d", "tin", "suc-khoe", "bmi", "nguon", "da-luu"].includes(
+      kind,
+    )
+      ? kind
+      : kind === "ho-so"
+        ? "ho-so"
+        : "home";
+    if (el.dataset.tab === active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
   const wellness = page.querySelector(".wellness");
-  if (wellness && (kind === "suc-khoe" || kind === "ho-so")) {
-    wellness.classList.toggle("accountFirst", kind === "ho-so");
-    wellness.querySelector("h1").textContent = headline;
+  if (wellness && personal) {
+    wellness.dispatchEvent(new CustomEvent("personalroute", { detail: kind }));
     document.title = headline + " · BioRoots";
     window.scrollTo(0, 0);
     return;
@@ -247,15 +259,6 @@ async function render(keepText = false) {
       (!!q && document.body.classList.contains("start")),
   );
   bookmarks.refresh();
-  document.querySelectorAll("[data-tab]").forEach((el) => {
-    const active = ["3d", "tin", "suc-khoe", "nguon", "da-luu"].includes(kind)
-      ? kind
-      : kind === "ho-so"
-        ? "suc-khoe"
-        : "home";
-    if (el.dataset.tab === active) el.setAttribute("aria-current", "page");
-    else el.removeAttribute("aria-current");
-  });
   page
     .querySelectorAll("[data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));

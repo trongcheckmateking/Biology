@@ -1,11 +1,13 @@
 import { active, signOut } from "../cloud/state.ts";
 import { account, login } from "./account.ts";
+import { calculator } from "./calculator.ts";
+import { icon } from "../../ui/icons.js";
 import { journal } from "./journal.ts";
 import type { Session } from "./vault.ts";
 export function mount(page: HTMLElement, kind: string) {
   const root = document.createElement("div");
-  root.className = "wellness" + (kind === "ho-so" ? " accountFirst" : "");
-  root.innerHTML = `<h1>${kind === "ho-so" ? "Hồ sơ cá nhân" : "Sức khỏe của tôi"}</h1><div class="healthNav"><a href="#suc-khoe">BMI &amp; nhật ký</a><a href="#ho-so">Hồ sơ cá nhân</a></div><div class="healthGrid"><div class="journal"></div><aside class="identity sheet"></aside></div>`;
+  root.className = "wellness";
+  root.innerHTML = `<div class="journal" hidden></div><section class="identity sheet" hidden></section><div class="calculator" hidden></div>`;
   page.append(root);
   const panel = root.querySelector<HTMLElement>(".identity")!,
     body = root.querySelector<HTMLElement>(".journal")!;
@@ -37,9 +39,31 @@ export function mount(page: HTMLElement, kind: string) {
     lastActive = Date.now();
     scheduleLock();
   }
+  const calc = root.querySelector<HTMLElement>(".calculator")!;
+  function show(next: string) {
+    kind = next;
+    root.dataset.screen = kind;
+    root.classList.toggle("accountFirst", kind === "ho-so");
+    panel.hidden = kind !== "ho-so";
+    body.hidden = kind !== "suc-khoe";
+    calc.hidden = kind !== "bmi";
+    calc.replaceChildren();
+    if (!calc.hidden) calculator(calc);
+    if (current && !body.hidden) {
+      const height = body.querySelector<HTMLInputElement>("#height");
+      if (height && !height.value) height.value = current.data.height ?? "";
+    }
+  }
+  root.addEventListener("personalroute", (event) =>
+    show((event as CustomEvent<string>).detail),
+  );
+  show(kind);
   function reset() {
     stop();
     journal(body);
+    body
+      .querySelectorAll<HTMLElement>("[data-icon]")
+      .forEach((el) => icon(el, el.dataset.icon!, el.textContent || ""));
     if (active) {
       account(panel, active, signOut);
       const invite = body.querySelector<HTMLButtonElement>("#invite")!;
@@ -58,13 +82,7 @@ export function mount(page: HTMLElement, kind: string) {
     login(panel, (session) => {
       current = session;
       lastActive = Date.now();
-      const h = body.querySelector<HTMLInputElement>("#height")!.value,
-        w = body.querySelector<HTMLInputElement>("#weight")!.value;
       journal(body, session);
-      const height = body.querySelector<HTMLInputElement>("#height")!;
-      height.value = h || String(session.data.entries[0]?.height ?? "");
-      body.querySelector<HTMLInputElement>("#weight")!.value = w;
-      height.dispatchEvent(new Event("input"));
       account(panel, session, reset);
       touch();
       panel.scrollIntoView({ block: "nearest" });

@@ -563,6 +563,7 @@ html {
     margin: 0;
   }
   #rail .extraNav,
+  #rail [data-tab="bmi"],
   #rail [data-tab="da-luu"] {
     display: none;
   }

@@ -38,12 +38,18 @@ for (const h of herbs) {
 
 const entries = [
   {
-    title: "Tính BMI và lưu số đo",
-    terms:
-      "bmi chỉ số khối cơ thể cân nặng chiều cao huyết áp mạch sức khỏe nhật ký",
+    title: "Tính BMI",
+    terms: "cân nặng chiều cao",
+    url: "#bmi",
+    tag: "Công cụ",
+    summary: "Tính chỉ số khối cơ thể cho người từ 20 tuổi.",
+  },
+  {
+    title: "Nhật ký sức khỏe",
+    terms: "cân nặng chiều cao huyết áp mạch sức khỏe nhật ký",
     url: "#suc-khoe",
     tag: "Công cụ",
-    summary: "Tính BMI cho người lớn và ghi lại số đo cá nhân.",
+    summary: "Theo dõi cân nặng, huyết áp và nhịp tim.",
   },
   {
     title: "Bản tin y tế",

@@ -56,25 +56,31 @@ export async function openReader(ticket: { localId: string; idToken: string }) {
     const data = await db.load("profiles");
     check();
     if (data?.updateTime === profileVersion) return;
-    function value(k: string) {
+    function value(k: string, optional = false) {
       const f = data?.fields[k];
-      if (!data) return "";
+      if (!data || (optional && !f)) return "";
       if (!f || !("stringValue" in f) || typeof f.stringValue !== "string")
         throw Error(invalid);
       return f.stringValue;
     }
     const name = value("name"),
       blood = value("blood"),
-      photo = value("photo");
+      photo = value("photo"),
+      phone = value("phone", true),
+      contactEmail = value("contactEmail", true),
+      height = value("height", true);
     if (
       name.length > 120 ||
+      phone.length > 24 ||
+      contactEmail.length > 254 ||
+      height.length > 6 ||
       (blood && !bloodGroups.includes(blood)) ||
       (photo &&
         (photo.length > 180000 ||
           !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(photo)))
     )
       throw Error(invalid);
-    profile = { name, blood, photo, entries: [] };
+    profile = { name, blood, photo, phone, contactEmail, height, entries: [] };
     profileVersion = data?.updateTime;
   }
   async function loadIds() {
@@ -166,7 +172,14 @@ export async function openReader(ticket: { localId: string; idToken: string }) {
     },
     save(next: Profile, version?: string) {
       return run(async () => {
-        const { name, blood, photo } = next;
+        const {
+          name,
+          blood,
+          photo,
+          phone = "",
+          contactEmail = "",
+          height = "",
+        } = next;
         if (version !== profileVersion)
           throw Error("Hồ sơ đã thay đổi. Hãy nạp bản mới trước khi lưu.");
         try {
@@ -176,12 +189,23 @@ export async function openReader(ticket: { localId: string; idToken: string }) {
               name: { stringValue: name },
               blood: { stringValue: blood },
               photo: { stringValue: photo },
+              phone: { stringValue: phone },
+              contactEmail: { stringValue: contactEmail },
+              height: { stringValue: height },
             },
             version,
           );
           check();
           profileVersion = rev;
-          profile = { name, blood, photo, entries: [] };
+          profile = {
+            name,
+            blood,
+            photo,
+            phone,
+            contactEmail,
+            height,
+            entries: [],
+          };
         } catch (e) {
           if (!conflict(e)) throw e;
           await loadProfile();
