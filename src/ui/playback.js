@@ -32,9 +32,14 @@ export function bindPlayback(
     run.setAttribute("aria-pressed", "false");
     icon(run, "play", "Phát");
   }
+  let lastPhaseName;
   function paint() {
     const name = cycle.phases.findLast((p) => p[0] <= phase)[1];
-    if (label.textContent !== name) label.textContent = name;
+    // Translated text can differ from the phase ID. Only update on a phase change.
+    if (lastPhaseName !== name) {
+      lastPhaseName = name;
+      label.textContent = name;
+    }
     slider.value = Math.round(1000 * phase);
     slider.setAttribute(
       "aria-valuetext",

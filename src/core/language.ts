@@ -79,7 +79,14 @@ export function installLanguages() {
   }
   const indicator = document.getElementById("localeCode");
   const status = document.getElementById("localeStatus");
-  const attrs = ["aria-label", "title", "placeholder", "alt"];
+  const attrs = [
+    "aria-label",
+    "title",
+    "placeholder",
+    "alt",
+    "label",
+    "aria-valuetext",
+  ];
   // Patch known labels in place. Leave private data, form values and original
   // publications alone and retain the original label across repeated switches.
   const originals = new WeakMap<

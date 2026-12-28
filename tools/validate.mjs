@@ -125,6 +125,12 @@ for (const code of ["en", "zh", "ru"]) {
   const labels = Object.keys(language.ui).sort();
   for (const label of [
     ...systems,
+    ...Object.values(specimens).flatMap((s) => [
+      s.title,
+      s.action,
+      ...s.phases,
+      ...s.layers.map((l) => l[0]),
+    ]),
     ...Object.values(catalog).flatMap((item) => [item[1], item[4]]),
     ...Object.values(regionNotes).flatMap((regions) => Object.keys(regions)),
   ])
