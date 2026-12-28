@@ -135,8 +135,13 @@ def health(page):
     assert not page.evaluate(private)
     page.click('[data-tab="tin"]')
     page.wait_for_selector('.stories a[href^="https://suckhoedoisong.vn/"]')
-    for btn in page.locator(".filters button").all()[1:]:
+    for btn in page.locator(".filters button").all():
         btn.click()
+        for story in page.locator(".stories article").all():
+            assert len(story.locator("p[lang=vi]").inner_text()) >= 50
+            assert "Đọc bài gốc" in story.locator("a").inner_text()
+        if "Việt Nam" in btn.inner_text():
+            continue
         assert (
             page.locator(
                 '.stories a[href^="https://europepmc.org/article/MED/"]'

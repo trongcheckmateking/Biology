@@ -21,39 +21,54 @@
 .stories {
   margin-top: 22px;
 }
-.stories a {
-  display: grid;
-  grid-template-columns: 114px 1fr 24px;
-  align-items: start;
+
+.stories article {
   border-top: 1px solid var(--line);
-  column-gap: 13px;
-  padding: 21px 0;
-}
-.stories time,
-.stories span {
-  color: var(--dim);
-  font-size: 16px;
+  padding: 23px 0;
 }
 .stories strong {
-  font-size: 21px;
-  line-height: 1.24;
-  letter-spacing: -0.01em;
+  display: block;
+  font-size: 23px;
+  line-height: 1.26;
+  margin: 5px 0 9px;
 }
-.stories span {
-  grid-column: 2;
-  margin-top: 6px;
+.stories time,
+.stories span,
+.stories summary {
+  color: var(--dim);
   font-size: 15px;
 }
-.stories a:after {
-  content: "↗";
-  grid-area: 1/3;
-  color: #286652;
+.stories article p {
+  font-size: 18px;
+  line-height: 1.56;
+  margin: 0 0 10px;
 }
-.stories a:hover strong {
+.stories summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.stories details p {
+  font-size: 16px;
+  margin: 5px 0;
+  color: var(--dim);
+}
+.stories article > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.stories a {
+  font-weight: 600;
+  color: var(--dark);
+  padding: 6px 0;
+  text-underline-offset: 3px;
+}
+.stories a:hover {
   text-decoration: underline;
-  text-underline-offset: 4px;
 }
-
 @media (max-width: 620px) {
   .filters {
     gap: 7px;
@@ -66,23 +81,13 @@
   .feedHead {
     display: block;
   }
-  .stories a {
-    grid-template-columns: minmax(0, 1fr) 18px;
-    gap: 5px;
-    padding: 15px 0;
-  }
-  .stories time,
-  .stories span,
   .stories strong {
-    grid-column: 1;
+    font-size: 21px;
   }
-  .stories strong {
-    font-size: 19px;
+  .stories article p {
+    font-size: 17px;
   }
-  .stories a:after {
-    grid-area: 1/2;
-  }
-  .stories span {
-    margin: 0;
+  .stories article {
+    padding: 17px 0;
   }
 }

@@ -99,6 +99,11 @@ if __name__ == "__main__":
     assert len(result["news"]) >= 4 and all(
         len(g["papers"]) >= 2 for g in result["groups"]
     )
+    notes=json.loads(Path("content/bulletin-summaries.json").read_text())
+    items=result["news"]+[p for g in result["groups"] for p in g["papers"]]
+    if any((r.get("url") or r.get("pmid")) not in notes for r in items):
+        Path("bulletin-candidates.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+        raise SystemExit("Review bulletin-candidates.json and add summaries by URL or PMID before publishing.")
     Path("content/bulletin.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     )

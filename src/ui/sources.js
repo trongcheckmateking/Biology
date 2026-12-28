@@ -1,3 +1,4 @@
+import notes from "../../content/atlas-summaries.json";
 import { readingLink } from "./reading.js";
 import { element } from "./element.js";
 // Bibliographic metadata from Europe PMC. Keys are PubMed identifiers.
@@ -27,12 +28,19 @@ function sourcePanel(id) {
         element("b", "Viện Y tế Quốc gia Hoa Kỳ"),
         sourceLink(...healthGuides[guide]),
       );
-    box.append(element("b", "Bài tổng quan khoa học"));
+    box.append(
+      element("b", "Bài tổng quan khoa học"),
+      element(
+        "p",
+        "BioRoots diễn giải ngắn từ phần tóm tắt. Chọn tên bài để đối chiếu với nguồn gốc.",
+      ),
+    );
     for (const pmid of ids) {
       const [scope, title, author, journal, year, doi] = reviews[pmid];
       const entry = document.createElement("div");
       entry.append(
         element("strong", scope),
+        element("p", notes[pmid]),
         sourceLink(title, "https://europepmc.org/article/MED/" + pmid),
         element("span", author + " · " + journal + " · " + year),
         sourceLink("DOI " + doi, "https://doi.org/" + doi),

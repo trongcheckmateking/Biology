@@ -1,11 +1,14 @@
+import briefs from "../../../content/bulletin-summaries.json";
+const notes: Record<string, string[]> = briefs;
 import { news, groups } from "../../../content/bulletin.json";
-type Paper = (typeof groups)[number]["papers"][number];
+type Paper = (typeof groups)[number]["papers"][number] & { abstract?: string };
 type Story = (typeof news)[number] | Paper;
 type Result = {
   id: string;
   title: string;
   firstPublicationDate: string;
   journalTitle: string;
+  abstractText?: string;
 };
 export function articles(rows: Result[]): Paper[] {
   const ids = new Set<string>();
@@ -30,6 +33,15 @@ export function articles(rows: Result[]): Paper[] {
     ids.add(id);
     entries.push({
       title: title.replace(/<[^>]+>/g, ""),
+      ...(typeof row.abstractText === "string" && row.abstractText.trim()
+        ? {
+            abstract: row.abstractText
+              .replace(/<[^>]+>/g, " ")
+              .replace(/\s+/g, " ")
+              .trim()
+              .slice(0, 8000),
+          }
+        : {}),
       pmid: id,
       journal: journalTitle,
       date: firstPublicationDate,
@@ -49,26 +61,50 @@ function story(item: Story) {
   const title = document.createElement("strong"),
     source = document.createElement("span"),
     date = document.createElement("time");
-  title.textContent = item.title;
+  const brief = notes[paper ? item.pmid : item.url];
+  const row = document.createElement("article");
+  title.textContent = brief?.[0] ?? item.title;
+  const summary = document.createElement("p");
+  summary.lang = "vi";
+  summary.textContent =
+    brief?.[1] ??
+    "Bài mới từ Europe PMC, chưa có bản tóm tắt tiếng Việt của BioRoots.";
+  row.append(date, title, summary);
+  if (paper) {
+    const original = document.createElement("details"),
+      label = document.createElement("summary");
+    label.textContent = item.abstract
+      ? "Tiêu đề và tóm tắt gốc"
+      : "Tiêu đề gốc";
+    const text = document.createElement("p");
+    text.lang = "en";
+    text.textContent =
+      item.title + (item.abstract ? " — " + item.abstract : "");
+    original.append(label, text);
+    row.append(original);
+  }
   date.dateTime = item.date;
   date.textContent = item.date.split("-").reverse().join("/");
   source.textContent = paper
     ? item.journal + " · PMID " + item.pmid
     : "Báo Sức khỏe & Đời sống";
-  link.append(date, title, source);
-  return link;
+  link.textContent = "Đọc bài gốc ↗";
+  const footer = document.createElement("div");
+  footer.append(source, link);
+  row.append(footer);
+  return row;
 }
 export function mount(page: HTMLElement) {
   const root = document.createElement("section");
   root.className = "bulletin";
   root.innerHTML = `<div class="eyebrow">Thư viện / Tin và bài báo</div>
  <h1>Bản tin y tế</h1>
- <p>Đọc tin từ Việt Nam hoặc chọn một chủ đề để xem các bài tổng quan khoa học bằng tiếng Anh.</p>
+ <p>Chọn một chủ đề để đọc tóm tắt tiếng Việt. Mỗi bài có đường dẫn để bạn đối chiếu với nguồn gốc.</p>
  <div class="filters" role="group" aria-label="Chuyên mục"></div>
  <div class="sheet">
  <div class="feedHead"><h2></h2><button class="primary" id="refresh">Cập nhật từ Europe PMC</button></div>
  <p class="fine" id="feedInfo"></p><p role="status"></p><div class="stories"></div></div>
- <p class="fine">Danh sách được tổng hợp tự động. Bài báo có thể được sửa đổi hoặc thu hồi. Hãy đọc bản gốc và kiểm tra thông báo của tạp chí trước khi trích dẫn. Nội dung không thay thế tư vấn y khoa.</p>`;
+ <p class="fine">BioRoots diễn giải tin báo chí và phần tóm tắt do tác giả công bố. Bài báo có thể được sửa đổi hoặc thu hồi. Hãy đọc bản gốc và kiểm tra thông báo của tạp chí trước khi trích dẫn. Nội dung không thay thế tư vấn y khoa.</p>`;
   page.append(root);
   const heading = root.querySelector("h2")!,
     info = root.querySelector("#feedInfo")!,
@@ -96,8 +132,8 @@ export function mount(page: HTMLElement) {
       ? "Nghiên cứu về " + group.label.toLowerCase()
       : "Tin y tế trong nước";
     info.textContent = group
-      ? "Danh sách lưu sẵn từ Europe PMC. Nút cập nhật chỉ gửi truy vấn theo chủ đề đã chọn đến Europe PMC."
-      : "Tin từ RSS của báo Sức khỏe & Đời sống, lưu cùng phiên bản web. Chọn tiêu đề để đọc bài gốc.";
+      ? "Bản tóm tắt dựa trên tài liệu từ Europe PMC. Khi cập nhật, chỉ tên chủ đề được gửi để tìm thêm nghiên cứu."
+      : "Tóm tắt từ báo Sức khỏe & Đời sống.";
     list.replaceChildren(...(group ? group.papers : news).map(story));
     refresh.hidden = !group;
     refresh.disabled = false;
@@ -110,6 +146,7 @@ export function mount(page: HTMLElement) {
         const params = new URLSearchParams({
           query: `SRC:MED AND TITLE:"${group.term}" AND PUB_TYPE:"Review" AND HAS_ABSTRACT:Y AND NOT PUB_TYPE:"Retracted Publication" sort_date:y`,
           format: "json",
+          resultType: "core",
           pageSize: "7",
         });
         const response = await fetch(
@@ -124,7 +161,15 @@ export function mount(page: HTMLElement) {
         const items = articles((await response.json()).resultList.result);
         if (!items.length) throw Error();
         if (!controller.signal.aborted) {
-          list.replaceChildren(...items.map(story));
+          const additions = items.filter(
+            (item) => !group.papers.some((p) => p.pmid === item.pmid),
+          );
+          list.replaceChildren(...group.papers.map(story));
+          if (additions.length) {
+            const head = document.createElement("h3");
+            head.textContent = "Đọc thêm từ Europe PMC";
+            list.append(head, ...additions.map(story));
+          }
           status.textContent =
             "Đã cập nhật " + items.length + " bài từ Europe PMC.";
         }

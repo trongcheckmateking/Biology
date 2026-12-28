@@ -119,6 +119,14 @@ for (const [id, s] of Object.entries(specimens)) {
   for (const key of refs.book) has(readings, key);
   if (refs.guide) has(healthGuides, refs.guide);
 }
+const atlasNotes = read("content/atlas-summaries.json");
+for (const pmid of Object.keys(reviews)) {
+  assert(
+    atlasNotes[pmid]?.trim().length >= 50,
+    "Missing Atlas summary " + pmid,
+  );
+}
+const briefs = read("content/bulletin-summaries.json");
 const bulletin = read("content/bulletin.json");
 assert(bulletin.news.length >= 4 && bulletin.groups.length >= 1);
 const uniqueLinks = new Set();
@@ -132,6 +140,11 @@ for (const story of [
   else assert(/^\d+$/.test(story.pmid) && story.journal.trim());
   const link = story.pmid ?? story.url;
   assert(!uniqueLinks.has(link));
+  const [title, body] = briefs[link] ?? [];
+  assert(
+    title?.trim() && body?.trim().length >= 50,
+    "Missing bulletin summary " + link,
+  );
   uniqueLinks.add(link);
 }
 for (const group of bulletin.groups)

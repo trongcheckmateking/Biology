@@ -26,3 +26,4 @@ BioRoots-gia-pha*.json
 .firebase/
 .runtimeconfig.json
 dist-emulator/
+/bulletin-candidates.json

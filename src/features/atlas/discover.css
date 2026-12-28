@@ -362,7 +362,7 @@
 .evidence b,
 .evidence strong,
 .evidence span,
-.evidence > div > strong + a {
+.evidence > div > p + a {
   display: block;
 }
 .evidence b {
@@ -430,4 +430,11 @@
 }
 #breathTools p:empty {
   display: none;
+}
+
+#copy .evidence > div p,
+.evidence > div p {
+  margin: 4px 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
 }
