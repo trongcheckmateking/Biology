@@ -649,7 +649,6 @@ footer.wrap,
 .exTop a,
 .exOpen,
 .exParts,
-.exFilters,
 .exControls {
   display: flex;
   align-items: center;
@@ -725,11 +724,9 @@ footer.wrap,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.exFilters,
 .exParts {
   flex-wrap: wrap;
 }
-.exFilters a,
 .exParts button,
 .exControls button {
   border: 1px solid #c8d8cf;
@@ -741,7 +738,6 @@ footer.wrap,
   min-height: 40px;
   font-size: 16px;
 }
-.exFilters a:hover,
 .exParts button:hover,
 .exControls button:hover {
   border-color: var(--dark);
@@ -805,7 +801,6 @@ footer.wrap,
   white-space: nowrap;
 }
 .exOpen,
-.exFilters [aria-current],
 .exParts button[aria-pressed="true"],
 .exControls button[aria-pressed="true"] {
   background: var(--dark);
@@ -919,7 +914,6 @@ footer.wrap,
   .exFrame .exAll {
     margin-top: 7px;
   }
-  .exFilters a,
   .exParts button {
     font-size: 15px;
     padding: 7px 11px;

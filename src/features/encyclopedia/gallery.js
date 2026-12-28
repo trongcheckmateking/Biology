@@ -2,7 +2,7 @@ import { icon } from "../../ui/icons.js";
 import { highlights } from "./highlights.js";
 import { portableAsset } from "../../core/portable.ts";
 // The catalogue stays usable on devices without a WebGL context.
-function createGallery({ groups, allTopics, arrow, byId, crumb }) {
+function createGallery({ groups, allTopics, arrow, byId }) {
   const poster = (id) =>
     import.meta.env.MODE === "portable"
       ? portableAsset(id)
@@ -52,27 +52,27 @@ function createGallery({ groups, allTopics, arrow, byId, crumb }) {
   function collection(q) {
     const domain = /^\d+$/.test(q) && groups[q] ? +q : null;
     const topics = allTopics.filter((t) => domain === null || t.g === domain);
-    return (
-      crumb("Bộ sưu tập 3D") +
-      '<h1 class="pageTitle">Bộ sưu tập 3D</h1><p class="intro">Chọn một mẫu để xoay, tách từng phần và đọc thêm về cấu trúc đang quan sát.</p><div class="exFilters"><a href="#3d" ' +
-      (domain === null ? 'aria-current="page"' : "") +
-      ">Tất cả</a>" +
-      groups
-        .map(
-          (g, i) =>
-            '<a href="#3d/' +
-            i +
-            '" ' +
-            (domain === i ? 'aria-current="page"' : "") +
-            ">" +
-            g.name +
-            "</a>",
-        )
-        .join("") +
-      '</div><div class="exGrid">' +
-      topics.map(card).join("") +
-      "</div>"
+    const options = groups.map(
+      (g, i) =>
+        '<option value="' +
+        i +
+        '" ' +
+        (i === domain ? "selected" : "") +
+        ">" +
+        g.name +
+        "</option>",
     );
+    return `<section class="museum">
+     <div class="galleryTop">
+      <div><h1>Bộ sưu tập 3D</h1><p>Chọn một mẫu để xoay, tách từng phần và đọc thêm về cấu trúc đang quan sát.</p></div>
+      <a class="surprise" data-icon="shuffle" href="#t/${topics[Math.floor(Math.random() * topics.length)].id}">Ngẫu nhiên</a>
+     </div>
+     <div class="galleryTools">
+       <label><span data-icon="layers"></span><select id="galleryDomain" aria-label="Nhóm lĩnh vực"><option value="">Tất cả lĩnh vực</option>${options.join("")}</select></label>
+       <strong role="status">${cube} ${topics.length}</strong>
+     </div>
+     <div class="exGrid">${topics.map(card).join("")}</div>
+    </section>`;
   }
   function panel(t) {
     const e = t.exhibit;

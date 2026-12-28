@@ -36,10 +36,10 @@
   font-size: calc(var(--reading) * 1.17);
 }
 [data-mode="dark"] .portal {
-  --paper: #191b1b;
-  --surface: #1e2121;
-  --rail-bg: #131515;
-  --hover: #2b3030;
+  --paper: #000000;
+  --surface: #0e1011;
+  --rail-bg: #080909;
+  --hover: #1d2122;
   --ink: #f1f4f2;
   --dim: #b3c2bd;
   --line: #373e3b;
@@ -50,7 +50,6 @@
   :is(
     .sheet button.primary,
     .filters [aria-pressed="true"],
-    .exFilters [aria-current],
     .exOpen,
     .exParts button[aria-pressed="true"],
     .exControls button[aria-pressed="true"],
@@ -95,7 +94,6 @@
 .row + .row,
 .shortcuts,
 .accountActions,
-.exFilters a,
 .exParts button,
 .sheet input,
 .sheet select,
@@ -211,7 +209,7 @@
 }
 [data-mode="dark"] .exCard div,
 [data-mode="dark"] .exStage {
-  background: radial-gradient(ellipse at 50% 38%, #474f4d, #333937);
+  background: radial-gradient(ellipse at 50% 38%, #292e30, #111314);
 }
 [data-mode="dark"] .plate {
   opacity: 0.91;
@@ -226,4 +224,23 @@
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
+}
+[data-mode="light"]
+  .portal
+  :is(
+    .sheet,
+    .filters button:not([aria-pressed="true"]),
+    .exControls button:not([aria-pressed="true"]),
+    .exParts button:not([aria-pressed="true"])
+  ) {
+  background: #fff;
+}
+[data-mode="dark"]
+  .portal
+  :is(.exParts button:not([aria-pressed="true"]), .scale, .sheet) {
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-mode="dark"] .portal .galleryTools select {
+  background: var(--surface);
 }

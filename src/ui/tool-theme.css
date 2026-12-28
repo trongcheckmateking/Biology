@@ -14,12 +14,12 @@
   --green: #91dcbf;
   --muted: #bfccc7;
   --line: #3c4743;
-  --paper: #212525;
+  --paper: #101213;
   --gold: #ffbb87;
-  background: #191b1b;
+  background: #000000;
 }
 [data-mode="dark"] body {
-  background: #191b1b;
+  background: #000000;
   color: var(--ink);
 }
 [data-mode="dark"]
@@ -107,7 +107,7 @@
 [data-mode="dark"] :is(#pedigree) {
   background:
     radial-gradient(#98caad33 1px, transparent 1.5px) 0 0/17px 17px,
-    #191b1b;
+    #000000;
 }
 [data-mode="dark"]
   :is(
@@ -175,4 +175,10 @@
   background: var(--paper);
   color: var(--green);
   border-color: var(--line);
+}
+[data-mode="light"] body,
+[data-mode="light"] #sidebar,
+[data-mode="light"] .top,
+[data-mode="light"] .canvasPanel {
+  background: white;
 }

@@ -262,6 +262,11 @@ async function render(keepText = false) {
   unmount = mount?.(page, kind);
   updateNavigator({ kind, id, hit, topic });
   showShelves();
+  const domainChoice = page.querySelector("#galleryDomain");
+  if (domainChoice)
+    domainChoice.onchange = () => {
+      location.hash = domainChoice.value ? "3d/" + domainChoice.value : "3d";
+    };
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
   if (frame) gallery.bind(frame, topic, part);
