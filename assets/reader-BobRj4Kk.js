@@ -13,6 +13,7 @@ import{b as N}from"./data-B5aA51GN.js";import{a as F,e as Q,g as U}from"./data-B
         <h1>${o.title}</h1>
         <p class="intro">${o.intro}</p>
         <div class="reviewBar">
+          <button data-save="${o.id}" type="button"></button>
           <span>${t(T(o.review))}</span>${B}
           <a target="_blank" rel="noopener noreferrer" href="${t(A(o))}">Báo lỗi ${l}</a>
         </div>
