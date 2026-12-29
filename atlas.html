@@ -16,20 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-BQdt3rFB.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-DKDCpWS7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-Cjg-ajmY.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-CUudpCXg.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-Ddu0xl8j.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-DYcoDO7y.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-Blsoejhn.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-CNChDtug.js">
-    <link rel="modulepreload" crossorigin href="./assets/regions-D987d8WP.js">
-    <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-D_YFNzhZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-DGTYrpFO.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
+    <link rel="modulepreload" crossorigin href="./assets/urgent-Ba9RM3w5.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-BZle8Izc.js">
+    <link rel="modulepreload" crossorigin href="./assets/regions-T9Ef8PtJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-Cr2iDew7.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-DKXwb0qu.css">
+    <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-BZ-2SoLr.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -168,6 +170,9 @@
               <p></p>
             </div>
             <div id="sampleCitations"></div>
+            <p id="sampleNote">
+              Mô hình minh họa. Kích thước và thời gian không theo tỉ lệ thực.
+            </p>
             <div id="sectionCycle" class="cycle"></div>
             <div class="spreadRow">
               <label for="spread">Giãn lớp</label>
@@ -373,6 +378,7 @@
         Tìm câu trả lời trong thư viện BioRoots. Kết quả có thể chỉ khớp một
         phần. Không dùng để chẩn đoán hay chọn thuốc.
       </p>
+      <div id="libraryHelp" class="callHelp"></div>
       <form id="askForm" autocomplete="off">
         <label
           >Bạn đang tò mò điều gì?<input
@@ -381,8 +387,9 @@
             type="search"
             maxlength="300"
             required /></label
-        ><button class="primary">Tìm câu trả lời</button>
+        ><button class="primary">Tìm trong thư viện</button>
       </form>
+      <div id="urgentAnswer" hidden></div>
       <div id="starters" class="actions"></div>
       <p id="matchStatus" role="status"></p>
       <div id="matches" class="cards"></div>
