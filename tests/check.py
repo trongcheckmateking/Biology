@@ -10,6 +10,7 @@ from e2e.encyclopedia import encyclopedia
 from e2e.family import family
 from e2e.gestures import gestures, mobile
 from e2e.learning import lessons
+from e2e.scales import scales
 from e2e.structures import active_surfaces, recognition, sections
 from e2e.support import INIT, ROOT, Handler, ready
 from e2e.tools import herbs, regression, tutor
@@ -56,6 +57,7 @@ def run():
             herbs(page)
             tutor(page)
             regression(page)
+            scales(page, url)
             page.goto(url + "/credits.html")
             page.add_init_script("""Object.defineProperty(window, 'localStorage', {
                 get(){throw new Error('Storage blocked')}

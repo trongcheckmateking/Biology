@@ -1429,7 +1429,7 @@
     "sau": "back",
     "Theo dòng máu": "Follow the blood",
     "Chọn một buồng tim": "Choose a heart chamber",
-    "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.": "This cut hides part of the model. Choose Tissue layers to explore tissue structure.",
+    "Mặt cắt ẩn một phần cơ quan. Mẫu mô bên dưới là hình phóng đại dựng riêng.": "The cut hides part of the organ. The tissue view below opens a separate enlarged model.",
     "Lọc mục lục": "Filter contents",
     "Tìm trong mục lục…": "Find a topic…",
     "Không tìm thấy chủ đề phù hợp.": "No matching topics.",
@@ -1531,7 +1531,20 @@
     "Nội mô có cửa sổ": "Fenestrated endothelium",
     "Màng đáy cầu thận": "Glomerular basement membrane",
     "Chân nhỏ của podocyte": "Podocyte foot processes",
-    "Màng khe lọc": "Slit diaphragm"
+    "Màng khe lọc": "Slit diaphragm",
+    "Cấp độ quan sát": "Viewing scale",
+    "Cơ quan": "Organ",
+    "Thành tim": "Heart wall",
+    "Phế nang": "Alveoli",
+    "Mặt cắt": "Section",
+    "Tế bào": "Cells",
+    "Đã sao chép": "Copied",
+    "Đã sao chép liên kết đến cấu trúc này.": "Link to this structure copied.",
+    "Chọn và sao chép liên kết bên dưới.": "Select and copy the link below.",
+    "Liên kết đến cấu trúc": "Link to this structure",
+    "Cấu trúc trước": "Previous structure",
+    "Cấu trúc tiếp theo": "Next structure",
+    "Đọc bài bách khoa": "Read the article"
   },
   "topics": {
     "hinh": {

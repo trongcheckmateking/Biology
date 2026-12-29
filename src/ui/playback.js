@@ -101,6 +101,13 @@ export function bindPlayback(
   return {
     show,
     pause,
+    snapshot: () => ({ phase, speed: speed.value }),
+    restore(state) {
+      pause();
+      phase = state.phase;
+      speed.value = state.speed;
+      apply();
+    },
     get phase() {
       return phase;
     },

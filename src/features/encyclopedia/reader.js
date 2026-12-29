@@ -37,6 +37,7 @@ const models = {
     ["Tim", "organ=heart"],
     ["Bốn buồng tim", "organ=heart&inside=1"],
     ["Tim · thành tâm thất", "sheet=heart"],
+    ["Tế bào cơ tim · đĩa xen", "sheet=cardiomyocyte"],
     ["Đường đi của máu", "circulation"],
     ["Dòng máu trong mạch", "part=3"],
   ],
@@ -46,6 +47,7 @@ const models = {
     ["Cơ hoành", "organ=diaphragm"],
     ["Nhịp thở", "part=4"],
     ["Phổi · chùm phế nang", "sheet=lung"],
+    ["Phế nang · hàng rào khí – máu", "sheet=air-blood"],
   ],
   tieuhoa: [
     ["Thực quản", "organ=Oesophagus"],
@@ -61,6 +63,7 @@ const models = {
   than: [
     ["Thận", "organ=Kidney"],
     ["Thận · mặt cắt dọc", "sheet=Kidney"],
+    ["Cầu thận · hàng rào lọc", "sheet=glomerulus"],
     ["Đường đi dịch lọc", "part=6"],
     ["Tuyến giáp", "part=8"],
   ],

@@ -1,14 +1,10 @@
+import { redCellGeometry } from "../../../ui/red-cell.js";
 import * as T from "three";
 import { specimen } from "../specimens.js";
 
 // Revolve a biconcave profile. Reuse one buffer for all erythrocytes in a sample.
 function erythrocytes(s, layer, positions) {
-  const profile = Array.from({ length: 41 }, (_, k) => {
-    const a = (Math.PI * k) / 40,
-      r = Math.sin(a);
-    return new T.Vector2(r, Math.cos(a) * (0.155 + 0.73 * r * r));
-  });
-  const shape = new T.LatheGeometry(profile, 48);
+  const shape = redCellGeometry(36, 48).scale(1 / 1.94, 1 / 1.94, 1 / 1.94);
   return positions.map(([x, y, z, r, angle]) => {
     const cell = s.mesh(layer, shape, [x, y, z], 0xc12e3c, "artery");
     cell.scale.setScalar(r);

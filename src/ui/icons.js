@@ -51,8 +51,12 @@ import {
   MessageCircleQuestion,
   Shuffle,
   MapPin,
+  Microscope,
+  Link2,
 } from "lucide";
 const iconMap = {
+  microscope: Microscope,
+  link: Link2,
   settings: Settings,
   sun: Sun,
   moon: Moon,

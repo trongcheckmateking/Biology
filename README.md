@@ -40,11 +40,23 @@ Mở [bộ sưu tập](https://trongcheckmateking.github.io/Biology/#3d), chọn
 - Bấm **Mở mô hình 3D** rồi dùng nút ở góc trên bên phải để xem rộng. Kéo để xoay, chụm hai ngón hoặc dùng nút +/− để thu phóng. Kéo bằng hai ngón hoặc giữ Shift và kéo để di chuyển. Nhấn Esc để thu gọn trên máy tính. Chạm vào hình hoặc chọn tên, sau đó bấm **Tách riêng** và **Ghép lại**. Khi mô hình có tiêu điểm, dùng phím mũi tên, +/− và Home.
 - Các hình được dựng riêng và giản lược. Một số mô hình mô tả khái niệm, dữ liệu giả định hoặc hiện vật lịch sử. Kích thước và màu sắc chỉ giúp nhận diện các phần.
 
+## Từ cơ quan đến tế bào
+
+Chọn cấp quan sát trên thanh phía trên phần mô tả. **Xem bên trong** chỉ cắt mô hình cơ quan đang mở. Thanh chuyển cấp mở mô hình khác để minh họa cấu trúc nhỏ hơn. Chọn lại tên cơ quan để trở về góc đã xem.
+
+| Cơ quan | Mẫu trung gian | Cấp tế bào | Điều nên quan sát |
+|---|---|---|---|
+| [Tim](https://trongcheckmateking.github.io/Biology/atlas.html?organ=heart&inside=1) | [Thành tâm thất](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=heart&layer=2) | [Tế bào cơ tim](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=cardiomyocyte) | Bấm Phát để xem tín hiệu qua đĩa xen và các vân xích lại gần nhau. |
+| [Phổi](https://trongcheckmateking.github.io/Biology/atlas.html?organ=lung) | [Phế nang](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=lung&layer=2) | [Hàng rào khí – máu](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=air-blood) | Theo dấu xanh ngọc và dấu vàng đi ngược chiều nhau. |
+| [Thận](https://trongcheckmateking.github.io/Biology/atlas.html?organ=Kidney) | [Vỏ thận](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Kidney&layer=2) | [Hàng rào lọc](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=glomerulus) | Tách nội mô để xem các cửa sổ. Ghép lại và theo đường dịch lọc. |
+
+Hai mũi tên trên mô hình chuyển qua các cấu trúc chưa bóc. Thanh chuyển cấp giữ trạng thái trong phiên quan sát một cơ quan. **Sao chép liên kết** gửi mã mẫu và số thứ tự cấu trúc, không kèm góc máy, thông tin cá nhân hoặc từ khóa tìm kiếm. Nếu trình duyệt chặn sao chép, hãy chọn địa chỉ hiện ra.
+
 ## Bắt đầu với atlas
 
 - Nhấn `/` hoặc chọn ô tìm kiếm. Thử “da day”, “tam that trai” và “thap than”. Kết quả dẫn trực tiếp tới cơ quan, vùng giải phẫu hoặc phần trong mẫu phóng đại. **Hỏi về cơ thể** tìm theo nội dung câu hỏi.
 - Chọn một hệ ở thanh bên hoặc bấm **Khám phá ngẫu nhiên**. Đọc **Bạn có biết?** để hiểu hiện tượng quen thuộc, rồi chuyển sang **Cấu tạo** hoặc **Cơ chế** nếu muốn xem sâu hơn.
-- Nhấn **Vị trí trên cơ thể** để chuyển từ một cơ quan sang góc nhìn toàn thân. **Xem bên trong** cắt trực tiếp mô hình đang xem. Kéo thanh độ sâu, đổi mặt phẳng hoặc đảo phía giữ lại. Trong [mặt cắt tim](https://trongcheckmateking.github.io/Biology/atlas.html?organ=heart&inside=1), nhấn **Theo dòng máu** rồi theo mũi tên để xem lần lượt cả bốn buồng. Thanh bên Atlas cho phép chọn trực tiếp cơ quan trong hệ đang mở. **Xem bên ngoài** đóng lát cắt. **Bóc lớp mô** mở mẫu minh họa riêng ở tỉ lệ khác. Cả 27 mô hình đều có gợi ý quan sát và liên kết tới chương sách.
+- Nhấn **Vị trí trên cơ thể** để chuyển từ một cơ quan sang góc nhìn toàn thân. **Xem bên trong** cắt trực tiếp mô hình đang xem. Kéo thanh độ sâu, đổi mặt phẳng hoặc đảo phía giữ lại. Trong [mặt cắt tim](https://trongcheckmateking.github.io/Biology/atlas.html?organ=heart&inside=1), nhấn **Theo dòng máu** rồi theo mũi tên để xem lần lượt cả bốn buồng. Thanh bên Atlas cho phép chọn trực tiếp cơ quan trong hệ đang mở. **Xem bên ngoài** đóng lát cắt. Chọn mẫu ở giữa thanh chuyển cấp hoặc **Bóc lớp mô** để mở hình minh họa ở tỉ lệ khác. Cả 27 mô hình đều có gợi ý quan sát và liên kết tới chương sách.
 - Tại mặt cắt, chọn một vùng giải phẫu để đặt độ sâu theo vị trí của vùng. **Xem trong mẫu mô** mở cấu trúc được gợi ý ở tỉ lệ phóng đại. Chọn **Làm mờ lớp khác** để giữ các phần xung quanh làm mốc. Chọn **Ghép lại** để khôi phục. Thử [động mạch trong thận](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Kidney&detail=1).
 - Mỗi mẫu có chương OpenStax cho cấu trúc mới. Liên kết **Tiêu bản đối chiếu** mở Histology Guide ở các mẫu có tiêu bản phù hợp. Hãy xem thông tin loài, vị trí lấy mẫu và phương pháp nhuộm tại trang gốc. Hình 3D là sơ đồ dựng thủ công, có phóng đại chọn lọc và không dùng để chẩn đoán.
 - **Bóc lớp 3D** có 35 mẫu với 195 mục có thể chọn. Mỗi mục có mô tả. Chọn một phần rồi **Bóc lớp**, **Hoàn tác**, **Tách riêng** hoặc **Ghép lại**. Kéo **Giãn lớp** để thấy tương quan giữa các phần. Có thể tạm dừng và tua từng pha khi đã tách.

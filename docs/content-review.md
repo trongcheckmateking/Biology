@@ -18,3 +18,15 @@ Không ghi thông tin nhận dạng, triệu chứng của người dùng hay d�
 | Nhật ký | Phân nhóm BMI theo CDC cho người từ 20 tuổi, dùng kết quả trước khi làm tròn. Ghi lại số đo huyết áp, không tự đánh giá tình trạng bệnh. | [CDC](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html), [AHA](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home) |
 
 Khi thẩm định tiếp, ưu tiên đối chiếu mốc giải phẫu và pha chuyển động với chuyên gia giải phẫu, nhờ chuyên gia di truyền kiểm tra các ví dụ phả hệ và đối chiếu tên vị thuốc với chuyên luận Dược điển Việt Nam. Kiểm tra tự động chỉ xác nhận sự hiện diện và cấu trúc của trích dẫn. Bản tin tự động là danh mục đọc thêm, tách khỏi nội dung đã biên tập.
+
+## Phiên bản Từ cơ quan đến tế bào
+
+Ba mô hình minh họa được dựng riêng. Các nguồn dưới đây dùng để đối chiếu cấu tạo và cơ chế. Chưa có chuyên gia độc lập ký duyệt hình học, bản dịch hoặc pha hoạt ảnh.
+
+| Mẫu | Nội dung và giới hạn | Tài liệu |
+|---|---|---|
+| Tế bào cơ tim | Hai đầu tế bào nối qua đĩa xen. Dấu vàng tượng trưng cho sự lan truyền kích thích điện. Pha co và giãn được tách ra để dễ quan sát. | [OpenStax §19.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity) · [Nielsen và cộng sự, 2023](https://doi.org/10.1152/physrev.00021.2022) |
+| Hàng rào khí – máu | Mô phỏng một vùng mỏng của vách phế nang. Dấu màu biểu diễn hướng khuếch tán ròng qua mặt cắt, không mô tả quỹ đạo nhiệt của từng phân tử. | [OpenStax §22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) · [Miserocchi, 2023](https://doi.org/10.3389/fnetp.2023.1142245) |
+| Hàng rào lọc cầu thận | Lát minh họa trải phẳng từ máu đến khoang Bowman. Các chân nhỏ đan xen và màng khe được phóng đại. Vị trí lỗ và khe được căn để dễ quan sát đường lọc. Dịch lọc còn thay đổi dọc theo ống thận. | [OpenStax §25.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney) · [Scott và Quaggin, 2015](https://doi.org/10.1083/jcb.201410017) |
+
+Khi đối chiếu, thử xoay, tách và giãn từng lớp. So sánh mô hình đã ghép ở ba thời điểm đầu, giữa và cuối chu kỳ. Ghi riêng nhận xét về hình dạng, quan hệ không gian, hướng chuyển động và bản dịch. Ghi người duyệt và phiên bản khi có đánh giá thực tế.

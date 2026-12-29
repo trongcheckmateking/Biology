@@ -26,7 +26,7 @@ function specimen(id, build) {
   });
 }
 
-function makeSpecimen(def) {
+function makeSpecimen(def, magnification = 1) {
   const root = new T.Group(),
     sample = new T.Group();
   root.add(sample);
@@ -208,7 +208,9 @@ function makeSpecimen(def) {
   // Fit once, preserving user's magnification through peeling and reassembly.
   const box = new T.Box3().setFromObject(sample);
   const size = box.getSize(new T.Vector3());
-  root.scale.setScalar(Math.min(4.42 / size.x, 3.64 / size.y, 4.2 / size.z));
+  root.scale.setScalar(
+    magnification * Math.min(4.42 / size.x, 3.64 / size.y, 4.2 / size.z),
+  );
   const center = box.getCenter(new T.Vector3());
   root.position.copy(center).multiplyScalar(-root.scale.x);
   function highlight(selected, fade = false) {

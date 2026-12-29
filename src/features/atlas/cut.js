@@ -25,7 +25,7 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
       paragraph,
       element(
         "small",
-        "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.",
+        "Mặt cắt ẩn một phần cơ quan. Mẫu mô bên dưới là hình phóng đại dựng riêng.",
       ),
     );
     const target = element("select", "");
@@ -56,7 +56,7 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     const arrow = element("span", "");
     icon(arrow, "arrow-right");
     jump.append(label, title, arrow);
-    jump.onclick = () => ctx.sheets.open(id, true);
+    jump.onclick = () => ctx.sheets.open(id, { detail: true });
     guide.append(target, jump);
     if (id !== "heart") return;
     const row = element("div", "");

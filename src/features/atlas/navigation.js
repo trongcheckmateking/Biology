@@ -14,7 +14,7 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
   const studying = ctx.mode === 1,
     sectioning = ctx.mode === 4;
   document.body.classList.toggle("sectioning", sectioning);
-  $("sections").hidden = $("sectionCaption").hidden = !sectioning;
+  $("sections").hidden = $("sampleHeading").hidden = !sectioning;
   $("openSheets").classList.toggle("active", sectioning);
   $("openSheets").setAttribute("aria-pressed", sectioning);
   document.body.classList.toggle("studying", studying);
@@ -46,9 +46,9 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
           : ctx.resume
             ? study.openCourse(study.topic, study.level)
             : study.openCourse(atlasTopic);
-      if (sectioning && i !== 3 && catalog[sheets.id]) {
+      if (sectioning && i !== 3 && sheets.organ) {
         ctx.mode = i;
-        return choose(sheets.id, true);
+        return choose(sheets.organ, true);
       }
       if (studying && i !== 3) {
         const related = keys.find((k) => catalog[k][0] === study.topic);
@@ -73,6 +73,7 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
   );
   study.progress();
   discover.refresh(topic);
+  sheets.scales.render();
   $("title").textContent =
     (sectioning ? "Bóc lớp" : names[ctx.mode]) + " / " + topics[topic];
   return { studying, sectioning, topic };

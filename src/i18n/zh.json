@@ -1429,7 +1429,7 @@
     "sau": "后部",
     "Theo dòng máu": "追踪血流",
     "Chọn một buồng tim": "选择一个心腔",
-    "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.": "剖面仅隐藏部分模型。选择“组织分层”查看组织结构。",
+    "Mặt cắt ẩn một phần cơ quan. Mẫu mô bên dưới là hình phóng đại dựng riêng.": "切面会隐藏器官的一部分。下方的组织视图会打开单独制作的放大模型。",
     "Lọc mục lục": "筛选目录",
     "Tìm trong mục lục…": "查找主题…",
     "Không tìm thấy chủ đề phù hợp.": "未找到匹配的主题。",
@@ -1531,7 +1531,20 @@
     "Nội mô có cửa sổ": "有窗内皮",
     "Màng đáy cầu thận": "肾小球基底膜",
     "Chân nhỏ của podocyte": "足细胞足突",
-    "Màng khe lọc": "裂孔膜"
+    "Màng khe lọc": "裂孔膜",
+    "Cấp độ quan sát": "观察层级",
+    "Cơ quan": "器官",
+    "Thành tim": "心壁",
+    "Phế nang": "肺泡",
+    "Mặt cắt": "切面",
+    "Tế bào": "细胞",
+    "Đã sao chép": "已复制",
+    "Đã sao chép liên kết đến cấu trúc này.": "已复制此结构的链接。",
+    "Chọn và sao chép liên kết bên dưới.": "请选择并复制下方链接。",
+    "Liên kết đến cấu trúc": "此结构的链接",
+    "Cấu trúc trước": "上一个结构",
+    "Cấu trúc tiếp theo": "下一个结构",
+    "Đọc bài bách khoa": "阅读百科条目"
   },
   "topics": {
     "hinh": {

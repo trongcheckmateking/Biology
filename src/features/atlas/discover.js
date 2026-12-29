@@ -56,9 +56,9 @@ function createDiscovery(ctx, explore) {
     add(def.title, "Bóc lớp 3D", () => ctx.sheets.open(id));
     def.layers.forEach(([layer], i) =>
       add(layer, def.title, () => {
-        if (i === def.layers.length - 1) return ctx.sheets.open(id, true);
-        ctx.sheets.open(id);
-        ctx.$("sheetList").children[i].click();
+        if (i === def.layers.length - 1)
+          return ctx.sheets.open(id, { detail: true });
+        ctx.sheets.open(id, { layer: i });
       }),
     );
   }
@@ -152,8 +152,8 @@ function createDiscovery(ctx, explore) {
     });
   ctx.$("discover").onclick = () =>
     visit(
-      ctx.mode === 4 && catalog[ctx.sheets.id]
-        ? ctx.sheets.id
+      ctx.mode === 4 && ctx.sheets.organ
+        ? ctx.sheets.organ
         : ctx.mode === 1
           ? featured[ctx.study.topic]
           : ctx.key,
@@ -178,12 +178,7 @@ function createDiscovery(ctx, explore) {
     open.id = "inside";
     open.setAttribute("aria-controls", "cutPanel");
     open.onclick = explore.toggleCut;
-    const sample = element("button", "");
-    sample.id = "openSample";
-    icon(sample, "layers", "Bóc lớp mô");
-    sample.title = specimens.get(id).title;
-    sample.onclick = () => ctx.sheets.open(id);
-    ctx.$("solo").before(open, sample);
+    ctx.$("solo").before(open);
     explore.reflectCut();
     if (ctx.solo) icon(ctx.$("solo"), "map-pin", "Vị trí trên cơ thể");
     const lead = element("p", catalog[id][4]);

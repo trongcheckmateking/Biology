@@ -1,10 +1,12 @@
+import { createScales, organFor, restorePose } from "./scales.js";
+import { createLayerLink } from "./layer-link.js";
 import layerReferences from "../../../content/atlas/layer-references.json";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/featured.json";
 import { readingLink } from "../../ui/reading.js";
 import { sourcePanel } from "../../ui/sources.js";
 import { icon } from "../../ui/icons.js";
-const { topics, catalog } = content1;
+const { topics } = content1;
 const { featured } = content2;
 import { specimens, makeSpecimen } from "./specimens.js";
 import { createPlayback } from "../../ui/physiology.js";
@@ -14,8 +16,10 @@ function createSections(ctx) {
     selected,
     alone,
     fade = false,
-    openDetail = false;
+    pending;
   const hidden = [];
+  const scales = createScales(ctx);
+  const setLink = createLayerLink(ctx.$);
   const playback = createPlayback(ctx.$("sectionCycle"), ctx.draw);
   const current = () => specimens.get(id);
   const forTopic = (i, other = false) =>
@@ -27,8 +31,14 @@ function createSections(ctx) {
     for (const s of items) opt.append(new Option(s.title, s.id));
     if (items.length) ctx.$("specimen").append(opt);
   }
-  function open(next, detail = false) {
-    openDetail = detail;
+  function open(
+    next,
+    { detail = false, layer = 0, resume = false, highlight = false } = {},
+  ) {
+    pending = scales.enter(next, resume, detail) ?? {
+      selected: detail ? specimens.get(next).layers.length - 1 : layer,
+      fade: detail || highlight,
+    };
     id = next;
     ctx.mode = 4;
     ctx.resume = false;
@@ -60,6 +70,9 @@ function createSections(ctx) {
       : hidden.length
         ? "Đã bóc " + hidden.length + " / " + def.layers.length + " cấu trúc"
         : "Chạm để chọn · Chạm đúp để tách";
+    ctx.$("layerNumber").textContent = selected + 1 + " / " + def.layers.length;
+    ctx.$("previousLayer").disabled = ctx.$("nextLayer").disabled =
+      hidden.length === def.layers.length - 1;
     ctx.$("unpeel").disabled = !hidden.length;
     ctx.$("peel").disabled = alone || hidden.length >= def.layers.length - 1;
     ctx.$("spread").disabled = alone;
@@ -76,6 +89,7 @@ function createSections(ctx) {
     model.highlight(selected, faded);
     ctx.$("sampleChapter").hidden = selected !== def.layers.length - 1;
     ctx.$("sampleBook").hidden = selected === def.layers.length - 1;
+    setLink(id, selected);
     showReference(part[0]);
     ctx.draw();
   }
@@ -85,24 +99,40 @@ function createSections(ctx) {
     if (twice) alone = !alone;
     show();
   }
+  function step(direction) {
+    const n = model.groups.length;
+    let i = selected;
+    do i = (i + n + direction) % n;
+    while (hidden.includes(i));
+    select(i);
+  }
+  ctx.$("previousLayer").onclick = () => step(-1);
+  ctx.$("nextLayer").onclick = () => step(1);
   ctx.$("fadeOthers").onclick = () => {
     fade = !fade;
     show();
   };
-  function restore(detail = false) {
-    selected = detail ? current().layers.length - 1 : 0;
-    fade = detail;
-    alone = false;
-    hidden.length = 0;
-    ctx.$("spread").value = 0;
+  function snapshot() {
+    return {
+      selected,
+      fade,
+      alone,
+      hidden: [...hidden],
+      spread: ctx.$("spread").value,
+      playback: playback.snapshot(),
+    };
+  }
+  function restore(state = {}) {
+    selected = state.selected ?? 0;
+    fade = state.fade ?? false;
+    alone = state.alone ?? false;
+    hidden.splice(0, hidden.length, ...(state.hidden ?? []));
+    ctx.$("spread").value = state.spread ?? 0;
     show();
   }
   ctx.$("peel").onclick = () => {
     hidden.push(selected);
-    const n = model.groups.length;
-    do selected = (selected + 1) % n;
-    while (hidden.includes(selected));
-    show();
+    step(1);
   };
   ctx.$("unpeel").onclick = () => {
     alone = false;
@@ -124,12 +154,6 @@ function createSections(ctx) {
     );
   ctx.$("specimen").onchange = (e) => open(e.target.value);
   ctx.$("toCourse").onclick = () => ctx.study.openCourse(current().topic);
-  ctx.$("toOrgan").onclick = () => {
-    ctx.mode = 0;
-    if (ctx.solo && ctx.key === id) ctx.update();
-    else ctx.choose(id, true);
-    window.scrollTo(0, 0);
-  };
   function showReference(layer) {
     const reference = layerReferences[layer];
     const slide = ctx.$("sampleSlide");
@@ -174,12 +198,14 @@ function createSections(ctx) {
   function enter() {
     const def = current();
     ctx.body.visible = false;
-    model = makeSpecimen(def);
+    const cell = !!organFor(id) && organFor(id) !== id;
+    model = makeSpecimen(def, cell ? 1.18 : 1);
     ctx.pivot.add(model.root);
     ctx.$("specimen").value = id;
     ctx.$("sectionCaption").firstElementChild.textContent = def.title;
-    ctx.$("observeSheet").textContent = def.observe;
-    ctx.$("toOrgan").hidden = !catalog[id];
+    ctx.$("cellHint").hidden = !cell;
+    ctx.$("observeTitle").hidden = ctx.$("observeSheet").hidden = cell;
+    ctx.$(cell ? "cellHint" : "observeSheet").textContent = def.observe;
     ctx.$("sectionSources").replaceChildren(sourcePanel(id));
     ctx.buttons(
       "sheetList",
@@ -197,10 +223,12 @@ function createSections(ctx) {
       row.append(document.createElement("em"));
     });
     citations(def);
-    restore(openDetail);
-    openDetail = false;
+    restore(pending);
     playback.show(model);
+    if (pending?.playback) playback.restore(pending.playback);
     ctx.home();
+    restorePose(ctx, pending?.pose);
+    pending = undefined;
   }
   function pick(ray, twice) {
     const hit = ray.intersectObjects(
@@ -223,6 +251,11 @@ function createSections(ctx) {
     enter,
     destroy,
     forTopic,
+    snapshot,
+    scales,
+    get organ() {
+      return organFor(id);
+    },
     pick,
     pause: playback.pause,
     get model() {

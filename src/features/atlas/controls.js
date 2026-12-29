@@ -1,4 +1,5 @@
 import * as T from "three";
+import { layerIndex } from "./layer-link.js";
 import { atlas } from "./atlas.js";
 import { specimens } from "./specimens.js";
 import { turnTo, stopView } from "../../ui/ui.js";
@@ -209,8 +210,15 @@ export function bindControls(
         breathing.enable();
       return;
     }
-    if (specimens.has(params.get("sheet")))
-      return sheets.open(params.get("sheet"), params.get("detail") === "1");
+    const sheet = specimens.get(params.get("sheet"));
+    if (sheet) {
+      const layer = layerIndex(params.get("layer"), sheet.layers.length);
+      return sheets.open(sheet.id, {
+        detail: layer === undefined && params.get("detail") === "1",
+        layer,
+        highlight: layer !== undefined,
+      });
+    }
     if (part && /^\d+$/.test(part) && Number(part) < courses.length) {
       const view = Number(params.get("view"));
       return study.openCourse(Number(part), [1, 2].includes(view) ? view : 0);
