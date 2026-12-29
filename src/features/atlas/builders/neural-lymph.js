@@ -50,6 +50,30 @@ specimen("cord", (s) => {
       -side * 0.56;
     tube(3, root, 0.089);
     tube(4, motor, 0.089);
+    const soma = [0.71 * side, -0.54, 0.277];
+    oval(s.detail, soma, [0.135, 0.118, 0.078]);
+    oval(s.detail, [0.71 * side, -0.54, 0.349], 0.049, 0x855066);
+    for (let j = 0; j < 6; j++) {
+      const a = 0.57 + j * 0.92;
+      const branch = (angle, r) => [
+        side * (0.71 + r * Math.cos(angle)),
+        -0.54 + r * Math.sin(angle),
+        0.277,
+      ];
+      const fork = branch(a, 0.19);
+      tube(s.detail, [soma, fork, branch(a + 0.24, 0.287)], 0.017);
+      tube(s.detail, [fork, branch(a - 0.31, 0.25)], 0.012);
+    }
+    tube(
+      s.detail,
+      [
+        soma,
+        [side * 0.96, -0.763, 0.191],
+        [side * 1.25, -0.95, 0.163],
+        [side * 2, -0.69, 0.119],
+      ],
+      0.033,
+    );
     if (side === 1) {
       const link = [
         [0.86, 0.79, 0.22],
@@ -122,6 +146,18 @@ specimen("Spleen", (s) => {
       [0.95, -0.25, 0.08],
       end,
     ];
+    const sheath = [];
+    for (let j = 0; j < 36; j++) {
+      const f = j / 35,
+        phi = 2.4 * j;
+      sheath.push([
+        x + 0.24 - 0.46 * f + 0.038 * Math.cos(phi),
+        y - 0.11 + 0.261 * f + 0.063 * Math.cos(phi),
+        0.19 + 0.077 * Math.sin(phi),
+        0.036,
+      ]);
+    }
+    cells(s.detail, sheath);
     tube(3, a, 0.043);
     tube(3, b, 0.038, 0x664673);
     flow(
@@ -152,6 +188,16 @@ specimen("node", (s) => {
     const x = 1.29 * Math.cos(a),
       y = 1.47 * Math.sin(a);
     oval(1, [x, y, -0.401], 0.168, 0xdcc7a6);
+    if (j % 3 !== 1) {
+      oval(s.detail, [x, y, -0.269], [0.092, 0.101, 0.058]);
+      const cells = Array.from({ length: 12 }, (_, k) => [
+        x + 0.066 * Math.cos(2.4 * k),
+        y + 0.066 * Math.sin(2.4 * k),
+        -0.225,
+        0.019,
+      ]);
+      s.cells(s.detail, cells, 0xffe0ac);
+    }
     if (j % 3) continue;
     const origin = [2.24 * Math.cos(a), 2.42 * Math.sin(a), -0.47];
     const path = [

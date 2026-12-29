@@ -762,3 +762,123 @@
     min-height: 42px;
   }
 }
+
+/* A specimen has a different scale from the organ mesh. Keep the jump explicit. */
+#lookup #cutTarget {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+  padding: 9px 8px;
+  margin: 12px 0 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #809d9977;
+}
+#cutTarget option {
+  color: CanvasText;
+  background: Canvas;
+}
+#lookup #tissueJump {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  margin: 12px 0 0;
+  padding: 11px 13px;
+  width: 100%;
+  text-align: left;
+  color: #155a47;
+  background: #e0eee7;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#tissueJump strong {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+#tissueJump .iconLabel {
+  grid-area: 1/2/3/3;
+}
+#lookup #tissueJump:hover {
+  background: #cae5d8;
+}
+#sections .sampleBar,
+#sampleCitations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+#sections .sampleBar {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+#sections .sampleBar button {
+  font-size: 16px;
+  gap: 6px;
+  padding: 8px;
+  min-height: 42px;
+  margin: 0;
+  border: 1px solid #809d9980;
+}
+#sections .sampleBar [aria-pressed="true"] {
+  background: #12604c;
+  color: white;
+}
+#sections #sectionInfo {
+  margin: 16px 0 5px;
+  padding: 0 0 0 12px;
+}
+#sections #sectionInfo h3 {
+  margin: 0 0 5px;
+  line-height: 1.16;
+}
+#sectionInfo p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 17px;
+}
+#sampleCitations {
+  margin: 6px 0 8px 15px;
+}
+#sampleCitations a {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+#sampleCitations a svg {
+  width: 15px;
+  height: 15px;
+}
+#sampleCitations [hidden] {
+  display: none;
+}
+[data-mode="dark"] #lookup #tissueJump,
+[data-mode="dark"] #sections .sampleBar [aria-pressed="true"] {
+  color: #92ebcb;
+  background: #1d4036;
+}
+[data-mode="dark"] #lookup #tissueJump:hover {
+  background: #295244;
+}
+@media (max-width: 740px) {
+  #sections .sampleBar {
+    gap: 5px;
+  }
+  #sections .sampleBar button {
+    font-size: 15px;
+    padding: 7px;
+    gap: 4px;
+  }
+  #sections #sectionInfo p {
+    font-size: 16px;
+  }
+  #cutGuide :is(select, button, a) {
+    scroll-margin-top: clamp(288px, 49dvh, 480px);
+  }
+}

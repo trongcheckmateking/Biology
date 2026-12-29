@@ -15,6 +15,11 @@ specimen("Kidney", (s) => {
     ]);
   }
   cells(1, dots, 0xe2976e);
+  // Interlobar branches pass between pyramids and turn along their bases.
+  const hilum = [1.51, 0.44, 0.11],
+    fork = [0.43, 0.21, 0.18];
+  tube(s.detail, [hilum, [0.9, 0.42, 0.18], fork], 0.072);
+  const arteries = [];
   for (let j = 0; j < 8; j++) {
     const a = 0.91 + j * 0.633;
     const p = (f, d = 0, z = 0.08) => [
@@ -22,6 +27,30 @@ specimen("Kidney", (s) => {
       1.92 * f * Math.sin(a + d),
       z,
     ];
+    const sign = j < 4 ? -1 : 1;
+    const spoke = sign * 0.31;
+    const start = p(0.39, spoke, 0.23);
+    const arc = Array.from({ length: 9 }, (_, k) =>
+      p(0.794, spoke * (1 - k / 4), 0.085),
+    );
+    const path = [
+      fork,
+      [0.06, 0.29 * Math.sin(a), 0.192],
+      start,
+      p(0.62, spoke, 0.137),
+      arc[0],
+    ];
+    tube(s.detail, path, 0.034);
+    tube(s.detail, arc, 0.026);
+    for (let n = 1; n < 8; n += 2) {
+      const delta = spoke * (1 - n / 4);
+      tube(
+        s.detail,
+        [arc[n], p(0.84, delta, 0.076), p(0.89, delta + 0.015, 0.051)],
+        0.014,
+      );
+      arteries.push([...p(0.89, delta + 0.015, 0.051), 0.023]);
+    }
     const tip = p(0.395),
       left = p(0.74, -0.232),
       right = p(0.74, 0.232);
@@ -68,6 +97,7 @@ specimen("Kidney", (s) => {
       0.68,
     );
   }
+  cells(s.detail, arteries);
   oval(4, [0.39, -0.07, 0.24], [0.37, 0.43, 0.17]);
   const out = [
     [0.45, -0.14, 0.24],
@@ -106,6 +136,23 @@ specimen("adrenal", (s) => {
   }
   cells(1, cells1, 0xe69248);
   cells(2, cells2, 0xdd9d60);
+  for (let i = 0; i < 27; i++) {
+    const a = (i * tau) / 27;
+    const path = [
+      f(a, 0.927, -0.492),
+      f(a + 0.047, 0.806, -0.308),
+      f(a, 0.637, -0.307),
+      f(a - 0.049, 0.51, -0.149),
+      f(a, 0.38, 0.045),
+      f(a + 0.05, 0.2, 0.104),
+    ];
+    tube(s.detail, path, 0.019);
+    tube(
+      s.detail,
+      [path[2], f(a + 0.09, 0.73, -0.307), f(a + 0.16, 0.81, -0.304)],
+      0.012,
+    );
+  }
   const nerve = [
     [-2.15, -0.95, 0.17],
     [-1.21, -0.44, 0.15],
@@ -187,6 +234,35 @@ specimen("Liver", (s) => {
       radial(a, 0.23, 0.16),
     ];
     tube(2, path, 0.086);
+    // Cells on the sinusoidal lining, well separated from canaliculi.
+    for (const [k, r] of [
+      [1, 1.4],
+      [2, 0.88],
+    ]) {
+      const angle = a + (k === 1 ? -0.033 : 0.06);
+      const cell = s.oval(
+        s.detail,
+        radial(angle, r, 0.235),
+        [0.109, 0.067, 0.056],
+      );
+      cell.rotation.z = angle;
+      s.oval(
+        s.detail,
+        radial(angle, r, 0.286),
+        [0.045, 0.031, 0.019],
+        0x644478,
+      );
+      for (const offset of [-0.099, 0.099])
+        tube(
+          s.detail,
+          [
+            path[k],
+            radial(angle + offset * 0.34, r + 0.076, 0.231),
+            radial(angle + offset, r + 0.126, 0.16),
+          ],
+          0.016,
+        );
+    }
     flow(
       2,
       path.map(([x, y, z]) => [x, y, z + 0.099]),

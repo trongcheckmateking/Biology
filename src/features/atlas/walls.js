@@ -1,14 +1,25 @@
+import { lineWall, coupleWall, foldsAt, squeeze } from "./builders/tunics.js";
 import { specimen } from "./specimens.js";
 import { redCellGeometry } from "../../ui/physiology.js";
 import * as T from "three";
 // A longitudinal window through a tube. Each tunic has its own outer and
 // inner surfaces, two cut edges and annular ends. No alpha sorting or masks.
-function wallShell(x0, x1, inner, outer, gap, relief, segments = 40, arc = 72) {
+function wallShell(
+  x0,
+  x1,
+  inner,
+  outer,
+  gap,
+  relief,
+  segments = 40,
+  arc = 72,
+  stop = 2 * Math.PI - gap,
+) {
   const positions = [],
     triangles = [];
   const point = (u, v, side) => {
     const x = x0 + (x1 - x0) * u,
-      a = gap + v * (2 * Math.PI - 2 * gap);
+      a = gap + v * (stop - gap);
     const r = (side ? outer : inner) + relief(x, a, side);
     return [x, r * Math.sin(a), r * Math.cos(a)];
   };
@@ -35,6 +46,39 @@ function wallShell(x0, x1, inner, outer, gap, relief, segments = 40, arc = 72) {
   geo.computeVertexNormals();
   return geo;
 }
+// Anterior tracheal window with successive C-shaped rings. Intrapulmonary
+// bronchi instead have discontinuous, staggered plates in the wall.
+function cartilage(s, end, inner, outer, walls) {
+  const trachea = s.id === "Trachea";
+  const bands = trachea ? 7 : 5;
+  const width = (end + 2.44) / bands;
+  for (let j = 0; j < bands; j++) {
+    const n = trachea ? 1 : 3 + (j % 2);
+    const left = -2.44 + j * width;
+    for (let i = 0; i < n; i++) {
+      const start = 1.09 + (i * 4.1) / n;
+      const relief = (x, a, top) => {
+        const round =
+          0.5 + 0.5 * Math.cos(((x - left - width * 0.45) * 6.28) / width);
+        return top
+          ? -0.054 * (1 - round) + 0.014 * Math.sin(6 * a + 2 * j)
+          : 0.005;
+      };
+      const part = wallShell(
+        left + width * (0.06 + 0.06 * (i % 2)),
+        left + width * (trachea ? 0.84 : 0.81 + 0.08 * Math.cos(i + j)),
+        inner,
+        outer,
+        start + 0.015,
+        relief,
+        6,
+        trachea ? 64 : 18,
+        start + 4.1 / n - (trachea ? 0.02 : 0.095),
+      );
+      walls.push([s.mesh(1, part), null]);
+    }
+  }
+}
 function hollow(s) {
   const { groups, id, mesh, track, sample, oval, pulse, tau, cells } = s;
   sample.rotation.set(0.04, -0.57, 0.35, "ZXY");
@@ -43,7 +87,7 @@ function hollow(s) {
   const gut = ["Jejunum", "colon", "Duodenum"].includes(id);
   const smooth = id === "Gallbladder" || id === "Urinary bladder";
   const valve = id === "vein";
-  const last = groups.length - 1;
+  const last = s.detail - 1;
   const radii = {
     artery: [1.38, 1.17, 0.81, 0.72],
     vein: [1.34, 1.16, 1.03, 0.95],
@@ -59,6 +103,10 @@ function hollow(s) {
   for (let i = 0; i < last; i++) {
     const end = (1.58 * i) / (last - 1) + 0.48;
     const folds = i === last - 1 && !air && !blood;
+    if (air && i === 1) {
+      cartilage(s, end, radii[2], radii[1], walls);
+      continue;
+    }
     const geo = wallShell(
       -2.44,
       end,
@@ -68,13 +116,7 @@ function hollow(s) {
       (x, a, outer) => {
         const b =
           0.016 * Math.sin(3 * x + 4 * a) + 0.009 * Math.sin(5 * x - 7 * a);
-        if (!outer && folds) {
-          const f = gut
-            ? x * 15 + 1.3 * Math.cos(3 * a)
-            : a * 11 + 1.1 * Math.sin(3 * x);
-          return b - 0.085 * (1 + Math.sin(f));
-        }
-        if (outer && air && i === 1) return b - 0.052 * (1 + Math.cos(13 * x));
+        if (!outer && folds) return b - foldsAt(id, x, a);
         if (outer && i > 0 && i < last - 1)
           return b + 0.014 * Math.sin(i === 1 ? 28 * a : 27 * x - 2 * a);
         return b;
@@ -90,10 +132,11 @@ function hollow(s) {
     if (dynamic) geo.attributes.position.setUsage(T.DynamicDrawUsage);
     walls.push([obj, dynamic ? geo.attributes.position.array.slice() : null]);
   }
+  lineWall(s, radii);
+  if (!blood && !air && !smooth) coupleWall(s);
   // Stroke volume, airway tone, radial filling or a travelling squeeze.
   track((t) => {
-    const centre = 5.85 * t - 3.1,
-      systole = pulse(Math.min(1, t * 1.65));
+    const systole = pulse(Math.min(1, t * 1.65));
     for (const [m, rest] of walls) {
       if (!rest) {
         // Uniform changes in radius need only a transform, not a vertex upload.
@@ -102,6 +145,7 @@ function hollow(s) {
         else if (id === "bronchi") k -= 0.14 * pulse(t);
         else if (smooth) k += (id === "Gallbladder" ? -0.18 : 0.18) * pulse(t);
         m.scale.set(1, k, k);
+        if (m === walls[0][0]) groups[s.detail].scale.set(1, k, k);
         continue;
       }
       const a = m.geometry.attributes.position;
@@ -111,11 +155,7 @@ function hollow(s) {
         const x = rest[j];
         if (x !== prev) {
           prev = x;
-          k =
-            1 -
-            0.25 *
-              Math.exp(-(((x - centre) / 0.49) ** 2)) *
-              Math.min(1, t * 10, (1 - t) * 10);
+          k = squeeze(x, t);
         }
         a.array[j + 1] = rest[j + 1] * k;
         a.array[j + 2] = rest[j + 2] * k;
@@ -195,25 +235,18 @@ function hollow(s) {
       for (let j = 0; j < 20; j++)
         for (let a = 1; a < 5.3; a += 0.15) {
           const x = -2.29 + j * 0.22;
-          const r = 0.53 - 0.08 * Math.sin(x * 15 + 1.3 * Math.cos(3 * a));
-          pts.push([x, r * Math.sin(a), r * Math.cos(a), 0.036, 0.063, 0.065]);
+          const r = radii.at(-1) - foldsAt(id, x, a) - 0.045;
+          pts.push([
+            x,
+            r * Math.sin(a),
+            r * Math.cos(a),
+            0.043,
+            0.045,
+            0.106,
+            a,
+          ]);
         }
-      const villi = cells(last - 1, pts, 0xffad85);
-      const mat = new T.Matrix4(),
-        v = new T.Vector3();
-      track((t) => {
-        const centre = 5.85 * t - 3.1;
-        pts.forEach(([x, y, z, a, b, c], j) => {
-          const k =
-            1 -
-            0.25 *
-              Math.exp(-(((x - centre) / 0.49) ** 2)) *
-              Math.min(1, t * 10, (1 - t) * 10);
-          mat.makeScale(a, b, c).setPosition(v.set(x, y * k, z * k));
-          villi.setMatrixAt(j, mat);
-        });
-        villi.instanceMatrix.needsUpdate = true;
-      });
+      coupleWall(s, [cells(last - 1, pts, 0xffad85)]);
     }
     const bolus = oval(last, [0, 0, 0], 1, undefined, "signal");
     track((t) => {

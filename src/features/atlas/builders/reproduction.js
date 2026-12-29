@@ -32,6 +32,7 @@ specimen("ovary", (s) => {
     );
   const follicle = oval(3, [1.44, 0.11, 0.016], 0.4);
   const egg = oval(3, [1.64, 0.16, 0.4], 0.134, 0xffde99);
+  const zona = s.mesh(s.detail, new T.TorusGeometry(1.12, 0.14, 12, 48));
   const points = contour(
     0.352,
     0.337,
@@ -50,6 +51,8 @@ specimen("ovary", (s) => {
     egg.scale.setScalar(
       Math.max(0.001, 0.127 * (1 - T.MathUtils.smoothstep(t, 0.64, 0.74))),
     );
+    zona.position.copy(egg.position);
+    zona.scale.copy(egg.scale);
     luteal.scale.setScalar(
       Math.max(
         0.001,
@@ -70,6 +73,26 @@ specimen("testis", (s) => {
         ...radial(a + 0.083 * (k % 2), 1.348 - 0.178 * k, -0.137),
         0.101,
       ]);
+    if (j % 3 === 0) {
+      const body = [
+        radial(a, 1.48, -0.096),
+        radial(a + 0.04, 1.29, -0.025),
+        radial(a - 0.032, 0.98, -0.024),
+        radial(a, 0.674, 0.039),
+      ];
+      tube(s.detail, body, 0.062);
+      oval(s.detail, body[1], [0.095, 0.092, 0.073], 0x46737b);
+      for (const side of [-1, 1])
+        tube(
+          s.detail,
+          [
+            body[2],
+            radial(a + 0.105 * side, 0.86, 0.004),
+            radial(a + 0.122 * side, 0.686, 0.012),
+          ],
+          0.027,
+        );
+    }
     if (j % 4 === 0) {
       flow(
         2,
@@ -111,12 +134,37 @@ specimen("uterus", (s) => {
     ]);
     tube(3, p, 0.037, j % 2 ? 0x9e3138 : 0xf6c59c);
   }
+  let movingVessels;
+  for (let j = 0; j < 5; j++) {
+    const x = -1.61 + j * 0.805;
+    tube(
+      s.detail,
+      [
+        [x, 0.37, 0.982],
+        [x, 0.14, 0.991],
+        [x, -0.13, 1],
+      ],
+      0.032,
+      0x9b303f,
+    );
+    const spiral = Array.from({ length: 48 }, (_, n) => [
+      x + 0.072 * Math.sin(0.67 * n),
+      -0.13 - 0.022 * n,
+      1.025 + 0.066 * Math.cos(0.67 * n),
+    ]);
+    movingVessels = tube(s.detail, spiral, 0.022);
+  }
   const layer = groups[3];
   track((t) => {
     const k =
       1 -
       0.75 * T.MathUtils.smoothstep(t, 0, 0.31) +
       0.75 * T.MathUtils.smoothstep(t, 0.34, 0.92);
+    for (const m of groups[s.detail].children) {
+      if (m.material !== movingVessels) continue;
+      m.scale.y = k;
+      m.position.y = -0.13 * (1 - k);
+    }
     for (const m of layer.children) {
       m.scale.y = k;
       m.position.y = -0.13 * (1 - k);
@@ -147,7 +195,25 @@ specimen("mitochondrion", (s) => {
       ],
       0.058,
     );
-    oval(2, [x + 0.18, 0.19 * side, 0.09], 0.074, 0x804357);
+    const yHead = 0.19 * side;
+    tube(
+      s.detail,
+      [
+        [x + 0.11, yHead, 0.068],
+        [x + 0.282, yHead, 0.09],
+      ],
+      0.027,
+    );
+    oval(s.detail, [x + 0.114, yHead, 0.074], [0.054, 0.079, 0.055], 0x804357);
+    const head = Array.from({ length: 6 }, (_, i) => [
+      x + 0.284,
+      yHead + 0.056 * Math.sin(i * 1.047),
+      0.094 + 0.056 * Math.cos(i * 1.047),
+      0.062,
+      0.046,
+      0.046,
+    ]);
+    s.cells(s.detail, head);
     flow(
       2,
       [

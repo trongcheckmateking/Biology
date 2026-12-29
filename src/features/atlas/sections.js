@@ -1,5 +1,6 @@
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/featured.json";
+import { readingLink } from "../../ui/reading.js";
 import { sourcePanel } from "../../ui/sources.js";
 import { icon } from "../../ui/icons.js";
 const { topics, catalog } = content1;
@@ -10,7 +11,9 @@ function createSections(ctx) {
   let id = "Kidney",
     model,
     selected,
-    alone;
+    alone,
+    fade = false,
+    openDetail = false;
   const hidden = [];
   const playback = createPlayback(ctx.$("sectionCycle"), ctx.draw);
   const current = () => specimens.get(id);
@@ -23,7 +26,8 @@ function createSections(ctx) {
     for (const s of items) opt.append(new Option(s.title, s.id));
     if (items.length) ctx.$("specimen").append(opt);
   }
-  function open(next) {
+  function open(next, detail = false) {
+    openDetail = detail;
     id = next;
     ctx.mode = 4;
     ctx.resume = false;
@@ -65,7 +69,12 @@ function createSections(ctx) {
     );
     ctx.$("onlySheet").setAttribute("aria-pressed", alone);
     model.spread(alone ? 0 : +ctx.$("spread").value / 100);
-    model.highlight(selected);
+    const faded = fade && !alone;
+    ctx.$("fadeOthers").disabled = alone;
+    ctx.$("fadeOthers").setAttribute("aria-pressed", String(faded));
+    model.highlight(selected, faded);
+    ctx.$("sampleChapter").hidden = selected !== def.layers.length - 1;
+    ctx.$("sampleBook").hidden = selected === def.layers.length - 1;
     ctx.draw();
   }
   function select(i, twice = false) {
@@ -74,8 +83,13 @@ function createSections(ctx) {
     if (twice) alone = !alone;
     show();
   }
-  function restore() {
-    selected = 0;
+  ctx.$("fadeOthers").onclick = () => {
+    fade = !fade;
+    show();
+  };
+  function restore(detail = false) {
+    selected = detail ? current().layers.length - 1 : 0;
+    fade = detail;
     alone = false;
     hidden.length = 0;
     ctx.$("spread").value = 0;
@@ -92,7 +106,7 @@ function createSections(ctx) {
     alone = false;
     select(hidden.pop());
   };
-  ctx.$("restoreSheet").onclick = restore;
+  ctx.$("restoreSheet").onclick = () => restore();
   ctx.$("onlySheet").onclick = () => select(selected, true);
   ctx.$("spread").oninput = () => {
     model.spread(+ctx.$("spread").value / 100);
@@ -114,6 +128,27 @@ function createSections(ctx) {
     else ctx.choose(id, true);
     window.scrollTo(0, 0);
   };
+  function citations(def) {
+    const box = ctx.$("sampleCitations");
+    const book = (id, key) => {
+      const link = readingLink(key);
+      link.id = id;
+      link.prepend("OpenStax ");
+      return link;
+    };
+    box.replaceChildren(
+      book("sampleBook", def.source),
+      book("sampleChapter", def.refs.chapter),
+    );
+    if (!def.refs.slide) return;
+    const slide = document.createElement("a");
+    slide.href = "https://histologyguide.com" + def.refs.slide;
+    slide.target = "_blank";
+    slide.rel = "noopener noreferrer";
+    slide.title = "Mẫu tham khảo có thể khác loài hoặc cách nhuộm.";
+    icon(slide, "arrow-up-right", "Tiêu bản đối chiếu", true);
+    box.append(slide);
+  }
   function enter() {
     const def = current();
     ctx.body.visible = false;
@@ -139,7 +174,9 @@ function createSections(ctx) {
       row.prepend(num, chip);
       row.append(document.createElement("em"));
     });
-    restore();
+    citations(def);
+    restore(openDetail);
+    openDetail = false;
     playback.show(model);
     ctx.home();
   }

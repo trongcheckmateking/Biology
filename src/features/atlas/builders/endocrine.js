@@ -18,6 +18,13 @@ specimen("Thyroid gland", (s) => {
         0.077,
       );
   }
+  for (const a of [0.43, 1.94, 3.45, 4.87]) {
+    for (let i = 0; i < 3; i++) {
+      const phi = a + 0.104 * i;
+      oval(s.detail, radial(phi, 1.605, 0.196), [0.106, 0.101, 0.103]);
+      oval(s.detail, radial(phi, 1.605, 0.292), 0.044, 0x465685);
+    }
+  }
   cells(1, ep);
   cells(1, nu, 0x733659);
   for (const side of [-1, 1]) {
@@ -66,6 +73,21 @@ specimen("pituitary", (s) => {
       [0.47 + 0.16 * j, -1.13, 0.76],
     ];
     tube(1, venule, 0.04);
+    const loops = Array.from({ length: 12 }, (_, k) => [
+      x + 0.088 * Math.sin(k * 1.77),
+      -0.41 - 0.071 * k,
+      0.928 + 0.024 * Math.sin(k * 0.41),
+    ]);
+    tube(s.detail, loops, 0.031);
+    if (j < 5)
+      for (const k of [2, 6, 9]) {
+        const [u, v, w] = loops[k];
+        tube(
+          s.detail,
+          [loops[k], [u + 0.156, v - 0.087, w], [u + 0.31, v, w]],
+          0.018,
+        );
+      }
     tube(0, nerve, 0.031);
     oval(3, nerve.at(-1), 0.081, 0xe4b35a);
     if (j % 2 === 0) {
@@ -97,6 +119,10 @@ specimen("pituitary", (s) => {
 });
 specimen("Pancreas", (s) => {
   const { cells, tube, flow, tau, random } = s;
+  function ovalAtCentre(x, y) {
+    s.oval(s.detail, [x, y, 0.224], [0.086, 0.084, 0.092]);
+    s.oval(s.detail, [x, y, 0.31], 0.037, 0x536182);
+  }
   const acini = [],
     islets = [],
     nuclei = [];
@@ -104,6 +130,10 @@ specimen("Pancreas", (s) => {
     const a = 1.14 + j * 0.655,
       x = 1.48 * Math.cos(a),
       y = 1.47 * Math.sin(a);
+    for (let i = 0; i < 3; i++) {
+      const p = radial((i * tau) / 3, 0.083, 0);
+      ovalAtCentre(x + p[0], y + p[1]);
+    }
     for (let n = 0; n < 10; n++) {
       const b = (n * tau) / 10;
       acini.push([

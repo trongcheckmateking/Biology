@@ -1,6 +1,7 @@
 import { tissue } from "../../ui/tissue.js";
 import metadata from "../../../content/atlas/specimens.json";
 import * as T from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // A specimen is a separate schematic, not a subdivision of the atlas mesh.
 // Builders work in local drawing units. Only the displayed specimen owns resources.
 const specimens = new Map();
@@ -16,6 +17,7 @@ function specimen(id, build) {
     id,
     topic,
     title,
+    refs: metadata[id].refs,
     source,
     layers,
     cycle,
@@ -74,26 +76,55 @@ function makeSpecimen(def) {
     return obj;
   }
   // One draw for hundreds of cells, nuclei or fat lobules in the same layer.
+  let tiny;
   function cells(i, points, c, k) {
-    const obj = new T.InstancedMesh(small, material(i, c, k), points.length);
-    const mat = new T.Matrix4();
-    points.forEach(([x, y, z, a, b = a, d = a], j) => {
-      mat.makeScale(a, b, d);
+    const shape =
+      points.length > 200 ? (tiny ??= new T.SphereGeometry(1, 9, 6)) : small;
+    const obj = new T.InstancedMesh(shape, material(i, c, k), points.length);
+    const mat = new T.Matrix4(),
+      scale = new T.Vector3();
+    points.forEach(([x, y, z, a, b = a, d = a, angle = 0], j) => {
+      if (angle) mat.makeRotationX(-angle).scale(scale.set(a, b, d));
+      else mat.makeScale(a, b, d);
       mat.setPosition(x, y, z);
       obj.setMatrixAt(j, mat);
     });
     return put(i, obj);
   }
-  function tube(i, points, r, c, k, closed = false) {
+  // Static paths sharing a layer and material can be picked as one mesh.
+  const paths = new Map();
+  function tube(i, points, radius, c, k, closed = false) {
+    const r = Array.isArray(radius) ? radius[0] : radius;
     const path = new T.CatmullRomCurve3(points.map(vec), closed);
     const geo = new T.TubeGeometry(
       path,
-      Math.max(18, points.length * 5),
+      Math.max(10, points.length * 4),
       r,
-      r > 0.09 ? 24 : 12,
+      r > 0.09 ? 24 : r < 0.026 ? 8 : 12,
       closed,
     );
-    return mesh(i, geo, null, c, k);
+    // Taper each vessel along arc length without extra joins or draw calls.
+    if (Array.isArray(radius)) {
+      const { position, normal } = geo.attributes;
+      const { tubularSegments, radialSegments } = geo.parameters;
+      const offset = new T.Vector3(),
+        vertex = new T.Vector3();
+      for (let j = 0; j < position.count; j++) {
+        const u = Math.floor(j / (radialSegments + 1)) / tubularSegments;
+        vertex
+          .fromBufferAttribute(position, j)
+          .addScaledVector(
+            offset.fromBufferAttribute(normal, j),
+            (radius[1] - r) * u,
+          );
+        position.setXYZ(j, vertex.x, vertex.y, vertex.z);
+      }
+      geo.computeVertexNormals();
+    }
+    const mat = material(i, c, k);
+    if (!paths.has(mat)) paths.set(mat, { i, parts: [] });
+    paths.get(mat).parts.push(geo);
+    return mat;
   }
   function plate(i, outline, z, depth, c, k, bevel = 0.032) {
     const shape = new T.Shape();
@@ -144,6 +175,7 @@ function makeSpecimen(def) {
     pulse = (t) => 0.5 - 0.5 * Math.cos(t * tau);
   const arrange = def.build({
     id: def.id,
+    detail: groups.length - 1,
     groups,
     sample,
     mesh,
@@ -158,6 +190,12 @@ function makeSpecimen(def) {
     tau,
     vec,
   });
+  for (const [mat, { i, parts }] of paths) {
+    const geo = parts.length === 1 ? parts[0] : mergeGeometries(parts);
+    put(i, new T.Mesh(geo, mat));
+    if (parts.length > 1) for (const part of parts) part.dispose();
+  }
+  paths.clear();
   const seek = (t) => {
     for (const animate of tracks) animate(t);
   };
@@ -173,13 +211,21 @@ function makeSpecimen(def) {
   root.scale.setScalar(Math.min(4.42 / size.x, 3.64 / size.y, 4.2 / size.z));
   const center = box.getCenter(new T.Vector3());
   root.position.copy(center).multiplyScalar(-root.scale.x);
-  function highlight(selected) {
+  function highlight(selected, fade = false) {
     groups.forEach((g, i) => {
       for (const m of g.children) {
         if (m.material.userData.base === undefined)
           m.material.userData.base = m.material.emissive.clone();
         m.material.emissive.copy(m.material.userData.base);
         if (i === selected) m.material.emissive.addScalar(0.045);
+        const dim = fade && i !== selected;
+        if (m.material.transparent !== dim) {
+          m.material.transparent = dim;
+          m.material.opacity = dim ? 0.115 : 1;
+          m.material.depthWrite = !dim;
+          m.material.forceSinglePass = dim;
+          m.material.needsUpdate = true;
+        }
       }
     });
   }

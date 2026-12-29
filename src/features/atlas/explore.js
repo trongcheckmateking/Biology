@@ -124,7 +124,33 @@ function createExplorer(ctx) {
     resolveTarget();
     return isolated ? area.box : ctx.meshes[ctx.key].geometry.boundingBox;
   }
-  const plane = createCut(ctx, bounds, selectChamber);
+  // Move the plane just inside the near face of the selected region.
+  // Its box is model-space geometry, never a patient measurement.
+  function selectRegion(index) {
+    const mesh = ctx.meshes[ctx.key];
+    const next = index === "" ? null : mesh.userData.sections[Number(index)];
+    const refit = isolated;
+    isolated = false;
+    area = next;
+    if (next && peeled.includes(next.index))
+      peeled.splice(peeled.indexOf(next.index), 1);
+    const axis = ctx.$("slice").value,
+      box = mesh.geometry.boundingBox;
+    const min = box.min[axis],
+      max = box.max[axis];
+    if (next && max > min) {
+      const start = next.box.min[axis],
+        end = next.box.max[axis];
+      const location = start + (end - start) * (reverse ? 0.27 : 0.73);
+      ctx.$("depth").value = Math.max(
+        1,
+        Math.min(99, Math.round((100 * (max - location)) / (max - min))),
+      );
+    }
+    if (refit) ctx.isolate();
+    else apply();
+  }
+  const plane = createCut(ctx, bounds, selectChamber, selectRegion);
   const cut = () => plane.render(reverse);
   function selectChamber(name, depth) {
     const zones = ctx.meshes.heart.userData.sections;

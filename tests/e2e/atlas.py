@@ -141,6 +141,19 @@ def atlas(page):
            plane.z!==1 || t.$('cutSlot').hidden || !t.$('openSample') ||
            !t.$('cutGuide').querySelector('a[href*="openstax.org"]'))
           throw Error('Missing organ cutaway: '+k)
+        const regions=t.$('cutTarget')
+        if(regions.options.length-1!==Object.keys(t.regionNotes[k]||{}).length)
+          throw Error('Missing cut regions: '+k)
+        for(const option of [...regions.options].slice(1)){
+          regions.value=option.value
+          regions.dispatchEvent(new Event('change'))
+          const zone=mesh.userData.sections[Number(option.value)]
+          const tolerance=mesh.geometry.boundingBox.getSize(new t.T.Vector3()).z*.011
+          if(t.key!==k || t.$('area').value!==option.value || !plane.z ||
+             !Number.isFinite(plane.w) || t.$('cutSlot').hidden ||
+             (k!=='heart' && (-plane.w<zone.box.min.z-tolerance || -plane.w>zone.box.max.z+tolerance)))
+            throw Error('Region cutaway '+k+' '+option.text)
+        }
         t.$('inside').click()
         if(plane.z!==0 || !t.$('cutSlot').hidden || t.key!==k)
           throw Error('Could not restore: '+k)

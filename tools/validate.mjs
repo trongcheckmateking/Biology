@@ -125,6 +125,11 @@ for (const [id, s] of Object.entries(specimens)) {
   has(systems, s.topic);
   has(evidenceByOrgan, id);
   const refs = evidenceByOrgan[id];
+  assert(
+    refs.book.includes(s.refs.chapter),
+    "Missing detail reference for " + id,
+  );
+  assert.equal(new Set(s.layers.map((l) => l[0])).size, s.layers.length, id);
   for (const pmid of refs.reviews) has(reviews, pmid);
   for (const key of refs.book) has(readings, key);
   if (refs.guide) has(healthGuides, refs.guide);

@@ -210,7 +210,7 @@ export function bindControls(
       return;
     }
     if (specimens.has(params.get("sheet")))
-      return sheets.open(params.get("sheet"));
+      return sheets.open(params.get("sheet"), params.get("detail") === "1");
     if (part && /^\d+$/.test(part) && Number(part) < courses.length) {
       const view = Number(params.get("view"));
       return study.openCourse(Number(part), [1, 2].includes(view) ? view : 0);

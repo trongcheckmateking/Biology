@@ -73,6 +73,40 @@ specimen("skin", (s) => {
     drop.position.y = 1.49 + f * 0.42;
     drop.scale.setScalar(0.133 * Math.sin(Math.PI * f));
   });
+  const follicle = [
+    [-1.42, -0.453, 0.994],
+    [-1.335, 0.26, 1.01],
+    [-1.134, 0.79, 1.01],
+    [-1.03, 1.236, 1.01],
+  ];
+  oval(s.detail, follicle[0], [0.162, 0.202, 0.133], 0x99534a);
+  tube(s.detail, follicle, 0.108, 0xb86f54);
+  tube(
+    s.detail,
+    follicle
+      .map(([x, y, z]) => [x, y, z + 0.079])
+      .concat([[-0.88, 1.76, 1.095]]),
+    0.041,
+    0x4e2f23,
+  );
+  tube(
+    s.detail,
+    [
+      [-1.13, 0.79, 1.01],
+      [-0.981, 0.647, 1.05],
+      [-0.896, 0.589, 1.09],
+    ],
+    0.052,
+    0xd68d4f,
+  );
+  const acini = Array.from({ length: 13 }, (_, j) => [
+    -0.876 + 0.126 * Math.cos(j * 2.4),
+    0.58 + 0.131 * Math.sin(j * 2.4),
+    1.04 + 0.079 * Math.sin(j * 1.1),
+    0.086,
+  ]);
+  cells(s.detail, acini, 0xeeb563);
+  spread[5] = [-0.58, 0, 0.4];
   spread[4] = [0.44, 0, 0.24];
   return spread;
 });
@@ -106,6 +140,55 @@ specimen("heart", (s) => {
     0.098,
     0xb63932,
   );
+  // Penetrating vessels leave the subepicardial artery, then branch within the muscle.
+  for (const origin of [
+    [-0.78, 1.12, 0.36],
+    [0.16, 1.11, 0.57],
+    [1.03, 1.16, 0.28],
+  ]) {
+    const x = origin[0];
+    const trunk = Array.from({ length: 8 }, (_, n) => {
+      const u = x * (1.1 + 0.058 * n) + 0.09 * Math.sin(n * 1.5 + x * 4) - 0.1;
+      return [
+        u,
+        0.62 - 0.208 * n + 0.055 * u * u + 0.051 * random(),
+        1.02 + random() * 0.032,
+      ];
+    });
+    tube(
+      s.detail,
+      [origin, [x + 0.073, 0.92, 0.757], ...trunk],
+      [0.057, 0.011],
+    );
+    for (let n = 0; n < 6; n++) {
+      const sign = n % 2 ? 1 : -1;
+      const [u, y, z] = trunk[n];
+      const width = sign * (0.34 + 0.26 * random()),
+        drop = 0.12 + 0.21 * random();
+      const sidePoint = (k, dy) => [
+        u + width * k,
+        y - drop * k + dy,
+        z + 0.03 * random(),
+      ];
+      const fork = sidePoint(0.36, 0.025);
+      tube(
+        s.detail,
+        [trunk[n], fork, sidePoint(0.72, -0.036), sidePoint(1, 0)],
+        [0.026, 0.008],
+      );
+      const dir = random() > 0.45 ? 1 : -1;
+      tube(
+        s.detail,
+        [
+          fork,
+          sidePoint(0.49, dir * 0.089),
+          sidePoint(0.77, dir * (0.12 + 0.12 * random())),
+        ],
+        [0.016, 0.006],
+      );
+    }
+  }
+  spread[4] = [-0.24, 0.14, 0.86];
   for (let j = 0; j < 10; j++) {
     const y = -0.74 + 0.132 * j;
     tube(
@@ -168,6 +251,15 @@ specimen("brain", (s) => {
     [0.22, -1.11, 1],
   ];
   tube(3, axon, 0.036);
+  const fiber = new T.CatmullRomCurve3(axon.map(s.vec));
+  for (let j = 0; j < 5; j++) {
+    const f = 0.35 + j * 0.129;
+    const wrap = Array.from({ length: 6 }, (_, k) =>
+      fiber.getPointAt(f + k * 0.0195).toArray(),
+    );
+    tube(s.detail, wrap, 0.064);
+  }
+  spread[4] = [-0.47, 0, 0.44];
   flow(3, axon, 0xffed66, 0.091, 1, 0.522, 1);
   spread[3] = [0.4, 0, 0.38];
   return spread;

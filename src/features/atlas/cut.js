@@ -2,13 +2,14 @@ import { icon } from "../../ui/icons.js";
 import { readingLink } from "../../ui/reading.js";
 import { element } from "../../ui/element.js";
 import { data as chambers } from "../../../content/atlas/circulation.json";
+import { specimens } from "./specimens.js";
 import guides from "../../../content/atlas/inside.json";
 
 const kept = { x: ["phải", "trái"], y: ["dưới", "trên"], z: ["sau", "trước"] };
 // Depth presets are percentages of this particular mesh, not measurements.
 const depths = [42, 29, 63, 40];
 
-export function createCut(ctx, bounds, selectChamber) {
+export function createCut(ctx, bounds, selectChamber, selectRegion) {
   const { $ } = ctx;
   const panel = $("cutPanel"),
     slot = $("cutSlot"),
@@ -27,6 +28,36 @@ export function createCut(ctx, bounds, selectChamber) {
         "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.",
       ),
     );
+    const target = element("select", "");
+    target.id = "cutTarget";
+    target.setAttribute("aria-label", "Chọn vùng trên mặt cắt");
+    target.add(new Option("Chọn vùng trên mặt cắt", ""));
+    for (const zone of ctx.meshes[id].userData.sections) {
+      if (zone.name && zone.name !== "Phần còn lại")
+        target.add(new Option(zone.name, zone.index));
+    }
+    target.hidden = target.options.length <= 1;
+    target.onchange = () => {
+      const name =
+        target.value === ""
+          ? null
+          : ctx.meshes[id].userData.sections[Number(target.value)]?.name;
+      const i =
+        id === "heart"
+          ? chambers.findIndex(([chamber]) => chamber === name)
+          : -1;
+      if (i >= 0) selectChamber(name, depths[i]);
+      else selectRegion(target.value);
+    };
+    const jump = element("button", "");
+    jump.id = "tissueJump";
+    const label = element("span", "Xem trong mẫu mô");
+    const title = element("strong", specimens.get(id).layers.at(-1)[0]);
+    const arrow = element("span", "");
+    icon(arrow, "arrow-right");
+    jump.append(label, title, arrow);
+    jump.onclick = () => ctx.sheets.open(id, true);
+    guide.append(target, jump);
     if (id !== "heart") return;
     const row = element("div", "");
     row.id = "chambers";
@@ -46,7 +77,7 @@ export function createCut(ctx, bounds, selectChamber) {
       const index = (Number(flow.dataset.step) + 1) % chambers.length;
       selectChamber(chambers[index][0], depths[index]);
     };
-    guide.lastElementChild.before(row, flow, advance);
+    paragraph.after(row, flow, advance);
   }
   function render(reverse) {
     const axis = $("slice").value;
@@ -87,6 +118,8 @@ export function createCut(ctx, bounds, selectChamber) {
       lastId = ctx.key;
       explain(ctx.key);
     }
+    $("cutTarget").value = $("area").value;
+    if ($("cutTarget").selectedIndex < 0) $("cutTarget").selectedIndex = 0;
     if (ctx.key === "heart") {
       const index = $("area").value;
       const current =

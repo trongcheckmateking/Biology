@@ -37,7 +37,7 @@
           "maxItems": 3,
           "additionalItems": false
         },
-        "minItems": 1
+        "minItems": 4
       },
       "action": {
         "type": "string",
@@ -54,6 +54,23 @@
       "observe": {
         "type": "string",
         "minLength": 1
+      },
+      "refs": {
+        "type": "object",
+        "required": [
+          "chapter"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "chapter": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$"
+          },
+          "slide": {
+            "type": "string",
+            "pattern": "^/slideview/[a-zA-Z0-9-]+/[0-9]{2}-slide-[0-9]+\\.html$"
+          }
+        }
       }
     },
     "additionalProperties": false,
@@ -64,7 +81,8 @@
       "layers",
       "action",
       "phases",
-      "observe"
+      "observe",
+      "refs"
     ]
   },
   "minProperties": 1

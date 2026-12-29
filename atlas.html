@@ -146,6 +146,17 @@
           <div id="sections" hidden>
             <label for="specimen">MẪU GIẢI PHẪU</label>
             <select id="specimen"></select>
+            <div class="sampleBar">
+              <button id="fadeOthers" data-icon="layers" aria-pressed="false">
+                Làm mờ lớp khác
+              </button>
+              <button id="toOrgan" data-icon="box">Về atlas</button>
+            </div>
+            <div id="sectionInfo" role="status">
+              <h3></h3>
+              <p></p>
+            </div>
+            <div id="sampleCitations"></div>
             <div id="sectionCycle" class="cycle"></div>
             <div class="spreadRow">
               <label for="spread">Giãn lớp</label>
@@ -158,14 +169,9 @@
               <button id="unpeel" data-icon="undo-2">Hoàn tác</button>
               <button id="onlySheet"></button>
             </div>
-            <div id="sectionInfo" role="status">
-              <h3></h3>
-              <p></p>
-            </div>
             <h3>Thử quan sát</h3>
             <p id="observeSheet"></p>
             <div id="sheetLinks">
-              <button id="toOrgan" data-icon="box">Về atlas</button>
               <button id="toCourse" data-icon="book-open">Bài học</button>
             </div>
             <div id="sectionSources"></div>

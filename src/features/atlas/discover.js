@@ -55,6 +55,7 @@ function createDiscovery(ctx, explore) {
     add(def.title, "Bóc lớp 3D", () => ctx.sheets.open(id));
     def.layers.forEach(([layer], i) =>
       add(layer, def.title, () => {
+        if (i === def.layers.length - 1) return ctx.sheets.open(id, true);
         ctx.sheets.open(id);
         ctx.$("sheetList").children[i].click();
       }),

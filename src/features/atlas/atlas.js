@@ -103,7 +103,9 @@ const atlas = (() => {
             "#include <clipping_planes_fragment>",
             `
       #include <clipping_planes_fragment>
-      if(hiddenZones[int(areaTint.a*255.+.5)]>0.5||dot(vec4(surfacePoint,1.),sectionPlane)>0.) discard;
+      float signedCut=dot(vec4(surfacePoint,1.),sectionPlane);
+      float edgeWidth=max(fwidth(signedCut),1.e-7);
+      if(hiddenZones[int(areaTint.a*255.+.5)]>0.5||signedCut>0.) discard;
     `,
           )
           .replace(
@@ -115,6 +117,9 @@ const atlas = (() => {
         bool chosen=abs(areaTint.a*255.-partIndex)<.45;
         diffuseColor.rgb=chosen?mix(diffuseColor.rgb,vec3(.94,.49,.08),.58):diffuseColor.rgb*.27;
       }
+      // Screen-space edge of actual triangles intersecting the plane.
+      float edge=1.-smoothstep(0.,1.45*edgeWidth,-signedCut);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.99,.67,.41),.58*edge);
     `,
           );
     };

@@ -21,6 +21,20 @@ specimen("bone", (s) => {
       i % 2 ? 0xf4d6a7 : 0xd1a36e,
     );
   }
+  // Expose a transverse canal in the cut window next to the osteon.
+  const across = [
+    [0.32, 0.134, 0],
+    [0.34, 0.266, 0.416],
+    [0.3, 0.472, 1.08],
+    [0.24, 0.68, 1.65],
+  ];
+  tube(s.detail, across, 0.091);
+  tube(
+    s.detail,
+    across.map(([x, y, z]) => [x + 0.065, y, z]),
+    0.037,
+    0xb33c34,
+  );
   const sites = [];
   for (let j = 0; j < 15; j++) {
     const a = 0.61 + j * 0.36;
@@ -109,6 +123,26 @@ specimen("muscle", (s) => {
     );
   }
   bundle(2, 0, 0, 0.12, 1.56);
+  const axon = [
+    [-1.68, 1.41, 0.78],
+    [-0.694, 1.12, 0.79],
+    [-0.338, 0.81, 0.71],
+    [0.472, 0.508, 0.436],
+    [0.794, 0.263, 0.212],
+  ];
+  tube(s.detail, axon, 0.046);
+  const endplates = [];
+  for (let j = 0; j < 5; j++) {
+    const t = j * 0.061;
+    const tip = [0.802 + t, 0.271 - t * 0.31, 0.128];
+    tube(
+      s.detail,
+      [axon.at(-1), [0.8 + t * 0.5, 0.356 - t * 0.42, 0.178], tip],
+      0.017,
+    );
+    endplates.push([...tip, 0.034, 0.025, 0.032]);
+  }
+  cells(s.detail, endplates);
   const bands = [];
   for (let j = -1; j <= 1; j++) {
     const y = j * 0.084;
@@ -162,6 +196,46 @@ specimen("diaphragm", (s) => {
       obj.scale.y = 1 - 0.46 * f;
       obj.position.y = (-0.89 + offset) * 0.46 * f;
     });
+  });
+  for (const side of [-1, 1]) {
+    const point = (r, a) => [
+      side * r * Math.cos(a),
+      1.81 * (1 - (r / 2.14) ** 2) - 0.89 + 0.21,
+      0.72 * r * Math.sin(a),
+    ];
+    const junction = point(0.81, 0.071);
+    s.tube(
+      s.detail,
+      [[side * 0.45, 1.69, 0.13], [side * 0.523, 1.32, 0.12], junction],
+      0.045,
+    );
+    for (const a of [-1.03, -0.54, -0.04, 0.48, 0.93]) {
+      const route = [
+        junction,
+        point(1.04, a * 0.61),
+        point(1.39, a * 0.92),
+        point(1.78, a),
+        point(2, a + 0.061),
+      ];
+      s.tube(s.detail, route, 0.029);
+      for (const dir of [-1, 1])
+        s.tube(
+          s.detail,
+          [
+            route[2],
+            point(1.55, a + dir * 0.163),
+            point(1.87, a + dir * 0.204),
+          ],
+          0.016,
+        );
+    }
+  }
+  track((t) => {
+    const k = 0.46 * pulse(t);
+    for (const branch of s.groups[s.detail].children) {
+      branch.scale.y = 1 - k;
+      branch.position.y = (-0.89 + 0.21) * k;
+    }
   });
   s.sample.rotation.x = 0.4;
   return [

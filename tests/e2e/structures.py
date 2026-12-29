@@ -169,8 +169,16 @@ def sections(page):
     assert page.input_value("#slice") == "z"
     assert not page.is_visible("#sections")
     assert page.is_visible("#depth")
-    page.click("#openSample")
+    page.click("#tissueJump")
     assert page.input_value("#specimen") == "heart"
+    assert page.get_attribute("#fadeOthers", "aria-pressed") == "true"
+    assert "mạch vành" in page.inner_text("#sectionInfo h3")
+    assert page.get_attribute("#sampleChapter","href").endswith("/19-1-heart-anatomy")
+    assert "MH-070-heart" in page.get_attribute("#sampleCitations a:last-child","href")
+    page.click("#toOrgan")
+    assert page.is_visible("#cutSlot")
+    page.click("#openSample")
+    assert page.get_attribute("#fadeOthers","aria-pressed") == "false"
     assert page.evaluate("""() => {
       const all=[...window.__test.specimens.values()]
       return window.__test.keys.every(k=>window.__test.specimens.has(k)) && all.length===window.__test.expected.models &&
@@ -203,6 +211,19 @@ def sections(page):
             })
             return out
           }
+          const t=window.__test
+          t.$("fadeOthers").click()
+          const faded=()=>m.groups.every((g,i)=>g.children.every(o=>{
+            const chosen=t.$("sheetList").children[i].getAttribute("aria-pressed")==="true"
+            return o.material.transparent===!chosen && o.material.depthWrite===chosen
+          }))
+          if(!faded())throw Error(name+" layer context")
+          t.$("sheetList").lastElementChild.click()
+          if(!faded() || t.$("sampleChapter").hidden || t.$("sampleBook").hidden===false)
+            throw Error(name+" detail not selected")
+          t.$("restoreSheet").click()
+          if(m.groups.some(g=>g.children.some(o=>o.material.transparent||!o.material.depthWrite)))
+            throw Error(name+" restore opacity")
           const rest=snapshot(0)
           const moves=[.19,.41,.58,.81].some(t=>snapshot(t).some((v,i)=>v!==rest[i]))
           if(!moves)throw Error(name+' no motion')
@@ -266,6 +287,6 @@ def sections(page):
     page.locator("#modes button").first.click()
     page.click("#reset")
     print(
-        "OK · 32 sections, 148 structures, motion, picking, isolation, peeling, mobile and GPU cleanup",
+        "OK · 32 sections, 180 structures, motion, picking, isolation, peeling, mobile and GPU cleanup",
         flush=True,
     )
