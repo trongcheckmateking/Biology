@@ -106,6 +106,16 @@ def languages(page, base):
         page.click("#herbDialog form button")
         page.click("#menu")
         page.click("#openTutor")
+        for text in {
+            "en": ("I have chest pain, shortness of breath and a cold sweat", "My face is suddenly drooping, my arm is weak and I cannot speak clearly"),
+            "zh": ("我胸痛、呼吸困难，还出冷汗", "我突然口角歪斜，手臂无力，说话不清"),
+            "ru": ("У меня боль в груди, одышка и холодный пот", "У меня внезапно перекосило лицо, ослабла рука и нарушилась речь"),
+        }[code]:
+            page.fill("#ask", text)
+            page.press("#ask", "Enter")
+            assert page.is_visible('#urgentAnswer a[href="tel:115"]')
+            assert "Gọi 115" not in page.inner_text("#urgentAnswer")
+            assert not page.locator("#matches h3").count()
         page.fill("#ask", herb)
         page.press("#ask", "Enter")
         assert herb in page.locator("#matches h3").first.inner_text()

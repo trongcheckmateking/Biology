@@ -1,16 +1,23 @@
 import { confirmAction } from "../../core/language.ts";
 import { message } from "./forms.ts";
-import { bmi, type Entry } from "./metrics.ts";
+import { bmi, veryHighPressure, type Entry } from "./metrics.ts";
 import type { Session } from "./vault.ts";
 
-function trend(entries: Entry[]) {
+type Weighed = Entry & { weight: number };
+const label = (e: Entry) =>
+  e.day.split("-").reverse().join("/") + (e.time ? " · " + e.time : "");
+function trend(entries: Weighed[]) {
   const data = entries.slice(0, 30).reverse();
-  const times = data.map((e) => Date.parse(e.day));
+  // Plot by measurement order if several readings share a minute.
+  const times = data.map((e) =>
+    Date.parse(e.day + "T" + (e.time ?? "00:00") + "Z"),
+  );
   const weights = data.map((e) => e.weight);
   const high = Math.max(...weights),
     low = Math.min(...weights);
   const start = times[0],
     span = times.at(-1)! - start;
+  const byTime = span > 0 && new Set(times).size === times.length;
   const ns = "http://www.w3.org/2000/svg";
   const plot = document.createElementNS(ns, "svg");
   plot.setAttribute("viewBox", "0 0 400 106");
@@ -22,7 +29,8 @@ function trend(entries: Entry[]) {
   line.setAttribute("stroke-linejoin", "round");
   plot.append(line);
   const points = weights.map((w, i) => {
-    const x = 8 + (384 * (times[i] - start)) / span;
+    const x =
+      8 + 384 * (byTime ? (times[i] - start) / span : i / (data.length - 1));
     const y = high === low ? 53 : 10 + (86 * (high - w)) / (high - low);
     const dot = document.createElementNS(ns, "circle");
     dot.setAttribute("cx", String(x));
@@ -30,7 +38,8 @@ function trend(entries: Entry[]) {
     dot.setAttribute("r", "4");
     dot.setAttribute("fill", "currentColor");
     const title = document.createElementNS(ns, "title");
-    title.textContent = data[i].day + " · " + w.toLocaleString("vi-VN") + " kg";
+    title.textContent =
+      label(data[i]) + " · " + w.toLocaleString("vi-VN") + " kg";
     dot.append(title);
     plot.append(dot);
     return x + "," + y;
@@ -49,8 +58,8 @@ function trend(entries: Entry[]) {
   const axis = document.createElement("div");
   for (const entry of [data[0], data.at(-1)!]) {
     const tick = document.createElement("time");
-    tick.dateTime = entry.day;
-    tick.textContent = entry.day.split("-").reverse().join("/");
+    tick.dateTime = entry.day + (entry.time ? "T" + entry.time : "");
+    tick.textContent = label(entry);
     axis.append(tick);
   }
   fig.append(caption, plot, axis);
@@ -67,10 +76,10 @@ export function history(panel: HTMLElement, session: Session) {
     return;
   }
   const list = panel.querySelector("ol")!;
-  const last = entries[0];
-  if (entries.length > 1) {
-    list.before(trend(entries));
-    const diff = last.weight - entries[1].weight;
+  const weighed = entries.filter((e): e is Weighed => e.weight !== undefined);
+  if (weighed.length > 1) {
+    list.before(trend(weighed));
+    const diff = weighed[0].weight - weighed[1].weight;
     status.replaceChildren(
       "So với lần trước, cân nặng ",
       diff === 0 ? "không đổi." : diff > 0 ? "tăng " : "giảm ",
@@ -82,15 +91,23 @@ export function history(panel: HTMLElement, session: Session) {
       detail = document.createElement("div"),
       day = document.createElement("strong"),
       del = document.createElement("button");
-    day.textContent = e.day.split("-").reverse().join("/");
-    const numbers = [
-      e.weight.toLocaleString("vi-VN") + " kg",
-      e.height.toLocaleString("vi-VN") + " cm",
-      "BMI " + bmi(e.height, e.weight).display,
-    ];
+    day.textContent = label(e);
+    const numbers: string[] = [];
+    if (e.weight) numbers.push(e.weight.toLocaleString("vi-VN") + " kg");
+    if (e.height && e.weight)
+      numbers.push(
+        e.height.toLocaleString("vi-VN") + " cm",
+        "BMI " + bmi(e.height, e.weight).display,
+      );
     if (e.systolic) numbers.push(e.systolic + "/" + e.diastolic + " mmHg");
     if (e.pulse) numbers.push(e.pulse + " nhịp/phút");
     detail.append(day, document.createElement("br"), numbers.join(" · "));
+    if (veryHighPressure(e.systolic, e.diastolic)) {
+      const warning = document.createElement("strong");
+      warning.className = "pressureFlag";
+      warning.textContent = "Huyết áp rất cao";
+      detail.append(document.createElement("br"), warning);
+    }
     del.textContent = "Xóa";
     del.className = "danger";
     del.setAttribute("aria-label", "Xóa số đo ngày " + day.textContent);
@@ -99,7 +116,7 @@ export function history(panel: HTMLElement, session: Session) {
       try {
         await session.save({
           ...session.data,
-          entries: session.data.entries.filter((r) => r.day !== e.day),
+          entries: session.data.entries.filter((r) => r !== e),
         });
         history(panel, session);
       } catch (e) {

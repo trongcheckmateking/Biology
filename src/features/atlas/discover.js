@@ -10,6 +10,7 @@ import { specimens } from "./specimens.js";
 const { featured } = content2;
 const { catalog, topics } = content3;
 import { translate } from "../../core/language.ts";
+import { needsUrgentHelp, urgentHelp } from "../../core/urgent.ts";
 import { normalizeText } from "../../core/normalize.ts";
 import discovery from "../../../content/atlas/discovery.json";
 const { curiosities } = discovery;
@@ -76,6 +77,11 @@ function createDiscovery(ctx, explore) {
   }
   function find() {
     const term = normalizeText(input.value);
+    if (needsUrgentHelp(input.value)) {
+      list.innerHTML = urgentHelp;
+      list.hidden = false;
+      return;
+    }
     const scores = (r) =>
       r.local === term || r.text === term
         ? 0

@@ -1,7 +1,9 @@
 export type Entry = {
   day: string;
-  height: number;
-  weight: number;
+  // Untimed records from previous releases keep their original dates.
+  time?: string;
+  height?: number;
+  weight?: number;
   systolic?: number;
   diastolic?: number;
   pulse?: number;
@@ -49,4 +51,23 @@ export function bmi(height: number, weight: number) {
       ? "< " + String(near).replace(".", ",")
       : score.toFixed(1).replace(".", ","),
   };
+}
+
+export function localTime(now = new Date()) {
+  return [now.getHours(), now.getMinutes()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+}
+export function sortLatest(a: Entry, b: Entry) {
+  return (
+    b.day.localeCompare(a.day) || (b.time ?? "").localeCompare(a.time ?? "")
+  );
+}
+export function veryHighPressure(sys?: number, dia?: number) {
+  // Inclusive reminder boundary. Other values are not an "all clear".
+  return (sys ?? 0) >= 180 || (dia ?? 0) >= 120;
+}
+export function checkUnits(sys?: number, dia?: number, pulse?: number) {
+  // Extra confirmation for likely typing errors, not clinical reference ranges.
+  return [sys, dia, pulse].some((n) => n !== undefined && (n < 10 || n >= 300));
 }

@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="src/ui/ui.css" />
     <link rel="stylesheet" href="src/features/atlas/discover.css" />
     <link rel="stylesheet" href="src/ui/tool-theme.css" />
+    <link rel="stylesheet" href="src/ui/safety.css" />
   </head>
   <body>
     <aside id="sidebar">
@@ -362,6 +363,7 @@
         Tìm câu trả lời trong thư viện BioRoots. Kết quả có thể chỉ khớp một
         phần. Không dùng để chẩn đoán hay chọn thuốc.
       </p>
+      <div id="libraryHelp" class="callHelp"></div>
       <form id="askForm" autocomplete="off">
         <label
           >Bạn đang tò mò điều gì?<input
@@ -370,8 +372,9 @@
             type="search"
             maxlength="300"
             required /></label
-        ><button class="primary">Tìm câu trả lời</button>
+        ><button class="primary">Tìm trong thư viện</button>
       </form>
+      <div id="urgentAnswer" hidden></div>
       <div id="starters" class="actions"></div>
       <p id="matchStatus" role="status"></p>
       <div id="matches" class="cards"></div>

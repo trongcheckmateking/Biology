@@ -461,3 +461,35 @@
 #recoveryInfo:empty {
   display: none;
 }
+.sheet label.verifyReading {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  margin: 14px 0;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.sheet .verifyReading input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  flex: none;
+  margin: 1px 0;
+  accent-color: var(--dark);
+}
+.sheet label.verifyReading[hidden],
+.sheet .ticks[hidden],
+.sheet .scale[hidden] {
+  display: none;
+}
+.pressureFlag {
+  color: #952e1c;
+}
+[data-mode="dark"] .pressureFlag {
+  color: #ffc4bb;
+}
+#measure .plain {
+  margin-top: 0.6rem;
+  width: 100%;
+}

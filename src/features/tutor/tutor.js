@@ -1,3 +1,4 @@
+import { callHelp, needsUrgentHelp, urgentHelp } from "../../core/urgent.ts";
 import { language, translate } from "../../core/language.ts";
 import content1 from "../../../content/herbs/profiles.json";
 import content2 from "../../../content/atlas/regions.json";
@@ -164,12 +165,35 @@ function initTutor(ctx) {
     }
     return [...unique.values()];
   }
+  const form = ctx.$("askForm"),
+    question = ctx.$("ask");
+  const notice = ctx.$("urgentAnswer");
+  ctx.$("libraryHelp").innerHTML = callHelp;
+  function clearOrWarn() {
+    const urgent = needsUrgentHelp(question.value);
+    ctx.$("matches").replaceChildren();
+    ctx.$("matchStatus").textContent = "";
+    ctx.$("libraryHelp").hidden = ctx.$("starters").hidden = urgent;
+    if (notice.hidden === urgent) {
+      notice.hidden = !urgent;
+      notice.innerHTML = urgent ? urgentHelp : "";
+    }
+    return urgent;
+  }
+  question.oninput = clearOrWarn;
+  ctx.$("tutor").addEventListener("close", () => {
+    form.reset();
+    clearOrWarn();
+  });
   function answer() {
-    const matches = find(ctx.$("ask").value);
+    if (clearOrWarn()) {
+      notice.firstElementChild.focus();
+      return;
+    }
+    const matches = find(question.value);
     ctx.$("matchStatus").textContent = matches.length
       ? "Đoạn học liệu gần nhất với câu hỏi"
       : "Chưa tìm thấy trong học liệu. Thử tên cơ quan hoặc thuật ngữ cụ thể hơn.";
-    ctx.$("matches").replaceChildren();
     for (const p of matches) {
       const card = document.createElement("div");
       const body = document.createElement("p");

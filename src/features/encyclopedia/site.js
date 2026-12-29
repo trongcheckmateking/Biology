@@ -7,6 +7,7 @@ import { landing } from "./landing.js";
 import { icon } from "../../ui/icons.js";
 import { block, external, mark, arrow, chev, outbound } from "./symbols.js";
 import { createGallery } from "./gallery.js";
+import { needsUrgentHelp, urgentHelp } from "../../core/urgent.ts";
 import { parseHash } from "../../core/router.ts";
 import { assemble } from "./assemble.js";
 const files = import.meta.glob("../../../content/encyclopedia/*/*.json", {
@@ -89,7 +90,7 @@ setupSettings(bookmarks);
 registerTopics(allTopics);
 installLanguages();
 document.addEventListener("localechange", () => {
-  if (parseHash(location.hash).q) render(true);
+  if (parseHash(location.hash).kind === "s") render(true);
 });
 const { home, lotus } = landing({
   groups,
@@ -118,6 +119,8 @@ function resources() {
   );
 }
 let reading, searchEntries;
+// Keep new searches out of URLs, retaining support for existing #s/<query> links.
+let privateSearch = "";
 async function loadReader() {
   const data = await import("./reader.js");
   reading ??= data.createReader({
@@ -166,7 +169,9 @@ function positionReader(hit, frame) {
 }
 async function render(keepText = false) {
   const current = ++generation;
-  const { kind, id, hit, q } = parseHash(location.hash);
+  const { kind, id, hit, q: shared } = parseHash(location.hash);
+  const q = location.hash === "#s/" ? privateSearch : shared;
+  const urgent = !!q && needsUrgentHelp(q);
   if (!keepText) search.value = q;
   const personal = ["bmi", "suc-khoe", "ho-so"].includes(kind);
   let html, headline, topic, mount;
@@ -175,7 +180,7 @@ async function render(keepText = false) {
     if (kind === "tin") mount = (await import("../news/index.ts")).mount;
     if (kind === "t" && Object.hasOwn(byId, id))
       topic = (await loadReader()).byId[id];
-    if (q && !searchEntries)
+    if (q && !urgent && !searchEntries)
       searchEntries = (await import("./lookup.js")).searchEntries;
   } catch {
     if (current !== generation) return;
@@ -229,7 +234,7 @@ async function render(keepText = false) {
     html = resources();
     headline = "Nguồn tra cứu";
   } else if (q) {
-    html = results(q);
+    html = urgent ? crumb("Tìm kiếm") + urgentHelp : results(q);
     headline = "Tra cứu";
   } else {
     html = home();
@@ -275,7 +280,8 @@ async function render(keepText = false) {
 }
 function find() {
   const q = search.value.trim().slice(0, 120);
-  const next = q ? "#s/" + encodeURIComponent(q) : "#home";
+  privateSearch = q;
+  const next = q ? "#s/" : "#home";
   if (!location.hash.startsWith("#s/") && q) history.pushState(null, "", next);
   else history.replaceState(null, "", next);
   render(true);
