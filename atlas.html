@@ -16,20 +16,20 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-UWddMPsT.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-BQdt3rFB.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-DRIfT2UM.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Cjg-ajmY.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-Ddu0xl8j.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-nG2xGNse.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-s9u208m0.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-CZMWplly.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-DYcoDO7y.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-Blsoejhn.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-CNChDtug.js">
     <link rel="modulepreload" crossorigin href="./assets/regions-D987d8WP.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-Cr2iDew7.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-DKGt-_on.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-DKXwb0qu.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -157,6 +157,17 @@
           <div id="sections" hidden>
             <label for="specimen">MẪU GIẢI PHẪU</label>
             <select id="specimen"></select>
+            <div class="sampleBar">
+              <button id="fadeOthers" data-icon="layers" aria-pressed="false">
+                Làm mờ lớp khác
+              </button>
+              <button id="toOrgan" data-icon="box">Về atlas</button>
+            </div>
+            <div id="sectionInfo" role="status">
+              <h3></h3>
+              <p></p>
+            </div>
+            <div id="sampleCitations"></div>
             <div id="sectionCycle" class="cycle"></div>
             <div class="spreadRow">
               <label for="spread">Giãn lớp</label>
@@ -169,14 +180,9 @@
               <button id="unpeel" data-icon="undo-2">Hoàn tác</button>
               <button id="onlySheet"></button>
             </div>
-            <div id="sectionInfo" role="status">
-              <h3></h3>
-              <p></p>
-            </div>
             <h3>Thử quan sát</h3>
             <p id="observeSheet"></p>
             <div id="sheetLinks">
-              <button id="toOrgan" data-icon="box">Về atlas</button>
               <button id="toCourse" data-icon="book-open">Bài học</button>
             </div>
             <div id="sectionSources"></div>
