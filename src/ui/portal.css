@@ -201,7 +201,7 @@
 #rail:hover {
   scrollbar-color: var(--line) transparent;
 }
-#rail > a,
+#railQuick a,
 #rail .extraNav a {
   padding: 10px 13px;
   min-height: 43px;
@@ -209,25 +209,24 @@
   margin: 1px 0;
   border-radius: 10px;
 }
-#rail > a svg,
+#railQuick a svg,
 #rail .extraNav svg {
   width: 20px;
   height: 20px;
   flex: none;
 }
-#rail > a:hover,
+#railQuick a:hover,
 #rail .extraNav a:hover {
   background: var(--hover);
   color: var(--ink);
 }
-#rail > a[aria-current],
+#railQuick a[aria-current],
 #rail .extraNav a[aria-current] {
   background: var(--active);
   color: var(--dark);
   font-weight: bold;
 }
-#rail .extraNav,
-#rail #contents {
+.extraNav {
   margin: 14px 0 0;
   border-top: 1px solid var(--line);
   padding-top: 9px;
@@ -268,11 +267,54 @@
 #rail #contents .arrow {
   flex: none;
 }
-#rail #contents:has(.browseAll) {
-  border-top: none;
-}
 #rail #contents .browseAll {
   color: var(--dark);
+}
+@media (min-width: 861px) {
+  #rail {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  #railQuick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 4px;
+    padding-block: 2px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  #railQuick a {
+    font-size: 15px;
+    gap: 6px;
+    min-height: 39px;
+    padding: 6px 4px;
+    margin: 0;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  #railQuick a svg {
+    width: 18px;
+    height: 18px;
+    color: var(--dim);
+  }
+  #railQuick a[aria-current] svg {
+    color: inherit;
+  }
+  #moreLinks {
+    display: contents;
+  }
+}
+@media (min-width: 861px) and (max-height: 560px) {
+  #rail {
+    overflow: auto;
+  }
+  #railQuick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #directoryPanel {
+    min-height: 240px;
+  }
 }
 .finder {
   flex: 1;
@@ -552,8 +594,11 @@ html {
     padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
     z-index: 25;
   }
-  #rail > a {
+  #railQuick a {
     flex: 1;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
     min-height: 51px;
     padding: 5px 0;
     flex-direction: column;
@@ -562,12 +607,10 @@ html {
     font-size: clamp(12px, 3.4vw, 15px);
     margin: 0;
   }
-  #rail .extraNav,
-  #rail [data-tab="bmi"],
-  #rail [data-tab="da-luu"] {
-    display: none;
+  #railQuick {
+    display: contents;
   }
-  #rail > a svg {
+  #railQuick a svg {
     width: 21px;
     height: 21px;
   }

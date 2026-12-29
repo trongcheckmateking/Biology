@@ -1,3 +1,5 @@
+import { normalizeText } from "../../core/normalize.ts";
+import { translate } from "../../core/language.ts";
 import { directory } from "./directory.js";
 import { mark, chev } from "./symbols.js";
 import { icon } from "../../ui/icons.js";
@@ -9,9 +11,72 @@ export function createNavigator(groups) {
   const mobile = matchMedia("(max-width: 860px)");
   const drawer = document.createElement("dialog");
   const menu = document.createElement("div");
+  const quick = document.getElementById("railQuick");
+  const more = document.getElementById("moreLinks");
+  const panel = document.createElement("div");
+  panel.id = "directoryPanel";
+  panel.innerHTML = `<div class="directoryFilter">
+    <span></span>
+    <input type="search" id="directoryQuery" aria-controls="contents"
+      aria-label="Lọc mục lục" placeholder="Tìm trong mục lục…" autocomplete="off" />
+    <button type="button" aria-label="Xóa bộ lọc" hidden></button>
+  </div><div class="directoryScroll"></div>`;
+  const viewport = panel.lastElementChild;
+  const query = panel.querySelector("input");
+  const clear = panel.querySelector("button");
+  icon(panel.querySelector("span"), "search");
+  icon(clear, "x");
+  viewport.append(menu, rail.querySelector(".extraNav"));
   const start = rail.querySelector('[data-tab="home"]');
   let branch = "";
   let active = -1;
+  let overview = false;
+  function render() {
+    const term = normalizeText(query.value);
+    clear.hidden = !query.value;
+    menu.classList.toggle("filtered", Boolean(term));
+    if (term) {
+      const matches = (name) =>
+        normalizeText(translate(name)).includes(term) ||
+        normalizeText(name).includes(term);
+      menu.innerHTML = tree.results(matches);
+    } else if (overview && branch) {
+      menu.innerHTML = `<button type="button" class="resumeBranch">${chev} Quay lại mục đang đọc</button>${tree.all}`;
+      menu
+        .querySelector(`a[href="#g/${active}"]`)
+        .setAttribute("aria-current", "location");
+    } else {
+      menu.innerHTML = branch || tree.all;
+    }
+    viewport.scrollTop = 0;
+    if (!term && !overview) reveal();
+  }
+  function resetFilter() {
+    query.value = "";
+    render();
+    query.focus();
+  }
+  query.oninput = render;
+  clear.onclick = resetFilter;
+  query.onkeydown = (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Escape" && query.value) {
+      e.preventDefault();
+      resetFilter();
+    } else if (e.key === "Enter" && normalizeText(query.value)) {
+      const first = menu.querySelector(".domainLink");
+      const next =
+        first &&
+        normalizeText(first.innerText).includes(normalizeText(query.value))
+          ? first
+          : menu.querySelector(".topicLink");
+      next?.click();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      menu.querySelector("button,a")?.focus();
+    }
+  };
+  document.addEventListener("localechange", render);
 
   menu.id = "contents";
   drawer.id = "topicDrawer";
@@ -37,30 +102,23 @@ export function createNavigator(groups) {
 
   function reveal() {
     const target = menu.querySelector('[aria-current="location"], .openTopic');
-    const container = mobile.matches ? drawer : rail;
+    const container = viewport;
     if (!target || !container.clientHeight) return;
     const point = target.querySelector('[aria-current="location"]') || target;
     const box = point.getBoundingClientRect();
     const area = container.getBoundingClientRect();
     const offset = box.top - area.top;
-    if (
-      offset < (mobile.matches ? 68 : 0) ||
-      offset + box.height > area.height - 12
-    )
+    if (offset < 44 || offset + box.height > area.height - 12)
       container.scrollTop += offset - Math.max(88, area.height * 0.3);
   }
 
-  function placeMenu() {
-    if (mobile.matches) return;
-    if (branch) start.after(menu);
-    else rail.querySelector(".extraNav").before(menu);
-  }
   function layout() {
     if (mobile.matches) {
-      drawer.append(menu);
+      drawer.append(more, panel);
     } else {
       if (drawer.open) drawer.close();
-      placeMenu();
+      quick.append(more);
+      rail.append(panel);
     }
     label();
     reveal();
@@ -96,18 +154,17 @@ export function createNavigator(groups) {
   layout();
 
   menu.onclick = (event) => {
-    if (event.target.closest(".browseAll")) {
-      menu.innerHTML = `<button type="button" class="resumeBranch">${chev} Quay lại mục đang đọc</button>${tree.all}`;
-      const link = menu.querySelector(`a[href="#g/${active}"]`);
-      link.setAttribute("aria-current", "location");
+    if (event.target.closest(".browseAll, .resumeBranch")) {
+      overview = !overview;
+      render();
       menu.firstElementChild.focus({ preventScroll: true });
-    } else if (event.target.closest(".resumeBranch")) {
-      menu.innerHTML = branch;
-      menu.firstElementChild.focus({ preventScroll: true });
-    } else {
-      return;
     }
-    (mobile.matches ? drawer : rail).scrollTop = 0;
+    if (event.target.closest("a") && query.value) {
+      // Restore the branch even when the link points to the current page.
+      query.value = "";
+      overview = false;
+      setTimeout(render, 0);
+    }
   };
 
   return function update({ kind, id, hit, topic }) {
@@ -115,15 +172,17 @@ export function createNavigator(groups) {
     const isGroup = kind === "g" && /^\d+$/.test(id) && groups[id];
     active = topic?.g ?? (isGroup ? Number(id) : -1);
     branch = active < 0 ? "" : tree.branch(active, topic, hit);
-    menu.innerHTML = branch || tree.all;
+    overview = false;
+    query.value = "";
+    render();
     if (branch) start.removeAttribute("aria-current");
-    rail.scrollTop = 0;
-    placeMenu();
-    reveal();
+
     const button = document.querySelector(".openDirectory");
     if (button) {
       button.onclick = () => {
-        if (menu.querySelector(".resumeBranch")) menu.innerHTML = branch;
+        overview = false;
+        query.value = "";
+        render();
         openMenu();
         if (!mobile.matches)
           menu.querySelector('[aria-current="location"], .points a')?.focus();

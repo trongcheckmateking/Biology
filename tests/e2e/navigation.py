@@ -54,6 +54,12 @@ def navigate(page, base):
 
     page.click("#menuButton")
     page.wait_for_selector("#topicDrawer[open]")
+    assert page.is_visible('#moreLinks [data-tab="bmi"]')
+    page.fill("#directoryQuery", "khong co ket qua nay")
+    page.wait_for_selector('#contents [role="status"]')
+    page.keyboard.press("Escape")
+    assert page.is_visible("#topicDrawer")
+    assert page.locator("#contents .domainLink").count() == COUNTS["domains"]
     page.keyboard.press("Escape")
     assert not page.is_visible("#topicDrawer")
     page.click("#menuButton")
@@ -80,7 +86,14 @@ def navigate(page, base):
 
     page.set_viewport_size({"width": 1360, "height": 860})
     page.wait_for_selector("#rail #contents")
+    positions = "links => links.map(a=>[a.offsetLeft,a.offsetTop])"
+    before = page.locator("#railQuick a").evaluate_all(positions)
+    assert len(before) == 8
+    page.fill("#directoryQuery", "ho hap")
+    page.wait_for_selector('.filtered [href="#t/hohap"]')
+    page.click(".directoryFilter button")
     page.click(".browseAll")
+    assert page.locator("#railQuick a").evaluate_all(positions) == before
     assert page.locator("#contents .domainLink").count() == COUNTS["domains"]
     page.click(".resumeBranch")
     page.wait_for_selector('#contents [aria-current="location"][data-point="4"]')

@@ -26,11 +26,13 @@
       <a class="toHome" href="index.html" data-icon="arrow-left"
         >Bách khoa sự sống</a
       >
-      <h2 data-icon="dna">BioRoots</h2>
-      <label class="atlasLocale"
-        ><span>Ngôn ngữ</span
-        ><select data-locale aria-label="Ngôn ngữ"></select
-      ></label>
+      <div class="atlasBrand">
+        <h2 data-icon="dna">BioRoots</h2>
+        <label class="atlasLocale" title="Ngôn ngữ"
+          ><span id="localeCode" aria-hidden="true">VI</span
+          ><select data-locale aria-label="Ngôn ngữ"></select
+        ></label>
+      </div>
       <span id="localeStatus" role="status"></span>
       <nav id="extras">
         <button id="discover" data-icon="compass">Atlas 3D</button>
@@ -42,12 +44,12 @@
         </button>
         <a id="openFamily" href="gia-pha.html" data-icon="git-fork">Gia phả</a>
         <button id="openHerbs" data-icon="leaf">Dược liệu</button>
+        <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
       </nav>
       <div id="bodyIndex">
         <small>HỆ CƠ QUAN</small>
         <nav id="systems" aria-label="Khám phá theo hệ"></nav>
       </div>
-      <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
       <details id="desk">
         <summary><span data-icon="book-open">Góc học tập</span></summary>
         <nav id="modes"></nav>
@@ -67,6 +69,7 @@
         <button
           id="menu"
           data-icon="panel-left"
+          aria-controls="sidebar"
           aria-label="Thanh bên"
         ></button>
         <strong>BioRoots</strong><i data-icon="chevron-right"></i

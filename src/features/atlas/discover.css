@@ -438,24 +438,144 @@
   font-size: 16px;
   line-height: 1.5;
 }
-.atlasLocale {
+#sidebar {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px;
+}
+#sidebar .toHome {
+  margin: 0;
+}
+#sidebar .atlasBrand {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
-  font-size: 15px;
-  padding: 0 7px 10px;
+  padding: 0 6px;
+  margin: 4px 0 12px;
+}
+#sidebar .atlasBrand h2 {
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+  font-size: 24px;
+}
+.atlasLocale {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  min-width: 44px;
+  height: 38px;
+  border: 1px solid #839e9280;
+  border-radius: 9px;
+}
+.atlasLocale::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  margin: -3px 0 0 5px;
+}
+.atlasLocale:focus-within {
+  outline: 2px solid currentColor;
 }
 .atlasLocale select {
-  font: inherit;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+#sidebar #extras {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid #839e9250;
+  padding-bottom: 10px;
+}
+#sidebar #extras > .iconLabel {
+  padding: 7px 5px;
+  display: flex;
+  gap: 6px;
+  min-height: 42px;
+  font-size: 15px;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
   color: inherit;
-  background: transparent;
-  width: auto;
-  max-width: 63%;
-  min-height: 36px;
-  padding: 4px 6px;
   border-radius: 9px;
-  border: 1px solid #839e9280;
+}
+#sidebar #extras > .active {
+  font-weight: bold;
+  color: #08543e;
+}
+#sidebar #extras svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#bodyIndex small {
+  margin-top: 13px;
+}
+#systemOrgans {
+  border-left: 1px solid #839e9277;
+  margin: 2px 0 5px 13px;
+  padding-left: 8px;
+}
+#sidebar #systemOrgans a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 35px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: inherit;
+}
+#sidebar #systemOrgans svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+#sidebar #systemOrgans a[aria-current] {
+  font-weight: bold;
+  color: #08543e;
+  background: #e6efeb;
+}
+[data-mode="dark"]
+  #sidebar
+  :is(#systemOrgans a[aria-current], #extras > .active) {
+  color: var(--green);
+  background: #233f35;
+}
+@media (max-width: 1050px) {
+  .fold {
+    overflow: hidden;
+  }
+  .fold #sidebar {
+    width: min(82vw, 304px);
+    box-shadow: 0 0 0 100vmax #041e2360;
+  }
+  .fold #menu {
+    top: 12px;
+    left: min(calc(82vw + 5px), 309px);
+  }
+  #sidebar :is(#systems button, #systemOrgans a) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #sidebar #extras > .iconLabel {
+    min-height: 48px;
+    padding: 8px;
+  }
+  .atlasLocale {
+    height: 44px;
+    min-width: 55px;
+  }
 }
 .atlasLocale option {
   color: CanvasText;

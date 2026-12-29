@@ -184,3 +184,133 @@ body:has(#topicDrawer[open]) {
     }
   }
 }
+
+/* Keep navigation and the filter in place as the topic list changes. */
+#directoryPanel,
+#topicDrawer[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#directoryPanel {
+  flex: 1;
+  min-height: 0;
+}
+.directoryScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 48px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding-block: 0 14px;
+}
+.directoryFilter {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  margin: 12px 1px 6px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--dim);
+  background: var(--surface);
+}
+.directoryFilter:focus-within {
+  border-color: var(--dark);
+  box-shadow: 0 0 0 2px var(--active);
+}
+.directoryFilter input {
+  color: var(--ink);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  padding: 8px 0;
+  font: 16px var(--serif);
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+}
+.directoryFilter input::placeholder {
+  color: var(--dim);
+}
+.directoryFilter input::-webkit-search-cancel-button {
+  display: none;
+}
+.directoryFilter button {
+  background: transparent;
+  color: var(--dim);
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  justify-content: center;
+}
+#contents :is(.browseAll, .resumeBranch) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rail-bg);
+  width: 100%;
+  color: var(--dark);
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+#contents.filtered .domainLink {
+  color: var(--dark);
+  font-weight: bold;
+}
+#contents.filtered .topicLink {
+  margin-left: 16px;
+  padding-inline: 12px 6px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+#contents [role="status"] {
+  padding: 6px 10px;
+  color: var(--dim);
+}
+#topicDrawer #moreLinks {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+#topicDrawer #moreLinks a,
+#topicDrawer .extraNav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  flex: 1;
+  gap: 5px;
+  border-radius: 9px;
+  background: var(--hover);
+  font-size: 15px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#topicDrawer #moreLinks a {
+  flex-direction: column;
+}
+#topicDrawer #moreLinks [aria-current] {
+  color: var(--dark);
+  background: var(--active);
+}
+#topicDrawer .extraNav {
+  display: flex;
+  gap: 6px;
+}
+@media (max-height: 480px) {
+  #topicDrawer #moreLinks a {
+    flex-direction: row;
+    padding: 2px;
+    min-height: 34px;
+  }
+  .drawerHead {
+    padding-block: 2px;
+  }
+  .directoryFilter {
+    margin-top: 6px;
+  }
+}

@@ -144,6 +144,10 @@ def browser_checks(pw, base):
 
     lung()
     assert base + "geometry/lung.js" in page.evaluate(keys)
+    # Only previously viewed meshes should be available after disconnecting.
+    page.goto(base + "atlas.html?organ=heart")
+    page.wait_for_selector("#inside")
+    assert base + "geometry/heart.js" in page.evaluate(keys)
     page.context.set_offline(True)
     page.goto(base)
     languages(page, base)

@@ -81,6 +81,7 @@ def discovery(page):
     assert page.input_value("#specimen") == "Kidney"
     assert "tháp thận" in page.inner_text("#sectionInfo")
     page.click("#discover")
+    links = set()
     for i in range(COUNTS["courses"]):
         page.locator("#systems button").nth(i).click()
         page.wait_for_function(
@@ -90,7 +91,15 @@ def discovery(page):
             "i=>window.__test.mode===4?window.__test.sheets.topic===i:window.__test.mode===0&&window.__test.catalog[window.__test.key][0]===i",
             arg=i,
         )
+        links.update(page.locator("#systemOrgans a").evaluate_all("as => as.map(a=>a.dataset.id)"))
+        assert page.locator("#systemOrgans [aria-current]").count() == 1
+    assert len(links) == COUNTS["models"]
     page.locator("#systems button").nth(3).click()
+    for organ in ("artery", "vein", "heart"):
+        page.click(f'#systemOrgans [data-id="{organ}"]')
+        page.wait_for_selector("#inside")
+        assert page.input_value("#pick") == organ
+        assert page.get_attribute("#systemOrgans [aria-current]", "data-id") == organ
     page.click("#randomPart")
     assert page.input_value("#pick") != "heart"
     page.wait_for_function("!window.__test.dirty && window.__test.$('loading').hidden")

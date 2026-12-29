@@ -163,7 +163,12 @@ function choose(k, focus = false, regionName, inside = false) {
   else update();
 }
 function closeMenu() {
-  if (innerWidth <= 1050) document.body.classList.remove("fold");
+  if (innerWidth <= 1050 && document.body.classList.contains("fold")) {
+    document.body.classList.remove("fold");
+    $("menu").setAttribute("aria-expanded", "false");
+    if ($("sidebar").contains(document.activeElement))
+      $("menu").focus({ preventScroll: true });
+  }
 }
 function update() {
   loader.invalidate();

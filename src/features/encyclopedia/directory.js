@@ -89,5 +89,23 @@ export function directory(groups, mark, chev) {
       <a class="branchTitle" href="#g/${index}">${mark(index)}${group.name}</a>
       ${items.join("")}`;
   }
-  return { all, branch };
+  function results(matches) {
+    return (
+      shelves
+        .flatMap(({ ids }) => ids)
+        .map((i) => {
+          const group = groups[i];
+          const whole = matches(group.name) || matches(shortNames[i]);
+          const links = group.topics
+            .filter((t) => whole || matches(t.title))
+            .map(
+              (t) =>
+                `<a class="topicLink" href="#t/${t.id}">${t.title}${chev}</a>`,
+            );
+          return links.length ? route(i) + links.join("") : "";
+        })
+        .join("") || '<p role="status">Không tìm thấy chủ đề phù hợp.</p>'
+    );
+  }
+  return { all, branch, results };
 }

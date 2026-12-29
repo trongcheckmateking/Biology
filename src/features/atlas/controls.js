@@ -59,12 +59,31 @@ export function bindControls(
       btn.getAttribute("aria-expanded") !== "true",
     );
   };
-  $("menu").onclick = () => document.body.classList.toggle("fold");
+  const narrow = matchMedia("(max-width:1050px)");
+  function reflectMenu() {
+    const open = narrow.matches === document.body.classList.contains("fold");
+    $("menu").setAttribute("aria-expanded", String(open));
+  }
+  $("menu").onclick = () => {
+    document.body.classList.toggle("fold");
+    reflectMenu();
+    if (narrow.matches && document.body.classList.contains("fold")) {
+      $("sidebar")
+        .querySelector(".current, [aria-current]")
+        ?.scrollIntoView({ block: "nearest" });
+      $("sidebar").querySelector(".toHome").focus({ preventScroll: true });
+    }
+  };
+  narrow.addEventListener("change", () => {
+    document.body.classList.remove("fold");
+    reflectMenu();
+  });
+  reflectMenu();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeMenu();
   });
   document.querySelector("main").addEventListener("click", (e) => {
-    if (e.target !== $("menu")) closeMenu();
+    if (!e.target.closest("#menu")) closeMenu();
   });
   $("save").onclick = () =>
     downloadText("BioRoots.txt", document.querySelector("textarea").value);

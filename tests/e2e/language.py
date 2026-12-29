@@ -47,10 +47,21 @@ def languages(page, base):
     page.click(".sceneDialog .expandScene")
     for code, term in [("en", "heart"), ("ru", "сердце"), ("zh", "心脏"), ("vi", "tim")]:
         switch(code)
+        page.click("#menuButton")
+        page.fill("#directoryQuery", term)
+        page.wait_for_selector('.filtered [href="#t/tim"]')
+        page.click(".drawerHead button")
         page.fill("#q", term)
         card = page.locator('.more a[href="#t/tim"] h2').first
         card.wait_for()
         assert term in card.inner_text().lower()
+    page.goto(base + "atlas.html?organ=heart&inside=1")
+    page.wait_for_selector("#chambers button")
+    assert page.input_value("#depth") == "32"
+    page.click("#openSample")
+    assert page.input_value("#specimen") == "heart"
+    page.click("#toOrgan")
+    assert page.is_visible("#cutSlot")
     page.goto(base + "atlas.html?organ=lung")
     page.wait_for_selector("#inside")
     page.click("#menu")

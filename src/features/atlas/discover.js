@@ -1,3 +1,4 @@
+import { createOrganIndex } from "./organ-index.js";
 import content1 from "../../../content/atlas/regions.json";
 import content2 from "../../../content/atlas/featured.json";
 import content3 from "../../../content/atlas/catalog.json";
@@ -156,15 +157,13 @@ function createDiscovery(ctx, explore) {
     () => false,
     (i) => visit(featured[i]),
   );
+  const selectSystem = createOrganIndex(ctx, visit);
   function refresh(topic) {
     document.body.classList.toggle("browsing", ctx.mode === 0);
     ctx.$("discover").classList.toggle("active", ctx.mode === 0);
     ctx.$("discover").setAttribute("aria-pressed", ctx.mode === 0);
     if (ctx.mode !== 4 && ctx.mode !== 0) ctx.$("desk").open = true;
-    for (const [i, b] of [...ctx.$("systems").children].entries()) {
-      b.classList.toggle("current", i === topic);
-      b.setAttribute("aria-pressed", i === topic);
-    }
+    selectSystem(topic);
     if (ctx.mode === 2) ctx.$("advanced").open = true;
   }
   function describe(id) {
