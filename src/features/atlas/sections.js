@@ -110,7 +110,8 @@ function createSections(ctx) {
   ctx.$("toCourse").onclick = () => ctx.study.openCourse(current().topic);
   ctx.$("toOrgan").onclick = () => {
     ctx.mode = 0;
-    ctx.choose(id, true);
+    if (ctx.solo && ctx.key === id) ctx.update();
+    else ctx.choose(id, true);
     window.scrollTo(0, 0);
   };
   function enter() {

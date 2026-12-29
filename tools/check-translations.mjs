@@ -18,6 +18,7 @@ const metadata = new Set([
 // These Vietnamese strings are the same keys that the offline reader looks up.
 // An edit to a paragraph must also update its translations.
 export function checkTranslations({
+  inside,
   topics,
   courses,
   observations,
@@ -50,6 +51,7 @@ export function checkTranslations({
     for (const [, , text] of topic.exhibit.parts) collect(text);
   }
   collect([
+    Object.values(inside).map((item) => item.observation),
     courses,
     observations,
     catalog,

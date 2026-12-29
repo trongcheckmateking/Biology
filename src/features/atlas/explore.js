@@ -1,4 +1,4 @@
-import { cutSurface } from "./cut.js";
+import { createCut } from "./cut.js";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/regions.json";
 import { atlas } from "./atlas.js";
@@ -100,15 +100,18 @@ function createExplorer(ctx) {
     isolated = Boolean(area);
     target = null;
   }
-  function reset(regionName) {
+  function defaultDepth(key) {
+    return key === "heart" ? 32 : 50;
+  }
+  function reset(regionName, cutKey) {
     cancelDrill();
     peeled.length = 0;
     target = regionName;
     area = null;
     isolated = false;
     reverse = false;
-    ctx.$("slice").value = "none";
-    ctx.$("depth").value = 50;
+    ctx.$("slice").value = cutKey ? "z" : "none";
+    ctx.$("depth").value = defaultDepth(cutKey);
     ctx.$("view").value = "front";
   }
   function orient(name) {
@@ -121,7 +124,34 @@ function createExplorer(ctx) {
     resolveTarget();
     return isolated ? area.box : ctx.meshes[ctx.key].geometry.boundingBox;
   }
-  const cut = () => cutSurface(ctx, bounds, reverse);
+  const plane = createCut(ctx, bounds, selectChamber);
+  const cut = () => plane.render(reverse);
+  function selectChamber(name, depth) {
+    const zones = ctx.meshes.heart.userData.sections;
+    const next = zones.find((s) => s.name === name);
+    if (!next) return;
+    area = area === next ? null : next;
+    isolated = reverse = false;
+    peeled.length = 0;
+    ctx.$("slice").value = "z";
+    ctx.$("depth").value = area ? depth : defaultDepth("heart");
+    orient("front");
+    apply();
+  }
+  function toggleCut() {
+    const opening = ctx.$("slice").value === "none";
+    const refit = !ctx.solo || isolated || ctx.breathing.active;
+    ctx.breathing.reset();
+    reverse = isolated = false;
+    area = null;
+    peeled.length = 0;
+    ctx.$("slice").value = opening ? "z" : "none";
+    ctx.$("depth").value = opening ? defaultDepth(ctx.key) : 50;
+    if (refit) ctx.isolate();
+    else apply();
+    if (opening) orient("front");
+    if (refit) ctx.$("inside").focus({ preventScroll: true });
+  }
   function apply() {
     if (ctx.mode === 1 || !ctx.meshes[ctx.key]) return;
     resolveTarget();
@@ -148,7 +178,7 @@ function createExplorer(ctx) {
     ctx.$("drill").hidden = !drill;
     ctx.$("drillFocus").textContent = isolated ? "Ghép lại" : "Tách vùng";
     ctx.$("area").value = area?.index ?? "";
-    if (area) ctx.$("advanced").open = true;
+    if (area && ctx.$("slice").value === "none") ctx.$("advanced").open = true;
     const description = area
       ? regionNotes[ctx.key]?.[area.name]
       : "Chọn vùng trong danh sách hoặc chạm trực tiếp lên mô hình.";
@@ -262,11 +292,21 @@ function createExplorer(ctx) {
   ctx.$("slice").onchange = () => {
     reverse = false;
     ctx.$("depth").value = 50;
-    if (ctx.$("slice").value !== "none" && !ctx.solo) ctx.isolate();
+    const axis = ctx.$("slice").value;
+    const refit = !ctx.solo || ctx.breathing.active;
+    if (axis !== "none") ctx.breathing.reset();
+    if (axis !== "none" && refit) ctx.isolate();
     else cut();
+    if (axis !== "none") orient({ x: "left", y: "top", z: "front" }[axis]);
   };
   ctx.$("reverse").onclick = () => {
     reverse = !reverse;
+    const sides = {
+      x: ["left", "right"],
+      y: ["top", "bottom"],
+      z: ["front", "back"],
+    };
+    orient(sides[ctx.$("slice").value][Number(reverse)]);
     cut();
   };
   ctx.$("depth").oninput = cut;
@@ -283,6 +323,8 @@ function createExplorer(ctx) {
     return v.x * p.x + v.y * p.y + v.z * p.z + v.w <= 0;
   }
   return {
+    toggleCut,
+    reflectCut: () => plane.render(reverse),
     reset,
     bounds,
     apply,

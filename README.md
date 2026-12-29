@@ -43,7 +43,7 @@ Mở [bộ sưu tập](https://trongcheckmateking.github.io/Biology/#3d), chọn
 
 - Nhấn `/` hoặc chọn ô tìm kiếm. Thử “da day”, “tam that trai” và “thap than”. Kết quả dẫn trực tiếp tới cơ quan, vùng giải phẫu hoặc phần trong mẫu phóng đại. **Hỏi về cơ thể** tìm theo nội dung câu hỏi.
 - Chọn một hệ ở thanh bên hoặc bấm **Khám phá ngẫu nhiên**. Đọc **Bạn có biết?** để hiểu hiện tượng quen thuộc, rồi chuyển sang **Cấu tạo** hoặc **Cơ chế** nếu muốn xem sâu hơn.
-- Nhấn **Vị trí trên cơ thể** để chuyển từ một cơ quan sang góc nhìn toàn thân. **Xem bên trong** mở mẫu minh họa riêng của cơ quan.
+- Nhấn **Vị trí trên cơ thể** để chuyển từ một cơ quan sang góc nhìn toàn thân. **Xem bên trong** cắt trực tiếp mô hình đang xem. Kéo thanh độ sâu, đổi mặt phẳng hoặc đảo phía giữ lại. Với tim, chọn từng buồng để theo dòng máu. **Xem bên ngoài** đóng lát cắt. **Bóc lớp mô** mở mẫu minh họa riêng ở tỉ lệ khác. Cả 27 mô hình đều có gợi ý quan sát và liên kết tới chương sách.
 - **Bóc lớp 3D** có 32 mẫu với 148 mục có thể chọn. Mỗi mục có mô tả. Chọn một phần rồi **Bóc lớp**, **Hoàn tác**, **Tách riêng** hoặc **Ghép lại**. Kéo **Giãn lớp** để thấy tương quan giữa các phần. Có thể tạm dừng và tua từng pha khi đã tách.
 - 27 mục trên atlas đều có mẫu tương ứng. Năm mẫu bổ sung là hạch bạch huyết, buồng trứng, tử cung, ống sinh tinh và ty thể. Có thể mở chúng qua thanh tìm kiếm hoặc danh sách mẫu.
 

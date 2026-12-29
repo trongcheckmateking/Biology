@@ -22,6 +22,20 @@ def evidence(page):
     assert page.locator('#copy .evidence a[href*="doi.org"]').count() == 3
     assert page.locator("#copy .evidence div:has(a[href*='doi.org']) > p").count() == 3
     page.click("#inside")
+    assert page.get_attribute("#inside", "aria-pressed") == "true"
+    assert page.input_value("#slice") == "z"
+    assert not page.is_visible("#sections")
+    assert page.is_visible("#depth")
+    assert page.locator("#chambers button").count() == 4
+    for i in range(4):
+        page.locator("#chambers button").nth(i).click()
+        assert page.locator("#chambers [aria-pressed=true]").count() == 1
+        assert page.inner_text("#flowInfo strong")
+    assert page.inner_text("#selection strong") == "Tâm thất trái"
+    page.click("#inside")
+    assert page.input_value("#slice") == "none"
+    assert not page.is_visible("#cutSlot")
+    page.click("#openSample")
     page.click("#sectionSources summary")
     page.wait_for_selector('#sectionSources a[href*="openstax.org"]')
     page.click("#toOrgan")
@@ -101,6 +115,23 @@ def atlas(page):
         page.wait_for_function(
             "!window.__test.dirty && window.__test.$('loading').hidden && window.__test.meshes[window.__test.key]?.visible"
         )
+    page.click("#reset")
+    page.evaluate("""() => {
+      const t = window.__test
+      for (const k of t.keys) {
+        t.choose(k,true)
+        const mesh=t.meshes[k], plane=mesh.material.userData.sectionPlane.value
+        t.$('inside').click()
+        if(t.key!==k || t.mode!==0 || t.sheets.model || !mesh.visible ||
+           plane.z!==1 || t.$('cutSlot').hidden || !t.$('openSample') ||
+           !t.$('cutGuide').querySelector('a[href*="openstax.org"]'))
+          throw Error('Missing organ cutaway: '+k)
+        t.$('inside').click()
+        if(plane.z!==0 || !t.$('cutSlot').hidden || t.key!==k)
+          throw Error('Could not restore: '+k)
+      }
+      t.choose('heart',true)
+    }""")
     page.click("#reset")
     assert page.evaluate("""window.__test.keys.every(k=>{
       const m=window.__test.meshes[k],g=m.geometry,attr=g.attributes,sections=m.userData.sections

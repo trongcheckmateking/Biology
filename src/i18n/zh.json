@@ -1423,7 +1423,25 @@
     "Kéo để di chuyển": "拖动平移",
     "Chọn một chân dung để xem hồ sơ": "点选头像查看资料",
     "Tự khóa khi rời khu vực cá nhân.": "离开个人区域时自动锁定。",
-    "Firebase xử lý email và mật khẩu. Đồng bộ tên, ảnh, liên hệ, chiều cao, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.": "Firebase 处理登录邮箱和密码。已保存的姓名、头像、联系方式、身高、血型和书签会同步到其他设备。健康日记和家谱仅保存在本机。刷新页面会结束会话。"
+    "Firebase xử lý email và mật khẩu. Đồng bộ tên, ảnh, liên hệ, chiều cao, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.": "Firebase 处理登录邮箱和密码。已保存的姓名、头像、联系方式、身高、血型和书签会同步到其他设备。健康日记和家谱仅保存在本机。刷新页面会结束会话。",
+    "Xem bên ngoài": "查看外部",
+    "Bóc lớp mô": "组织分层",
+    "sau": "后部",
+    "Lát cắt mô hình": "模型剖面",
+    "Theo dòng máu": "追踪血流",
+    "Chọn một buồng tim": "选择一个心腔",
+    "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.": "剖面仅隐藏部分模型。选择“组织分层”查看组织结构。",
+    "Đổi lĩnh vực": "切换领域",
+    "Điều hướng": "导航",
+    "Công cụ và thư viện": "工具与资料库",
+    "Lọc mục lục": "筛选目录",
+    "Tìm trong mục lục…": "查找主题…",
+    "Không tìm thấy chủ đề phù hợp.": "未找到匹配的主题。",
+    "Đóng thanh bên": "关闭侧栏",
+    "Cơ quan trong hệ": "本系统的器官",
+    "Xóa bộ lọc": "清除筛选",
+    "Danh mục": "目录",
+    "Tiện ích": "工具"
   },
   "topics": {
     "hinh": {

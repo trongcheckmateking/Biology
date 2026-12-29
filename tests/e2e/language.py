@@ -70,6 +70,13 @@ def languages(page, base):
     assert page.inner_text("#showAll") == "Show all (1)"
     page.click("#showAll")
     page.click("#inside")
+    assert page.get_attribute("#inside", "aria-pressed") == "true"
+    assert page.input_value("#slice") == "z"
+    assert not page.is_visible("#sections")
+    assert page.is_visible("#depth")
+    assert "The right lung" in page.inner_text("#cutGuide")
+    assert "Depth" in page.inner_text("#cutInfo")
+    page.click("#openSample")
     page.wait_for_selector("#sheetList button")
     assert "Alveolar duct" in page.inner_text("#sheetList")
     assert "Ventilation" in page.inner_text("#sectionCycle b")

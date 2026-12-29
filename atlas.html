@@ -214,6 +214,7 @@
             </div>
             <div class="cycle" id="cycle" hidden></div>
             <div id="lesson"></div>
+            <div id="cutSlot" hidden></div>
             <div id="selection" hidden role="status">
               <strong></strong>
               <p></p>
@@ -245,24 +246,35 @@
                   <button id="showAll" hidden>Hiện tất cả</button>
                   <p id="areaInfo" role="status"></p>
                 </div>
-                <label for="slice">MẶT PHẲNG CẮT</label
-                ><select id="slice">
-                  <option value="none">Không cắt</option>
-                  <option value="z">Trán · từ trước</option>
-                  <option value="x">Dọc · từ trái cơ thể</option>
-                  <option value="y">Ngang · từ trên</option>
-                </select>
-                <div id="cutTools" hidden>
-                  <input
-                    type="range"
-                    id="depth"
-                    min="1"
-                    max="99"
-                    value="50"
-                    aria-label="Độ sâu mặt cắt"
-                  />
-                  <p id="cutInfo"></p>
-                  <button id="reverse">Đảo phía giữ lại</button>
+                <div id="cutHome">
+                  <div id="cutPanel">
+                    <div class="cutHeading">
+                      <label for="slice">MẶT PHẲNG CẮT</label>
+                      <select id="slice">
+                        <option value="none">Không cắt</option>
+                        <option value="z">Trán · từ trước</option>
+                        <option value="x">Dọc · từ trái cơ thể</option>
+                        <option value="y">Ngang · từ trên</option>
+                      </select>
+                    </div>
+                    <div id="cutTools" hidden>
+                      <input
+                        type="range"
+                        id="depth"
+                        min="1"
+                        max="99"
+                        value="50"
+                        aria-label="Độ sâu mặt cắt"
+                      />
+                      <div class="cutHeading">
+                        <output id="cutInfo" for="depth"></output>
+                        <button id="reverse" data-icon="rotate-3d">
+                          Đảo phía giữ lại
+                        </button>
+                      </div>
+                      <div id="cutGuide"></div>
+                    </div>
+                  </div>
                 </div>
                 <p id="modelNote">
                   Trái và phải theo cơ thể. Màu và bề mặt minh họa. Mặt cắt chỉ

@@ -464,3 +464,164 @@
 #sidebar #systems button {
   overflow-wrap: anywhere;
 }
+
+/* Section controls stay beside the same live atlas scene. */
+#cutSlot {
+  padding: 14px 16px;
+  border: 1px solid #c7ddd5;
+  background: #f3f9f6;
+  color: #24463f;
+  border-radius: 14px;
+  margin: 4px 0 14px;
+}
+#cutPanel .cutHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#cutPanel label {
+  margin: 0;
+  letter-spacing: 0.07em;
+  font-size: 12px;
+}
+#lookup #slice {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  padding: 7px;
+}
+#cutPanel #depth {
+  width: 100%;
+  margin: 8px 0 0;
+  cursor: ew-resize;
+  min-height: 24px;
+  accent-color: #167658;
+}
+#cutPanel #cutInfo {
+  color: inherit;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.3;
+}
+#cutPanel #reverse {
+  color: inherit;
+  border: none;
+  margin: 0;
+  min-height: 34px;
+  font-size: 15px;
+  padding: 4px;
+  gap: 5px;
+}
+#cutGuide {
+  margin-top: 10px;
+  border-top: 1px solid #7aa39350;
+  padding-top: 10px;
+}
+#cutGuide p {
+  line-height: 1.44;
+  font-size: 16px;
+  color: inherit;
+  margin: 0;
+}
+#cutGuide small {
+  letter-spacing: normal;
+  font-size: 14px;
+  margin: 6px 0 0;
+  color: inherit;
+  font-weight: normal;
+  line-height: 1.38;
+}
+#cutGuide a {
+  white-space: nowrap;
+  text-underline-offset: 3px;
+  font-size: 15px;
+}
+#chambers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+#lookup #chambers button {
+  border: 1px solid #809d995e;
+  color: inherit;
+  padding: 7px 5px;
+  font-size: 15px;
+  min-height: 38px;
+  margin: 0;
+  line-height: 1.2;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+#chambers button::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #4181ad;
+}
+#chambers button:nth-child(n + 3)::before {
+  background: #d96e5d;
+}
+#cutGuide #flowInfo:not(:empty) {
+  margin-top: 12px;
+}
+#flowInfo strong {
+  display: block;
+  margin-top: 4px;
+}
+[data-mode="dark"] #cutSlot {
+  background: #101918;
+  color: var(--ink);
+  border-color: #334842;
+}
+[data-mode="dark"] #lookup #chambers button {
+  background: #111415;
+}
+#lookup #chambers button:hover {
+  border-color: #4c9a82;
+}
+#lookup #chambers button[aria-pressed="true"] {
+  background: #16644e;
+  color: #fff;
+  border-color: #16644e;
+}
+#chambers button[aria-pressed="true"]::before {
+  outline: 1px solid white;
+}
+#lookup #inside[aria-pressed="true"] {
+  background: #1c5647;
+  color: white;
+}
+#lookup #actions .iconLabel {
+  padding: 9px 10px;
+  gap: 6px;
+  min-height: 42px;
+}
+#lookup #actions #solo {
+  border-color: transparent;
+  padding-inline: 6px;
+  font-size: 15px;
+}
+@media (max-width: 740px) {
+  #cutSlot {
+    padding: 12px;
+  }
+  #lookup #actions .iconLabel {
+    padding: 7px 9px;
+    font-size: 15px;
+  }
+  #cutPanel #reverse {
+    min-height: 40px;
+  }
+  #lookup #chambers button {
+    min-height: 42px;
+  }
+}

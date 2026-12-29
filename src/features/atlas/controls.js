@@ -184,8 +184,9 @@ export function bindControls(
       const area = Object.hasOwn(regionNotes[organ] ?? {}, region)
         ? region
         : undefined;
-      choose(organ, true, area);
-      if (organ === "lung" && !area && params.get("breath") === "1")
+      const inside = !area && params.get("inside") === "1";
+      choose(organ, true, area, inside);
+      if (!inside && organ === "lung" && !area && params.get("breath") === "1")
         breathing.enable();
       return;
     }

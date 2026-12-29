@@ -165,6 +165,11 @@ def sections(page):
     page.wait_for_function("!window.__test.dirty")
     baseline = page.evaluate("window.__test.renderer.info.memory.geometries")
     page.click("#inside")
+    assert page.get_attribute("#inside", "aria-pressed") == "true"
+    assert page.input_value("#slice") == "z"
+    assert not page.is_visible("#sections")
+    assert page.is_visible("#depth")
+    page.click("#openSample")
     assert page.input_value("#specimen") == "heart"
     assert page.evaluate("""() => {
       const all=[...window.__test.specimens.values()]

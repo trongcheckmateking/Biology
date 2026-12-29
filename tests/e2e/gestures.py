@@ -147,6 +147,11 @@ def mobile(browser, url):
     assert page.evaluate("Object.keys(window.__test.meshes).length===2")
     page.set_viewport_size({"width": 851, "height": 393})
     page.tap("#inside")
+    assert page.get_attribute("#inside", "aria-pressed") == "true"
+    assert page.input_value("#slice") == "z"
+    assert not page.is_visible("#sections")
+    assert page.is_visible("#depth")
+    page.tap("#openSample")
     page.tap("#peel")
     assert page.evaluate("""() => {
       const b=window.__test.canvas.getBoundingClientRect()

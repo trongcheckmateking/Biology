@@ -1423,7 +1423,25 @@
     "Kéo để di chuyển": "Drag to pan",
     "Chọn một chân dung để xem hồ sơ": "Select a portrait to open a profile",
     "Tự khóa khi rời khu vực cá nhân.": "Locks when you leave the personal area.",
-    "Firebase xử lý email và mật khẩu. Đồng bộ tên, ảnh, liên hệ, chiều cao, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.": "Firebase handles your email and password. Your saved name, photo, contact details, height, blood group and bookmarks sync across devices. Health journals and family trees stay on this device. Reloading ends the session."
+    "Firebase xử lý email và mật khẩu. Đồng bộ tên, ảnh, liên hệ, chiều cao, nhóm máu bạn chọn lưu và dấu trang của tài khoản. Nhật ký sức khỏe và gia phả vẫn ở trên máy. Tải lại trang sẽ kết thúc phiên.": "Firebase handles your email and password. Your saved name, photo, contact details, height, blood group and bookmarks sync across devices. Health journals and family trees stay on this device. Reloading ends the session.",
+    "Xem bên ngoài": "Show exterior",
+    "Bóc lớp mô": "Tissue layers",
+    "sau": "back",
+    "Lát cắt mô hình": "Model section",
+    "Theo dòng máu": "Follow the blood",
+    "Chọn một buồng tim": "Choose a heart chamber",
+    "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.": "This cut hides part of the model. Choose Tissue layers to explore tissue structure.",
+    "Đổi lĩnh vực": "Switch field",
+    "Điều hướng": "Navigation",
+    "Công cụ và thư viện": "Tools and library",
+    "Lọc mục lục": "Filter contents",
+    "Tìm trong mục lục…": "Find a topic…",
+    "Không tìm thấy chủ đề phù hợp.": "No matching topics.",
+    "Đóng thanh bên": "Close sidebar",
+    "Cơ quan trong hệ": "Organs in this system",
+    "Xóa bộ lọc": "Clear filter",
+    "Danh mục": "Directory",
+    "Tiện ích": "Tools"
   },
   "topics": {
     "hinh": {

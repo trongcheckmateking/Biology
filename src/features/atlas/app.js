@@ -97,6 +97,9 @@ const ctx = {
     mode = value;
   },
   choose,
+  get breathing() {
+    return breathing;
+  },
   meshes,
   draw,
   body,
@@ -137,7 +140,7 @@ const ctx = {
 const study = createStudy(ctx);
 const explore = createExplorer(ctx);
 const sheets = createSections(ctx);
-const discover = createDiscovery(ctx);
+const discover = createDiscovery(ctx, explore);
 const loader = createLoader(ctx, fitOrgan);
 const breathing = createBreathing(ctx, loader, motion, explore);
 function isolate() {
@@ -147,9 +150,9 @@ function isolate() {
   if (meshes[key]) fitOrgan();
   update();
 }
-function choose(k, focus = false, regionName) {
+function choose(k, focus = false, regionName, inside = false) {
   breathing.reset();
-  explore.reset(regionName);
+  explore.reset(regionName, inside ? k : null);
   level = 0;
   resume = false;
   key = k;
@@ -205,7 +208,7 @@ function update() {
     (k) => !meshes[k] && (solo ? k === key : k === "skin" || visible[group(k)]),
   );
   $("lesson").hidden = $("explore").hidden = missing.length > 0;
-  if (missing.length) $("selection").hidden = true;
+  if (missing.length) $("selection").hidden = $("cutSlot").hidden = true;
   $("pick").value = key;
   if (missing.length) return loader.waitForLayers(missing);
   body.visible = true;

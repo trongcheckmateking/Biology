@@ -12,7 +12,7 @@ import { translate } from "../../core/language.ts";
 import { normalizeText } from "../../core/normalize.ts";
 import discovery from "../../../content/atlas/discovery.json";
 const { curiosities } = discovery;
-function createDiscovery(ctx) {
+function createDiscovery(ctx, explore) {
   const input = ctx.$("findPart"),
     list = ctx.$("suggestions");
   const records = [];
@@ -170,9 +170,15 @@ function createDiscovery(ctx) {
   function describe(id) {
     const open = element("button", "");
     open.id = "inside";
-    icon(open, "layers", "Xem bên trong");
-    open.onclick = () => ctx.sheets.open(id);
-    ctx.$("solo").before(open);
+    open.setAttribute("aria-controls", "cutPanel");
+    open.onclick = explore.toggleCut;
+    const sample = element("button", "");
+    sample.id = "openSample";
+    icon(sample, "layers", "Bóc lớp mô");
+    sample.title = specimens.get(id).title;
+    sample.onclick = () => ctx.sheets.open(id);
+    ctx.$("solo").before(open, sample);
+    explore.reflectCut();
     if (ctx.solo) icon(ctx.$("solo"), "map-pin", "Vị trí trên cơ thể");
     const lead = element("p", catalog[id][4]);
     lead.id = "purpose";
@@ -183,7 +189,7 @@ function createDiscovery(ctx) {
     const [question, answer] = curiosities[id];
     const contents = [
       [question, answer],
-      ["Cấu tạo của " + name.toLowerCase(), structure],
+      ["Cấu tạo của", structure],
       ["Cơ chế hoạt động", deep],
     ];
     ctx.buttons(
@@ -195,10 +201,9 @@ function createDiscovery(ctx) {
         ctx.update();
       },
     );
-    copy.append(
-      element("h3", contents[ctx.level][0]),
-      element("p", contents[ctx.level][1]),
-    );
+    const heading = element("h3", contents[ctx.level][0]);
+    if (ctx.level === 1) heading.append(" ", name);
+    copy.append(heading, element("p", contents[ctx.level][1]));
     const more = element("button", "");
     more.id = "more";
     icon(more, "arrow-right", "");

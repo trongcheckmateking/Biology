@@ -81,6 +81,8 @@ for (const [id, refs] of Object.entries(referenceIds)) {
   for (const key of refs) has(backgroundLinks, key);
 }
 const { catalog, topics: systems } = load("atlas/catalog", "catalog");
+const inside = read("content/atlas/inside.json");
+assert.deepEqual(Object.keys(inside).sort(), Object.keys(catalog).sort());
 const { regionNotes } = load("atlas/regions", "regions");
 const { curiosities } = load("atlas/discovery", "discovery");
 const { data: chambers } = load("atlas/circulation", "circulation");
@@ -101,6 +103,13 @@ for (const [id, [idx]] of Object.entries(catalog)) {
   has(systems, idx);
   has(specimens, id);
   has(curiosities, id);
+  const { observation, ref } = inside[id];
+  assert(observation.trim().length > 60, id);
+  has(readings, ref);
+  assert(
+    evidenceByOrgan[id].book.includes(ref),
+    "Missing anatomical source: " + id,
+  );
   assert(existsSync("public/geometry/" + id.replaceAll(" ", "_") + ".js"), id);
 }
 for (const id of Object.keys(regionNotes)) has(catalog, id);
@@ -193,6 +202,7 @@ for (const group of bulletin.groups)
     group.label && /^[a-z ]+$/.test(group.term) && group.papers.length >= 2,
   );
 checkTranslations({
+  inside,
   topics,
   courses,
   observations,

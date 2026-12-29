@@ -1,0 +1,110 @@
+{
+  "heart": {
+    "ref": "19.1",
+    "observation": "So sánh hai tâm thất. Thành thất trái dày hơn vì phải tạo áp lực đưa máu đi khắp cơ thể. Chọn từng buồng để theo đường đi của máu."
+  },
+  "lung": {
+    "ref": "22.2",
+    "observation": "Tìm các khe phân thùy. Phổi phải có ba thùy, phổi trái có hai. Chỗ lõm ở bờ trước phổi trái dành chỗ cho tim. Muốn thấy phế nang, hãy mở mẫu mô."
+  },
+  "skin": {
+    "ref": "5.1",
+    "observation": "Lát cắt cho thấy đường bao cơ thể. Trong mẫu mô, tìm ranh giới giữa biểu bì và lớp bì. Biểu bì nhận dưỡng chất bằng khuếch tán từ các mạch ở lớp bì."
+  },
+  "bone": {
+    "ref": "6.3",
+    "observation": "Thử cắt ngang đùi. Ở thân xương dài, lớp xương đặc bao quanh khoang tủy. Ở hai đầu xương, các bè xương xốp phân bố theo hướng chịu lực."
+  },
+  "muscle": {
+    "ref": "10.2",
+    "observation": "Quan sát các nhóm cơ ở hai phía cánh tay. Mở mẫu mô để xem từng bó. Mỗi sợi cơ vân là một tế bào dài có nhiều nhân, bên trong chứa nhiều tơ cơ."
+  },
+  "artery": {
+    "ref": "20.1",
+    "observation": "Theo động mạch chủ từ tim đến các nhánh. Khi tâm thất trái tống máu, thành động mạch chủ giãn ra. Tính đàn hồi giúp duy trì dòng máu giữa hai lần co."
+  },
+  "vein": {
+    "ref": "20.2",
+    "observation": "Theo đường máu từ chân về tim. Cơ cẳng chân co ép các tĩnh mạch sâu. Van trong nhiều tĩnh mạch chi giúp hạn chế dòng máu chảy ngược."
+  },
+  "Trachea": {
+    "ref": "22.1",
+    "observation": "Tìm chỗ khí quản chia đôi. Phía sau khí quản là thực quản. Các vòng sụn hở về phía sau để thực quản có thể giãn khi nuốt."
+  },
+  "bronchi": {
+    "ref": "22.1",
+    "observation": "So sánh hướng hai phế quản chính. Nhánh phải thường ngắn, rộng và dốc hơn nhánh trái. Mỗi nhánh tiếp tục chia để dẫn khí đến các thùy phổi."
+  },
+  "diaphragm": {
+    "ref": "22.3",
+    "observation": "Quan sát vòm cơ hoành từ bên cạnh. Khi hít vào, các sợi cơ co làm vòm hạ xuống. Thể tích lồng ngực tăng và áp suất trong phế nang giảm xuống dưới áp suất khí quyển."
+  },
+  "Oesophagus": {
+    "ref": "23.3",
+    "observation": "Lần theo thực quản xuống dạ dày. Khi nuốt, cơ vòng của thành ống co phía sau khối thức ăn và giãn phía trước. Nhờ nhu động, thức ăn vẫn di chuyển khi ta nằm."
+  },
+  "Stomach": {
+    "ref": "23.4",
+    "observation": "Tìm đoạn hẹp dẫn sang tá tràng. Cơ thắt môn vị điều tiết lượng dịch thức ăn rời dạ dày. Phần còn lại được đẩy ngược để tiếp tục nhào trộn."
+  },
+  "Liver": {
+    "ref": "23.6",
+    "observation": "Nhìn từ mặt dưới rồi mở mẫu tiểu thùy. Trong tiểu thùy gan cổ điển, máu chảy về tĩnh mạch trung tâm, còn mật đi về các ống mật ở ngoại vi."
+  },
+  "Gallbladder": {
+    "ref": "23.6",
+    "observation": "Tìm chỗ túi thắt nhỏ thành cổ. Gan tạo mật liên tục. Giữa các bữa ăn, túi mật hấp thu nước và chất điện giải, làm mật cô đặc hơn."
+  },
+  "Pancreas": {
+    "ref": "17.9",
+    "observation": "Từ đầu tụy đến đuôi tụy có các cụm tế bào nội tiết gọi là đảo tụy. Mở mẫu mô để so sánh hai đường đi. Insulin vào máu, còn enzym tiêu hóa theo ống tụy đến ruột."
+  },
+  "Duodenum": {
+    "ref": "23.5",
+    "observation": "Lần theo đoạn cong hình chữ C. Khi dịch chua từ dạ dày đi xuống, bicarbonat trong dịch tụy và chất nhầy của tuyến tá tràng giúp trung hòa acid."
+  },
+  "Jejunum": {
+    "ref": "23.5",
+    "observation": "So sánh các quai ruột với mẫu mô. Nếp vòng, nhung mao và vi nhung mao làm tăng diện tích hấp thu ở ba cấp độ khác nhau."
+  },
+  "colon": {
+    "ref": "23.5",
+    "observation": "Theo kết tràng từ bên phải cơ thể lên trên, ngang qua bụng rồi xuống bên trái. Tại đây nước và chất điện giải tiếp tục được hấp thu, giúp phân dần thành khuôn."
+  },
+  "Kidney": {
+    "ref": "25.3",
+    "observation": "Tìm bờ lõm quay vào giữa cơ thể. Đó là nơi mạch máu và đường dẫn nước tiểu đi qua rốn thận. Mở mẫu mô để lần theo nước tiểu từ nhú thận tới bể thận."
+  },
+  "Ureter": {
+    "ref": "25.2",
+    "observation": "Theo hai niệu quản từ thận đến bàng quang. Các đợt co cơ trơn lan dọc thành ống đẩy nước tiểu xuống, kể cả khi cơ thể nằm ngang."
+  },
+  "Urinary bladder": {
+    "ref": "25.2",
+    "observation": "Quan sát lòng bàng quang. Khi bàng quang đầy dần, các nếp niêm mạc giãn phẳng và thành bàng quang căng ra. Lớp cơ trơn co để tống nước tiểu khi đi tiểu."
+  },
+  "brain": {
+    "ref": "13.2",
+    "observation": "Thử mặt cắt dọc gần đường giữa và tìm thể chai. Các sợi trục trong bó chất trắng này giúp hai bán cầu đại não trao đổi thông tin."
+  },
+  "cord": {
+    "ref": "13.2",
+    "observation": "Chọn mặt cắt ngang. Trong tủy sống, chất xám ở giữa có dạng chữ H và được chất trắng bao quanh. So sánh với vỏ đại não, nơi chất xám ở bề mặt."
+  },
+  "Thyroid gland": {
+    "ref": "17.4",
+    "observation": "Tìm eo nối hai thùy. Mở mẫu mô để nhìn các nang tuyến giáp. Trong lòng nang, chất keo chứa thyroglobulin, nơi lưu trữ tiền chất hormone giáp."
+  },
+  "pituitary": {
+    "ref": "17.3",
+    "observation": "So sánh hai thùy tuyến yên. Tín hiệu từ vùng hạ đồi đến thùy trước theo mạch cửa, còn các sợi trục dẫn đến thùy sau mang theo ADH và oxytocin."
+  },
+  "adrenal": {
+    "ref": "17.6",
+    "observation": "So sánh hình dạng hai tuyến rồi mở mẫu mô. Vỏ tuyến tạo các hormone steroid như cortisol. Phần tủy tiết adrenaline và noradrenaline khi nhận tín hiệu giao cảm."
+  },
+  "Spleen": {
+    "ref": "21.1",
+    "observation": "Tìm rốn lách ở mặt trong. Máu đi qua hai vùng có chức năng khác nhau. Tủy đỏ giúp loại bỏ hồng cầu già, còn tủy trắng tham gia đáp ứng miễn dịch với kháng nguyên trong máu."
+  }
+}
