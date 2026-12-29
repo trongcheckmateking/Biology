@@ -40,7 +40,13 @@ export function createCut(ctx, bounds, selectChamber) {
     flow.setAttribute("role", "status");
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", "Chọn một buồng tim");
-    guide.append(row, flow);
+    const advance = element("button", "");
+    advance.id = "flowNext";
+    advance.onclick = () => {
+      const index = (Number(flow.dataset.step) + 1) % chambers.length;
+      selectChamber(chambers[index][0], depths[index]);
+    };
+    guide.lastElementChild.before(row, flow, advance);
   }
   function render(reverse) {
     const axis = $("slice").value;
@@ -90,6 +96,13 @@ export function createCut(ctx, bounds, selectChamber) {
       if (flow.dataset.step !== String(selected)) {
         flow.dataset.step = String(selected);
         flow.replaceChildren();
+        const next = (selected + 1) % chambers.length;
+        icon(
+          $("flowNext"),
+          "arrow-right",
+          selected < 0 ? "Theo dòng máu" : chambers[next][0],
+          true,
+        );
         if (selected >= 0) {
           const [, note, route] = chambers[selected];
           flow.append(note, " ", element("strong", route));

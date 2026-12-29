@@ -1427,21 +1427,15 @@
     "Xem bên ngoài": "Show exterior",
     "Bóc lớp mô": "Tissue layers",
     "sau": "back",
-    "Lát cắt mô hình": "Model section",
     "Theo dòng máu": "Follow the blood",
     "Chọn một buồng tim": "Choose a heart chamber",
     "Mặt cắt chỉ ẩn một phần mô hình. Để xem cấu trúc mô, chọn Bóc lớp mô.": "This cut hides part of the model. Choose Tissue layers to explore tissue structure.",
-    "Đổi lĩnh vực": "Switch field",
-    "Điều hướng": "Navigation",
-    "Công cụ và thư viện": "Tools and library",
     "Lọc mục lục": "Filter contents",
     "Tìm trong mục lục…": "Find a topic…",
     "Không tìm thấy chủ đề phù hợp.": "No matching topics.",
-    "Đóng thanh bên": "Close sidebar",
     "Cơ quan trong hệ": "Organs in this system",
     "Xóa bộ lọc": "Clear filter",
-    "Danh mục": "Directory",
-    "Tiện ích": "Tools"
+    "Bốn buồng tim": "Four heart chambers"
   },
   "topics": {
     "hinh": {

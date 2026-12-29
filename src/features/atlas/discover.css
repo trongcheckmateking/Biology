@@ -693,6 +693,23 @@
 #cutGuide #flowInfo:not(:empty) {
   margin-top: 12px;
 }
+#lookup #flowNext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  margin: 7px 0 0;
+  color: inherit;
+  background: transparent;
+  min-height: 42px;
+  border: 1px solid #809d995e;
+  font-size: 16px;
+  gap: 9px;
+  width: 100%;
+}
+#lookup #flowNext:hover {
+  background: #809d9922;
+}
 #flowInfo strong {
   display: block;
   margin-top: 4px;

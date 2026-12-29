@@ -32,6 +32,12 @@ def evidence(page):
         assert page.locator("#chambers [aria-pressed=true]").count() == 1
         assert page.inner_text("#flowInfo strong")
     assert page.inner_text("#selection strong") == "Tâm thất trái"
+    page.click("#flowNext")
+    assert page.inner_text("#selection strong") == "Tâm nhĩ phải"
+    page.click("#clearRegion")
+    assert page.is_visible("#depth") and not page.is_visible("#selection")
+    page.click("#flowNext")
+    assert page.inner_text("#selection strong") == "Tâm nhĩ phải"
     page.click("#inside")
     assert page.input_value("#slice") == "none"
     assert not page.is_visible("#cutSlot")

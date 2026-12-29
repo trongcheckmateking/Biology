@@ -251,7 +251,8 @@ function createExplorer(ctx) {
   };
   ctx.$("view").onchange = (e) => orient(e.target.value);
   ctx.$("area").onchange = (e) => {
-    ctx.$("slice").value = "none";
+    // Clearing a highlight must not close the active cutaway.
+    if (isolated) ctx.$("slice").value = "none";
     const i = e.target.value;
     area = i === "" ? null : ctx.meshes[ctx.key].userData.sections[Number(i)];
     if (area && peeled.includes(area.index))

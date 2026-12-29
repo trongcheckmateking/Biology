@@ -35,7 +35,8 @@ const models = {
 
   tim: [
     ["Tim", "organ=heart"],
-    ["Bóc lớp tim", "sheet=heart"],
+    ["Bốn buồng tim", "organ=heart&inside=1"],
+    ["Tim · thành tâm thất", "sheet=heart"],
     ["Đường đi của máu", "circulation"],
     ["Dòng máu trong mạch", "part=3"],
   ],
@@ -44,7 +45,7 @@ const models = {
     ["Phổi và cơ hoành", "organ=lung&breath=1"],
     ["Cơ hoành", "organ=diaphragm"],
     ["Nhịp thở", "part=4"],
-    ["Bóc lớp phổi", "sheet=lung"],
+    ["Phổi · chùm phế nang", "sheet=lung"],
   ],
   tieuhoa: [
     ["Thực quản", "organ=Oesophagus"],
@@ -59,7 +60,7 @@ const models = {
   ],
   than: [
     ["Thận", "organ=Kidney"],
-    ["Bóc lớp thận", "sheet=Kidney"],
+    ["Thận · mặt cắt dọc", "sheet=Kidney"],
     ["Đường đi dịch lọc", "part=6"],
     ["Tuyến giáp", "part=8"],
   ],
@@ -89,7 +90,7 @@ const models = {
   ],
   mien: [
     ["Lách", "organ=Spleen"],
-    ["Hạch bạch huyết", "part=9"],
+    ["Hạch bạch huyết", "sheet=node"],
   ],
   hinhanh: [["Atlas toàn thân", "body=1"]],
   caythuoc: [
