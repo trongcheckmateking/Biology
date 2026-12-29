@@ -46,7 +46,7 @@ def evidence(page):
     page.wait_for_selector('#sectionSources a[href*="openstax.org"]')
     page.click("#toOrgan")
     print(
-        "OK · traceability across every model, 39 journal reviews, chapter links and NIH guides",
+        f"OK · traceability across every model, {COUNTS['sources']} journal reviews, chapter links and NIH guides",
         flush=True,
     )
 

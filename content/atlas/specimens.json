@@ -1461,5 +1461,127 @@
     "refs": {
       "chapter": "24.2"
     }
+  },
+  "cardiomyocyte": {
+    "title": "Tế bào cơ tim · đĩa xen",
+    "topic": 3,
+    "source": 19.2,
+    "layers": [
+      [
+        "Tế bào cơ tim kề nhau",
+        12475474,
+        "Hai tế bào cơ tim nối đầu với nhau. Trong thành tâm thất, các tế bào phân nhánh và kết nối thành mạng giúp cơ tim co phối hợp."
+      ],
+      [
+        "Nhân tế bào cơ tim",
+        8676010,
+        "Nhân thường nằm gần trung tâm tế bào. Đa số tế bào cơ tim có một nhân, một số có hai. Mô hình vẽ một nhân trong mỗi tế bào."
+      ],
+      [
+        "Tơ cơ và vân ngang",
+        15970936,
+        "Các đơn vị co cơ lặp lại tạo nên vân ngang. Khi co, các sợi actin và myosin trượt qua nhau làm mỗi đơn vị ngắn lại. Bản thân các sợi không ngắn đi."
+      ],
+      [
+        "Ty thể giữa các tơ cơ",
+        13926456,
+        "Ty thể tạo phần lớn ATP cho cơ tim khi có đủ oxy. ATP cần cho cả chu trình co cơ và việc bơm ion canxi trở lại kho dự trữ khi cơ giãn."
+      ],
+      [
+        "Đĩa xen và liên kết khe",
+        8401232,
+        "Đĩa xen nối hai tế bào cơ tim. Các mối nối cơ học giúp truyền lực và giữ tế bào sát nhau. Liên kết khe cho dòng ion đi giữa hai tế bào, giúp lan truyền kích thích."
+      ]
+    ],
+    "action": "Từ tín hiệu đến co cơ",
+    "phases": [
+      "Lan truyền điện thế",
+      "Co cơ tim",
+      "Giãn cơ tim"
+    ],
+    "observe": "Theo vệt vàng qua đĩa xen rồi nhìn các vân xích lại gần nhau. Vệt vàng biểu thị sự lan truyền kích thích điện, không phải một hạt đi xuyên hai tế bào.",
+    "refs": {
+      "chapter": "19.2"
+    }
+  },
+  "air-blood": {
+    "title": "Phế nang · hàng rào khí – máu",
+    "topic": 4,
+    "source": 22.1,
+    "layers": [
+      [
+        "Lớp chất hoạt diện",
+        16764022,
+        "Tế bào phế nang loại II tiết chất hoạt diện. Lớp này làm giảm sức căng bề mặt tại ranh giới khí và dịch, giúp hạn chế xẹp phế nang khi thở ra."
+      ],
+      [
+        "Tế bào phế nang loại I",
+        14584190,
+        "Tế bào dẹt trải rộng trên phần lớn diện tích phế nang. Khí đi qua phần bào tương rất mỏng ở xa nhân trên đường giữa phế nang và mao mạch."
+      ],
+      [
+        "Lá đáy hợp nhất",
+        9095601,
+        "Ở vùng vách mỏng, lá đáy của biểu mô phế nang và nội mô mao mạch áp sát, hợp nhất. Ở vùng dày hơn có thể có mô kẽ giữa hai lớp."
+      ],
+      [
+        "Nội mô mao mạch phổi",
+        12407648,
+        "Mặt trong mao mạch được lót bởi tế bào nội mô. Oxy từ phế nang đi qua lớp này vào huyết tương, rồi vào hồng cầu và phần lớn gắn với hemoglobin."
+      ],
+      [
+        "Hồng cầu và hướng khuếch tán",
+        12071237,
+        "Khi máu tĩnh mạch đến phổi, phân áp O₂ trong phế nang thường cao hơn trong máu, còn CO₂ có chênh lệch ngược lại. Các dấu màu biểu diễn dòng khí ròng. Hồng cầu ở trong mao mạch."
+      ]
+    ],
+    "action": "Khuếch tán qua màng hô hấp",
+    "phases": [
+      "O₂ vào máu · CO₂ ra phế nang"
+    ],
+    "observe": "Mặt có lớp chất hoạt diện tiếp xúc với khí. Tìm dấu xanh ngọc đi từ phế nang vào máu và dấu vàng đi ngược lại. Hai khí khuếch tán đồng thời theo chênh lệch phân áp riêng.",
+    "refs": {
+      "chapter": "22.4"
+    }
+  },
+  "glomerulus": {
+    "title": "Cầu thận · hàng rào lọc",
+    "topic": 6,
+    "source": 25.4,
+    "layers": [
+      [
+        "Máu trong mao mạch cầu thận",
+        12599114,
+        "Áp suất thủy tĩnh trong mao mạch góp phần đẩy nước và các chất tan nhỏ qua hàng rào lọc. Bình thường tế bào máu và phần lớn albumin ở lại trong máu."
+      ],
+      [
+        "Nội mô có cửa sổ",
+        12808323,
+        "Các cửa sổ xuyên qua tế bào nội mô giúp nước và chất tan nhỏ đi qua. Lớp đường phủ bề mặt nội mô cũng góp phần vào tính chọn lọc của hàng rào."
+      ],
+      [
+        "Màng đáy cầu thận",
+        8829354,
+        "Giữa nội mô và các chân nhỏ là mạng chất nền ngoại bào chứa collagen loại IV và laminin. Mạng này vừa nâng đỡ tế bào vừa tham gia lọc chọn lọc."
+      ],
+      [
+        "Chân nhỏ của podocyte",
+        15381364,
+        "Tế bào có chân (podocyte) ôm lấy mặt ngoài mao mạch. Các chân nhỏ từ những tế bào kề nhau đan xen trên màng đáy, chừa lại các khe lọc hẹp."
+      ],
+      [
+        "Màng khe lọc",
+        10049659,
+        "Các protein như nephrin tham gia tạo màng bắc qua khe giữa hai chân nhỏ. Cấu trúc này cùng nội mô và màng đáy hạn chế protein lớn đi vào dịch lọc."
+      ]
+    ],
+    "action": "Lọc từ máu vào khoang Bowman",
+    "phases": [
+      "Dòng dịch lọc"
+    ],
+    "observe": "Theo dấu xanh từ phía hồng cầu qua các lớp tới khoang Bowman. Giãn lớp để thấy lỗ trong nội mô và khe giữa các chân nhỏ. Dịch lọc còn được biến đổi dọc ống thận trước khi thành nước tiểu.",
+    "refs": {
+      "chapter": "25.5"
+    }
   }
 }

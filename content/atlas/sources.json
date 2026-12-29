@@ -311,6 +311,30 @@
       "Hum Reprod Update",
       2025,
       "10.1093/humupd/dmae027"
+    ],
+    "36731030": [
+      "Kết nối giữa các tế bào cơ tim",
+      "The intercalated disc: a unique organelle for electromechanical synchrony in cardiomyocytes",
+      "Nielsen MS et al.",
+      "Physiol Rev",
+      2023,
+      "10.1152/physrev.00021.2022"
+    ],
+    "37251706": [
+      "Độ mỏng của hàng rào khí – máu",
+      "The impact of heterogeneity of the air-blood barrier on control of lung extravascular water and alveolar gas exchange",
+      "Miserocchi G",
+      "Front Netw Physiol",
+      2023,
+      "10.3389/fnetp.2023.1142245"
+    ],
+    "25918223": [
+      "Sinh học tế bào của quá trình lọc ở thận",
+      "Review series: The cell biology of renal filtration",
+      "Scott RP & Quaggin SE",
+      "J Cell Biol",
+      2015,
+      "10.1083/jcb.201410017"
     ]
   },
   "evidenceByOrgan": {
@@ -642,6 +666,38 @@
       ],
       "reviews": [
         "36793196"
+      ]
+    },
+    "cardiomyocyte": {
+      "book": [
+        "19.2",
+        "10.3",
+        "19.3"
+      ],
+      "reviews": [
+        "36731030",
+        "33637009"
+      ]
+    },
+    "air-blood": {
+      "book": [
+        "22.1",
+        "22.4",
+        "22.2"
+      ],
+      "reviews": [
+        "37251706",
+        "25063240",
+        "11686863"
+      ]
+    },
+    "glomerulus": {
+      "book": [
+        "25.4",
+        "25.5"
+      ],
+      "reviews": [
+        "25918223"
       ]
     }
   },

@@ -298,6 +298,6 @@ def sections(page):
     page.locator("#modes button").first.click()
     page.click("#reset")
     print(
-        "OK · 32 sections, 180 structures, motion, picking, isolation, peeling, mobile and GPU cleanup",
+        f"OK · {COUNTS['models']} sections, {COUNTS['layers']} structures, motion, picking, isolation, peeling, mobile and GPU cleanup",
         flush=True,
     )
