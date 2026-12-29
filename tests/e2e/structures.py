@@ -174,7 +174,14 @@ def sections(page):
     assert page.get_attribute("#fadeOthers", "aria-pressed") == "true"
     assert "mạch vành" in page.inner_text("#sectionInfo h3")
     assert page.get_attribute("#sampleChapter","href").endswith("/19-1-heart-anatomy")
-    assert "MH-070-heart" in page.get_attribute("#sampleCitations a:last-child","href")
+    assert "PMC11303834/#fig1" in page.get_attribute("#layerReference","href")
+    assert not page.is_visible("#sampleSlide")
+    page.locator("#sheetList button").nth(3).click()
+    assert "MH-073-074" in page.get_attribute("#layerReference","href")
+    page.locator("#sheetList button").nth(1).click()
+    assert page.locator("#layerReference").count() == 0
+    assert page.is_visible("#sampleSlide")
+    assert "MH-070-heart" in page.get_attribute("#sampleSlide","href")
     page.click("#toOrgan")
     assert page.is_visible("#cutSlot")
     page.click("#openSample")
@@ -215,15 +222,19 @@ def sections(page):
           t.$("fadeOthers").click()
           const faded=()=>m.groups.every((g,i)=>g.children.every(o=>{
             const chosen=t.$("sheetList").children[i].getAttribute("aria-pressed")==="true"
-            return o.material.transparent===!chosen && o.material.depthWrite===chosen
+            const opacity=chosen?(o.name==='zona-pellucida'?0.43:1):0.115
+            return o.material.opacity===opacity && o.material.transparent===(opacity<1) && o.material.depthWrite===(opacity===1)
           }))
           if(!faded())throw Error(name+" layer context")
           t.$("sheetList").lastElementChild.click()
           if(!faded() || t.$("sampleChapter").hidden || t.$("sampleBook").hidden===false)
             throw Error(name+" detail not selected")
           t.$("restoreSheet").click()
-          if(m.groups.some(g=>g.children.some(o=>o.material.transparent||!o.material.depthWrite)))
-            throw Error(name+" restore opacity")
+          for(const g of m.groups) for(const o of g.children){
+            const coat=o.name==='zona-pellucida'
+            if(o.material.transparent!==coat||o.material.depthWrite===coat||o.material.opacity!==(coat?0.43:1))
+              throw Error(name+" restore opacity")
+          }
           const rest=snapshot(0)
           const moves=[.19,.41,.58,.81].some(t=>snapshot(t).some((v,i)=>v!==rest[i]))
           if(!moves)throw Error(name+' no motion')

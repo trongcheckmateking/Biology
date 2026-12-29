@@ -219,11 +219,13 @@ function makeSpecimen(def) {
         m.material.emissive.copy(m.material.userData.base);
         if (i === selected) m.material.emissive.addScalar(0.045);
         const dim = fade && i !== selected;
-        if (m.material.transparent !== dim) {
-          m.material.transparent = dim;
-          m.material.opacity = dim ? 0.115 : 1;
-          m.material.depthWrite = !dim;
-          m.material.forceSinglePass = dim;
+        const opacity = dim ? 0.115 : (m.material.userData.translucency ?? 1);
+        m.material.opacity = opacity;
+        const transparent = opacity < 1;
+        if (m.material.transparent !== transparent) {
+          m.material.transparent = transparent;
+          m.material.depthWrite = !transparent;
+          m.material.forceSinglePass = transparent;
           m.material.needsUpdate = true;
         }
       }

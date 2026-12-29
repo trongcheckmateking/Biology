@@ -32,7 +32,11 @@ specimen("ovary", (s) => {
     );
   const follicle = oval(3, [1.44, 0.11, 0.016], 0.4);
   const egg = oval(3, [1.64, 0.16, 0.4], 0.134, 0xffde99);
-  const zona = s.mesh(s.detail, new T.TorusGeometry(1.12, 0.14, 12, 48));
+  // A complete coat, including both poles. Keep the oocyte visible through it.
+  const zona = s.mesh(s.detail, new T.SphereGeometry(1.16, 48, 32));
+  zona.name = "zona-pellucida";
+  egg.name = "oocyte";
+  zona.material.userData.translucency = 0.43;
   const points = contour(
     0.352,
     0.337,
@@ -196,15 +200,10 @@ specimen("mitochondrion", (s) => {
       0.058,
     );
     const yHead = 0.19 * side;
-    tube(
-      s.detail,
-      [
-        [x + 0.11, yHead, 0.068],
-        [x + 0.282, yHead, 0.09],
-      ],
-      0.027,
-    );
-    oval(s.detail, [x + 0.114, yHead, 0.074], [0.054, 0.079, 0.055], 0x804357);
+    // One local membrane anchor per synthase. F1 faces the matrix.
+    const rotor = [x + 0.114, yHead, 0.024];
+    tube(s.detail, [rotor, [x + 0.282, yHead, 0.09]], 0.027);
+    oval(s.detail, rotor, [0.054, 0.079, 0.055], 0x804357).name = "Fo";
     const head = Array.from({ length: 6 }, (_, i) => [
       x + 0.284,
       yHead + 0.056 * Math.sin(i * 1.047),
@@ -227,18 +226,23 @@ specimen("mitochondrion", (s) => {
       0,
       0.5,
     );
+    // Keep the return path attached when the complex is isolated or spread.
+    // Protons exit F₀ into the matrix beside the stalk, not through the F₁ head.
     flow(
-      3,
+      s.detail,
       [
         [x, y * side * 1.23, 0.132],
-        [x + 0.18, 0.19 * side, 0.178],
-        [x + 0.34, -0.11 * side, 0.15],
+        [x, 0.39 * side, 0.087],
+        [x + 0.025, yHead, 0.036],
+        rotor,
+        [x + 0.18, 0.12 * side, 0.056],
+        [x + 0.244, -0.11 * side, 0.15],
       ],
       0xffde68,
-      0.065,
+      0.054,
       1,
       0.5,
       1,
-    );
+    ).name = "proton-return";
   }
 });

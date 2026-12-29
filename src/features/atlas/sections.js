@@ -1,3 +1,4 @@
+import layerReferences from "../../../content/atlas/layer-references.json";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/featured.json";
 import { readingLink } from "../../ui/reading.js";
@@ -75,6 +76,7 @@ function createSections(ctx) {
     model.highlight(selected, faded);
     ctx.$("sampleChapter").hidden = selected !== def.layers.length - 1;
     ctx.$("sampleBook").hidden = selected === def.layers.length - 1;
+    showReference(part[0]);
     ctx.draw();
   }
   function select(i, twice = false) {
@@ -128,6 +130,25 @@ function createSections(ctx) {
     else ctx.choose(id, true);
     window.scrollTo(0, 0);
   };
+  function showReference(layer) {
+    const reference = layerReferences[layer];
+    const slide = ctx.$("sampleSlide");
+    if (slide) slide.hidden = !!reference;
+    const link = ctx.$("layerReference");
+    if (!reference) {
+      link?.remove();
+      return;
+    }
+    const [title, url] = reference;
+    if (link?.href === url) return;
+    const target = link ?? document.createElement("a");
+    target.id = "layerReference";
+    target.target = "_blank";
+    target.rel = "noopener noreferrer";
+    target.href = url;
+    icon(target, "arrow-up-right", title, true);
+    if (!link) ctx.$("sampleCitations").append(target);
+  }
   function citations(def) {
     const box = ctx.$("sampleCitations");
     const book = (id, key) => {
@@ -142,6 +163,7 @@ function createSections(ctx) {
     );
     if (!def.refs.slide) return;
     const slide = document.createElement("a");
+    slide.id = "sampleSlide";
     slide.href = "https://histologyguide.com" + def.refs.slide;
     slide.target = "_blank";
     slide.rel = "noopener noreferrer";
