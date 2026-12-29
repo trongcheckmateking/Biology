@@ -16,20 +16,20 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-BWYOMJZA.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-UWddMPsT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
     <link rel="modulepreload" crossorigin href="./assets/three-DRIfT2UM.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-Ddu0xl8j.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
     <link rel="modulepreload" crossorigin href="./assets/resolution-nG2xGNse.js">
-    <link rel="modulepreload" crossorigin href="./assets/gestures-D_YQ9UcS.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-FSuhfuWh.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-s9u208m0.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-CZMWplly.js">
     <link rel="modulepreload" crossorigin href="./assets/regions-D987d8WP.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
-    <link rel="stylesheet" crossorigin href="./assets/gestures-Cr2iDew7.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-CFkzh2Ei.css">
+    <link rel="stylesheet" crossorigin href="./assets/circulation-Cr2iDew7.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-DKGt-_on.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -37,11 +37,13 @@
       <a class="toHome" href="index.html" data-icon="arrow-left"
         >Bách khoa sự sống</a
       >
-      <h2 data-icon="dna">BioRoots</h2>
-      <label class="atlasLocale"
-        ><span>Ngôn ngữ</span
-        ><select data-locale aria-label="Ngôn ngữ"></select
-      ></label>
+      <div class="atlasBrand">
+        <h2 data-icon="dna">BioRoots</h2>
+        <label class="atlasLocale" title="Ngôn ngữ"
+          ><span id="localeCode" aria-hidden="true">VI</span
+          ><select data-locale aria-label="Ngôn ngữ"></select
+        ></label>
+      </div>
       <span id="localeStatus" role="status"></span>
       <nav id="extras">
         <button id="discover" data-icon="compass">Atlas 3D</button>
@@ -53,12 +55,12 @@
         </button>
         <a id="openFamily" href="gia-pha.html" data-icon="git-fork">Gia phả</a>
         <button id="openHerbs" data-icon="leaf">Dược liệu</button>
+        <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
       </nav>
       <div id="bodyIndex">
         <small>HỆ CƠ QUAN</small>
         <nav id="systems" aria-label="Khám phá theo hệ"></nav>
       </div>
-      <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
       <details id="desk">
         <summary><span data-icon="book-open">Góc học tập</span></summary>
         <nav id="modes"></nav>
@@ -78,6 +80,7 @@
         <button
           id="menu"
           data-icon="panel-left"
+          aria-controls="sidebar"
           aria-label="Thanh bên"
         ></button>
         <strong>BioRoots</strong><i data-icon="chevron-right"></i
@@ -225,6 +228,7 @@
             </div>
             <div class="cycle" id="cycle" hidden></div>
             <div id="lesson"></div>
+            <div id="cutSlot" hidden></div>
             <div id="selection" hidden role="status">
               <strong></strong>
               <p></p>
@@ -256,24 +260,35 @@
                   <button id="showAll" hidden>Hiện tất cả</button>
                   <p id="areaInfo" role="status"></p>
                 </div>
-                <label for="slice">MẶT PHẲNG CẮT</label
-                ><select id="slice">
-                  <option value="none">Không cắt</option>
-                  <option value="z">Trán · từ trước</option>
-                  <option value="x">Dọc · từ trái cơ thể</option>
-                  <option value="y">Ngang · từ trên</option>
-                </select>
-                <div id="cutTools" hidden>
-                  <input
-                    type="range"
-                    id="depth"
-                    min="1"
-                    max="99"
-                    value="50"
-                    aria-label="Độ sâu mặt cắt"
-                  />
-                  <p id="cutInfo"></p>
-                  <button id="reverse">Đảo phía giữ lại</button>
+                <div id="cutHome">
+                  <div id="cutPanel">
+                    <div class="cutHeading">
+                      <label for="slice">MẶT PHẲNG CẮT</label>
+                      <select id="slice">
+                        <option value="none">Không cắt</option>
+                        <option value="z">Trán · từ trước</option>
+                        <option value="x">Dọc · từ trái cơ thể</option>
+                        <option value="y">Ngang · từ trên</option>
+                      </select>
+                    </div>
+                    <div id="cutTools" hidden>
+                      <input
+                        type="range"
+                        id="depth"
+                        min="1"
+                        max="99"
+                        value="50"
+                        aria-label="Độ sâu mặt cắt"
+                      />
+                      <div class="cutHeading">
+                        <output id="cutInfo" for="depth"></output>
+                        <button id="reverse" data-icon="rotate-3d">
+                          Đảo phía giữ lại
+                        </button>
+                      </div>
+                      <div id="cutGuide"></div>
+                    </div>
+                  </div>
                 </div>
                 <p id="modelNote">
                   Trái và phải theo cơ thể. Màu và bề mặt minh họa. Mặt cắt chỉ
