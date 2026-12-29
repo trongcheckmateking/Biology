@@ -14,10 +14,11 @@ const general =
   /^(?:vi sao|tai sao|tim hieu|co che|nguyen nhan|trieu chung cua|tien su|what is|what causes|why does|history of|什么是|为什么|что такое|почему) | la gi$|^什么是|^为什么|既往史|в анамнезе/;
 
 export function needsUrgentHelp(query: string) {
+  // A symptom that just resolved ("vừa hết", "không còn") can still be urgent.
   // Do not suppress a second, positive sign after a negated one.
   const text = normalizeText(query)
     .replace(
-      /\b(?:khong|het|chua) (?:bi |con )?(?:dau (?:that )?nguc|kho tho|noi kho|meo mieng)\b/g,
+      /\b(?:khong|chua) (?:bi )?(?:dau (?:that )?nguc|kho tho|noi kho|meo mieng)\b/g,
       " ",
     )
     .replace(

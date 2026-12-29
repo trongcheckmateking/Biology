@@ -34,9 +34,9 @@ function initHerbs(ctx) {
         element("p", h.form),
       );
       for (const [heading, body] of [
-        ["Thành phần tiêu biểu", h.compound],
-        ["Bằng chứng ở người", h.evidence],
         ["An toàn và tương tác", h.caution],
+        ["Bằng chứng ở người", h.evidence],
+        ["Thành phần tiêu biểu", h.compound],
       ]) {
         card.append(element("h3", heading), element("p", body));
       }

@@ -14,6 +14,8 @@ test.each([
   "Không đau ngực nhưng đang khó thở",
   "Tại sao tôi đột ngột nói khó?",
   "Không thở được",
+  "Vừa hết méo miệng sau năm phút",
+  "Đã không còn nói khó",
   "I have chest pain, shortness of breath and a cold sweat",
   "My face is suddenly drooping, my arm is weak and I cannot speak clearly",
   "No chest pain but trouble breathing",

@@ -96,7 +96,7 @@ function initTutor(ctx) {
   for (const h of herbs) {
     add(
       h.name + " · " + h.latin,
-      [h.compound, ".", h.evidence, h.caution],
+      [h.caution, h.evidence, h.compound, "."],
       h,
       () => {
         ctx.$("openHerbs").click();

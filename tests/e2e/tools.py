@@ -11,6 +11,10 @@ def herbs(page):
         assert page.get_attribute("#herbCards a", "href").startswith(
             "https://www.nccih.nih.gov/health/"
         )
+    page.fill("#herbQuery", "Panax ginseng")
+    assert page.locator("#herbCards h3").first.inner_text() == "An toàn và tương tác"
+    caution = page.locator("#herbCards h3 + p").first.inner_text()
+    assert "mang thai" in caution and "tự miễn" in caution and "tương tác" in caution
     page.fill("#herbQuery", "curcumin")
     assert page.inner_text("#herbCards h2") == "Nghệ"
     page.select_option("#compare", "3")
@@ -62,6 +66,7 @@ def tutor(page):
     page.press("#ask", "Enter")
     assert not page.locator("#matches button").count()
     page.locator("#starters button").last.click()
+    assert page.locator("#matches p").first.inner_text().startswith("Chế phẩm bổ sung có thể tăng nguy cơ chảy máu")
     page.locator("#matches button").first.click()
     assert page.inner_text("#herbCards h2") == "Tỏi"
     page.keyboard.press("Escape")
