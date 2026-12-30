@@ -16,22 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-DMAHqHJX.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-BuUT_K4q.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-sd9xrtu7.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-C0uel_pf.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-B6ZQWsAk.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-DdXxXRWH.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-BcoGrdbF.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-BUPWG1_o.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-CWdadyAa.js">
-    <link rel="modulepreload" crossorigin href="./assets/neural-terms-CU_wrq2b.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-DuvQqTN9.js">
+    <link rel="modulepreload" crossorigin href="./assets/neural-terms-DoiRMVVQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-T5a0iJYa.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-D8ANLZ2d.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-OO0ZxPGJ.css">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-DXvIPXYr.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-D-faCVLL.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -51,6 +51,9 @@
         <button id="discover" data-icon="compass">Atlas 3D</button>
         <button id="openSheets" data-icon="layers" aria-pressed="false">
           Bóc lớp 3D
+        </button>
+        <button id="openBody" data-icon="activity">
+          Cơ thể trong hoạt động
         </button>
         <button id="openTutor" data-icon="message-circle-question">
           Hỏi về cơ thể
@@ -184,6 +187,33 @@
             <button id="openAutonomic" hidden>Tự chủ</button>
           </nav>
           <div id="sections" hidden>
+            <div id="bodyLab" hidden>
+              <div role="group" id="bodyModes" aria-label="Trạng thái cơ thể">
+                <button data-state="run">Chạy bộ</button>
+                <button data-state="rest">Nghỉ ngơi</button>
+                <button data-state="sleep">Ngủ NREM</button>
+                <button data-state="stress">Căng thẳng</button>
+              </div>
+              <div id="bodyViews">
+                <button id="bodyCut" aria-pressed="true">Mở bên trong</button>
+                <button id="bodyChest">Gần tim phổi</button>
+                <button id="bodyFit">Toàn thân</button>
+              </div>
+              <div id="bodyChart">
+                <span>Tim co</span><span>Hít vào</span>
+                <svg
+                  viewBox="0 0 480 84"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <polyline stroke="#ffab88"></polyline>
+                  <polyline stroke="#6fe0d2"></polyline>
+                  <line x1="0" y1="0" x2="0" y2="84" stroke="white" />
+                </svg>
+                <small>Nhịp minh họa · Không phải số đo y tế</small>
+              </div>
+              <p id="bodyNote" role="status"></p>
+            </div>
             <div id="autonomicLab" hidden>
               <div
                 role="group"
