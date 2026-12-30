@@ -12,6 +12,7 @@ const routes = new Map([
 const parents = new Map(Array.from(routes, ([parent, [id]]) => [id, parent]));
 parents.set("nerve", "cord");
 parents.set("stretch", "cord");
+parents.set("autonomic", "cord");
 parents.set("neocortex", "brain");
 parents.set("synapse", "brain");
 export const organFor = (id) =>
@@ -49,6 +50,7 @@ export function createScales(ctx) {
     ["synapse", $("openSynapse")],
     ["nerve", $("openNerve")],
     ["stretch", $("openStretch")],
+    ["autonomic", $("openAutonomic")],
   ]);
   for (const [id, button] of controls)
     button.onclick = () => ctx.sheets.open(id, { resume: true });

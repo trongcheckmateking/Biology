@@ -106,7 +106,8 @@ export function neuralGuide($, seek) {
     step = -1;
     panel.hidden = id !== "neuron";
     stages.hidden =
-      lab.hidden && !["neocortex", "synapse", "nerve", "cord"].includes(id);
+      lab.hidden &&
+      !["neocortex", "synapse", "nerve", "cord", "autonomic"].includes(id);
     $("sections").classList.toggle(
       "signalView",
       !panel.hidden || !stages.hidden,

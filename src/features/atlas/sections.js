@@ -1,3 +1,4 @@
+import { autonomicGuide } from "./autonomic-guide.js";
 import { neuralGuide } from "./neural-guide.js";
 import { createScales, organFor, restorePose } from "./scales.js";
 import { createLayerLink } from "./layer-link.js";
@@ -28,6 +29,7 @@ function createSections(ctx) {
     undefined,
     guide.update,
   );
+  const autonomic = autonomicGuide(ctx.$, playback.seek, select);
   const current = () => specimens.get(id);
   const forTopic = (i, other = false) =>
     i === 10 && other ? "testis" : featured[i];
@@ -56,6 +58,7 @@ function createSections(ctx) {
   function show() {
     const def = current(),
       part = def.layers[selected];
+    if (id === "autonomic") autonomic.sync(selected);
     const rows = ctx.$("sheetList").children;
     model.groups.forEach((g, i) => {
       g.visible = alone ? selected === i : !hidden.includes(i);
@@ -129,6 +132,7 @@ function createSections(ctx) {
       playback: playback.snapshot(),
       site: guide.site,
       block: model.scenario.block,
+      branch: model.scenario.branch,
     };
   }
   function restore(state = {}) {
@@ -241,6 +245,7 @@ function createSections(ctx) {
       model.scenario,
       pending?.block,
     );
+    autonomic.show(id, model.scenario, pending?.branch);
     if (pending?.playback) playback.restore(pending.playback);
     ctx.home();
     restorePose(ctx, pending?.pose);

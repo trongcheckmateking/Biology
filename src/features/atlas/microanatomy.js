@@ -9,3 +9,4 @@ import "./builders/neuron.js";
 import "./builders/synapse.js";
 import "./builders/nerve.js";
 import "./builders/reflex.js";
+import "./builders/autonomic.js";

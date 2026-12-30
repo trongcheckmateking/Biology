@@ -1,5 +1,7 @@
 // Vietnamese transliterations and common terms shared by both search boxes.
 export const neuralTerms = {
+  autonomic:
+    "thần kinh thực vật tự chủ giao cảm phó giao cảm dây X dây lang thang sympathetic parasympathetic autonomic",
   nerve:
     "dây thần kinh hỗn hợp bó sợi vỏ bao ngoại vi schwann peripheral nerve",
   reflex: "phản xạ tủy rút tay cung phản xạ đa synapse withdrawal reflex",

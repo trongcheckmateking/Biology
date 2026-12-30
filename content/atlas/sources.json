@@ -399,6 +399,38 @@
       "J Physiol",
       2023,
       "10.1113/jp282563"
+    ],
+    "25589275": [
+      "Điều khiển hai cơ của mống mắt",
+      "Autonomic control of the eye",
+      "McDougal DH & Gamlin PD",
+      "Compr Physiol",
+      2015,
+      "10.1002/cphy.c140014"
+    ],
+    "22707940": [
+      "Tín hiệu ở tế bào tạo nhịp",
+      "Controlling Parasympathetic Regulation of Heart Rate: A Gatekeeper Role for RGS Proteins in the Sinoatrial Node",
+      "Mighiu AS & Heximer SP",
+      "Front Physiol",
+      2012,
+      "10.3389/fphys.2012.00204"
+    ],
+    "10213912": [
+      "Thần kinh chi phối đường thở ở người",
+      "Autonomic innervation of human airways: structure, function, and pathophysiology in asthma",
+      "van der Velden VH & Hulsmann AR",
+      "Neuroimmunomodulation",
+      1999,
+      "10.1159/000026376"
+    ],
+    "23798300": [
+      "Phản xạ điều hòa khẩu kính đường thở",
+      "Autonomic neural control of intrathoracic airways",
+      "Undem BJ & Potenzieri C",
+      "Compr Physiol",
+      2012,
+      "10.1002/cphy.c110032"
     ]
   },
   "evidenceByOrgan": {
@@ -830,6 +862,25 @@
       "reviews": [
         "36510697",
         "16716488"
+      ]
+    },
+    "autonomic": {
+      "book": [
+        "15.1",
+        "15.2",
+        "13.2",
+        "13.4",
+        "17.6",
+        "19.4",
+        "22.1",
+        "23.2"
+      ],
+      "reviews": [
+        "25589275",
+        "22707940",
+        "10213912",
+        "23798300",
+        "22392290"
       ]
     }
   },

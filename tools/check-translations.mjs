@@ -93,6 +93,16 @@ export function checkTranslations({
       "股四头肌肌梭",
       "Веретено четырёхглавой мышцы",
     ],
+    "Dây III và dây X": [
+      "Cranial nerves III and X",
+      "第Ⅲ与第Ⅹ对脑神经",
+      "III и X пары черепных нервов",
+    ],
+    "Cơ trơn đường thở": [
+      "Airway smooth muscle",
+      "气道平滑肌",
+      "Гладкие мышцы дыхательных путей",
+    ],
     "Eo Ranvier": ["Nodes of Ranvier", "郎飞结", "Перехваты Ранвье"],
     "Đường vận động ly tâm": [
       "Efferent motor pathway",

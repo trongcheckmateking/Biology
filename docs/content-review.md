@@ -57,6 +57,18 @@ Phạm vi gồm mặt cắt hồi và rãnh, sáu lớp tân vỏ não, neuron c
 
 Thời gian, kích thước và góc khớp dùng để minh họa trình tự. Tùy chọn ngắt tín hiệu chỉ tác động lên một nhánh giả định. Không dùng mô phỏng để ước tính vận tốc dẫn truyền, độ trễ phản xạ hay chẩn đoán tổn thương. Chưa có thẩm định lâm sàng độc lập.
 
+## Điều hòa thần kinh tự chủ
+
+Sơ đồ [Thần kinh tự chủ](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic) đặt bốn cơ quan quanh trục thần kinh để so sánh. Vị trí, kích thước, khoảng thời gian và biên độ đều quy ước. Mức nền vẫn có hoạt động tự phát. Hai nhánh có thể cùng hoạt động và tác động khác nhau lên từng cơ quan. Không dùng số nhịp trên mô hình để ước tính nhịp tim hay đánh giá chức năng thần kinh.
+
+| Đường đi | Phạm vi đối chiếu | Nguồn |
+|---|---|---|
+| Sợi trước và sau hạch | Giao cảm ngực và thắt lưng trên. Phó giao cảm sọ và cùng, hình chỉ vẽ đường sọ qua dây III và X. Phân biệt thụ thể nicotinic ở hạch và muscarinic ở nhiều mô đích. | [OpenStax §15.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system), [§15.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis) |
+| Mắt | Đường hạch cổ trên tới cơ giãn đồng tử và hạch mi tới cơ thắt. Lược bỏ phản xạ ánh sáng và điều tiết. | [McDougal và Gamlin](https://doi.org/10.1002/cphy.c140014) |
+| Tim | Nút xoang tự phát xung. Hai nhánh điều biến tần số. Tổng quan có bằng chứng từ chuột về protein điều hòa tín hiệu, không suy ra thông số nhịp ở người. | [OpenStax §19.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology), [Mighiu và Heximer](https://doi.org/10.3389/fphys.2012.00204) |
+| Đường thở | Đường cholinergic làm co cơ trơn. Minh họa tác dụng giãn cơ qua β₂ của adrenaline lưu hành vì chi phối giao cảm trực tiếp cơ trơn đường thở ở người rất hạn chế. Lược bỏ các đường giãn phế quản khác. | [OpenStax §17.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands), [van der Velden và Hulsmann](https://doi.org/10.1159/000026376), [Undem và Potenzieri](https://doi.org/10.1002/cphy.c110032) |
+| Ruột non | Tín hiệu bên ngoài điều biến mạng neuron tại thành ruột. Mô hình chỉ thay đổi biên độ của một dạng sóng co, lược bỏ các kiểu vận động và điều hòa bài tiết khác. | [OpenStax §23.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation), [Furness](https://doi.org/10.1038/nrgastro.2012.32) |
+
 ## Tra cứu các dấu hiệu sức khỏe
 
 Bốn đoạn tra cứu nhanh xuất hiện trong tìm kiếm, Atlas và mục Hỏi về cơ thể. Các đoạn này nằm ngoài 60 bài chính, chưa qua thẩm định độc lập. Chúng không chẩn đoán hay ước tính nguy cơ. Không tìm thấy kết quả hoặc không thấy cảnh báo không loại trừ cấp cứu.

@@ -407,3 +407,89 @@
     gap: 6px;
   }
 }
+
+#autonomicLab:not([hidden]) {
+  --path: #bb6312;
+  margin-bottom: 14px;
+}
+#autonomicLab[data-branch="parasympathetic"] {
+  --path: #087e87;
+}
+#autonomicLab[data-branch="baseline"] {
+  --path: #526d68;
+}
+#autonomicModes,
+#autonomicTargets {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#autonomicTargets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 8px 0;
+}
+#autonomicLab button {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 5px;
+  border: 1px solid #70978f;
+  font-size: 16px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 48dvh;
+}
+#sections #autonomicLab #autonomicModes button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--path), black 17%);
+  color: white;
+  border-color: transparent;
+  font-weight: bold;
+}
+#autonomicTargets button {
+  text-align: left;
+  border-radius: 11px;
+  padding: 7px 10px;
+  border-inline-start: 4px solid var(--path);
+}
+#sections #autonomicLab #autonomicTargets [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--path) 14%, transparent);
+  border-color: var(--path);
+}
+#autonomicTargets span {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+#autonomicNote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.32;
+}
+#autonomicLab:not([hidden]) ~ #neuralStages:not([hidden]) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+#autonomicLab:not([hidden]) ~ #neuralStages button {
+  grid-column: span 2;
+}
+#autonomicLab:not([hidden]) ~ #neuralStages button:nth-child(n + 4) {
+  grid-column: span 3;
+}
+#sections:not([hidden]):has(#autonomicLab:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+}
+#autonomicLab:not([hidden]) {
+  order: -3;
+}
+#autonomicLab:not([hidden]) ~ :is(#sectionCycle, #neuralStages) {
+  order: -2;
+  margin: 0 0 10px;
+}
+#autonomicLab:not([hidden]) ~ :is(#sectionInfo, #sampleCitations) {
+  order: -1;
+}
+@media (max-width: 740px) {
+  #autonomicLab:not([hidden]) ~ #sectionInfo {
+    scroll-margin-top: clamp(288px, 49dvh, 440px);
+  }
+}

@@ -29,9 +29,14 @@ export function createViewport(ctx) {
     camera.top =
       ctx.mode === 4
         ? Math.max(
-            ["neuron", "nerve", "reflex", "stretch", "cord"].includes(
-              $("specimen").value,
-            )
+            [
+              "neuron",
+              "nerve",
+              "reflex",
+              "stretch",
+              "cord",
+              "autonomic",
+            ].includes($("specimen").value)
               ? 1.94
               : 2.86,
             2.94 / ratio,

@@ -1933,5 +1933,74 @@
     "refs": {
       "chapter": "14.3"
     }
+  },
+  "autonomic": {
+    "title": "Thần kinh tự chủ",
+    "source": 15.1,
+    "layers": [
+      [
+        "Thân não và tủy sống",
+        15389098,
+        "Các neuron trước hạch giao cảm nằm ở tủy ngực và thắt lưng trên. Đường phó giao cảm xuất phát từ thân não và tủy cùng. Hình này chỉ vẽ các đường sọ của phó giao cảm tới bốn cơ quan đã chọn."
+      ],
+      [
+        "Sợi trước hạch giao cảm",
+        16750142,
+        "Sợi đi ra qua rễ trước rồi tới chuỗi hạch cạnh sống. Sợi có thể đi lên, đi xuống hoặc đi qua chuỗi tới hạch trước cột sống. Acetylcholine hoạt hóa thụ thể nicotinic trên neuron sau hạch."
+      ],
+      [
+        "Hạch và sợi sau hạch giao cảm",
+        16758113,
+        "Phần lớn sợi sau hạch giao cảm giải phóng noradrenaline. Thụ thể ở mô đích quyết định đáp ứng. Chẳng hạn, tín hiệu này làm tim đập nhanh hơn và làm cơ giãn đồng tử co lại. Các sợi tới tuyến mồ hôi ngoại tiết là một ngoại lệ dùng acetylcholine."
+      ],
+      [
+        "Dây III và dây X",
+        2869461,
+        "Sợi phó giao cảm trước hạch của dây vận nhãn (III) tới hạch mi. Các sợi trong dây lang thang (X) tới những hạch gần hoặc trong tim, đường thở và ruột non. Hình lược bỏ các sợi cảm giác đi về não."
+      ],
+      [
+        "Hạch và sợi sau hạch phó giao cảm",
+        7005138,
+        "Acetylcholine truyền tín hiệu qua thụ thể nicotinic trong hạch. Sợi sau hạch thường ngắn. Acetylcholine tác động lên thụ thể muscarinic ở nhiều mô đích. Ở ruột, mạng neuron tại chỗ còn sử dụng nhiều chất dẫn truyền khác."
+      ],
+      [
+        "Tủy thượng thận và đường máu",
+        13390910,
+        "Sợi giao cảm trước hạch kích thích tế bào ưa crôm của tủy thượng thận. Các tế bào này tiết chủ yếu adrenaline và một phần noradrenaline vào máu. Chấm cam trong mạch đỏ biểu diễn hormone lưu hành."
+      ],
+      [
+        "Mống mắt và đồng tử",
+        6469294,
+        "Đồng tử là lỗ giữa mống mắt. Tín hiệu giao cảm qua hạch cổ trên làm co cơ giãn đồng tử có các sợi tỏa tia, khiến lỗ rộng ra. Tín hiệu phó giao cảm qua hạch mi làm co cơ vòng, khiến lỗ nhỏ lại. Ánh sáng cũng ảnh hưởng mạnh đến kích thước đồng tử."
+      ],
+      [
+        "Nút xoang và nhịp tim",
+        12799804,
+        "Nút xoang ở tâm nhĩ phải tự phát xung. Noradrenaline tác động chủ yếu qua thụ thể β₁ làm nhịp tăng. Acetylcholine qua thụ thể M₂ làm nhịp chậm lại. Hãy bấm Phát và so sánh khoảng cách giữa các lần co ở ba chế độ."
+      ],
+      [
+        "Cơ trơn đường thở",
+        15577463,
+        "Ở người, acetylcholine từ đường phó giao cảm làm co cơ trơn qua thụ thể M₃. Adrenaline theo máu có thể làm giãn cơ qua thụ thể β₂. Chi phối giao cảm trực tiếp lên cơ trơn đường thở ở người rất hạn chế. Lát cắt cho thấy độ mở đường thở, không đo nhịp thở."
+      ],
+      [
+        "Ruột non và hệ thần kinh ruột",
+        15044464,
+        "Mạng neuron trong thành ruột có thể phối hợp phản xạ tại chỗ. Tín hiệu qua dây X thường thúc đẩy vận động ruột non, còn giao cảm thường làm giảm vận động. Sóng co chỉ minh họa một kiểu vận động. Đáp ứng tùy đoạn ruột và trạng thái tiêu hóa."
+      ]
+    ],
+    "action": "Điều hòa tự chủ",
+    "phases": [
+      "Trước hạch",
+      "Qua hạch",
+      "Tới đích",
+      "Đáp ứng",
+      "Hồi phục"
+    ],
+    "observe": "Chọn một nhánh để xem đáp ứng rồi bấm Phát để theo dõi đường truyền. Bốn cơ quan được đặt cạnh nhau để so sánh. Trong cơ thể, từng cơ quan có thể được điều hòa riêng.",
+    "topic": 7,
+    "refs": {
+      "chapter": "15.2"
+    }
   }
 }

@@ -164,6 +164,33 @@ def scales(page, url):
     page.click("#toOrgan")
     page.wait_for_selector("#inside")
     assert page.url.endswith("?organ=cord")
+    page.click("#openAutonomic")
+    assert page.is_visible("#autonomicLab") and not page.is_visible("#reflexLab")
+    page.click('#autonomicModes [data-branch="parasympathetic"]')
+    assert page.input_value("#sectionCycle input") == "750"
+    assert page.inner_text("#autonomicTargets button:last-child strong") == "Thu hẹp"
+    page.click("#autonomicTargets button:last-child")
+    assert page.url.endswith("?sheet=autonomic&layer=9")
+    assert page.get_attribute("#layerReference", "href").endswith("/10213912")
+    page.click("#neuralStages button:nth-child(3)")
+    assert page.evaluate("window.__test.sheets.model.root.getObjectByName('vagal-airway-post').visible")
+    page.click("#openStretch")
+    assert not page.is_visible("#autonomicLab")
+    page.click("#openAutonomic")
+    assert page.input_value("#sectionCycle input") == "500"
+    assert page.get_attribute("#autonomicLab", "data-branch") == "parasympathetic"
+    assert page.inner_text("#layerNumber") == "9 / 10"
+    page.click('#autonomicModes [data-branch="baseline"]')
+    assert not page.is_visible("#neuralStages")
+    assert page.inner_text("#sectionCycle .phaseNames span") == "Hoạt động nền"
+    page.click('#autonomicModes [data-branch="sympathetic"]')
+    assert page.inner_text("#autonomicTargets button:last-child strong") == "Mở rộng"
+    assert page.locator("#neuralStages button").count() == 5
+    page.click("#neuralStages button:nth-child(3)")
+    assert page.evaluate("window.__test.sheets.model.root.getObjectByName('circulating-epinephrine').visible")
+    page.select_option("#specimen", "heart")
+    assert not page.is_visible("#autonomicLab") and not page.is_visible("#openAutonomic")
+    print("OK · autonomic branches, target selection, adrenal pathway and state restoration", flush=True)
     print("OK · spinal pathways, independent sensory and motor blocks and restored phases", flush=True)
     print("OK · neural scale navigation, phase presets and local membrane trace", flush=True)
     print("OK · organ, tissue and cell scales, pose, playback, layers and safe links", flush=True)
