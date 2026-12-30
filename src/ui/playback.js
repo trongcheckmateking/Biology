@@ -7,7 +7,7 @@ export function bindPlayback(
   onPhase,
 ) {
   panel.innerHTML = `
-   <div class="cycleTitle"><b></b><span></span></div>
+   <div class="cycleTitle"><b></b><div class="phaseNames"><span></span></div></div>
    <div class="transport">
      <button class="run" aria-pressed="false" type="button"></button>
      <input type="range" min="0" max="1000" value="0" aria-label="Vị trí trong chu kỳ">
@@ -95,6 +95,15 @@ export function bindPlayback(
     panel.hidden = !mesh;
     if (!mesh) return;
     find("b").textContent = cycle.title + " · mô phỏng";
+    // Reserve the size of the longest localized phase, including wrapped
+    // lines. Only the active label is exposed to assistive technology.
+    const sizes = cycle.phases.map(([, name]) => {
+      const item = document.createElement("i");
+      item.setAttribute("aria-hidden", "true");
+      item.textContent = name;
+      return item;
+    });
+    find(".phaseNames").replaceChildren(label, ...sizes);
     speed.value = mesh.name === "heart" ? ".5" : "1";
     paint();
   }

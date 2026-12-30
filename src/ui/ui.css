@@ -219,8 +219,19 @@ section > .cycle {
   margin-bottom: 8px;
   flex-wrap: wrap;
 }
-.cycleTitle span {
+.phaseNames {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
   font-style: italic;
+  overflow-wrap: anywhere;
+}
+.phaseNames > * {
+  grid-area: 1 / 1;
+}
+.phaseNames > i {
+  visibility: hidden;
+  pointer-events: none;
 }
 .transport input {
   flex: 1;

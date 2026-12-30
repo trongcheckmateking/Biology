@@ -138,6 +138,16 @@ def regression(page):
     page.click("#menu")
     page.click('aside a[href="circulation.html"]')
     page.wait_for_selector("#chamber")
+    # A long phase used to wrap and move Pause out from below the pointer.
+    for width in (375, 320):
+        page.set_viewport_size({"width": width, "height": 760})
+        positions = page.locator("#cycle input").evaluate("""slider =>
+            [0, 150, 275, 500, 624, 0].map(value => {
+                slider.value = value
+                slider.dispatchEvent(new Event("input", {bubbles: true}))
+                return document.querySelector("#cycle .run").getBoundingClientRect().top
+            })""")
+        assert max(positions) - min(positions) < 1, (width, positions)
     page.click("#cycle .run")
     page.wait_for_function(
         "window.__test.heartMesh.morphTargetInfluences?.some(x=>x>0)"
