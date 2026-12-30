@@ -167,3 +167,67 @@
 #layerSteps button {
   border: 0;
 }
+#textAtlas {
+  width: min(100%, 780px);
+  margin: auto;
+  padding: 20px clamp(16px, 4vw, 40px) 45px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+#textAtlas > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+#textAtlas #localeStatus:empty {
+  display: none;
+}
+#textAtlas h1 {
+  font-size: clamp(31px, 6vw, 46px);
+  margin: 24px 0 14px;
+}
+#textAtlas h2 {
+  font-size: 24px;
+  margin: 22px 0 8px;
+}
+#textAtlas select#readSample {
+  width: 100%;
+  min-height: 48px;
+  max-width: 100%;
+  border: 1px solid #749c93;
+}
+#textAtlas .readPositions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#textAtlas .readPositions button {
+  border: 1px solid #749c93;
+  min-height: 44px;
+  line-height: 1.32;
+  text-align: left;
+}
+#textAtlas .readPositions [aria-pressed="true"],
+#backToModel:not([hidden]) {
+  background: #145e50;
+  color: white;
+}
+#readDetail {
+  margin: 20px 0;
+  border-inline-start: 3px solid #42ab90;
+  padding: 2px 0 3px 16px;
+}
+#readDetail h3 {
+  font-size: 23px;
+  margin: 0;
+}
+#backToModel:not([hidden]) {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+#sheetLinks #readLayer[hidden] {
+  display: none;
+}

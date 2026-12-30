@@ -82,4 +82,51 @@ def scales(page, url):
     page.wait_for_selector("#layerNumber")
     assert page.inner_text("#layerNumber") == "1 / 5"
     assert page.get_attribute("#fadeOthers", "aria-pressed") == "false"
+    page.click("#nextLayer")
+    link = url + "/atlas.html?sheet=air-blood&layer=2"
+    assert page.url == link
+    page.reload()
+    page.wait_for_selector("#layerNumber")
+    assert page.inner_text("#layerNumber") == "2 / 5"
+    page.click("#readLayer")
+    page.wait_for_selector("#readDetail")
+    assert page.input_value("#readSample") == "air-blood"
+    assert page.inner_text("#readDetail h3") == "Tế bào phế nang loại I"
+    page.locator(".readPositions button").nth(2).click()
+    assert page.url == url + "/atlas.html?sheet=air-blood&layer=3&read=1"
+    page.click("#backToModel")
+    page.wait_for_selector("#layerNumber")
+    assert page.inner_text("#layerNumber") == "3 / 5"
+    page.click("#toOrgan")
+    page.wait_for_selector("#inside")
+    assert "organ=lung" in page.url and "sheet=" not in page.url
     print("OK · organ, tissue and cell scales, pose, playback, layers and safe links", flush=True)
+
+
+def text_only(browser, url):
+    page = browser.new_page(viewport={"width": 320, "height": 720})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script("""const get = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(name, ...opts) {
+          return name.startsWith("webgl") ? null : get.call(this, name, ...opts)
+        }""")
+    try:
+        page.goto(url + "/atlas.html?sheet=cardiomyocyte&layer=5")
+        page.wait_for_selector("#readDetail")
+        assert "Đĩa xen" in page.inner_text("#readDetail h3")
+        assert "19-2" in page.get_attribute("#readDetail a", "href")
+        assert not page.locator("canvas").count()
+        for key in page.locator("#readSample option").evaluate_all("all => all.map(o=>o.value)"):
+            page.select_option("#readSample", key)
+            assert page.locator(".readPositions button").count() >= 3
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), key
+        page.select_option("#readSample", "glomerulus")
+        page.select_option("[data-locale]", "en")
+        page.wait_for_selector("html[lang=en]")
+        page.locator(".readPositions button").nth(1).click()
+        page.wait_for_selector("#readDetail h3:has-text('Fenestrated')")
+        assert not errors, errors
+        print("OK · all atlas specimens readable without WebGL at 320px", flush=True)
+    finally:
+        page.close()

@@ -40,6 +40,16 @@ Mở [bộ sưu tập](https://trongcheckmateking.github.io/Biology/#3d), chọn
 - Bấm **Mở mô hình 3D** rồi dùng nút ở góc trên bên phải để xem rộng. Kéo để xoay, chụm hai ngón hoặc dùng nút +/− để thu phóng. Kéo bằng hai ngón hoặc giữ Shift và kéo để di chuyển. Nhấn Esc để thu gọn trên máy tính. Chạm vào hình hoặc chọn tên, sau đó bấm **Tách riêng** và **Ghép lại**. Khi mô hình có tiêu điểm, dùng phím mũi tên, +/− và Home.
 - Các hình được dựng riêng và giản lược. Một số mô hình mô tả khái niệm, dữ liệu giả định hoặc hiện vật lịch sử. Kích thước và màu sắc chỉ giúp nhận diện các phần.
 
+## Tìm và đọc từng lớp
+
+Tìm “đĩa xen” hoặc “màng khe lọc” từ trang chủ để vào thẳng cấu trúc trong Atlas. Mỗi lớp có địa chỉ riêng. Tải lại trang sẽ mở lại lớp đã chọn. Góc xoay, các lớp đã bóc và pha chuyển động chỉ được ghi nhớ trong phiên khi chuyển cấp quan sát của cùng cơ quan.
+
+Chọn **Đọc từng lớp** trong mẫu để dùng [bản đọc của đĩa xen](https://trongcheckmateking.github.io/Biology/atlas.html?sheet=cardiomyocyte&layer=5&read=1). Bản web tự chuyển sang chế độ đọc nếu không tạo được khung hình 3D. Nút **Atlas 3D** mở lại lớp đã chọn trên trình duyệt có hỗ trợ.
+
+Tìm “đột quỵ”, “nhồi máu cơ tim”, “mất ngủ” hoặc “tim đập nhanh” để đọc giải thích ngắn kèm nguồn. Tìm kiếm theo từ khóa có thể bỏ sót dấu hiệu và không thể đánh giá tình trạng sức khỏe. Nếu nghi ngờ cấp cứu, hãy gọi ngay số cấp cứu địa phương, ở Việt Nam là 115.
+
+[Xem kế hoạch và tiêu chí kiểm tra](docs/roadmap.md).
+
 ## Từ cơ quan đến tế bào
 
 Chọn cấp quan sát trên thanh phía trên phần mô tả. **Xem bên trong** chỉ cắt mô hình cơ quan đang mở. Thanh chuyển cấp mở mô hình khác để minh họa cấu trúc nhỏ hơn. Chọn lại tên cơ quan để trở về góc đã xem.

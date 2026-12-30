@@ -7,6 +7,24 @@ export function layerIndex(value, count) {
   const n = Number(value);
   if (n <= count) return n - 1;
 }
+const portable = import.meta.env.MODE === "portable";
+export function atlasAddress(values) {
+  const target = new URL(
+    "atlas.html",
+    portable ? "https://trongcheckmateking.github.io/Biology/" : location.href,
+  );
+  target.search = new URLSearchParams(values);
+  return target;
+}
+export function replaceAddress(target) {
+  if (portable || target.href === location.href) return;
+  // Do not flood browser history with every tap or put searches into a link.
+  try {
+    history.replaceState(null, "", target);
+  } catch {
+    // Sandboxed pages may disallow rewriting their location.
+  }
+}
 export function createLayerLink($) {
   const button = $("shareLayer"),
     input = $("layerAddress"),
@@ -38,13 +56,12 @@ export function createLayerLink($) {
     }
   };
   return (id, index) => {
-    const base =
-      import.meta.env.MODE === "portable"
-        ? "https://trongcheckmateking.github.io/Biology/"
-        : location.href;
-    const target = new URL("atlas.html", base);
-    target.searchParams.set("sheet", id);
-    target.searchParams.set("layer", String(index + 1));
+    const target = atlasAddress({ sheet: id, layer: index + 1 });
+    replaceAddress(target);
+    if (!portable) {
+      $("readLayer").hidden = false;
+      $("readLayer").href = target.href + "&read=1";
+    }
     if (current === target.href) return;
     current = target.href;
     clear();

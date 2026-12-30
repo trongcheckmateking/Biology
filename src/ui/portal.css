@@ -918,3 +918,20 @@ html:lang(vi) .languageHelp {
     width: 22px;
   }
 }
+
+/* Keep results and time-sensitive actions near the active search field. */
+.start .finder.searching {
+  padding: 12px 0 4px;
+}
+.start .finder.searching :is(h1, .suggestions) {
+  display: none;
+}
+@media (max-width: 740px) {
+  #page .pageTitle:has(span[translate="no"]) {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+  #page:has(.urgent, .healthCard) > .crumb {
+    margin-block: 6px;
+  }
+}

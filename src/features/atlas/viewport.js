@@ -4,18 +4,7 @@ import { stopView } from "../../ui/ui.js";
 export function createViewport(ctx) {
   const { canvas, camera, body, pivot, meshes, scene, $ } = ctx;
   let dirty = false;
-  function createRenderer() {
-    try {
-      if (!window.DecompressionStream)
-        throw Error("Missing DecompressionStream");
-      return new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    } catch (error) {
-      $("loading").textContent =
-        "Trình duyệt chưa hỗ trợ hiển thị 3D. Hãy mở bằng Chrome, Safari hoặc Edge phiên bản mới và bật tăng tốc đồ họa.";
-      throw error;
-    }
-  }
-  const renderer = createRenderer();
+  const { renderer } = ctx;
   function draw() {
     if (dirty) return;
     dirty = true;

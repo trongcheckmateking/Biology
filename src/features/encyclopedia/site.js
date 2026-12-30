@@ -257,6 +257,7 @@ async function render(keepText = false) {
   gallery.clear();
   unmount?.();
   page.innerHTML = html;
+  finder.classList.toggle("searching", !!q);
   arrangeSearch(
     !!page.querySelector(".front") ||
       (!!q && document.body.classList.contains("start")),

@@ -84,10 +84,11 @@ export function healthCard(query) {
   return (
     '<section class="medicalNotice healthCard" tabindex="-1"><strong>' +
     topic.title +
-    "</strong><p>" +
+    "</strong>" +
+    (topic.urgent ? '<div class="callHelp">' + callHelp + "</div>" : "") +
+    "<p>" +
     topic.body +
     "</p>" +
-    (topic.urgent ? '<div class="callHelp">' + callHelp + "</div>" : "") +
     '<div class="helpSources">' +
     links +
     (topic.organ
