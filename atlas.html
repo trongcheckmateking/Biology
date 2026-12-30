@@ -16,22 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-Xl1i5toy.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-DMAHqHJX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-Cc5Z_h_T.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-sd9xrtu7.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-DLS_vEoN.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-3MmRrxnL.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-B6ZQWsAk.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-DdXxXRWH.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-CWdadyAa.js">
-    <link rel="modulepreload" crossorigin href="./assets/neural-terms-B4RSxGEB.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BPWt3Xa0.js">
-    <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
+    <link rel="modulepreload" crossorigin href="./assets/neural-terms-CU_wrq2b.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-DuvQqTN9.js">
+    <link rel="modulepreload" crossorigin href="./assets/lessons-D8ANLZ2d.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-OO0ZxPGJ.css">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-uzZfQbkM.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-DXvIPXYr.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -181,8 +181,43 @@
             <button id="openCell" data-icon="microscope">Tế bào</button>
             <button id="openSynapse" hidden>Synapse</button>
             <button id="openStretch" hidden>Gối</button>
+            <button id="openAutonomic" hidden>Tự chủ</button>
           </nav>
           <div id="sections" hidden>
+            <div id="autonomicLab" hidden>
+              <div
+                role="group"
+                id="autonomicModes"
+                aria-label="So sánh hai nhánh"
+              >
+                <button type="button" data-branch="sympathetic">
+                  Giao cảm
+                </button>
+                <button type="button" data-branch="baseline">Mức nền</button>
+                <button type="button" data-branch="parasympathetic">
+                  Phó giao cảm
+                </button>
+              </div>
+              <div
+                id="autonomicTargets"
+                role="group"
+                aria-label="Xu hướng đáp ứng"
+              >
+                <button type="button">
+                  <span>Đồng tử</span><strong></strong>
+                </button>
+                <button type="button">
+                  <span>Nhịp tim</span><strong></strong>
+                </button>
+                <button type="button">
+                  <span>Nhu động ruột</span><strong></strong>
+                </button>
+                <button type="button">
+                  <span>Đường thở</span><strong></strong>
+                </button>
+              </div>
+              <p id="autonomicNote" role="status"></p>
+            </div>
             <label for="specimen">MẪU GIẢI PHẪU</label>
             <select id="specimen"></select>
             <div class="sampleBar">
