@@ -215,9 +215,25 @@ def scales(page, url):
     }""")
     size = "window.__test.sheets.model.root.getObjectByName('muscle').geometry.drawRange.count"
     cut = page.evaluate(size)
+    page.click('#bodyModes [data-state="rest"]')
+    page.click("#nextLayer")
+    page.wait_for_function("!window.__test.dirty")
+    # The same screen point reaches lung through the opening and muscle when closed.
+    target = page.evaluate("""() => {
+        const {canvas, camera, sheets} = window.__test
+        const lung = sheets.model.root.getObjectByName("lung")
+        const p = lung.localToWorld(lung.position.clone().set(.074,.459,.06)).project(camera)
+        const r = canvas.getBoundingClientRect()
+        return [r.left+r.width*(1+p.x)/2, r.top+r.height*(1-p.y)/2]
+    }""")
+    page.mouse.click(*target)
+    page.wait_for_selector('#sheetList button:nth-child(4)[aria-pressed="true"]')
     page.click("#bodyCut")
     assert page.evaluate(size) > cut > 0
-    for state in ("rest", "run", "stress"):
+    page.mouse.click(*target)
+    page.wait_for_selector('#sheetList button:first-child[aria-pressed="true"]')
+    page.locator("#sheetList button").nth(3).click()
+    for state in ("run", "stress"):
         page.click(f'#bodyModes [data-state="{state}"]')
         assert page.url.endswith("?sheet=body&layer=4&state=" + state)
         assert page.locator('#bodyModes [aria-pressed="true"]').count() == 1

@@ -15,10 +15,24 @@ const layers = [
   ["adrenal", "Kidney"],
 ];
 
-// Partition the index buffer once. Changing the anatomical window does not
-// allocate another mesh, discard fragments in a shader or alter the source.
+// Signed aperture in the bind pose. Both WebGL and Three's raycaster
+// interpolate the same UV coordinate, including across long triangles.
+function aperture(x, y, z) {
+  const cranium = Math.min(y - 0.752, z + 0.041);
+  const width = 0.102 + 0.021 * T.MathUtils.smoothstep(y, 0.26, 0.39);
+  const thorax = Math.min(width - Math.abs(x), 0.573 - y, y - 0.176, z + 0.044);
+  const neck = Math.min(0.032 - Math.abs(x), 0.652 - y, y - 0.514, z + 0.018);
+  return Math.max(cranium, thorax, neck);
+}
+
+// Keep fully hidden triangles outside the draw range. Clip just the
+// crossing triangles along the interpolated contour instead of their edges.
 function partitionView(geo, muscle) {
   const p = geo.attributes.position;
+  const uv = new Float32Array(2 * p.count);
+  for (let i = 0; i < p.count; i++)
+    uv[2 * i] = aperture(p.getX(i), p.getY(i), p.getZ(i));
+  geo.setAttribute("uv", new T.BufferAttribute(uv, 2));
   const index = geo.index.array,
     ordered = new index.constructor(index.length);
   let first = 0,
@@ -31,16 +45,7 @@ function partitionView(geo, muscle) {
     // full atlas. They hide the contracting muscle bellies in this view.
     if (muscle && [1, 11].includes(geo.attributes.zone.array[4 * j + 3]))
       continue;
-    const x = Math.abs(p.getX(j) + p.getX(k) + p.getX(l)) / 3;
-    const y = (p.getY(j) + p.getY(k) + p.getY(l)) / 3;
-    const z = (p.getZ(j) + p.getZ(k) + p.getZ(l)) / 3;
-    const cut =
-      (y > 0.752 && z > -0.041) ||
-      (y > 0.176 &&
-        y < 0.576 &&
-        x < (y > 0.305 ? 0.121 : 0.104) &&
-        z > -0.044) ||
-      (y >= 0.576 && y < 0.652 && x < 0.032 && z > -0.018);
+    const cut = uv[2 * j] > 0 && uv[2 * k] > 0 && uv[2 * l] > 0;
     const at = cut ? (last -= 3) : first;
     if (!cut) first += 3;
     ordered[at] = j;
@@ -65,9 +70,39 @@ function articulated(s, layer, geo, mat, rig) {
     new T.Vector3(-0.9, -0.94, -0.9),
     new T.Vector3(0.9, 0.94, 0.9),
   );
-  s.track(() =>
-    geo.setDrawRange(0, s.scenario.window ? count : geo.index.count),
-  );
+  const open = { value: true };
+  const coat = mat.onBeforeCompile;
+  mat.customProgramCacheKey = () => "body-window";
+  mat.onBeforeCompile = (shader, renderer) => {
+    coat.call(mat, shader, renderer);
+    shader.uniforms.openWindow = open;
+    const varying = "varying float apertureDistance;\n";
+    shader.vertexShader =
+      varying +
+      shader.vertexShader.replace(
+        "#include <uv_vertex>",
+        "#include <uv_vertex>\napertureDistance=uv.x;",
+      );
+    shader.fragmentShader =
+      varying +
+      "uniform bool openWindow;\n" +
+      shader.fragmentShader.replace(
+        "#include <clipping_planes_fragment>",
+        "#include <clipping_planes_fragment>\nif(openWindow && apertureDistance>0.) discard;",
+      );
+  };
+  const intersect = mesh.raycast;
+  mesh.raycast = function (ray, hits) {
+    const start = hits.length;
+    intersect.call(this, ray, hits);
+    if (open.value)
+      for (let i = hits.length - 1; i >= start; i--)
+        if (hits[i].uv.x > 0) hits.splice(i, 1);
+  };
+  s.track(() => {
+    open.value = s.scenario.window;
+    geo.setDrawRange(0, open.value ? count : geo.index.count);
+  });
   return mesh;
 }
 
