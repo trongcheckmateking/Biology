@@ -16,22 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-D2iwTBi9.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-DK84tr1y.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-BwM5h6JB.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BohGP-8f.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-NCkztO4G.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-BtuwL0uT.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-CXziz65A.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-DrRUabOA.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-CWdadyAa.js">
-    <link rel="modulepreload" crossorigin href="./assets/regions-DDZjCqiX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-Bxwt66PC.js">
+    <link rel="modulepreload" crossorigin href="./assets/neural-terms-BNEjiaXX.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-CFqrFxsi.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-OO0ZxPGJ.css">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-BBCX7u-f.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-BcwBHz1v.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -176,7 +176,9 @@
           <nav id="scaleNav" aria-label="Cấp độ quan sát" hidden>
             <button id="toOrgan" data-icon="box">Cơ quan</button>
             <button id="openSample" data-icon="layers">Bóc lớp mô</button>
+            <button id="openCortex" hidden>6 lớp</button>
             <button id="openCell" data-icon="microscope">Tế bào</button>
+            <button id="openSynapse" hidden>Synapse</button>
           </nav>
           <div id="sections" hidden>
             <label for="specimen">MẪU GIẢI PHẪU</label>
@@ -205,6 +207,37 @@
               Mô hình minh họa. Kích thước và thời gian không theo tỉ lệ thực.
             </p>
             <div id="sectionCycle" class="cycle"></div>
+            <div
+              id="neuralStages"
+              role="group"
+              aria-label="Mốc truyền tín hiệu"
+              hidden
+            ></div>
+            <div id="potential" hidden>
+              <div><strong>Điện thế màng tương đối</strong><span></span></div>
+              <svg
+                viewBox="0 0 300 54"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M0 40H300" stroke="#6d928d" stroke-dasharray="3 4" />
+                <polyline
+                  fill="none"
+                  stroke="#ffcf69"
+                  stroke-width="2.4"
+                  vector-effect="non-scaling-stroke"
+                />
+                <line y1="0" y2="54" stroke="#99d9ca" />
+                <circle r="4" fill="#fff" stroke="#533912" />
+              </svg>
+              <div>
+                <button aria-pressed="true">Đoạn đầu</button>
+                <button aria-pressed="false">Eo 1</button>
+                <button aria-pressed="false">Eo 2</button>
+                <button aria-pressed="false">Eo 3</button>
+                <button id="goPeak">Đến đỉnh xung</button>
+              </div>
+            </div>
             <p id="cellHint" hidden></p>
             <div class="spreadRow">
               <label for="spread">Giãn lớp</label>
