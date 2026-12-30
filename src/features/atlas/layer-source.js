@@ -4,6 +4,20 @@ import { readingLink } from "../../ui/reading.js";
 
 // Keep the detail reader and the rotatable specimen on the same evidence.
 const papers = {
+  "Bao ngoài dây thần kinh": "24665400",
+  "Mạch nuôi dây thần kinh": "24665400",
+  "Bao bó sợi thần kinh": "24665400",
+  "Mô liên kết nội thần kinh": "24665400",
+  "Tế bào Schwann và myelin": "33239761",
+  "Màng sợi trục tại eo Ranvier": "33239761",
+  "Đầu tận cùng cảm nhận kích thích có hại": "28961064",
+  "Nhánh cảm giác từ da": "28961064",
+  "Đường kích thích cơ gấp": "16716488",
+  "Ức chế đường vận động cơ duỗi": "16716488",
+  "Thoi cơ tứ đầu đùi": "36510697",
+  "Sợi hướng tâm nhóm Ia": "36510697",
+  "Synapse Ia và neuron vận động α": "16716488",
+  "Ức chế đối ứng": "16716488",
   "Bao myelin nhiều lớp": "33239761",
   "Eo Ranvier": "33239761",
   "Nhánh và cúc tận cùng": "24183019",
@@ -17,6 +31,15 @@ const papers = {
   "Nhánh tế bào hình sao": "11369436",
 };
 const chapters = {
+  "Rễ sau và hạch gai": "13.4",
+  "Rễ trước": "13.4",
+  "Hạch gai và nhánh trung tâm": "13.4",
+  "Sừng sau và sừng trước": "13.2",
+  "Đoạn tủy thắt lưng": "13.2",
+  "Đường ly tâm tới cơ gấp": "12.5",
+  "Đường ly tâm tới cơ tứ đầu": "13.4",
+  "Cặp cơ gấp và duỗi khuỷu": "10.3",
+  "Cơ tứ đầu và bộ máy duỗi gối": "10.3",
   "Nhân và hạch nhân": "3.3",
   "Sợi trục và đoạn đầu": "12.4",
   "Sợi nhánh và gai": "12.5",

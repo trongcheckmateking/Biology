@@ -34,7 +34,9 @@ export function bindPlayback(
   }
   let lastPhaseName;
   function paint() {
-    const name = cycle.phases.findLast((p) => p[0] <= phase)[1];
+    const name =
+      mesh.scenario?.phaseLabel ??
+      cycle.phases.findLast((p) => p[0] <= phase)[1];
     // Translated text can differ from the phase ID. Only update on a phase change.
     if (lastPhaseName !== name) {
       lastPhaseName = name;

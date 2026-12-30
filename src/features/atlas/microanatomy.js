@@ -7,3 +7,5 @@ import "./builders/barriers.js";
 import "./builders/cortex.js";
 import "./builders/neuron.js";
 import "./builders/synapse.js";
+import "./builders/nerve.js";
+import "./builders/reflex.js";

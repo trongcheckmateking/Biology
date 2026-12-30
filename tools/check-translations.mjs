@@ -83,6 +83,16 @@ export function checkTranslations({
     "Độ thấm": ["Penetrance", "外显率", "Пенетрантность"],
     "Mức độ biểu hiện": ["Expressivity", "表现度", "Экспрессивность"],
     "Công thức máu": ["Complete blood count", "血常规", "Общий анализ крови"],
+    "Ức chế đối ứng": [
+      "Reciprocal inhibition",
+      "交互抑制",
+      "Реципрокное торможение",
+    ],
+    "Thoi cơ tứ đầu đùi": [
+      "Quadriceps muscle spindle",
+      "股四头肌肌梭",
+      "Веретено четырёхглавой мышцы",
+    ],
     "Eo Ranvier": ["Nodes of Ranvier", "郎飞结", "Перехваты Ранвье"],
     "Đường vận động ly tâm": [
       "Efferent motor pathway",

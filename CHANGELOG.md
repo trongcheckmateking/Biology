@@ -2,6 +2,8 @@
 
 ## Đang chờ duyệt
 
+- Dựng lại sáu cấu trúc của lát cắt tủy sống và bổ sung 26 cấu trúc ở dây thần kinh ngoại biên, phản xạ rút tay và phản xạ gối. Có thể tua từng pha, ngắt đường cảm giác hoặc vận động trong mô phỏng và đối chiếu nguồn ở cả bốn ngôn ngữ.
+
 - Atlas thần kinh bổ sung 21 cấu trúc trong ba mẫu tân vỏ não, neuron và synapse. Có đồ thị điện thế tương đối, tua theo pha, tra cứu theo tên tiếng Việt và bản đọc có nguồn cho thiết bị thiếu WebGL.
 
 - Giai đoạn 0 bổ sung giấy phép, CI, mốc kiểm thử và sửa xưng hô theo thứ bậc nhánh gia phả. Vẫn tôn trọng cách gọi riêng.

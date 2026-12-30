@@ -157,6 +157,9 @@ function makeSpecimen(def, magnification = 1) {
     const mat = new T.Matrix4(),
       v = new T.Vector3();
     track((t) => {
+      marker.visible = t >= start && t <= end;
+      // Prime the initial bounding box once, skip inactive paths during playback.
+      if (!marker.visible && t !== 0) return;
       const u = T.MathUtils.clamp((t - start) / (end - start), 0, 1);
       for (let j = 0; j < count; j++) {
         const f = (u + j / count) % 1;
@@ -165,7 +168,6 @@ function makeSpecimen(def, magnification = 1) {
         mat.makeScale(s, s, s).setPosition(v);
         marker.setMatrixAt(j, mat);
       }
-      marker.visible = t >= start && t <= end;
       marker.instanceMatrix.needsUpdate = true;
       marker.boundingSphere = null;
     });
@@ -173,7 +175,9 @@ function makeSpecimen(def, magnification = 1) {
   }
   const tau = 2 * Math.PI,
     pulse = (t) => 0.5 - 0.5 * Math.cos(t * tau);
+  const scenario = { block: "none" };
   const arrange = def.build({
+    scenario,
     id: def.id,
     detail: groups.length - 1,
     groups,
@@ -242,7 +246,16 @@ function makeSpecimen(def, magnification = 1) {
     materials.clear();
     tracks.length = 0;
   }
-  return { root, groups, highlight, spread, seek, cycle: def.cycle, dispose };
+  return {
+    root,
+    groups,
+    scenario,
+    highlight,
+    spread,
+    seek,
+    cycle: def.cycle,
+    dispose,
+  };
 }
 
 export { specimens, makeSpecimen, specimen };

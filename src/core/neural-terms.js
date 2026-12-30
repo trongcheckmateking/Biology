@@ -1,5 +1,10 @@
 // Vietnamese transliterations and common terms shared by both search boxes.
 export const neuralTerms = {
+  nerve:
+    "dây thần kinh hỗn hợp bó sợi vỏ bao ngoại vi schwann peripheral nerve",
+  reflex: "phản xạ tủy rút tay cung phản xạ đa synapse withdrawal reflex",
+  stretch:
+    "phản xạ căng cơ đầu gối bánh chè đơn synapse knee jerk stretch reflex",
   neocortex: "vỏ não mới sáu lớp vỏ cảm giác neocortex",
   neuron:
     "nơron nơ ron tế bào thần kinh điện thế hoạt động xung thần kinh axon myelin",

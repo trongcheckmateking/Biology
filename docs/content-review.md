@@ -46,6 +46,17 @@ Phạm vi gồm mặt cắt hồi và rãnh, sáu lớp tân vỏ não, neuron c
 
 Đã đối chiếu thông tin thư mục và tóm tắt năm bài tổng quan qua Europe PMC, kiểm tra DOI và tiêu đề qua Crossref, đọc các đoạn liên quan trong OpenStax và toàn văn mở của Harris và Shepherd, Südhof và Cohen cùng cộng sự. Bản tiếng Việt và ba bản dịch Anh, Trung, Nga cần chuyên gia thần kinh học thẩm định độc lập trước khi dùng trong đào tạo lâm sàng.
 
+## Tủy sống, dây thần kinh và cung phản xạ
+
+| Mẫu | Nội dung đối chiếu | Tài liệu |
+|---|---|---|
+| Tủy sống | Phía sau ở trên, sừng sau nhận tín hiệu cảm giác, neuron vận động ở sừng trước. Thân neuron cảm giác nằm ở hạch rễ sau. Lát cắt chỉ thể hiện màng mềm trong ba màng não tủy. | [OpenStax §13.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system), [§13.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system) |
+| Dây thần kinh ngoại biên | Phân biệt bao ngoài, bao bó và mô liên kết quanh từng sợi. Bao bó cùng nội mô vi mạch góp phần bảo vệ môi trường trong bó. Hai sợi trục riêng minh họa hai chiều truyền. Các điểm sáng biểu thị hoạt hóa màng. | [Peltonen và cộng sự](https://doi.org/10.4161/tisb.24956), [Rasband và Peles](https://europepmc.org/article/MED/33239761) |
+| Phản xạ rút tay | Đầu tận cùng ở da, mạch đa synapse, kích thích cơ gấp và giảm hoạt động của cơ đối kháng. Mảnh da vẽ phóng to riêng. Sơ đồ lược bớt mạch nhiều đốt và điều biến từ não. Tổng quan của Koch chủ yếu dựa trên nghiên cứu ở chuột. | [OpenStax §14.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses), [Koch và cộng sự](https://doi.org/10.1146/annurev-physiol-022516-034303) |
+| Phản xạ gối | Gõ dưới xương bánh chè làm căng cơ tứ đầu. Thụ thể nằm trong cơ. Chỉ đường kích thích từ sợi Ia tới neuron vận động α của chính cơ đó là đơn synapse trong tủy. Nhánh ức chế đối ứng qua neuron trung gian. Lược bỏ điều hòa qua neuron γ. | [Santuz và Akay](https://doi.org/10.1113/JP282563), [Hultborn](https://doi.org/10.1016/j.pneurobio.2006.04.001) |
+
+Thời gian, kích thước và góc khớp dùng để minh họa trình tự. Tùy chọn ngắt tín hiệu chỉ tác động lên một nhánh giả định. Không dùng mô phỏng để ước tính vận tốc dẫn truyền, độ trễ phản xạ hay chẩn đoán tổn thương. Chưa có thẩm định lâm sàng độc lập.
+
 ## Tra cứu các dấu hiệu sức khỏe
 
 Bốn đoạn tra cứu nhanh xuất hiện trong tìm kiếm, Atlas và mục Hỏi về cơ thể. Các đoạn này nằm ngoài 60 bài chính, chưa qua thẩm định độc lập. Chúng không chẩn đoán hay ước tính nguy cơ. Không tìm thấy kết quả hoặc không thấy cảnh báo không loại trừ cấp cứu.

@@ -135,6 +135,36 @@ def scales(page, url):
     assert not page.is_visible("#openSynapse")
     assert not page.is_visible("#openCortex")
     assert page.inner_text("#openCell") == "Tế bào"
+    assert not page.is_visible("#openNerve")
+    page.goto(url + "/atlas.html?sheet=reflex")
+    page.wait_for_selector("#signalPath")
+    page.select_option("#signalPath", "output")
+    page.click("#neuralStages button:last-child")
+    assert page.inner_text("#sectionCycle .phaseNames span") == "Cơ không co"
+    assert page.evaluate("window.__test.sheets.model.root.getObjectByName('output-block').visible")
+    page.click("#openStretch")
+    assert page.input_value("#signalPath") == "none"
+    page.select_option("#signalPath", "input")
+    page.locator("#neuralStages button").nth(3).click()
+    assert page.inner_text("#sectionCycle .phaseNames span") == "Xung bị chặn"
+    assert not page.evaluate("window.__test.sheets.model.root.getObjectByName('direct').visible")
+    page.click("#openCell")
+    assert page.input_value("#signalPath") == "output"
+    assert page.input_value("#sectionCycle input") == "917"
+    page.select_option("#signalPath", "none")
+    assert page.input_value("#sectionCycle input") == "0"
+    page.click("#neuralStages button:last-child")
+    assert page.inner_text("#sectionCycle .phaseNames span") == "Gập khuỷu"
+    page.click("#openNerve")
+    assert not page.is_visible("#reflexLab")
+    assert page.locator("#neuralStages button").count() == 4
+    assert page.get_attribute("#layerReference", "href").endswith("/24665400")
+    page.click("#openSample")
+    assert page.input_value("#specimen") == "cord"
+    page.click("#toOrgan")
+    page.wait_for_selector("#inside")
+    assert page.url.endswith("?organ=cord")
+    print("OK · spinal pathways, independent sensory and motor blocks and restored phases", flush=True)
     print("OK · neural scale navigation, phase presets and local membrane trace", flush=True)
     print("OK · organ, tissue and cell scales, pose, playback, layers and safe links", flush=True)
 

@@ -262,6 +262,9 @@
   overflow-wrap: anywhere;
   border: 1px solid #749c93;
 }
+#neuralStages .unreached {
+  text-decoration: line-through;
+}
 #neuralStages button[aria-pressed="true"] {
   background: #145e50;
   color: white;
@@ -322,6 +325,7 @@
   }
   #sections.signalView #sectionCycle,
   #sections.signalView #potential,
+  #sections.signalView #reflexLab,
   #sections.signalView #neuralStages {
     order: -2;
     margin: 0 0 8px;
@@ -340,5 +344,66 @@
   }
   #sections.signalView #potential button {
     padding: 3px 5px;
+  }
+}
+
+#reflexLab:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #749c937a;
+  border-radius: 14px;
+  align-items: center;
+}
+#reflexLab .pathKey,
+#reflexLab p {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+#reflexLab .pathKey {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+#reflexLab .pathKey span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  background: #2bbbc7;
+  border-radius: 50%;
+}
+#reflexLab .pathKey span:nth-child(2)::before {
+  background: #e45f3b;
+}
+#reflexLab .pathKey span:last-child::before {
+  background: #9d72dd;
+}
+#reflexLab label {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: normal;
+}
+#signalPath {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  min-height: 44px;
+}
+#scaleNav.neural:has(#openNerve:not([hidden])) {
+  flex-wrap: wrap;
+}
+#scaleNav.neural:has(#openNerve:not([hidden])) button:not([hidden]) {
+  flex: 1 1 26%;
+}
+@media (max-width: 420px) {
+  #reflexLab:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 }

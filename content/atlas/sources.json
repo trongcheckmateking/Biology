@@ -375,6 +375,30 @@
       "Prog Neurobiol",
       2001,
       "10.1016/s0301-0082(00)00067-8"
+    ],
+    "24665400": [
+      "Các hàng rào trong dây thần kinh ngoại biên",
+      "Barriers of the peripheral nerve",
+      "Peltonen S et al.",
+      "Tissue Barriers",
+      2013,
+      "10.4161/tisb.24956"
+    ],
+    "28961064": [
+      "Xử lý tín hiệu từ da trong tủy sống",
+      "Spinal Circuits for Touch, Pain, and Itch",
+      "Koch SC et al.",
+      "Annu Rev Physiol",
+      2018,
+      "10.1146/annurev-physiol-022516-034303"
+    ],
+    "36510697": [
+      "Cấu trúc và chức năng của thoi cơ",
+      "Muscle spindles and their role in maintaining robust locomotion",
+      "Santuz A & Akay T",
+      "J Physiol",
+      2023,
+      "10.1113/jp282563"
     ]
   },
   "evidenceByOrgan": {
@@ -429,7 +453,8 @@
       "book": [
         "13.2",
         "14.3",
-        "12.5"
+        "12.5",
+        "13.4"
       ],
       "reviews": [
         "16716488"
@@ -770,6 +795,41 @@
         "24183019",
         "20716669",
         "11369436"
+      ]
+    },
+    "nerve": {
+      "book": [
+        "13.4",
+        "12.2",
+        "12.4"
+      ],
+      "reviews": [
+        "24665400"
+      ]
+    },
+    "reflex": {
+      "book": [
+        "14.3",
+        "13.4",
+        "13.2",
+        "12.5",
+        "10.3"
+      ],
+      "reviews": [
+        "28961064"
+      ]
+    },
+    "stretch": {
+      "book": [
+        "14.3",
+        "13.4",
+        "13.2",
+        "12.5",
+        "10.3"
+      ],
+      "reviews": [
+        "36510697",
+        "16716488"
       ]
     }
   },

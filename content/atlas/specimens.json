@@ -1745,5 +1745,193 @@
     "refs": {
       "chapter": "12.5"
     }
+  },
+  "nerve": {
+    "title": "Dây thần kinh ngoại biên",
+    "source": 13.4,
+    "layers": [
+      [
+        "Bao ngoài dây thần kinh",
+        14986636,
+        "Bao ngoài (epineurium) là mô liên kết bọc toàn dây thần kinh và xen giữa các bó sợi. Lớp này giúp phân bố lực khi dây bị kéo hoặc uốn."
+      ],
+      [
+        "Mạch nuôi dây thần kinh",
+        11356485,
+        "Mạch trong bao ngoài phân nhánh vào sâu. Các liên kết kín giữa tế bào nội mô của vi mạch trong bó góp phần tạo hàng rào máu – thần kinh."
+      ],
+      [
+        "Bao bó sợi thần kinh",
+        13334872,
+        "Mỗi bó sợi có một bao riêng (perineurium). Nhiều lớp tế bào dẹt với liên kết kín hạn chế chất khuếch tán từ bên ngoài vào môi trường trong bó."
+      ],
+      [
+        "Mô liên kết nội thần kinh",
+        15390626,
+        "Trong bó, mô liên kết mảnh (endoneurium) bao quanh từng sợi thần kinh và tế bào Schwann đi kèm. Khoang này còn có mao mạch và dịch kẽ."
+      ],
+      [
+        "Tế bào Schwann và myelin",
+        7911595,
+        "Một tế bào Schwann tạo myelin quấn màng nhiều vòng quanh một đoạn của một sợi trục ngoại biên. Nhân nằm lệch ra ngoài. Cũng có sợi ngoại biên không có bao myelin."
+      ],
+      [
+        "Màng sợi trục tại eo Ranvier",
+        16165955,
+        "Giữa hai đoạn myelin là vùng màng giàu kênh Na⁺ phụ thuộc điện thế. Dòng điện tại chỗ lan dưới bao và đưa eo kế tiếp đến ngưỡng để tái tạo điện thế hoạt động."
+      ],
+      [
+        "Sợi trục cảm giác",
+        2866119,
+        "Sợi màu xanh đưa tín hiệu từ ngoại vi về tủy. Trong ví dụ cảm giác thân thể này, thân neuron nằm ở hạch rễ sau và nhánh trung tâm đi vào tủy qua rễ sau."
+      ],
+      [
+        "Sợi trục vận động",
+        14966587,
+        "Sợi màu cam đi từ neuron vận động ở sừng trước tới cơ vân. Dây thần kinh hỗn hợp chứa cả sợi vận động lẫn cảm giác, mỗi sợi có đường đi riêng."
+      ]
+    ],
+    "action": "Hai chiều dẫn truyền",
+    "phases": [
+      "Hai đầu sợi",
+      "Cặp eo đầu",
+      "Cặp eo kế",
+      "Đến đầu kia"
+    ],
+    "observe": "Bên trái hướng về tủy, bên phải hướng ra ngoại vi. Chấm vàng đánh dấu hoạt hóa ở từng vị trí trên hai sợi riêng biệt. Bóc bao myelin để thấy sợi trục liên tục.",
+    "topic": 7,
+    "refs": {
+      "chapter": "12.4"
+    }
+  },
+  "reflex": {
+    "title": "Cung phản xạ rút tay",
+    "source": 14.3,
+    "layers": [
+      [
+        "Đầu tận cùng cảm nhận kích thích có hại",
+        15373923,
+        "Các tận cùng thần kinh tự do ở da đáp ứng với nhiệt có khả năng gây tổn thương. Khi khử cực đủ mạnh, xung phát sinh trên sợi cảm giác."
+      ],
+      [
+        "Nhánh cảm giác từ da",
+        2866119,
+        "Xung từ vùng da bị kích thích chạy dọc nhánh ngoại biên của neuron cảm giác về hạch rễ sau. Đây là nhánh hướng tâm của cung phản xạ."
+      ],
+      [
+        "Hạch gai và nhánh trung tâm",
+        14258523,
+        "Thân neuron cảm giác giả đơn cực nằm lệch bên đường dẫn. Xung đi qua chỗ phân nhánh hình chữ T tới nhánh trung tâm, không cần chuyển synapse trong hạch."
+      ],
+      [
+        "Sừng sau và sừng trước",
+        9983057,
+        "Trên lát cắt này, phía sau ở trên. Nhánh cảm giác vào vùng sừng sau. Mạng neuron trong chất xám chuyển tín hiệu đến các nhóm neuron vận động ở sừng trước."
+      ],
+      [
+        "Đường kích thích cơ gấp",
+        14983750,
+        "Ít nhất một neuron trung gian nối neuron cảm giác với neuron vận động cơ gấp. Mạch rút chi thực tế có thể huy động nhiều đốt tủy và nhiều nhóm cơ."
+      ],
+      [
+        "Ức chế đường vận động cơ duỗi",
+        10318557,
+        "Nhánh tím tượng trưng cho neuron trung gian ức chế. Nó giảm hoạt động của neuron vận động cơ duỗi ngay trong tủy, giúp cơ gấp kéo cẳng tay lên."
+      ],
+      [
+        "Đường ly tâm tới cơ gấp",
+        14966587,
+        "Sợi trục của neuron vận động đi qua rễ trước vào dây thần kinh ngoại biên. Tại bản vận động, acetylcholine góp phần khởi phát điện thế hoạt động trên sợi cơ."
+      ],
+      [
+        "Cặp cơ gấp và duỗi khuỷu",
+        12276819,
+        "Cơ gấp, như cơ nhị đầu cánh tay, co trong khi hoạt động của cơ đối kháng giảm. Gân truyền lực tới xương qua khớp khuỷu."
+      ],
+      [
+        "Cẳng tay và khớp khuỷu",
+        16308132,
+        "Xương quay và xương trụ cùng chuyển động khi khuỷu gập. Mô hình chỉ minh họa một thành phần của động tác tránh kích thích có hại."
+      ]
+    ],
+    "action": "Phản xạ đa synapse",
+    "phases": [
+      "Nhiệt gây hại",
+      "Xung hướng tâm",
+      "Vào rễ sau",
+      "Mạch trung gian",
+      "Ra rễ trước",
+      "Gập khuỷu"
+    ],
+    "observe": "Mảnh da được phóng to riêng phía trên cánh tay. Theo xung vàng vào tủy rồi ra cơ. Tín hiệu có thể khởi động phản xạ trước khi ta ý thức được đau.",
+    "topic": 7,
+    "refs": {
+      "chapter": "14.3"
+    }
+  },
+  "stretch": {
+    "title": "Phản xạ gối",
+    "source": 14.3,
+    "layers": [
+      [
+        "Thoi cơ tứ đầu đùi",
+        16103284,
+        "Gõ vào dây chằng bánh chè làm cơ tứ đầu đùi giãn nhanh. Thoi cơ nằm song song với các sợi cơ tạo lực, cảm nhận chiều dài cơ và sự thay đổi chiều dài."
+      ],
+      [
+        "Sợi hướng tâm nhóm Ia",
+        2866119,
+        "Tận cùng cảm giác sơ cấp quấn quanh vùng giữa của các sợi cơ trong thoi. Khi cơ giãn nhanh, tần số xung trên sợi Ia tăng lên."
+      ],
+      [
+        "Hạch gai và nhánh trung tâm",
+        14258523,
+        "Thân neuron cảm giác giả đơn cực nằm lệch bên đường dẫn. Xung đi qua chỗ phân nhánh hình chữ T tới nhánh trung tâm, không cần chuyển synapse trong hạch."
+      ],
+      [
+        "Đoạn tủy thắt lưng",
+        9983057,
+        "Nhánh trung tâm của sợi Ia vào tủy qua rễ sau và cho nhánh tới sừng trước. Một lát cắt đại diện cho mạng ở các đoạn tủy thắt lưng liên quan."
+      ],
+      [
+        "Synapse Ia và neuron vận động α",
+        2866119,
+        "Sợi Ia kích thích trực tiếp neuron vận động α chi phối chính cơ bị kéo giãn. Đường này chỉ có một synapse trong hệ thần kinh trung ương."
+      ],
+      [
+        "Ức chế đối ứng",
+        10318557,
+        "Một nhánh bên của sợi Ia kích thích neuron trung gian ức chế. Neuron này làm giảm hoạt động của các neuron vận động chi phối cơ gấp gối đối kháng."
+      ],
+      [
+        "Đường ly tâm tới cơ tứ đầu",
+        14966587,
+        "Xung đi theo sợi trục neuron vận động α qua rễ trước, rồi theo dây thần kinh đùi đến bản vận động của các sợi cơ ngoài thoi."
+      ],
+      [
+        "Cơ tứ đầu và bộ máy duỗi gối",
+        12207427,
+        "Cơ tứ đầu đùi co, truyền lực qua gân cơ, xương bánh chè và dây chằng bánh chè tới xương chày. Vị trí gõ ở dưới bánh chè, còn thụ thể nằm trong cơ."
+      ],
+      [
+        "Cẳng chân và khớp gối",
+        16308132,
+        "Cẳng chân vung ra trước khi gối duỗi. Góc quay được chọn để dễ quan sát. Biên độ thật còn phụ thuộc tư thế và trạng thái cơ."
+      ]
+    ],
+    "action": "Phản xạ căng cơ",
+    "phases": [
+      "Gõ nhẹ",
+      "Sợi Ia",
+      "Vào rễ sau",
+      "Kích thích trực tiếp",
+      "Ra rễ trước",
+      "Duỗi gối"
+    ],
+    "observe": "Tìm thoi cơ phía trên đùi rồi theo nhánh xanh tới neuron vận động. Nhánh kích thích chỉ qua một synapse trong tủy. Nhánh ức chế màu tím có thêm neuron trung gian.",
+    "topic": 7,
+    "refs": {
+      "chapter": "14.3"
+    }
   }
 }

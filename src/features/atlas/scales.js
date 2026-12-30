@@ -3,12 +3,15 @@ import { icon } from "../../ui/icons.js";
 
 const { catalog } = data;
 const routes = new Map([
+  ["cord", ["reflex", "Lát cắt", "nao"]],
   ["brain", ["neuron", "Nếp vỏ", "nao"]],
   ["heart", ["cardiomyocyte", "Thành tim", "tim"]],
   ["lung", ["air-blood", "Phế nang", "hohap"]],
   ["Kidney", ["glomerulus", "Mặt cắt", "than"]],
 ]);
 const parents = new Map(Array.from(routes, ([parent, [id]]) => [id, parent]));
+parents.set("nerve", "cord");
+parents.set("stretch", "cord");
 parents.set("neocortex", "brain");
 parents.set("synapse", "brain");
 export const organFor = (id) =>
@@ -38,17 +41,17 @@ export function createScales(ctx) {
   const nav = $("scaleNav"),
     organ = $("toOrgan"),
     tissue = $("openSample"),
-    cortex = $("openCortex"),
-    synapse = $("openSynapse"),
     cell = $("openCell");
-  cortex.onclick = () => ctx.sheets.open("neocortex", { resume: true });
-  synapse.onclick = () => ctx.sheets.open("synapse", { resume: true });
   let organPose, routeRoot;
   const samples = new Map();
   const controls = new Map([
-    ["neocortex", cortex],
-    ["synapse", synapse],
+    ["neocortex", $("openCortex")],
+    ["synapse", $("openSynapse")],
+    ["nerve", $("openNerve")],
+    ["stretch", $("openStretch")],
   ]);
+  for (const [id, button] of controls)
+    button.onclick = () => ctx.sheets.open(id, { resume: true });
   function remember() {
     if (!routeRoot) return;
     samples.set(ctx.sheets.id, {
@@ -87,14 +90,18 @@ export function createScales(ctx) {
     icon(organ, "box", route ? catalog[root][1] : "Cơ quan");
     icon(tissue, "layers", route?.[1] ?? "Bóc lớp mô");
     cell.hidden = !route;
-    const neural = root === "brain";
-    nav.classList.toggle("neural", neural);
-    cortex.hidden = synapse.hidden = !neural;
-    icon(cell, "microscope", neural ? "Neuron" : "Tế bào");
+    nav.classList.toggle("neural", root === "brain" || root === "cord");
+    for (const [key, button] of controls)
+      button.hidden = parents.get(key) !== root;
+    icon(
+      cell,
+      "microscope",
+      root === "cord" ? "Rút tay" : root === "brain" ? "Neuron" : "Tế bào",
+    );
     const active = !cutting
       ? organ
       : (controls.get(id) ?? (parents.has(id) ? cell : tissue));
-    for (const b of [organ, tissue, cortex, cell, synapse]) {
+    for (const b of [organ, tissue, cell, ...controls.values()]) {
       b.setAttribute("aria-pressed", String(b === active));
       b.disabled = b === active;
     }

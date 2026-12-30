@@ -128,6 +128,7 @@ function createSections(ctx) {
       spread: ctx.$("spread").value,
       playback: playback.snapshot(),
       site: guide.site,
+      block: model.scenario.block,
     };
   }
   function restore(state = {}) {
@@ -233,7 +234,13 @@ function createSections(ctx) {
     citations(def);
     restore(pending);
     playback.show(model);
-    guide.show(id, def.cycle.phases, pending?.site);
+    guide.show(
+      id,
+      def.cycle.phases,
+      pending?.site,
+      model.scenario,
+      pending?.block,
+    );
     if (pending?.playback) playback.restore(pending.playback);
     ctx.home();
     restorePose(ctx, pending?.pose);
