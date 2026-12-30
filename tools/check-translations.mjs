@@ -83,6 +83,17 @@ export function checkTranslations({
     "Độ thấm": ["Penetrance", "外显率", "Пенетрантность"],
     "Mức độ biểu hiện": ["Expressivity", "表现度", "Экспрессивность"],
     "Công thức máu": ["Complete blood count", "血常规", "Общий анализ крови"],
+    "Eo Ranvier": ["Nodes of Ranvier", "郎飞结", "Перехваты Ранвье"],
+    "Đường vận động ly tâm": [
+      "Efferent motor pathway",
+      "传出运动通路",
+      "Эфферентный двигательный путь",
+    ],
+    "Bản vận động ở cơ": [
+      "Motor end plate",
+      "运动终板",
+      "Двигательная концевая пластинка",
+    ],
     "Cúc tận cùng": ["Axon terminals", "轴突末梢", "Окончания аксона"],
     "Mạch đến": [
       "Afferent lymphatic vessel",
@@ -108,6 +119,23 @@ export function checkTranslations({
     // Short anatomical terms can have a different meaning in another organ.
     // Test the wording in the actual cutaway rather than a global replacement.
     const terms = [
+      [
+        courses[7].steps[1].paragraphs[0],
+        ["axon initial segment", "轴突起始段", "начальном сегменте аксона"],
+      ],
+      [
+        courses[7].steps[1].paragraphs[1],
+        ["saltatory conduction", "跳跃式传导", "сальтаторное проведение"],
+      ],
+      [
+        specimens.synapse.layers[6][2],
+        [
+          "excitatory postsynaptic potential",
+          "兴奋性突触后电位",
+          "возбуждающий постсинаптический потенциал",
+        ],
+      ],
+
       [
         regionNotes.lung["Thùy trên trái"],
         ["cardiac notch", "心切迹", "сердечная вырезка"],
