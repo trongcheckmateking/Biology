@@ -4,6 +4,7 @@ import content3 from "../../../content/atlas/catalog.json";
 const { herbs } = content1;
 const { regionNotes } = content2;
 const { catalog } = content3;
+import { neuralTerms } from "../../core/neural-terms.js";
 import { createSearch } from "../../core/search.ts";
 import { groups, allTopics, exhibits } from "./data.js";
 import specimens from "../../../content/atlas/specimens.json";
@@ -135,7 +136,7 @@ for (const [id, specimen] of Object.entries(specimens)) {
     url,
     tag: "Bóc lớp 3D",
     summary: observe,
-    terms: "3D",
+    terms: "3D " + (neuralTerms[id] ?? ""),
   });
   layers.forEach(([name, , summary], i) =>
     entries.push({

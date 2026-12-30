@@ -2,6 +2,8 @@
 
 ## Đang chờ duyệt
 
+- Atlas thần kinh bổ sung 21 cấu trúc trong ba mẫu tân vỏ não, neuron và synapse. Có đồ thị điện thế tương đối, tua theo pha, tra cứu theo tên tiếng Việt và bản đọc có nguồn cho thiết bị thiếu WebGL.
+
 - Giai đoạn 0 bổ sung giấy phép, CI, mốc kiểm thử và sửa xưng hô theo thứ bậc nhánh gia phả. Vẫn tôn trọng cách gọi riêng.
 - Giai đoạn 1 chuyển các trang sang ES modules và Vite, giữ liên kết cũ và bản xuất một tệp.
 - Giai đoạn 2 chia tính năng và tách dữ liệu có cấu trúc. Bổ sung kiểm tra lược đồ, mã, nguồn, liên kết và danh sách mốc.

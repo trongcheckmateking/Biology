@@ -234,6 +234,54 @@ specimen("brain", (s) => {
       0.4 * Math.sin(j * 0.33),
     ]);
   tube(0, artery, 0.041, 0xbc3939);
+  const somata = [];
+  for (let j = 0; j < 10; j++) {
+    const [x, y, z] = artery[j * 4 + 2],
+      sign = j % 2 ? 1 : -1;
+    const u = x + sign * 0.12,
+      top = 1.12 + fold(u);
+    tube(
+      0,
+      [
+        [x, y, z],
+        [x, y + 0.012, z * 0.32 + sign * 0.4],
+        [u, top, sign * 0.8],
+      ],
+      [0.026, 0.012],
+      0xbd3935,
+    );
+    tube(
+      1,
+      [
+        [u, top - 0.105, sign * 0.8],
+        [u, top - 0.26, sign * 0.69],
+        [u - 0.04, top - 0.53, sign * 0.63],
+      ],
+      [0.013, 0.006],
+      0x973346,
+    );
+  }
+  for (let j = 0; j < 210; j++) {
+    const x = 4.16 * (s.random() - 0.5),
+      r = 0.013 + 0.016 * s.random();
+    const y = 0.12 + 0.61 * fold(x) + s.random() * (0.77 + 0.39 * fold(x));
+    somata.push([x, y, 0.945, r, r * 1.38, r]);
+  }
+  s.cells(1, somata, 0x9b4f53);
+  for (let j = -14; j <= 14; j++) {
+    const x = j * 0.14;
+    tube(
+      2,
+      [
+        [x, -0.05 + 0.61 * fold(x), 0.949],
+        [x * 0.98, -0.53, 0.952],
+        [x * 0.86, -0.88, 0.951],
+        [x * 0.81, -1.14, 0.95],
+      ],
+      0.011,
+      j % 2 ? 0xf6debd : 0xc7976f,
+    );
+  }
   oval(3, [0, 0.53, 0.984], [0.137, 0.178, 0.091]);
   for (let j = -2; j <= 2; j++) {
     const branch = [

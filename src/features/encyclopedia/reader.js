@@ -84,6 +84,9 @@ const models = {
   nao: [
     ["Não", "organ=brain"],
     ["Tủy sống", "organ=cord"],
+    ["Tân vỏ não · sáu lớp", "sheet=neocortex"],
+    ["Neuron · dẫn truyền nhảy cóc", "sheet=neuron"],
+    ["Synapse hóa học · glutamate", "sheet=synapse"],
     ["Tế bào thần kinh", "part=7"],
   ],
   giacquan: [["Da và cảm giác", "part=0&view=1"]],

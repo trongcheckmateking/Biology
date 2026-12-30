@@ -32,6 +32,17 @@ test("the public search includes every specimen and layer, even when names repea
   expect(links("đĩa xen")[0]).toBe("atlas.html?sheet=cardiomyocyte&layer=5");
 });
 
+test("Vietnamese neural aliases lead to the right scale", () => {
+  for (const [q, id] of [
+    ["nơ-ron", "neuron"],
+    ["tế bào thần kinh", "neuron"],
+    ["khớp thần kinh", "synapse"],
+    ["xináp", "synapse"],
+    ["vỏ não mới", "neocortex"],
+  ])
+    expect(links(q), q).toContain("atlas.html?sheet=" + id);
+});
+
 test("health topics offer fixed references and exclude unrelated partial-word matches", () => {
   expect(links("đột quỵ")).not.toContain("#t/hanhvi");
   expect(links("mất ngủ")).not.toContain("#t/hoa/1");

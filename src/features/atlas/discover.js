@@ -12,6 +12,7 @@ const { featured } = content2;
 const { catalog, topics } = content3;
 import { translate } from "../../core/language.ts";
 import { needsUrgentHelp, urgentHelp } from "../../core/urgent.ts";
+import { neuralTerms } from "../../core/neural-terms.js";
 import { normalizeText } from "../../core/normalize.ts";
 import discovery from "../../../content/atlas/discovery.json";
 const { curiosities } = discovery;
@@ -54,7 +55,7 @@ function createDiscovery(ctx, explore) {
     add(topic, "Hệ cơ quan", () => visit(featured[i])),
   );
   for (const [id, def] of specimens) {
-    add(def.title, "Bóc lớp 3D", () => ctx.sheets.open(id));
+    add(def.title, "Bóc lớp 3D", () => ctx.sheets.open(id), neuralTerms[id]);
     def.layers.forEach(([layer], i) =>
       add(layer, def.title, () => {
         if (i === def.layers.length - 1)

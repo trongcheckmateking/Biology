@@ -857,6 +857,9 @@
   font-size: 15px;
   text-underline-offset: 3px;
 }
+#sampleCitations a + a {
+  margin-inline-start: 9px;
+}
 #sampleCitations a svg {
   width: 15px;
   height: 15px;

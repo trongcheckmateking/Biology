@@ -71,12 +71,13 @@ export function bindPlayback(
     icon(run, "pause", "Dừng");
     id = requestAnimationFrame(frame);
   };
-  slider.oninput = () => {
+  function seek(t) {
     pause();
     focus();
-    phase = Number(slider.value) / 1000;
+    phase = t;
     apply();
-  };
+  }
+  slider.oninput = () => seek(Number(slider.value) / 1000);
   rewind.onclick = () => {
     pause();
     phase = 0;
@@ -109,6 +110,7 @@ export function bindPlayback(
   }
   return {
     show,
+    seek,
     pause,
     snapshot: () => ({ phase, speed: speed.value }),
     restore(state) {

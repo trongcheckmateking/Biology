@@ -31,6 +31,21 @@ Ba mô hình minh họa được dựng riêng. Các nguồn dưới đây dùng
 
 Khi đối chiếu, thử xoay, tách và giãn từng lớp. So sánh mô hình đã ghép ở ba thời điểm đầu, giữa và cuối chu kỳ. Ghi riêng nhận xét về hình dạng, quan hệ không gian, hướng chuyển động và bản dịch. Ghi người duyệt và phiên bản khi có đánh giá thực tế.
 
+## Từ não bộ đến synapse
+
+Phạm vi gồm mặt cắt hồi và rãnh, sáu lớp tân vỏ não, neuron có myelin và một synapse kích thích dùng glutamate. Mô hình đại thể giữ nguyên lưới giải phẫu và 18 vùng đã gắn nhãn. Màu giúp phân biệt các cấu trúc sâu. Các mẫu phóng đại được dựng riêng, không lấy số đo từ lưới não hoặc phim chụp của người bệnh.
+
+| Cấp quan sát | Nội dung đối chiếu và giới hạn | Tài liệu |
+|---|---|---|
+| Nếp vỏ và sáu lớp | Vị trí màng mềm, chất xám và chất trắng. Mạch ví dụ ở vỏ cảm giác có đường từ đồi thị đến lớp IV, liên hệ với lớp II và III, các đường ra và phản hồi. Nhiều đường khác song song. Hình dạng, mật độ và độ dày các lớp phụ thuộc vùng và loài. | [OpenStax §13.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system), [Harris và Shepherd, 2015](https://doi.org/10.1038/nn.3917) |
+| Neuron | Nhân và hạch nhân, sợi nhánh, đoạn đầu sợi trục, myelin, eo Ranvier và cúc tận cùng. Dòng điện tại chỗ lan dưới bao myelin, điện thế hoạt động được tái tạo tại eo. Số eo, khoảng cách và số lớp màng chỉ để minh họa. | [OpenStax §3.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication), [§12.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue), [§12.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential), [Rasband và Peles, 2021](https://doi.org/10.1038/s41583-020-00406-8), [Cohen và cộng sự, 2020, nghiên cứu thực nghiệm](https://doi.org/10.1016/j.cell.2019.11.039) |
+| Cúc trước synapse | Xung đến, Ca²⁺ đi vào, túi đã sẵn sàng hòa màng và giải phóng glutamate. Đây là một lần phóng thích thành công. Xác suất phóng thích, tái chế túi và cấu trúc phân tử chi tiết của kênh được lược bỏ. | [OpenStax §12.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons), [Südhof, 2013](https://doi.org/10.1016/j.neuron.2013.10.022) |
+| Sau synapse và tế bào đệm | Ở gần điện thế nghỉ, dòng cation thuần qua AMPA hướng vào, tạo khử cực tại chỗ. Việc neuron nhận phát xung còn tùy tích hợp nhiều đầu vào. Mô hình chỉ minh họa một đường thu nhận glutamate qua tế bào hình sao. | [Traynelis và cộng sự, 2010](https://doi.org/10.1124/pr.109.002451), [Danbolt, 2001](https://doi.org/10.1016/s0301-0082(00)00067-8) |
+
+Đồ thị là hàm minh họa theo thời gian chuẩn hóa. Hình dạng xung được giữ giống nhau giữa các vị trí để so sánh độ trễ. Không suy ra điện thế tuyệt đối, tốc độ hay thời gian sinh lý từ hình. Tín hiệu sáng và chuyển động hạt minh họa thứ tự hoặc hướng, không mô tả quỹ đạo thực của từng ion.
+
+Đã đối chiếu thông tin thư mục và tóm tắt năm bài tổng quan qua Europe PMC, kiểm tra DOI và tiêu đề qua Crossref, đọc các đoạn liên quan trong OpenStax và toàn văn mở của Harris và Shepherd, Südhof và Cohen cùng cộng sự. Bản tiếng Việt và ba bản dịch Anh, Trung, Nga cần chuyên gia thần kinh học thẩm định độc lập trước khi dùng trong đào tạo lâm sàng.
+
 ## Tra cứu các dấu hiệu sức khỏe
 
 Bốn đoạn tra cứu nhanh xuất hiện trong tìm kiếm, Atlas và mục Hỏi về cơ thể. Các đoạn này nằm ngoài 60 bài chính, chưa qua thẩm định độc lập. Chúng không chẩn đoán hay ước tính nguy cơ. Không tìm thấy kết quả hoặc không thấy cảnh báo không loại trừ cấp cứu.

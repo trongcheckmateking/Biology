@@ -1,6 +1,7 @@
+import { neuralGuide } from "./neural-guide.js";
 import { createScales, organFor, restorePose } from "./scales.js";
 import { createLayerLink } from "./layer-link.js";
-import layerReferences from "../../../content/atlas/layer-references.json";
+import { layerSource } from "./layer-source.js";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/featured.json";
 import { readingLink } from "../../ui/reading.js";
@@ -20,7 +21,13 @@ function createSections(ctx) {
   const hidden = [];
   const scales = createScales(ctx);
   const setLink = createLayerLink(ctx.$);
-  const playback = createPlayback(ctx.$("sectionCycle"), ctx.draw);
+  const guide = neuralGuide(ctx.$, (t) => playback.seek(t));
+  const playback = createPlayback(
+    ctx.$("sectionCycle"),
+    ctx.draw,
+    undefined,
+    guide.update,
+  );
   const current = () => specimens.get(id);
   const forTopic = (i, other = false) =>
     i === 10 && other ? "testis" : featured[i];
@@ -120,6 +127,7 @@ function createSections(ctx) {
       hidden: [...hidden],
       spread: ctx.$("spread").value,
       playback: playback.snapshot(),
+      site: guide.site,
     };
   }
   function restore(state = {}) {
@@ -155,7 +163,7 @@ function createSections(ctx) {
   ctx.$("specimen").onchange = (e) => open(e.target.value);
   ctx.$("toCourse").onclick = () => ctx.study.openCourse(current().topic);
   function showReference(layer) {
-    const reference = layerReferences[layer];
+    const reference = layerSource(id, layer);
     const slide = ctx.$("sampleSlide");
     if (slide) slide.hidden = !!reference;
     const link = ctx.$("layerReference");
@@ -225,6 +233,7 @@ function createSections(ctx) {
     citations(def);
     restore(pending);
     playback.show(model);
+    guide.show(id, def.cycle.phases, pending?.site);
     if (pending?.playback) playback.restore(pending.playback);
     ctx.home();
     restorePose(ctx, pending?.pose);

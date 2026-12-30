@@ -4,3 +4,6 @@ import "./builders/gas-exchange.js";
 import "./builders/reproduction.js";
 import "./builders/cardiomyocyte.js";
 import "./builders/barriers.js";
+import "./builders/cortex.js";
+import "./builders/neuron.js";
+import "./builders/synapse.js";

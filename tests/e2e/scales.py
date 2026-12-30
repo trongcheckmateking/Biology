@@ -100,6 +100,42 @@ def scales(page, url):
     page.click("#toOrgan")
     page.wait_for_selector("#inside")
     assert "organ=lung" in page.url and "sheet=" not in page.url
+    page.goto(url + "/atlas.html?sheet=neuron&layer=6")
+    page.wait_for_selector("#potential")
+    assert page.inner_text("#sectionInfo h3") == "Eo Ranvier"
+    assert page.get_attribute("#layerReference","href").endswith("/33239761")
+    page.locator("#potential button").nth(2).click()
+    page.click("#goPeak")
+    assert page.inner_text("#potential span") == "Đỉnh xung"
+    assert page.input_value("#sectionCycle input") == "552"
+    assert page.evaluate("window.__test.sheets.model.root.getObjectByName('spike-2').visible")
+    page.click("#openSynapse")
+    assert page.locator("#neuralStages button").count() == 6
+    page.locator("#neuralStages button").nth(3).click()
+    assert page.input_value("#sectionCycle input") == "583"
+    assert not page.is_visible("#potential")
+    page.click("#openCortex")
+    assert page.inner_text("#layerNumber") == "1 / 6"
+    assert page.locator("#neuralStages button").count() == 4
+    page.click("#openSample")
+    assert page.input_value("#specimen") == "brain"
+    assert not page.is_visible("#neuralStages")
+    page.click("#toOrgan")
+    page.wait_for_selector("#inside")
+    assert page.url.endswith("?organ=brain")
+    page.click("#openCell")
+    assert page.input_value("#sectionCycle input") == "552"
+    assert page.inner_text("#potential button[aria-pressed=true]") == "Eo 2"
+    page.click("#openSynapse")
+    assert page.input_value("#sectionCycle input") == "583"
+    assert page.locator("#scaleNav button[aria-pressed=true]").count() == 1
+    page.locator("#sheetList button").nth(5).click()
+    assert page.get_attribute("#layerReference","href").endswith("/20716669")
+    page.select_option("#specimen", "heart")
+    assert not page.is_visible("#openSynapse")
+    assert not page.is_visible("#openCortex")
+    assert page.inner_text("#openCell") == "Tế bào"
+    print("OK · neural scale navigation, phase presets and local membrane trace", flush=True)
     print("OK · organ, tissue and cell scales, pose, playback, layers and safe links", flush=True)
 
 

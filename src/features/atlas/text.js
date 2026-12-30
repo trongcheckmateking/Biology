@@ -4,6 +4,7 @@ import { readingLink } from "../../ui/reading.js";
 import { sourcePanel } from "../../ui/sources.js";
 import { element } from "../../ui/element.js";
 import { atlasAddress, layerIndex, replaceAddress } from "./layer-link.js";
+import { layerSource } from "./layer-source.js";
 import { organFor } from "./scales.js";
 
 // The same descriptions, sources and layer numbers work without a canvas.
@@ -79,6 +80,14 @@ export function mountTextAtlas(params, reading) {
         element("p", description),
         citation,
       );
+      const ref = layerSource(id, name);
+      if (ref) {
+        const extra = element("a", ref[0]);
+        extra.href = ref[1];
+        extra.rel = "noopener noreferrer";
+        extra.target = "_blank";
+        detail.append(" · ", extra);
+      }
       const target = { sheet: id, layer: i + 1 };
       open.href = atlasAddress(target);
       replaceAddress(atlasAddress({ ...target, read: 1 }));

@@ -187,6 +187,10 @@
   font-size: clamp(31px, 6vw, 46px);
   margin: 24px 0 14px;
 }
+#readDetail a {
+  display: inline-block;
+  padding: 7px 0;
+}
 #textAtlas h2 {
   font-size: 24px;
   margin: 22px 0 8px;
@@ -230,4 +234,111 @@
 }
 #sheetLinks #readLayer[hidden] {
   display: none;
+}
+
+#scaleNav.neural button svg {
+  display: none;
+}
+#scaleNav.neural button:not([hidden]) {
+  flex: auto;
+  padding-inline: 4px;
+}
+#neuralStages:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0;
+}
+#neuralStages:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#neuralStages button,
+#potential button {
+  font-size: 15px;
+  line-height: 1.15;
+  min-height: 42px;
+  margin: 0;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+  border: 1px solid #749c93;
+}
+#neuralStages button[aria-pressed="true"] {
+  background: #145e50;
+  color: white;
+}
+#potential {
+  background: #112e35;
+  color: #f3faf8;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 15px;
+  font-size: 16px;
+}
+#potential > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#potential span {
+  color: #ffda89;
+}
+#potential svg {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin: 8px 0;
+}
+#potential button {
+  flex: auto;
+  color: white;
+  background: transparent;
+  border-color: #628786;
+}
+#potential button[aria-pressed="true"] {
+  background: #a3e9d3;
+  color: #0b3731;
+}
+#potential #goPeak {
+  color: #ffda89;
+  border-color: #b39352;
+}
+#potential button:hover {
+  border-color: white;
+}
+@media (max-width: 380px) {
+  #scaleNav.neural:not([hidden]) {
+    flex-wrap: wrap;
+  }
+  #scaleNav.neural button:not([hidden]) {
+    flex: 1 1 28%;
+  }
+}
+
+@media (max-width: 740px) {
+  #sections.signalView:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  #sections.signalView #sectionCycle,
+  #sections.signalView #potential,
+  #sections.signalView #neuralStages {
+    order: -2;
+    margin: 0 0 8px;
+    scroll-margin-top: clamp(288px, 49dvh, 440px);
+  }
+  #sections.signalView #sampleNote {
+    order: -1;
+    margin: 0 0 10px;
+  }
+  #sections.signalView #potential {
+    padding: 9px 10px;
+  }
+  #sections.signalView #potential svg {
+    height: 46px;
+    margin: 6px 0;
+  }
+  #sections.signalView #potential button {
+    padding: 3px 5px;
+  }
 }

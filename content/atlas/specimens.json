@@ -1583,5 +1583,167 @@
     "refs": {
       "chapter": "25.5"
     }
+  },
+  "neocortex": {
+    "title": "Tân vỏ não · sáu lớp",
+    "source": 13.2,
+    "layers": [
+      [
+        "I · Lớp phân tử",
+        14987149,
+        "Sát màng mềm, lớp I có ít thân neuron. Các sợi trục chạy ngang gặp những chùm sợi nhánh ngọn của tế bào tháp từ lớp sâu hơn."
+      ],
+      [
+        "II · Lớp hạt ngoài",
+        13140852,
+        "Nhiều tế bào nhỏ nằm sát nhau. Neuron ở lớp II và III tạo các kết nối tại chỗ và liên hệ với những vùng vỏ não khác."
+      ],
+      [
+        "III · Lớp tháp ngoài",
+        15051400,
+        "Sợi nhánh ngọn của tế bào tháp hướng ra bề mặt. Một số sợi trục nối sang bán cầu đối diện qua thể chai, một số phân nhánh xuống lớp V."
+      ],
+      [
+        "IV · Lớp hạt trong",
+        12022644,
+        "Ở nhiều vùng cảm giác nguyên phát, lớp IV nhận tín hiệu mạnh từ đồi thị và chuyển một phần lên lớp II và III. Lớp này khó phân biệt hơn ở vỏ vận động."
+      ],
+      [
+        "V · Lớp tháp trong",
+        14256495,
+        "Một số tế bào tháp lớn gửi sợi trục đến các đích dưới vỏ như thân não. Tùy vùng, một số sợi còn đi xuống tủy sống."
+      ],
+      [
+        "VI · Lớp đa hình",
+        11957604,
+        "Lớp sâu nhất nằm cạnh chất trắng, có nhiều dạng tế bào. Một nhóm neuron gửi tín hiệu trở lại đồi thị và điều biến quá trình chuyển tiếp thông tin."
+      ]
+    ],
+    "action": "Mạch vỏ cảm giác",
+    "phases": [
+      "Từ đồi thị",
+      "Lên lớp nông",
+      "Liên kết vỏ",
+      "Đường ra sâu"
+    ],
+    "observe": "Theo dấu vàng từ đồi thị đến lớp IV rồi nhìn các nhánh tỏa đi. Đây là vài đường đi ở vỏ cảm giác. Độ dày và kết nối của các lớp thay đổi theo vùng.",
+    "topic": 7,
+    "refs": {
+      "chapter": "13.2"
+    }
+  },
+  "neuron": {
+    "title": "Neuron · dẫn truyền nhảy cóc",
+    "source": 12.2,
+    "layers": [
+      [
+        "Sợi nhánh và gai",
+        15238739,
+        "Các sợi nhánh phân nhánh nhiều lần. Nhiều synapse kích thích nằm trên các gai nhỏ. Những tín hiệu tại chỗ có thể cộng lại hoặc bị tín hiệu ức chế làm giảm."
+      ],
+      [
+        "Thân neuron",
+        15768162,
+        "Thân chứa nhiều bào quan tổng hợp protein. Điện thế tại thân và sợi nhánh ảnh hưởng đến khả năng phát xung ở đoạn đầu sợi trục."
+      ],
+      [
+        "Nhân và hạch nhân",
+        10978494,
+        "Mặt cắt thân tế bào để lộ nhân chứa ADN. Chấm sẫm là hạch nhân, nơi diễn ra nhiều bước tổng hợp ARN ribosome và lắp ráp các tiểu đơn vị ribosome."
+      ],
+      [
+        "Sợi trục và đoạn đầu",
+        14311484,
+        "Khi khử cực đạt ngưỡng ở đoạn đầu, kênh Na⁺ phụ thuộc điện thế mở nhanh. Na⁺ đi vào. Kênh Na⁺ bất hoạt và K⁺ đi ra qua các kênh mở chậm hơn giúp tái cực."
+      ],
+      [
+        "Bao myelin nhiều lớp",
+        7982019,
+        "Trong hệ thần kinh trung ương, tế bào ít nhánh tạo các lớp màng quấn quanh sợi trục. Myelin tăng điện trở và giảm điện dung màng, giúp dòng điện tại chỗ lan xa hơn dưới bao."
+      ],
+      [
+        "Eo Ranvier",
+        16758365,
+        "Khe giữa hai đoạn myelin có mật độ kênh Na⁺ cao. Dòng điện từ đoạn trước đưa màng đến ngưỡng, tái tạo điện thế hoạt động. Sợi trục bên dưới vẫn liên tục."
+      ],
+      [
+        "Nhánh và cúc tận cùng",
+        15368800,
+        "Xung lan vào các nhánh tận cùng. Ở synapse hóa học, màng cúc tận cùng khử cực có thể mở kênh Ca²⁺ và khởi phát giải phóng chất dẫn truyền."
+      ]
+    ],
+    "action": "Xung thần kinh",
+    "phases": [
+      "Nhận tín hiệu",
+      "Đạt ngưỡng",
+      "Qua các eo",
+      "Eo cuối và cúc tận cùng",
+      "Hồi phục"
+    ],
+    "observe": "Chọn vị trí trên đồ thị rồi tua chậm. Đỉnh vàng xuất hiện muộn hơn ở mỗi eo. Đường cong minh họa điện thế màng tại chỗ, không phải bản ghi thực nghiệm.",
+    "topic": 7,
+    "refs": {
+      "chapter": "12.4"
+    }
+  },
+  "synapse": {
+    "title": "Synapse hóa học · glutamate",
+    "source": 12.5,
+    "layers": [
+      [
+        "Cúc trước synapse",
+        14319972,
+        "Điện thế hoạt động đến làm màng cúc tận cùng khử cực. Ở đây tín hiệu điện điều khiển sự phóng thích chất truyền tin hóa học."
+      ],
+      [
+        "Túi synapse chứa glutamate",
+        16433249,
+        "Glutamate được đóng gói trong các túi có màng. Chỉ một phần số túi đã neo và được chuẩn bị để có thể hòa màng nhanh khi Ca²⁺ đi vào."
+      ],
+      [
+        "Kênh Ca²⁺ phụ thuộc điện thế",
+        3316920,
+        "Khử cực làm tăng xác suất mở kênh. Ca²⁺ từ dịch ngoại bào đi vào, làm nồng độ Ca²⁺ tăng nhanh ngay gần túi đã sẵn sàng."
+      ],
+      [
+        "Vùng hoạt động và lỗ hòa màng",
+        15244413,
+        "Ca²⁺ gắn vào protein cảm biến như synaptotagmin. Bộ máy có phức hợp SNARE giúp màng túi hòa với màng trước synapse. Lỗ mở cho glutamate thoát ra."
+      ],
+      [
+        "Khe synapse và glutamate",
+        16749866,
+        "Hai màng cách nhau bởi dịch ngoại bào. Glutamate khuếch tán trong khe, một phần gắn vào thụ thể. Khe được vẽ rộng để thấy các phân tử."
+      ],
+      [
+        "Thụ thể AMPA",
+        9664454,
+        "Glutamate gắn vào thụ thể AMPA có thể mở kênh cation. Gần điện thế nghỉ, Na⁺ đi vào nhiều hơn K⁺ đi ra, tạo dòng điện thuần hướng vào tế bào."
+      ],
+      [
+        "Gai sau synapse",
+        6591420,
+        "Dòng vào làm màng gai sợi nhánh khử cực tại chỗ, tạo điện thế sau synapse kích thích. Neuron nhận còn tích hợp nhiều tín hiệu khác trước khi có thể phát xung."
+      ],
+      [
+        "Nhánh tế bào hình sao",
+        8173715,
+        "Các chất vận chuyển trên tế bào hình sao thu nhận glutamate ngoại bào, giúp giới hạn tín hiệu. Mô hình chỉ vẽ một đường thu nhận. Neuron cũng có chất vận chuyển."
+      ]
+    ],
+    "action": "Truyền qua synapse",
+    "phases": [
+      "Xung tới",
+      "Ca²⁺ đi vào",
+      "Hòa màng",
+      "Khuếch tán",
+      "Mở kênh AMPA",
+      "Thu nhận lại"
+    ],
+    "observe": "Tua chậm một lần phóng thích thành công. Ca²⁺ màu lam đi vào cúc tận cùng, glutamate màu cam qua khe, rồi dòng cation vào gai sau synapse được tô vàng. Đây là một ví dụ kích thích.",
+    "topic": 7,
+    "refs": {
+      "chapter": "12.5"
+    }
   }
 }

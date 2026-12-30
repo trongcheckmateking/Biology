@@ -335,6 +335,46 @@
       "J Cell Biol",
       2015,
       "10.1083/jcb.201410017"
+    ],
+    "25622573": [
+      "Đường liên hệ giữa các lớp tân vỏ não",
+      "The neocortical circuit: themes and variations",
+      "Harris KD & Shepherd GM",
+      "Nat Neurosci",
+      2015,
+      "10.1038/nn.3917"
+    ],
+    "33239761": [
+      "Tổ chức kênh ion ở eo Ranvier",
+      "Mechanisms of node of Ranvier assembly",
+      "Rasband MN & Peles E",
+      "Nat Rev Neurosci",
+      2021,
+      "10.1038/s41583-020-00406-8"
+    ],
+    "24183019": [
+      "Ca²⁺ và sự hòa màng của túi synapse",
+      "Neurotransmitter release: the last millisecond in the life of a synaptic vesicle",
+      "Südhof TC",
+      "Neuron",
+      2013,
+      "10.1016/j.neuron.2013.10.022"
+    ],
+    "20716669": [
+      "Kênh ion của thụ thể glutamate",
+      "Glutamate receptor ion channels: structure, regulation, and function",
+      "Traynelis SF et al.",
+      "Pharmacol Rev",
+      2010,
+      "10.1124/pr.109.002451"
+    ],
+    "11369436": [
+      "Thu nhận glutamate ngoài tế bào",
+      "Glutamate uptake",
+      "Danbolt NC",
+      "Prog Neurobiol",
+      2001,
+      "10.1016/s0301-0082(00)00067-8"
     ]
   },
   "evidenceByOrgan": {
@@ -698,6 +738,38 @@
       ],
       "reviews": [
         "25918223"
+      ]
+    },
+    "neocortex": {
+      "book": [
+        "13.2",
+        "12.2"
+      ],
+      "reviews": [
+        "25622573"
+      ]
+    },
+    "neuron": {
+      "book": [
+        "12.2",
+        "12.4",
+        "12.5",
+        "3.3"
+      ],
+      "reviews": [
+        "33239761"
+      ]
+    },
+    "synapse": {
+      "book": [
+        "12.5",
+        "12.4",
+        "12.2"
+      ],
+      "reviews": [
+        "24183019",
+        "20716669",
+        "11369436"
       ]
     }
   },
