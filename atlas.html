@@ -16,22 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-DK84tr1y.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-Xl1i5toy.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-BohGP-8f.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Cc5Z_h_T.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-CXziz65A.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-DrRUabOA.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-DLS_vEoN.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-3MmRrxnL.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-CWdadyAa.js">
-    <link rel="modulepreload" crossorigin href="./assets/neural-terms-BNEjiaXX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-CFqrFxsi.js">
+    <link rel="modulepreload" crossorigin href="./assets/neural-terms-B4RSxGEB.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-BPWt3Xa0.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-OO0ZxPGJ.css">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-BcwBHz1v.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-uzZfQbkM.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -177,8 +177,10 @@
             <button id="toOrgan" data-icon="box">Cơ quan</button>
             <button id="openSample" data-icon="layers">Bóc lớp mô</button>
             <button id="openCortex" hidden>6 lớp</button>
+            <button id="openNerve" hidden>Dây thần kinh</button>
             <button id="openCell" data-icon="microscope">Tế bào</button>
             <button id="openSynapse" hidden>Synapse</button>
+            <button id="openStretch" hidden>Gối</button>
           </nav>
           <div id="sections" hidden>
             <label for="specimen">MẪU GIẢI PHẪU</label>
@@ -213,6 +215,18 @@
               aria-label="Mốc truyền tín hiệu"
               hidden
             ></div>
+            <div id="reflexLab" hidden>
+              <div class="pathKey">
+                <span>Cảm giác</span><span>Vận động</span><span>Ức chế</span>
+              </div>
+              <label for="signalPath">Đường truyền</label>
+              <select id="signalPath">
+                <option value="none">Thông suốt</option>
+                <option value="input">Ngắt đường cảm giác</option>
+                <option value="output">Ngắt đường vận động</option>
+              </select>
+              <p id="reflexResult"></p>
+            </div>
             <div id="potential" hidden>
               <div><strong>Điện thế màng tương đối</strong><span></span></div>
               <svg
