@@ -30,3 +30,14 @@ Ba mô hình minh họa được dựng riêng. Các nguồn dưới đây dùng
 | Hàng rào lọc cầu thận | Lát minh họa trải phẳng từ máu đến khoang Bowman. Các chân nhỏ đan xen và màng khe được phóng đại. Vị trí lỗ và khe được căn để dễ quan sát đường lọc. Dịch lọc còn thay đổi dọc theo ống thận. | [OpenStax §25.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney) · [Scott và Quaggin, 2015](https://doi.org/10.1083/jcb.201410017) |
 
 Khi đối chiếu, thử xoay, tách và giãn từng lớp. So sánh mô hình đã ghép ở ba thời điểm đầu, giữa và cuối chu kỳ. Ghi riêng nhận xét về hình dạng, quan hệ không gian, hướng chuyển động và bản dịch. Ghi người duyệt và phiên bản khi có đánh giá thực tế.
+
+## Tra cứu các dấu hiệu sức khỏe
+
+Bốn đoạn tra cứu nhanh xuất hiện trong tìm kiếm, Atlas và mục Hỏi về cơ thể. Các đoạn này nằm ngoài 60 bài chính, chưa qua thẩm định độc lập. Chúng không chẩn đoán hay ước tính nguy cơ. Không tìm thấy kết quả hoặc không thấy cảnh báo không loại trừ cấp cứu.
+
+- Đột quỵ. [Sở Y tế Đắk Lắk](https://yte.daklak.gov.vn/ASPX/TinTuc_ChiTiet.aspx?iDV=36&id=180188) và [CDC](https://www.cdc.gov/stroke/signs-symptoms/index.html) mô tả thay đổi thị lực, thăng bằng, vận động và lời nói. Triệu chứng vừa hết vẫn cần đánh giá cấp cứu.
+- [Nhồi máu cơ tim · CDC](https://www.cdc.gov/heart-disease/about/heart-attack.html). Ưu tiên gọi cấp cứu khi nghi ngờ, không đợi đủ các biểu hiện được liệt kê.
+- [Mất ngủ · NHLBI](https://www.nhlbi.nih.gov/health/insomnia). Mô tả các dạng khó ngủ, không suy ra nguyên nhân từ câu tìm kiếm.
+- [Cảm giác tim đập nhanh · NHS](https://www.nhs.uk/symptoms/heart-palpitations/). Phân biệt cảm giác chủ quan với kết quả đo nhịp tim. Dùng số 115 cho Việt Nam.
+
+Khi rà soát lại, ghi riêng phạm vi, ngôn ngữ, phiên bản, người duyệt và ngày duyệt. Không lưu truy vấn sức khỏe thực của người dùng để làm bộ kiểm thử.

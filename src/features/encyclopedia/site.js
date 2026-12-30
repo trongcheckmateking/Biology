@@ -118,7 +118,7 @@ function resources() {
     "</div>"
   );
 }
-let reading, searchEntries;
+let reading, lookup;
 // Keep new searches out of URLs, retaining support for existing #s/<query> links.
 let privateSearch = "";
 async function loadReader() {
@@ -139,8 +139,9 @@ async function loadReader() {
 let generation = 0,
   unmount;
 function results(q) {
-  const found = searchEntries(q);
+  const found = lookup.searchEntries(q);
   if (!found) return home();
+  const card = lookup.healthCard(q);
   const list = found
     .slice(0, 60)
     .map(({ e }) =>
@@ -153,10 +154,11 @@ function results(q) {
     esc(q) +
     '</span>”</h1><p role="status">' +
     (found.length > 60 ? "<span>60 kết quả đầu trong số </span>" : "") +
-    found.length +
-    ' <span>kết quả</span></p><div class="more">' +
-    (list ||
-      '<p>Thử từ ngắn hơn như “tim”, “sen” hay “di truyền”.</p><a class="textlink" href="#home">Mở danh mục →</a>') +
+    (found.length + Number(!!card)) +
+    " <span>kết quả</span></p>" +
+    card +
+    '<div class="more">' +
+    (list || (card ? "" : lookup.emptyResults)) +
     "</div>"
   );
 }
@@ -180,8 +182,7 @@ async function render(keepText = false) {
     if (kind === "tin") mount = (await import("../news/index.ts")).mount;
     if (kind === "t" && Object.hasOwn(byId, id))
       topic = (await loadReader()).byId[id];
-    if (q && !urgent && !searchEntries)
-      searchEntries = (await import("./lookup.js")).searchEntries;
+    if (q && !urgent && !lookup) lookup = await import("./lookup.js");
   } catch {
     if (current !== generation) return;
     gallery.clear();

@@ -6,6 +6,8 @@ const { regionNotes } = content2;
 const { catalog } = content3;
 import { createSearch } from "../../core/search.ts";
 import { groups, allTopics, exhibits } from "./data.js";
+import specimens from "../../../content/atlas/specimens.json";
+export { healthCard, emptyResults } from "../../ui/health-card.js";
 const modelIndex = [];
 for (const [id, entry] of Object.entries(catalog)) {
   const url = "atlas.html?organ=" + encodeURIComponent(id);
@@ -121,6 +123,27 @@ for (const t of allTopics) {
       url: url + "/" + i,
       tag: t.title,
       terms: "",
+    }),
+  );
+}
+// Loaded only when searching. Reuse the atlas data without importing Three.js.
+for (const [id, specimen] of Object.entries(specimens)) {
+  const url = "atlas.html?sheet=" + encodeURIComponent(id);
+  const { title, layers, observe } = specimen;
+  entries.push({
+    title,
+    url,
+    tag: "Bóc lớp 3D",
+    summary: observe,
+    terms: "3D",
+  });
+  layers.forEach(([name, , summary], i) =>
+    entries.push({
+      title: name,
+      url: url + "&layer=" + (i + 1),
+      tag: title,
+      terms: title,
+      summary,
     }),
   );
 }

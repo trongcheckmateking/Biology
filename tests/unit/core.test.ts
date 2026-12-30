@@ -28,6 +28,16 @@ it("ranks exact, prefix and contextual matches without mutating the index", () =
   ]);
   expect(query("???")).toBeNull();
   expect(query("phổi thất")).toEqual([]);
+  const partial = createSearch([
+    {
+      ...items[0],
+      title: "Giải quyết xung đột",
+      summary: "Mắt người và 心脏结构",
+    },
+  ]);
+  expect(partial("đột quỵ")).toEqual([]);
+  expect(partial("mất ngủ")).toEqual([]);
+  expect(partial("心脏")).toHaveLength(1);
   expect(items[0]).not.toHaveProperty("full");
 });
 it("round trips article details and malformed escapes", () => {

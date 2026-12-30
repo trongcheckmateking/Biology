@@ -29,7 +29,10 @@ def herbs(page):
 
 def tutor(page):
     page.click("#openTutor")
-    for prompt in ["Tôi bị đau thắt ngực, khó thở và vã mồ hôi", "Đột ngột méo miệng, yếu tay và nói khó", "Huyết áp 190/125 kèm đau ngực"]:
+    page.fill("#ask", "nhồi máu cơ tim")
+    page.press("#ask", "Enter")
+    assert page.is_visible('#matches .healthCard a[href="tel:115"]')
+    for prompt in ["Đột nhiên tôi không nói được", "Tôi bị đau thắt ngực, khó thở và vã mồ hôi", "Đột ngột méo miệng, yếu tay và nói khó", "Huyết áp 190/125 kèm đau ngực"]:
         page.fill("#ask", prompt)
         page.press("#ask", "Enter")
         assert page.is_visible('#urgentAnswer a[href="tel:115"]')

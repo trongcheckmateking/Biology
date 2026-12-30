@@ -11,15 +11,24 @@ export function createSearch(entries: Entry[]) {
     e,
     name: normal(e.title),
     keywords: normal(e.terms),
-    full: normal([e.title, e.terms, e.summary].join(" ")),
+    full: " " + normal([e.title, e.terms, e.summary].join(" ")) + " ",
   }));
   return (query: string) => {
     const term = normal(query),
       words = term.split(" ").filter(Boolean);
     if (!words.length) return null;
+    // Never match "quy" inside "quyết" or "ngủ" inside "người".
+    // Chinese text has no word separators. Keep type-ahead on titles.
+    const needles = words.map((word) =>
+      /\p{Script=Han}/u.test(word) ? word : " " + word + " ",
+    );
     const found = [];
     for (const { e, name, keywords, full } of index) {
-      if (!words.every((word) => full.includes(word))) continue;
+      if (
+        !name.startsWith(term) &&
+        !needles.every((word) => full.includes(word))
+      )
+        continue;
       const priority =
         name === term
           ? 9

@@ -1476,7 +1476,6 @@
     "Gọi 115 tại Việt Nam": "Call 115 in Vietnam",
     "Ở nơi khác, gọi số cấp cứu địa phương.": "Elsewhere, call your local emergency number.",
     "Nếu đang có dấu hiệu cấp cứu, hãy gọi ngay": "If you have emergency symptoms, call now",
-    "Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay, nói khó có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.": "Chest pain, trouble breathing, sudden facial drooping, arm weakness or difficulty speaking may be emergencies. Do not wait for search results. Stroke signs need emergency care even if they just stopped.",
     "CDC · Dấu hiệu nhồi máu cơ tim": "CDC · Heart attack symptoms",
     "Dấu hiệu đột quỵ · Y tế Đắk Lắk": "Stroke signs · Đắk Lắk health service",
     "Giờ đo": "Measurement time",
@@ -1544,7 +1543,18 @@
     "Liên kết đến cấu trúc": "Link to this structure",
     "Cấu trúc trước": "Previous structure",
     "Cấu trúc tiếp theo": "Next structure",
-    "Đọc bài bách khoa": "Read the article"
+    "Đọc bài bách khoa": "Read the article",
+    "Đột quỵ": "Stroke",
+    "Mất ngủ": "Insomnia",
+    "Nhồi máu cơ tim": "Heart attack",
+    "Cảm giác tim đập nhanh": "Heart palpitations",
+    "Tìm kiếm không thể xác định tình trạng sức khỏe.": "A search cannot assess your health.",
+    "Nếu nghi ngờ cấp cứu, hãy gọi ngay.": "If you suspect an emergency, call for help now.",
+    "Đột quỵ xảy ra khi mạch máu não bị tắc hoặc vỡ. Nếu đột ngột méo miệng, yếu hoặc tê một bên, nói khó, mất thăng bằng hay thay đổi thị lực, hãy gọi cấp cứu ngay, kể cả khi dấu hiệu vừa hết.": "A stroke occurs when a blood vessel in the brain is blocked or ruptures. Sudden facial droop, weakness or numbness on one side, difficulty speaking, loss of balance or changes in vision require emergency help, even if the signs have just passed.",
+    "Một phần cơ tim bị tổn thương khi thiếu máu nuôi kéo dài. Đau hoặc tức ngực, khó thở, vã mồ hôi lạnh hay đau lan ra tay, lưng hoặc hàm có thể là dấu hiệu cảnh báo. Nếu nghi ngờ, gọi cấp cứu ngay.": "Part of the heart muscle is damaged when its blood supply is reduced for too long. Chest pain or pressure, shortness of breath, cold sweats or pain spreading to the arms, back or jaw can be warning signs. If you suspect a heart attack, call for emergency help now.",
+    "Mất ngủ có thể biểu hiện bằng khó vào giấc, khó duy trì giấc ngủ hoặc ngủ không ngon dù có đủ thời gian và điều kiện để ngủ. Nếu giấc ngủ ảnh hưởng tới sinh hoạt, hãy trao đổi với nhân viên y tế.": "Insomnia can mean trouble falling asleep, staying asleep or sleeping well despite having enough time and suitable conditions for sleep. Talk to a health professional if sleep problems affect daily life.",
+    "Bạn có thể cảm thấy tim đập nhanh, mạnh, không đều hoặc như bỏ một nhịp. Nếu cảm giác này đang xảy ra kèm đau ngực, khó thở, choáng sắp ngất hoặc ngất, hãy gọi cấp cứu ngay.": "Your heartbeat may feel fast, pounding or irregular, or seem to skip a beat. If this is happening now with chest pain, shortness of breath, feeling faint or fainting, call for emergency help immediately.",
+    "Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay chân, nói khó, mất thăng bằng hay nhìn mờ có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.": "Chest pain, shortness of breath, or sudden facial droop, limb weakness, trouble speaking, loss of balance or blurred vision may be emergencies. Do not wait for search results. Stroke symptoms need emergency care even if they just stopped."
   },
   "topics": {
     "hinh": {

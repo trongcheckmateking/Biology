@@ -103,7 +103,15 @@ def encyclopedia(page, url):
         "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",
         flush=True,
     )
+    page.fill("#q", "đột quỵ")
+    page.wait_for_selector('.healthCard a[href="tel:115"]')
+    assert not page.locator('.more a[href="#t/hanhvi"]').count()
+    page.fill("#q", "Tôi đột ngột nhìn mờ")
+    page.wait_for_selector('.urgent[role="alert"] a[href="tel:115"]')
+    assert page.url.endswith("#s/")
     for term, target in [
+        ("đĩa xen", "atlas.html?sheet=cardiomyocyte&layer=5"),
+        ("màng khe lọc", "atlas.html?sheet=glomerulus&layer=5"),
         ("gia pha", "gia-pha.html"),
         ("tam that trai", "atlas.html?organ=heart"),
         ("gung", "atlas.html?herb="),

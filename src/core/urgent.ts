@@ -3,6 +3,11 @@ import { normalizeText } from "./normalize.ts";
 // Local search guard, not a clinical classifier. Keep the fallback instructions
 // visible in the library even if none of these phrases are recognized.
 const warningSigns = [
+  /\b(?:tho khong (?:duoc|noi)|khong (?:noi|cuoi) duoc|ngat (?:di )?khong tinh|ngung tim|khong tinh lai|yeu (?:mot |ben )?chan (?:phai|trai)|te liet nua nguoi|noi do)\b/,
+  /\b(?:sudden(?:ly)? (?:lost|loss of|blurred|double) vision|unconscious|(?:leg|arm) (?:is )?(?:suddenly )?(?:weak|numb)|unable to (?:speak|breathe))\b/,
+  /无法呼吸|不能呼吸|说不出话|突然.{0,8}(?:看不见|视力模糊|失明|腿无力)|昏迷|无法说话/,
+  /не могу говорить|не дышит|без сознания|ослабла нога|внезапно.{0,15}(?:ослеп|не вижу|потерял[аи]? зрение|ухудшилось зрение)/,
+
   /\b(?:dau (?:that |tuc |o |vung )?nguc|tuc nguc|kho tho|khong tho (?:duoc|noi)|meo (?:mieng|mat)|liet nua nguoi|yeu (?:mot |nua )?(?:ben |canh )?(?:tay|nguoi)|noi (?:kho|diu|ngong)|kho noi|ngung tho|bat tinh)\b/,
   /\b(?:chest (?:pain|tightness|pressure)|pain in (?:my |the )?chest|shortness of breath|short of breath|trouble breathing|can(?:not| t) breathe|(?:face|mouth) (?:is )?(?:suddenly )?droop\w*|slurred speech|(?:difficulty|trouble) speaking|(?:arm|side) (?:is )?(?:suddenly )?weak|can(?:not| t) speak)\b/,
   /胸痛|胸口(?:疼|痛)|胸闷|呼吸困[难難]|喘不[过過]气|口角歪斜|嘴歪|(?:手臂|一侧肢体)[无無]力|[说說][话話]不清|言[语語]不清|失去意识/,
@@ -30,6 +35,26 @@ export function needsUrgentHelp(query: string) {
       " ",
     );
   if (general.test(text) && !current.test(text)) return false;
+  const sudden =
+    /\b(?:dot ngot|dot nhien|bat ngo|vua|bong nhien|bung phat|sudden|suddenly|just)\b/.test(
+      text,
+    );
+  if (
+    sudden &&
+    /\b(?:nhin mo|mat thi luc|khong (?:nhin thay|thay duong|nhin duoc)|nhin doi|mat thang bang|yeu chan|te (?:nua nguoi|tay|chan)|dau dau du doi|vision loss|trouble seeing|loss of balance|cannot see|can t see|weakness|numbness)\b/.test(
+      text,
+    )
+  )
+    return true;
+  if (
+    /\b(?:dot quy|tai bien mach mau nao|nhoi mau co tim|stroke|heart attack)\b|脑卒中|中风|心肌梗|инсульт|инфаркт/.test(
+      text,
+    ) &&
+    (current.test(text) ||
+      sudden ||
+      /\b(?:bi|nghi|cuu|giup|having|suspect)\b|疑似|подозреваю/.test(text))
+  )
+    return true;
   return warningSigns.some((pattern) => pattern.test(text));
 }
 
@@ -39,4 +64,4 @@ export const callHelp =
 export const urgentHelp =
   '<div class="medicalNotice urgent" role="alert" tabindex="-1"><strong>Nếu đang có dấu hiệu cấp cứu, hãy gọi ngay</strong><div class="callHelp">' +
   callHelp +
-  '</div><p>Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay, nói khó có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.</p><div class="helpSources"><a href="https://www.cdc.gov/heart-disease/about/heart-attack.html" target="_blank" rel="noopener noreferrer">CDC · Dấu hiệu nhồi máu cơ tim</a><a href="https://yte.daklak.gov.vn/ASPX/TinTuc_ChiTiet.aspx?iDV=36&amp;id=180188" target="_blank" rel="noopener noreferrer">Dấu hiệu đột quỵ · Y tế Đắk Lắk</a></div></div>';
+  '</div><p>Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay chân, nói khó, mất thăng bằng hay nhìn mờ có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.</p><div class="helpSources"><a href="https://www.cdc.gov/heart-disease/about/heart-attack.html" target="_blank" rel="noopener noreferrer">CDC · Dấu hiệu nhồi máu cơ tim</a><a href="https://yte.daklak.gov.vn/ASPX/TinTuc_ChiTiet.aspx?iDV=36&amp;id=180188" target="_blank" rel="noopener noreferrer">Dấu hiệu đột quỵ · Y tế Đắk Lắk</a><a href="https://www.cdc.gov/stroke/signs-symptoms/index.html" target="_blank" rel="noopener noreferrer">CDC · BE FAST</a></div></div>';

@@ -1476,7 +1476,6 @@
     "Gọi 115 tại Việt Nam": "在越南拨打 115",
     "Ở nơi khác, gọi số cấp cứu địa phương.": "在其他地区，请拨打当地急救电话。",
     "Nếu đang có dấu hiệu cấp cứu, hãy gọi ngay": "出现紧急症状，请立即呼叫急救",
-    "Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay, nói khó có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.": "胸痛、呼吸困难、突发口角歪斜、手臂无力或言语困难可能需要急救。不要等待搜索结果。即使卒中症状刚刚消失，也需要立即救治。",
     "CDC · Dấu hiệu nhồi máu cơ tim": "CDC · 心肌梗死症状",
     "Dấu hiệu đột quỵ · Y tế Đắk Lắk": "卒中症状 · 得乐省卫生部门",
     "Giờ đo": "测量时间",
@@ -1544,7 +1543,18 @@
     "Liên kết đến cấu trúc": "此结构的链接",
     "Cấu trúc trước": "上一个结构",
     "Cấu trúc tiếp theo": "下一个结构",
-    "Đọc bài bách khoa": "阅读百科条目"
+    "Đọc bài bách khoa": "阅读百科条目",
+    "Đột quỵ": "脑卒中",
+    "Mất ngủ": "失眠",
+    "Nhồi máu cơ tim": "心肌梗死",
+    "Cảm giác tim đập nhanh": "心悸",
+    "Tìm kiếm không thể xác định tình trạng sức khỏe.": "搜索无法判断你的健康状况。",
+    "Nếu nghi ngờ cấp cứu, hãy gọi ngay.": "若怀疑有紧急情况，请立即呼叫急救。",
+    "Đột quỵ xảy ra khi mạch máu não bị tắc hoặc vỡ. Nếu đột ngột méo miệng, yếu hoặc tê một bên, nói khó, mất thăng bằng hay thay đổi thị lực, hãy gọi cấp cứu ngay, kể cả khi dấu hiệu vừa hết.": "脑卒中是脑血管堵塞或破裂所致。若突然出现口角歪斜、单侧无力或麻木、说话困难、失去平衡或视力变化，请立即呼叫急救，即使症状刚刚消失。",
+    "Một phần cơ tim bị tổn thương khi thiếu máu nuôi kéo dài. Đau hoặc tức ngực, khó thở, vã mồ hôi lạnh hay đau lan ra tay, lưng hoặc hàm có thể là dấu hiệu cảnh báo. Nếu nghi ngờ, gọi cấp cứu ngay.": "心肌长时间供血不足可造成部分心肌损伤。胸痛或胸闷、气短、出冷汗或疼痛放射至手臂、背部或下颌可能是警示信号。如怀疑心肌梗死，请立即呼叫急救。",
+    "Mất ngủ có thể biểu hiện bằng khó vào giấc, khó duy trì giấc ngủ hoặc ngủ không ngon dù có đủ thời gian và điều kiện để ngủ. Nếu giấc ngủ ảnh hưởng tới sinh hoạt, hãy trao đổi với nhân viên y tế.": "即使有充足的时间和适宜的睡眠环境，失眠者也可能难以入睡、维持睡眠或睡得不好。若影响日常生活，请咨询医务人员。",
+    "Bạn có thể cảm thấy tim đập nhanh, mạnh, không đều hoặc như bỏ một nhịp. Nếu cảm giác này đang xảy ra kèm đau ngực, khó thở, choáng sắp ngất hoặc ngất, hãy gọi cấp cứu ngay.": "心悸时可能感觉心跳过快、剧烈、不规则或漏跳。若此刻还伴有胸痛、气短、快要晕倒或晕厥，请立即呼叫急救。",
+    "Đau ngực, khó thở hoặc đột ngột méo miệng, yếu tay chân, nói khó, mất thăng bằng hay nhìn mờ có thể cần cấp cứu. Đừng chờ kết quả tìm kiếm. Dấu hiệu đột quỵ dù vừa hết vẫn cần được cấp cứu.": "胸痛、呼吸困难或突然口角歪斜、肢体无力、说话困难、失去平衡或视物模糊都可能是急症。不要等待搜索结果。即使卒中症状刚刚消失，仍需立即急救。"
   },
   "topics": {
     "hinh": {

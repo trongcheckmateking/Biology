@@ -1,3 +1,4 @@
+import { healthCard } from "../../ui/health-card.js";
 import { callHelp, needsUrgentHelp, urgentHelp } from "../../core/urgent.ts";
 import { language, translate } from "../../core/language.ts";
 import content1 from "../../../content/herbs/profiles.json";
@@ -188,6 +189,14 @@ function initTutor(ctx) {
   function answer() {
     if (clearOrWarn()) {
       notice.firstElementChild.focus();
+      return;
+    }
+    const summary = healthCard(question.value);
+    if (summary) {
+      ctx.$("libraryHelp").hidden = true;
+      const answers = ctx.$("matches");
+      answers.innerHTML = summary;
+      answers.firstElementChild.focus();
       return;
     }
     const matches = find(question.value);

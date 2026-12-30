@@ -66,6 +66,10 @@ def scales(page, url):
     assert page.inner_text("#layerNumber") == "4 / 5"
     assert page.get_attribute("#fadeOthers", "aria-pressed") == "true"
     page.click("#toOrgan")
+    page.fill("#findPart", "đột quỵ")
+    assert page.is_visible('#suggestions .healthCard a[href="tel:115"]')
+    page.fill("#findPart", "Bố tôi đột ngột yếu chân trái")
+    assert page.is_visible('#suggestions .urgent a[href="tel:115"]')
     page.fill("#findPart", "hang rao khi")
     page.press("#findPart", "Enter")
     assert page.input_value("#specimen") == "air-blood"

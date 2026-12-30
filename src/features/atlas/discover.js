@@ -1,3 +1,4 @@
+import { healthCard } from "../../ui/health-card.js";
 import { createOrganIndex } from "./organ-index.js";
 import content1 from "../../../content/atlas/regions.json";
 import content2 from "../../../content/atlas/featured.json";
@@ -77,8 +78,11 @@ function createDiscovery(ctx, explore) {
   }
   function find() {
     const term = normalizeText(input.value);
-    if (needsUrgentHelp(input.value)) {
-      list.innerHTML = urgentHelp;
+    const help = needsUrgentHelp(input.value)
+      ? urgentHelp
+      : healthCard(input.value);
+    if (help) {
+      list.innerHTML = help;
       list.hidden = false;
       return;
     }
@@ -115,7 +119,11 @@ function createDiscovery(ctx, explore) {
   }
   input.onfocus = input.oninput = find;
   input.onkeydown = (e) => {
-    if (e.key === "Enter") list.querySelector("button")?.click();
+    if (e.key === "Enter") {
+      const help = list.querySelector(".medicalNotice");
+      if (help) help.focus();
+      else list.querySelector("button")?.click();
+    }
     if (e.key === "ArrowDown") {
       e.preventDefault();
       list.querySelector("button")?.focus();
