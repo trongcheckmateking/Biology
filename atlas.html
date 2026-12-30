@@ -16,22 +16,22 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <script src="./appearance.js" ></script>
     <title>BioRoots · Khám phá cơ thể người</title>
-    <script type="module" crossorigin src="./assets/atlas-DKDCpWS7.js"></script>
+    <script type="module" crossorigin src="./assets/atlas-CSWZouwq.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-CUudpCXg.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-Ddu0xl8j.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BwM5h6JB.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-HJGUP5Od.js">
     <link rel="modulepreload" crossorigin href="./assets/catalog-CR-5bPX7.js">
-    <link rel="modulepreload" crossorigin href="./assets/resolution-D_YFNzhZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/circulation-DGTYrpFO.js">
+    <link rel="modulepreload" crossorigin href="./assets/resolution-NCkztO4G.js">
+    <link rel="modulepreload" crossorigin href="./assets/circulation-DHYFhYsb.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-Ba9RM3w5.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BZle8Izc.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-DRhGvoGO.js">
     <link rel="modulepreload" crossorigin href="./assets/regions-T9Ef8PtJ.js">
     <link rel="modulepreload" crossorigin href="./assets/lessons-BCjpLK7C.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="stylesheet" crossorigin href="./assets/circulation-Cr2iDew7.css">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/atlas-BZ-2SoLr.css">
+    <link rel="stylesheet" crossorigin href="./assets/atlas-CTyG6VQX.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -109,7 +109,24 @@
           <div id="stage">
             <canvas aria-label="Mô hình 3D tương tác"></canvas>
             <div id="pins"></div>
-            <div id="sectionCaption" hidden><span></span><strong></strong></div>
+            <div id="sampleHeading" hidden>
+              <div id="sectionCaption" aria-live="polite">
+                <span></span><strong></strong>
+              </div>
+              <div id="layerSteps">
+                <button
+                  id="previousLayer"
+                  data-icon="arrow-left"
+                  aria-label="Cấu trúc trước"
+                ></button>
+                <span id="layerNumber"></span>
+                <button
+                  id="nextLayer"
+                  data-icon="arrow-right"
+                  aria-label="Cấu trúc tiếp theo"
+                ></button>
+              </div>
+            </div>
             <button
               id="layersToggle"
               data-icon="layers"
@@ -156,6 +173,11 @@
           </div>
         </section>
         <article>
+          <nav id="scaleNav" aria-label="Cấp độ quan sát" hidden>
+            <button id="toOrgan" data-icon="box">Cơ quan</button>
+            <button id="openSample" data-icon="layers">Bóc lớp mô</button>
+            <button id="openCell" data-icon="microscope">Tế bào</button>
+          </nav>
           <div id="sections" hidden>
             <label for="specimen">MẪU GIẢI PHẪU</label>
             <select id="specimen"></select>
@@ -163,8 +185,17 @@
               <button id="fadeOthers" data-icon="layers" aria-pressed="false">
                 Làm mờ lớp khác
               </button>
-              <button id="toOrgan" data-icon="box">Về atlas</button>
+              <button id="shareLayer" data-icon="link">
+                Sao chép liên kết
+              </button>
             </div>
+            <div id="linkResult" role="status"></div>
+            <input
+              id="layerAddress"
+              readonly
+              aria-label="Liên kết đến cấu trúc"
+              hidden
+            />
             <div id="sectionInfo" role="status">
               <h3></h3>
               <p></p>
@@ -174,6 +205,7 @@
               Mô hình minh họa. Kích thước và thời gian không theo tỉ lệ thực.
             </p>
             <div id="sectionCycle" class="cycle"></div>
+            <p id="cellHint" hidden></p>
             <div class="spreadRow">
               <label for="spread">Giãn lớp</label>
               <input id="spread" type="range" min="0" max="100" value="0" />
@@ -185,9 +217,10 @@
               <button id="unpeel" data-icon="undo-2">Hoàn tác</button>
               <button id="onlySheet"></button>
             </div>
-            <h3>Thử quan sát</h3>
+            <h3 id="observeTitle">Thử quan sát</h3>
             <p id="observeSheet"></p>
             <div id="sheetLinks">
+              <a id="relatedArticle" hidden>Đọc bài bách khoa</a>
               <button id="toCourse" data-icon="book-open">Bài học</button>
             </div>
             <div id="sectionSources"></div>
