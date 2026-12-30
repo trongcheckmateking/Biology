@@ -41,6 +41,9 @@
         <button id="openSheets" data-icon="layers" aria-pressed="false">
           Bóc lớp 3D
         </button>
+        <button id="openBody" data-icon="activity">
+          Cơ thể trong hoạt động
+        </button>
         <button id="openTutor" data-icon="message-circle-question">
           Hỏi về cơ thể
         </button>
@@ -173,6 +176,33 @@
             <button id="openAutonomic" hidden>Tự chủ</button>
           </nav>
           <div id="sections" hidden>
+            <div id="bodyLab" hidden>
+              <div role="group" id="bodyModes" aria-label="Trạng thái cơ thể">
+                <button data-state="run">Chạy bộ</button>
+                <button data-state="rest">Nghỉ ngơi</button>
+                <button data-state="sleep">Ngủ NREM</button>
+                <button data-state="stress">Căng thẳng</button>
+              </div>
+              <div id="bodyViews">
+                <button id="bodyCut" aria-pressed="true">Mở bên trong</button>
+                <button id="bodyChest">Gần tim phổi</button>
+                <button id="bodyFit">Toàn thân</button>
+              </div>
+              <div id="bodyChart">
+                <span>Tim co</span><span>Hít vào</span>
+                <svg
+                  viewBox="0 0 480 84"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <polyline stroke="#ffab88"></polyline>
+                  <polyline stroke="#6fe0d2"></polyline>
+                  <line x1="0" y1="0" x2="0" y2="84" stroke="white" />
+                </svg>
+                <small>Nhịp minh họa · Không phải số đo y tế</small>
+              </div>
+              <p id="bodyNote" role="status"></p>
+            </div>
             <div id="autonomicLab" hidden>
               <div
                 role="group"

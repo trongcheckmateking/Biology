@@ -431,6 +431,38 @@
       "Compr Physiol",
       2012,
       "10.1002/cphy.c110032"
+    ],
+    "38551996": [
+      "Thông khí khi vận động",
+      "Inaugural Review Prize 2023: The exercise hyperpnoea dilemma: A 21st-century perspective",
+      "Welch JF & Mitchell GS",
+      "Exp Physiol",
+      2024,
+      "10.1113/ep091506"
+    ],
+    "29608990": [
+      "Điều hòa tim trong giấc ngủ",
+      "Dynamic coupling between the central and autonomic nervous systems during sleep: A review",
+      "de Zambotti M et al.",
+      "Neurosci Biobehav Rev",
+      2018,
+      "10.1016/j.neubiorev.2018.03.027"
+    ],
+    "19469025": [
+      "Đáp ứng thần kinh và nội tiết khi căng thẳng",
+      "Neural regulation of endocrine and autonomic stress responses",
+      "Ulrich-Lai YM & Herman JP",
+      "Nat Rev Neurosci",
+      2009,
+      "10.1038/nrn2647"
+    ],
+    "38446400": [
+      "Cơ sinh học của bước chạy",
+      "The Relationship Between Running Biomechanics and Running Economy: A Systematic Review and Meta-Analysis of Observational Studies",
+      "Van Hooren B et al.",
+      "Sports Med",
+      2024,
+      "10.1007/s40279-024-01997-3"
     ]
   },
   "evidenceByOrgan": {
@@ -882,6 +914,25 @@
         "23798300",
         "22392290"
       ]
+    },
+    "body": {
+      "book": [
+        "19.4",
+        "22.3",
+        "17.6",
+        "10.3",
+        "17.3",
+        "20.2",
+        "9.4"
+      ],
+      "reviews": [
+        "38551996",
+        "25834232",
+        "29608990",
+        "19469025",
+        "38446400"
+      ],
+      "guide": "sleep"
     }
   },
   "healthGuides": {
@@ -904,6 +955,10 @@
     "urine": [
       "NIDDK · Đường tiết niệu",
       "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works"
+    ],
+    "sleep": [
+      "NHLBI · Giấc ngủ và sức khỏe",
+      "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important"
     ]
   }
 }

@@ -1,5 +1,4 @@
 import { field } from "./deformations.js";
-import { bindPlayback } from "./playback.js";
 import * as THREE from "three";
 // Relative morph targets live in atlas metres. They are generated on first use,
 // allowing Three to interpolate on the GPU and raycast the same deformed surface.
@@ -159,8 +158,5 @@ const physiology = (() => {
   return { cycles, move, breath, prepare };
 })();
 
-function createPlayback(panel, draw, focus, onPhase) {
-  return bindPlayback(physiology, panel, draw, focus, onPhase);
-}
 export { redCellGeometry } from "./red-cell.js";
-export { physiology, createPlayback };
+export { physiology };

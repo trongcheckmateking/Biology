@@ -30,7 +30,7 @@ export function createLoader(ctx, fitOrgan) {
     Promise.all(missing.map(ensureMesh))
       .then(() => {
         if (id !== requestId) return;
-        if (ctx.solo && ctx.mode !== 1) fitOrgan();
+        if (ctx.solo && ctx.mode === 0) fitOrgan();
         update();
       })
       .catch((e) => {

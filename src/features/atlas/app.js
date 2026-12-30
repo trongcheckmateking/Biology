@@ -18,7 +18,8 @@ import { createDiscovery, curiosities } from "./discover.js";
 import { createSections } from "./sections.js";
 import { createExplorer } from "./explore.js";
 import { createStudy } from "../learning/index.ts";
-import { createPlayback, physiology } from "../../ui/physiology.js";
+import { createPlayback } from "../../ui/playback.js";
+import { physiology } from "../../ui/physiology.js";
 import { lightScene, turning } from "../../ui/ui.js";
 const { catalog } = content4;
 import * as THREE from "three";
@@ -198,6 +199,14 @@ export function mountAtlas(renderer) {
     }
     if (sectioning) {
       if (study.model) study.destroy();
+      const missing = sheets.requiredMeshes.filter((k) => !meshes[k]);
+      if (missing.length) {
+        $("sections").hidden =
+          $("sampleHeading").hidden =
+          $("scaleNav").hidden =
+            true;
+        return loader.waitForLayers(missing);
+      }
       sheets.enter();
       return;
     }

@@ -1,11 +1,6 @@
 import { icon } from "./icons.js";
-export function bindPlayback(
-  physiology,
-  panel,
-  draw,
-  focus = () => {},
-  onPhase,
-) {
+import { physiology } from "./physiology.js";
+export function createPlayback(panel, draw, focus = () => {}, onPhase) {
   panel.innerHTML = `
    <div class="cycleTitle"><b></b><div class="phaseNames"><span></span></div></div>
    <div class="transport">
@@ -114,6 +109,7 @@ export function bindPlayback(
     show,
     seek,
     pause,
+    refresh: apply,
     snapshot: () => ({ phase, speed: speed.value }),
     restore(state) {
       pause();

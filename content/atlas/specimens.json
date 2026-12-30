@@ -2002,5 +2002,56 @@
     "refs": {
       "chapter": "15.2"
     }
+  },
+  "body": {
+    "title": "Cơ thể trong hoạt động",
+    "source": 19.4,
+    "layers": [
+      [
+        "Cơ vân khi vận động",
+        11617344,
+        "Khi chạy, cánh tay và chân đối bên cùng đưa ra trước. Cơ hoạt động cần nhiều năng lượng hơn. Các tiểu động mạch tại cơ giãn ra, giúp tăng lượng máu và oxy đến cơ."
+      ],
+      [
+        "Xương và khớp khi chạy",
+        15718573,
+        "Quan sát từ bên hông. Gối gập khi chân chịu tải, rồi duỗi khi đẩy người đi. Khi chân vung về trước, gối lại gập để bàn chân dễ rời mặt đất. Góc khớp chỉ có tính minh họa."
+      ],
+      [
+        "Não và tủy sống khi đổi trạng thái",
+        14199964,
+        "Não và tủy sống phối hợp vận động. Khi ngủ, não vẫn điều hòa tim và hô hấp. Trong giấc ngủ REM, nhịp tim và nhịp thở có thể biến đổi nhiều hơn so với giai đoạn NREM ổn định được minh họa ở đây."
+      ],
+      [
+        "Phổi và đường dẫn khí",
+        13468291,
+        "Khi chạy, cơ tạo thêm CO₂. Hít sâu hơn và thở nhanh hơn giúp tăng lượng khí tới phế nang mỗi phút, đưa oxy vào và thải CO₂ qua phổi."
+      ],
+      [
+        "Tim và cung lượng tim",
+        10894133,
+        "Lượng máu tim bơm mỗi phút bằng nhịp tim nhân với thể tích máu bơm mỗi nhịp. Khi chạy, cả hai thường tăng so với lúc nghỉ. Độ co trên hình không cho biết thể tích máu thực."
+      ],
+      [
+        "Cơ hoành và nhịp thở",
+        11355963,
+        "Khi hít vào, cơ hoành co và hạ xuống. Thể tích lồng ngực tăng, áp suất trong phế nang giảm dưới áp suất khí quyển và không khí đi vào. Lúc thở ra yên tĩnh, cơ hoành giãn và phổi đàn hồi co lại."
+      ],
+      [
+        "Tuyến thượng thận và thận",
+        15115861,
+        "Phía trên mỗi thận có một tuyến thượng thận. Khi căng thẳng cấp, tủy thượng thận có thể nhanh chóng giải phóng adrenaline. Tín hiệu ACTH từ tuyến yên kích thích vỏ thượng thận tiết cortisol chậm hơn. Hình chỉ vị trí các tuyến."
+      ]
+    ],
+    "action": "Phối hợp tim phổi",
+    "phases": [
+      "Hít vào",
+      "Thở ra"
+    ],
+    "observe": "Chọn Phát, rồi chuyển giữa bốn trạng thái. So sánh số lần tim co và số lần hít vào trong cùng khoảng thời gian. Đồ thị biểu diễn chuyển động đã giản lược, không phải điện tâm đồ hay số đo cá nhân.",
+    "topic": 1,
+    "refs": {
+      "chapter": "17.6"
+    }
   }
 }

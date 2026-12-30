@@ -32,6 +32,11 @@ test("the public search includes every specimen and layer, even when names repea
   expect(links("đĩa xen")[0]).toBe("atlas.html?sheet=cardiomyocyte&layer=5");
 });
 
+test("whole-body search works with and without Vietnamese accents", () => {
+  for (const q of ["chạy bộ", "ngu nrem", "căng thẳng", "nghi ngoi"])
+    expect(links(q), q).toContain("atlas.html?sheet=body");
+});
+
 test("Vietnamese neural aliases lead to the right scale", () => {
   for (const [q, id] of [
     ["nơ-ron", "neuron"],

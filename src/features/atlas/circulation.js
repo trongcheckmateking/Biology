@@ -2,7 +2,8 @@ import { detailRatio } from "../../ui/resolution.ts";
 import { atlas } from "./atlas.js";
 import { attachGestures, offsetAtPointer } from "../../ui/gestures.js";
 import { tissue } from "../../ui/tissue.js";
-import { createPlayback, redCellGeometry } from "../../ui/physiology.js";
+import { createPlayback } from "../../ui/playback.js";
+import { redCellGeometry } from "../../ui/physiology.js";
 import { lightScene } from "../../ui/ui.js";
 import * as THREE from "three";
 const legend = document.getElementById("legend"),

@@ -1,5 +1,6 @@
 // Vietnamese transliterations and common terms shared by both search boxes.
 export const neuralTerms = {
+  body: "chạy bộ nghỉ ngơi ngủ nrem căng thẳng nhịp tim nhịp thở toàn thân running sleep stress exercise whole body",
   autonomic:
     "thần kinh thực vật tự chủ giao cảm phó giao cảm dây X dây lang thang sympathetic parasympathetic autonomic",
   nerve:

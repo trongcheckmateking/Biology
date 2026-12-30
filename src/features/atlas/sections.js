@@ -1,3 +1,4 @@
+import { bodyGuide } from "./body-guide.js";
 import { autonomicGuide } from "./autonomic-guide.js";
 import { neuralGuide } from "./neural-guide.js";
 import { createScales, organFor, restorePose } from "./scales.js";
@@ -11,7 +12,7 @@ import { icon } from "../../ui/icons.js";
 const { topics } = content1;
 const { featured } = content2;
 import { specimens, makeSpecimen } from "./specimens.js";
-import { createPlayback } from "../../ui/physiology.js";
+import { createPlayback } from "../../ui/playback.js";
 function createSections(ctx) {
   let id = "Kidney",
     model,
@@ -27,8 +28,12 @@ function createSections(ctx) {
     ctx.$("sectionCycle"),
     ctx.draw,
     undefined,
-    guide.update,
+    (t) => {
+      guide.update(t);
+      body.update(t);
+    },
   );
+  const body = bodyGuide(ctx, show, playback);
   const autonomic = autonomicGuide(ctx.$, playback.seek, select);
   const current = () => specimens.get(id);
   const forTopic = (i, other = false) =>
@@ -42,11 +47,18 @@ function createSections(ctx) {
   }
   function open(
     next,
-    { detail = false, layer = 0, resume = false, highlight = false } = {},
+    {
+      detail = false,
+      layer = 0,
+      resume = false,
+      highlight = false,
+      state,
+    } = {},
   ) {
     pending = scales.enter(next, resume, detail) ?? {
       selected: detail ? specimens.get(next).layers.length - 1 : layer,
       fade: detail || highlight,
+      state,
     };
     id = next;
     ctx.mode = 4;
@@ -99,7 +111,7 @@ function createSections(ctx) {
     model.highlight(selected, faded);
     ctx.$("sampleChapter").hidden = selected !== def.layers.length - 1;
     ctx.$("sampleBook").hidden = selected === def.layers.length - 1;
-    setLink(id, selected);
+    setLink(id, selected, model.scenario.state);
     showReference(part[0]);
     ctx.draw();
   }
@@ -133,6 +145,8 @@ function createSections(ctx) {
       site: guide.site,
       block: model.scenario.block,
       branch: model.scenario.branch,
+      state: model.scenario.state,
+      window: model.scenario.window,
     };
   }
   function restore(state = {}) {
@@ -157,6 +171,7 @@ function createSections(ctx) {
     model.spread(+ctx.$("spread").value / 100);
     ctx.draw();
   };
+  ctx.$("openBody").onclick = () => open("body");
   ctx.$("openSheets").onclick = () =>
     open(
       ctx.mode === 1
@@ -212,7 +227,7 @@ function createSections(ctx) {
     const def = current();
     ctx.body.visible = false;
     const cell = !!organFor(id) && organFor(id) !== id;
-    model = makeSpecimen(def, cell ? 1.18 : 1);
+    model = makeSpecimen(def, cell ? 1.18 : 1, ctx.meshes);
     ctx.pivot.add(model.root);
     ctx.$("specimen").value = id;
     ctx.$("sectionCaption").firstElementChild.textContent = def.title;
@@ -236,6 +251,7 @@ function createSections(ctx) {
       row.append(document.createElement("em"));
     });
     citations(def);
+    body.enter(id, model.scenario, pending);
     restore(pending);
     playback.show(model);
     guide.show(
@@ -247,11 +263,13 @@ function createSections(ctx) {
     );
     autonomic.show(id, model.scenario, pending?.branch);
     if (pending?.playback) playback.restore(pending.playback);
+    else if (id === "body") playback.refresh();
     ctx.home();
     restorePose(ctx, pending?.pose);
     pending = undefined;
   }
   function pick(ray, twice) {
+    if (!model) return;
     const hit = ray.intersectObjects(
       model.groups
         .filter((g) => g.visible)
@@ -274,6 +292,9 @@ function createSections(ctx) {
     forTopic,
     snapshot,
     scales,
+    get requiredMeshes() {
+      return current().requiredMeshes;
+    },
     get organ() {
       return organFor(id);
     },

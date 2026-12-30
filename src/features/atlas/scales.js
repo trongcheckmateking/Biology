@@ -3,6 +3,7 @@ import { icon } from "../../ui/icons.js";
 
 const { catalog } = data;
 const routes = new Map([
+  ["muscle", ["body", "Bó cơ", "vandong"]],
   ["cord", ["reflex", "Lát cắt", "nao"]],
   ["brain", ["neuron", "Nếp vỏ", "nao"]],
   ["heart", ["cardiomyocyte", "Thành tim", "tim"]],
@@ -55,7 +56,7 @@ export function createScales(ctx) {
   for (const [id, button] of controls)
     button.onclick = () => ctx.sheets.open(id, { resume: true });
   function remember() {
-    if (!routeRoot) return;
+    if (!routeRoot || !ctx.sheets.model) return;
     samples.set(ctx.sheets.id, {
       ...ctx.sheets.snapshot(),
       pose: capture(ctx),
@@ -97,8 +98,14 @@ export function createScales(ctx) {
       button.hidden = parents.get(key) !== root;
     icon(
       cell,
-      "microscope",
-      root === "cord" ? "Rút tay" : root === "brain" ? "Neuron" : "Tế bào",
+      root === "muscle" ? "activity" : "microscope",
+      root === "muscle"
+        ? "Toàn cơ thể"
+        : root === "cord"
+          ? "Rút tay"
+          : root === "brain"
+            ? "Neuron"
+            : "Tế bào",
     );
     const active = !cutting
       ? organ

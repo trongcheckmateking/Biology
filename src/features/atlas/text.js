@@ -1,3 +1,4 @@
+import { validState, stateNotes } from "./body-notes.js";
 import data from "../../../content/atlas/catalog.json";
 import samples from "../../../content/atlas/specimens.json";
 import { readingLink } from "../../ui/reading.js";
@@ -65,7 +66,11 @@ export function mountTextAtlas(params, reading) {
     detail.id = "readDetail";
     detail.setAttribute("aria-live", "polite");
     const section = element("h2", model.title);
-    body.append(section, positions, detail, open, sourcePanel(id));
+    body.append(section);
+    if (id === "body")
+      for (const note of Object.values(stateNotes))
+        body.append(element("p", note));
+    body.append(positions, detail, open, sourcePanel(id));
     function show(i) {
       const [name, , description] = model.layers[i];
       for (const [n, button] of Array.from(positions.children).entries()) {
@@ -89,6 +94,7 @@ export function mountTextAtlas(params, reading) {
         detail.append(" · ", extra);
       }
       const target = { sheet: id, layer: i + 1 };
+      if (id === "body") target.state = validState(query.get("state"));
       open.href = atlasAddress(target);
       replaceAddress(atlasAddress({ ...target, read: 1 }));
     }

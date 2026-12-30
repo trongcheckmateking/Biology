@@ -2,6 +2,8 @@
 
 ## Đang chờ duyệt
 
+- Mô hình toàn thân dùng lưới giải phẫu Atlas, mô phỏng chuyển động tay chân và đồng bộ tim, phổi, cơ hoành ở bốn trạng thái. Có thể mở cửa sổ giải phẫu, quan sát cận cảnh, chọn bảy nhóm cấu trúc, tua và gửi liên kết. Bổ sung năm bài tổng quan liên quan, trong đó bốn bài mới, và hướng dẫn của NHLBI. Có bản đọc bằng tiếng Việt, Anh, Trung và Nga.
+
 - Atlas bổ sung 10 cấu trúc trong mô hình thần kinh tự chủ. Có thể so sánh hai nhánh với mức nền, theo dõi đường qua tủy thượng thận và xem đáp ứng của mắt, tim, đường thở, ruột non. Bốn bài đọc có liên kết đến mẫu hoặc cấu trúc liên quan.
 
 - Dựng lại sáu cấu trúc của lát cắt tủy sống và bổ sung 26 cấu trúc ở dây thần kinh ngoại biên, phản xạ rút tay và phản xạ gối. Có thể tua từng pha, ngắt đường cảm giác hoặc vận động trong mô phỏng và đối chiếu nguồn ở cả bốn ngôn ngữ.

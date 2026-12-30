@@ -2,19 +2,25 @@ import { tissue } from "../../ui/tissue.js";
 import metadata from "../../../content/atlas/specimens.json";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-// A specimen is a separate schematic, not a subdivision of the atlas mesh.
+// A specimen owns its schematic geometry or an independent copy of atlas data.
 // Builders work in local drawing units. Only the displayed specimen owns resources.
 const specimens = new Map();
-function specimen(id, build) {
+function specimen(
+  id,
+  build,
+  { requiredMeshes = [], period = 7600, scale } = {},
+) {
   const { title, source, layers, action, phases, observe, topic } =
     metadata[id];
   const cycle = {
     title: action,
-    period: 7600,
+    period,
     phases: phases.map((label, i) => [i / phases.length, label]),
   };
   specimens.set(id, {
     id,
+    requiredMeshes,
+    scale,
     topic,
     title,
     refs: metadata[id].refs,
@@ -26,7 +32,8 @@ function specimen(id, build) {
   });
 }
 
-function makeSpecimen(def, magnification = 1) {
+function makeSpecimen(def, magnification = 1, meshes) {
+  const releases = [];
   const root = new T.Group(),
     sample = new T.Group();
   root.add(sample);
@@ -177,6 +184,12 @@ function makeSpecimen(def, magnification = 1) {
     pulse = (t) => 0.5 - 0.5 * Math.cos(t * tau);
   const scenario = { block: "none" };
   const arrange = def.build({
+    meshes,
+    release: (fn) => releases.push(fn),
+    adopt(i, obj) {
+      materials.set(obj, obj.material);
+      return put(i, obj);
+    },
     scenario,
     id: def.id,
     detail: groups.length - 1,
@@ -210,13 +223,16 @@ function makeSpecimen(def, magnification = 1) {
   const spread = (f) =>
     groups.forEach((g, i) => g.position.copy(shifts[i]).multiplyScalar(f));
   // Fit once, preserving user's magnification through peeling and reassembly.
-  const box = new T.Box3().setFromObject(sample);
-  const size = box.getSize(new T.Vector3());
-  root.scale.setScalar(
-    magnification * Math.min(4.42 / size.x, 3.64 / size.y, 4.2 / size.z),
-  );
-  const center = box.getCenter(new T.Vector3());
-  root.position.copy(center).multiplyScalar(-root.scale.x);
+  if (def.scale) root.scale.setScalar(def.scale);
+  else {
+    const box = new T.Box3().setFromObject(sample);
+    const size = box.getSize(new T.Vector3());
+    root.scale.setScalar(
+      magnification * Math.min(4.42 / size.x, 3.64 / size.y, 4.2 / size.z),
+    );
+    const center = box.getCenter(new T.Vector3());
+    root.position.copy(center).multiplyScalar(-root.scale.x);
+  }
   function highlight(selected, fade = false) {
     groups.forEach((g, i) => {
       for (const m of g.children) {
@@ -239,6 +255,7 @@ function makeSpecimen(def, magnification = 1) {
   }
   function dispose() {
     root.removeFromParent();
+    for (const fn of releases) fn();
     for (const g of groups)
       for (const m of g.children) if (m.isInstancedMesh) m.dispose();
     for (const geo of geometries) geo.dispose();

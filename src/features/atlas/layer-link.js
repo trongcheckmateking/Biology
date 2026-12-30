@@ -55,8 +55,10 @@ export function createLayerLink($) {
       input.select();
     }
   };
-  return (id, index) => {
-    const target = atlasAddress({ sheet: id, layer: index + 1 });
+  return (id, index, state) => {
+    const params = { sheet: id, layer: index + 1 };
+    if (id === "body") params.state = state;
+    const target = atlasAddress(params);
     replaceAddress(target);
     if (!portable) {
       $("readLayer").hidden = false;

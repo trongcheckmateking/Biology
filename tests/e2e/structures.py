@@ -196,7 +196,7 @@ def sections(page):
     # Check geometry, real motion and layer selection on every specimen.
     for name in page.evaluate("[...window.__test.specimens.keys()]"):
         page.select_option("#specimen", name)
-        page.wait_for_function("!window.__test.dirty")
+        page.wait_for_function("!!window.__test.sheets.model && !window.__test.dirty", timeout=60000)
         assert page.evaluate(
             """name=>{
           const m=window.__test.sheets.model, def=window.__test.specimens.get(name), n=m.groups.length

@@ -4,6 +4,11 @@ import { readingLink } from "../../ui/reading.js";
 
 // Keep the detail reader and the rotatable specimen on the same evidence.
 const papers = {
+  "Cơ vân khi vận động": "25834232",
+  "Xương và khớp khi chạy": "38446400",
+  "Não và tủy sống khi đổi trạng thái": "29608990",
+  "Phổi và đường dẫn khí": "38551996",
+  "Tuyến thượng thận và thận": "19469025",
   "Mống mắt và đồng tử": "25589275",
   "Nút xoang và nhịp tim": "22707940",
   "Cơ trơn đường thở": "10213912",
@@ -35,6 +40,8 @@ const papers = {
   "Nhánh tế bào hình sao": "11369436",
 };
 const chapters = {
+  "Tim và cung lượng tim": "19.4",
+  "Cơ hoành và nhịp thở": "22.3",
   "Thân não và tủy sống": "13.2",
   "Sợi trước hạch giao cảm": "15.2",
   "Hạch và sợi sau hạch giao cảm": "15.2",

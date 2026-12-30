@@ -27,23 +27,30 @@ export function createViewport(ctx) {
     )
       renderer.setSize(w, h, false);
     camera.top =
-      ctx.mode === 4
+      ctx.mode === 4 && $("specimen").value === "body"
         ? Math.max(
-            [
-              "neuron",
-              "nerve",
-              "reflex",
-              "stretch",
-              "cord",
-              "autonomic",
-            ].includes($("specimen").value)
-              ? 1.94
-              : 2.86,
-            2.94 / ratio,
+            2.14 / ratio,
+            matchMedia("(max-width: 740px)").matches
+              ? 2.11
+              : Math.max(2.4, 1.97 / Math.max(0.52, 1 - 132 / h)),
           )
-        : ctx.mode === 1
-          ? Math.max(2.65, 2.72 / ratio)
-          : Math.max(1.06, 0.44 / ratio);
+        : ctx.mode === 4
+          ? Math.max(
+              [
+                "neuron",
+                "nerve",
+                "reflex",
+                "stretch",
+                "cord",
+                "autonomic",
+              ].includes($("specimen").value)
+                ? 1.94
+                : 2.86,
+              2.94 / ratio,
+            )
+          : ctx.mode === 1
+            ? Math.max(2.65, 2.72 / ratio)
+            : Math.max(1.06, 0.44 / ratio);
     camera.bottom = -camera.top;
     camera.right = ratio * camera.top;
     camera.left = -camera.right;

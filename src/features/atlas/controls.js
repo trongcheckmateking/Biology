@@ -216,7 +216,8 @@ export function bindControls(
       return sheets.open(sheet.id, {
         detail: layer === undefined && params.get("detail") === "1",
         layer,
-        highlight: layer !== undefined,
+        state: params.get("state"),
+        highlight: layer !== undefined && sheet.id !== "body",
       });
     }
     if (part && /^\d+$/.test(part) && Number(part) < courses.length) {

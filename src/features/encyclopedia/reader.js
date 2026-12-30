@@ -34,6 +34,7 @@ const models = {
   ],
 
   tim: [
+    ["Cơ thể trong hoạt động", "sheet=body&layer=5"],
     ["Tim", "organ=heart"],
     ["Bốn buồng tim", "organ=heart&inside=1"],
     ["Tim · thành tâm thất", "sheet=heart"],
@@ -43,6 +44,7 @@ const models = {
     ["Thần kinh tự chủ", "sheet=autonomic&layer=8"],
   ],
   hohap: [
+    ["Cơ thể trong hoạt động", "sheet=body&layer=4"],
     ["Phổi", "organ=lung"],
     ["Phổi và cơ hoành", "organ=lung&breath=1"],
     ["Cơ hoành", "organ=diaphragm"],
@@ -85,6 +87,7 @@ const models = {
     ["Cây phả hệ", "family=1"],
   ],
   nao: [
+    ["Cơ thể trong hoạt động", "sheet=body&layer=3"],
     ["Não", "organ=brain"],
     ["Tủy sống", "organ=cord"],
     ["Tủy sống · lát ngang", "sheet=cord"],
@@ -99,6 +102,7 @@ const models = {
   ],
   giacquan: [["Da và cảm giác", "part=0&view=1"]],
   vandong: [
+    ["Cơ thể trong hoạt động", "sheet=body"],
     ["Cơ vân", "organ=muscle"],
     ["Bộ xương", "organ=bone"],
   ],

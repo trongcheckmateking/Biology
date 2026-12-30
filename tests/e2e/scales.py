@@ -190,6 +190,48 @@ def scales(page, url):
     assert page.evaluate("window.__test.sheets.model.root.getObjectByName('circulating-epinephrine').visible")
     page.select_option("#specimen", "heart")
     assert not page.is_visible("#autonomicLab") and not page.is_visible("#openAutonomic")
+    page.goto(url + "/atlas.html?sheet=body&layer=4&state=sleep")
+    page.wait_for_selector("#bodyModes", timeout=60000)
+    assert page.get_attribute('[data-state="sleep"]', "aria-pressed") == "true"
+    assert page.inner_text("#layerNumber") == "4 / 7"
+    assert page.get_attribute("#layerReference", "href").endswith("/38551996")
+    assert page.evaluate("""() => {
+        const {sheets, meshes}=window.__test
+        const root=sheets.model.root
+        const arm=root.getObjectByName("muscle"), bones=root.getObjectByName("bone")
+        return arm.isSkinnedMesh && arm.skeleton===bones.skeleton &&
+          arm.geometry.index.array!==meshes.muscle.geometry.index.array
+    }""")
+    assert page.evaluate("""() => {
+        const model=window.__test.sheets.model
+        const weights=name=>model.root.getObjectByName(name).morphTargetInfluences
+        // During the sleep example, the first ventricular peak occurs near 5%.
+        model.seek(0.05)
+        const cardiac=weights('heart')[1] > .99 && weights('heart')[0]===0
+        model.seek(.205)
+        const synced=weights('lung')[0] > .4 && weights('diaphragm')[0]===weights('lung')[0]
+        model.seek(0)
+        return cardiac && synced && weights('heart')[1]===0 && weights('lung')[0]===0
+    }""")
+    size = "window.__test.sheets.model.root.getObjectByName('muscle').geometry.drawRange.count"
+    cut = page.evaluate(size)
+    page.click("#bodyCut")
+    assert page.evaluate(size) > cut > 0
+    for state in ("rest", "run", "stress"):
+        page.click(f'#bodyModes [data-state="{state}"]')
+        assert page.url.endswith("?sheet=body&layer=4&state=" + state)
+        assert page.locator('#bodyModes [aria-pressed="true"]').count() == 1
+    page.click("#bodyChest")
+    assert page.evaluate(pose)[0] > 1
+    page.click("#bodyFit")
+    assert page.evaluate(pose)[0] == 1
+    page.click("#openSample")
+    assert not page.is_visible("#bodyModes")
+    page.click("#openCell")
+    assert page.get_attribute("#bodyCut", "aria-pressed") == "false"
+    assert page.get_attribute('[data-state="stress"]', "aria-pressed") == "true"
+    assert page.inner_text("#layerNumber") == "4 / 7"
+    print("OK · body states, shared skeleton, cutaway, chest view and return links", flush=True)
     print("OK · autonomic branches, target selection, adrenal pathway and state restoration", flush=True)
     print("OK · spinal pathways, independent sensory and motor blocks and restored phases", flush=True)
     print("OK · neural scale navigation, phase presets and local membrane trace", flush=True)

@@ -15,7 +15,11 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
     sectioning = ctx.mode === 4;
   document.body.classList.toggle("sectioning", sectioning);
   $("sections").hidden = $("sampleHeading").hidden = !sectioning;
-  $("openSheets").classList.toggle("active", sectioning);
+  $("openBody").classList.toggle("active", sectioning && sheets.id === "body");
+  $("openSheets").classList.toggle(
+    "active",
+    sectioning && sheets.id !== "body",
+  );
   $("openSheets").setAttribute("aria-pressed", sectioning);
   document.body.classList.toggle("studying", studying);
   for (const id of ["diagram", "instruments", "study"])
