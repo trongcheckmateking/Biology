@@ -13,16 +13,16 @@
     <script src="./appearance.js" ></script>
     <title>BioRoots · Bách khoa sự sống</title>
     <link rel="icon" href="./icon.svg" />
-    <script type="module" crossorigin src="./assets/index-CmFbIXKF.js"></script>
+    <script type="module" crossorigin src="./assets/index-CYMb4hz7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
     <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/urgent-CWdadyAa.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BDbl8YHi.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-v-xQz-7K.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-DR55Hs-l.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-Bs29Kx7s.js">
     <link rel="modulepreload" crossorigin href="./assets/portraits-BmXa8HM8.js">
     <link rel="modulepreload" crossorigin href="./assets/assemble-BZ9JvAce.js">
     <link rel="stylesheet" crossorigin href="./assets/urgent-DmNT5N2e.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-DJgc64kd.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BF6J0ig5.css">
   </head>
   <body class="portal">
     <header>
@@ -102,6 +102,62 @@
           </div>
         </div>
         <div class="finder">
+          <svg
+            class="fronds"
+            aria-hidden="true"
+            viewBox="0 0 162 210"
+            fill="currentColor"
+          >
+            <defs>
+              <g id="leaflet">
+                <path d="M0 0 Q-2 -35 64 -46 Q51 -8 0 0" />
+                <path
+                  d="M0 0 Q17 -19 53 -40"
+                  fill="none"
+                  stroke="var(--surface)"
+                  stroke-width="1.6"
+                />
+              </g>
+              <g id="frond">
+                <path
+                  d="M5 220 Q74 151 83 38"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(81 54) rotate(-42) scale(.68)"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(76 83) rotate(3) scale(.84)"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(68 111) rotate(-78)"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(58 135) rotate(18) scale(1.27)"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(42 163) rotate(-73) scale(1.15)"
+                />
+                <use
+                  href="#leaflet"
+                  transform="translate(26 189) rotate(30) scale(1.48)"
+                />
+              </g>
+            </defs>
+            <use href="#frond" />
+            <use
+              href="#frond"
+              transform="translate(67 108) rotate(14 5 220) scale(.6)"
+              opacity=".48"
+            />
+          </svg>
           <h1>Bạn muốn <em>khám&nbsp;phá</em> gì hôm nay?</h1>
           <form id="searchbar" role="search">
             <span data-icon="search"></span>
@@ -120,9 +176,11 @@
             ></button>
           </form>
           <div class="suggestions">
-            <a href="#t/hohap" data-icon="activity">Hô hấp</a>
-            <a href="#t/quang" data-icon="leaf">Quang hợp</a>
-            <a href="#t/pha-he" data-icon="git-fork">Phả hệ</a>
+            <button type="button" id="browseFields" data-icon="layers">
+              Lĩnh vực
+            </button>
+            <a href="atlas.html?sheet=body" data-icon="activity">Toàn thân</a>
+            <a href="gia-pha.html" data-icon="git-fork">Gia phả</a>
             <button type="button" id="random" data-icon="shuffle">
               Ngẫu nhiên
             </button>
@@ -144,9 +202,7 @@
         <div id="moreLinks">
           <a data-tab="bmi" href="#bmi" data-icon="calculator">Tính BMI</a>
           <a data-tab="da-luu" href="#da-luu" data-icon="bookmark">Đã lưu</a>
-          <a data-tab="nguon" href="#nguon" data-icon="book-open"
-            >Nguồn tra cứu</a
-          >
+          <a data-tab="nguon" href="#nguon" data-icon="book-open">Nguồn</a>
         </div>
       </div>
       <div class="extraNav">
@@ -156,6 +212,13 @@
     </nav>
     <div id="homeSearch" class="wrap"></div>
     <main class="wrap" id="page"></main>
+    <button
+      id="returnTop"
+      aria-label="Về đầu trang"
+      title="Về đầu trang"
+      data-icon="arrow-left"
+      hidden
+    ></button>
     <footer class="wrap">
       <div><a href="#home">BioRoots</a>　·　Bách khoa sự sống</div>
       <p>
