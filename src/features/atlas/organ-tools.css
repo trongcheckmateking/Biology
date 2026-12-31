@@ -298,6 +298,14 @@ body:not(.browsing) #controls #recenter {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 500px) {
+  html:is(:lang(vi), :lang(zh)) #scaleNav.cardiac:not([hidden]) {
+    grid-template-columns: 0.75fr 1.25fr 1fr 1fr;
+  }
+  #scaleNav.cardiac button svg {
+    display: none;
+  }
+}
 #stage #hitLabel:not([hidden]) {
   display: block;
   position: absolute;
