@@ -156,6 +156,15 @@ function createGallery({ groups, allTopics, arrow, byId }) {
     let index = -1,
       alone = false,
       active = false;
+    let suggested = [];
+    frame.addEventListener("followsection", ({ detail }) => {
+      suggested = detail;
+      tabs.forEach((tab, i) =>
+        tab.classList.toggle("forSection", detail.includes(i)),
+      );
+      if (active && index < 0)
+        studio.show(suggested.length === 1 ? suggested[0] : -1, false);
+    });
     function pick(i) {
       index = i;
       if (i < 0) alone = false;
@@ -163,7 +172,9 @@ function createGallery({ groups, allTopics, arrow, byId }) {
       solo.disabled = i < 0;
       solo.setAttribute("aria-pressed", alone);
       solo.textContent = alone ? "Ghép lại" : "Tách riêng";
-      if (active) studio.show(i, alone);
+      if (i >= 0) frame.dispatchEvent(new Event("manualmodel"));
+      if (active)
+        studio.show(i < 0 && suggested.length === 1 ? suggested[0] : i, alone);
       const [name, n, desc] = e.parts[i] ?? [];
       detail.innerHTML =
         i < 0
@@ -183,6 +194,7 @@ function createGallery({ groups, allTopics, arrow, byId }) {
     tabs.forEach((tab, i) => (tab.onclick = () => pick(i === index ? -1 : i)));
     if (/^[0-2]$/.test(initial)) pick(+initial);
     btn.onclick = async () => {
+      frame.dispatchEvent(new Event("manualmodel"));
       btn.disabled = true;
       btn.textContent = "Đang tải…";
       try {

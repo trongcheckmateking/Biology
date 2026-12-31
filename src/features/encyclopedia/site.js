@@ -268,7 +268,7 @@ async function render(keepText = false) {
   page
     .querySelectorAll("[data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));
-  unmount = topic ? mountReader(page) : mount?.(page, kind);
+  unmount = topic ? undefined : mount?.(page, kind);
   updateNavigator({ kind, id, hit, topic });
   showShelves();
   const domainChoice = page.querySelector("#galleryDomain");
@@ -279,6 +279,7 @@ async function render(keepText = false) {
   const frame = page.querySelector(".exFrame");
   const part = /^p[012]$/.test(hit) ? hit[1] : undefined;
   if (frame) gallery.bind(frame, topic, part);
+  if (topic) unmount = mountReader(page, topic);
   document.title = headline + " · BioRoots";
   positionReader(hit, frame);
 }

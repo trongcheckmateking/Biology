@@ -2,7 +2,8 @@ import { icon } from "../../ui/icons.js";
 
 // Scrolling updates the local index only. Explicit navigation keeps a shareable
 // section URL, browser history and the existing interactive model.
-export function mountReader(page) {
+import { companion } from "./companion.js";
+export function mountReader(page, topic) {
   const article = page.querySelector(".topicReader");
   const $ = (selector) => article.querySelector(selector);
   const tools = $(".readTools");
@@ -12,6 +13,7 @@ export function mountReader(page) {
   const links = Array.from(menu.querySelectorAll("a"));
   const notes = Array.from(article.querySelectorAll("[data-section]"));
   const model = $(".readerModel");
+  const showScene = companion(article, topic);
   const layout = matchMedia("(max-width: 1090px)");
   const swap = $(".switchReading");
   const back = $(".readBack");
@@ -44,6 +46,9 @@ export function mountReader(page) {
     if (active === index) return;
     index = active;
     if (index >= 0) resume = index;
+    // On narrow screens changing a poster above the viewport would move the
+    // text. Refresh it as the reader returns to the model.
+    if (!layout.matches || index < 0) showScene(resume);
     links.forEach((link, i) => {
       if (i === index) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -79,8 +84,10 @@ export function mountReader(page) {
     document.getElementById("menuButton").focus({ preventScroll: true });
   };
   swap.onclick = () => {
-    if (layout.matches) jump(index < 0 ? notes[resume] : model);
-    else {
+    if (layout.matches) {
+      if (index >= 0) showScene(resume);
+      jump(index < 0 ? notes[resume] : model);
+    } else {
       article.classList.toggle("textOnly");
       updateAction();
       jump(notes[Math.max(index, 0)]);

@@ -402,3 +402,142 @@ html:has(.topicReader) {
     display: none;
   }
 }
+.scenePair [hidden],
+.readerModel .exFrame[hidden] {
+  display: none;
+}
+.pairTabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--hover);
+  margin-bottom: 12px;
+}
+.pairTabs button {
+  flex: 1 1 0;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+.pairTabs button[aria-pressed="true"] {
+  box-shadow: 0 1px 4px #11261c15;
+  background: var(--surface);
+  color: var(--dark);
+  font-weight: bold;
+}
+.sceneLink {
+  display: grid;
+  gap: 0;
+  text-decoration: none;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 44%, #365564, #0d2531);
+  color: white;
+  overflow: hidden;
+}
+.sceneLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 42vh;
+}
+.sceneLink .sceneName {
+  padding: 16px 18px 0;
+  font-weight: bold;
+  line-height: 1.25;
+  font-size: 22px;
+}
+.explorePair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff2a;
+  padding: 12px 18px;
+  min-height: 48px;
+  color: #b5f1df;
+  gap: 8px;
+  font-size: 17px;
+}
+.sceneLink:hover .explorePair {
+  background: #ffffff12;
+}
+.explorePair i {
+  display: flex;
+}
+.exParts .forSection[aria-pressed="false"] {
+  box-shadow: inset 0 0 0 1.5px var(--dark);
+  background: var(--active);
+  color: var(--dark);
+}
+.refList {
+  margin: 26px 0 8px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 17px;
+}
+.refList summary,
+.toResearch,
+.refPoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--dark);
+  cursor: pointer;
+}
+.refList summary {
+  width: 100%;
+  font-weight: bold;
+  min-height: 52px;
+}
+.refList summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-size: 22px;
+}
+.refList[open] summary::after {
+  content: "−";
+}
+.refList li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.refList small {
+  display: block;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.refList ol {
+  padding-left: 20px;
+  margin: 0;
+}
+.refPoint {
+  justify-content: center;
+  min-width: 40px;
+  margin-top: 5px;
+  background: var(--hover);
+  border-radius: 10px;
+  text-decoration: none;
+  margin-right: 6px;
+}
+.toResearch {
+  flex-wrap: wrap;
+  text-decoration: none;
+  font-size: 17px;
+}
+.topicReader .sceneLink img {
+  background: transparent;
+  border-radius: 0;
+}
+.scenePair .sceneLink {
+  color: white;
+}

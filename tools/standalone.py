@@ -100,6 +100,7 @@ def build():
     }
     assets = {
         "index": {
+            **{"scene-" + p.stem: image(p, "image/webp") for p in (public / "previews/atlas").glob("*.webp")},
             "sen": image(public / "sen.svg", "image/svg+xml"),
             "plates": image(public / "plates.avif", "image/avif"),
             **{

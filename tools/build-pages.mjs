@@ -49,9 +49,30 @@ for (const [index, domain] of domains.entries()) {
             .join("")}</p></section>`,
       )
       .join("\n");
+    const canonical = new URL(path, base).href;
+    const structured = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: t.title,
+      inLanguage: "vi",
+      description: t.intro,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      image: new URL("previews/" + id + ".webp", base).href,
+      articleSection: t.notes.map(([title]) => title),
+      citation: [
+        ...new Set(
+          t.notes.flatMap(([, , keys]) =>
+            [keys].flat().map((k) => links[k][1]),
+          ),
+        ),
+      ],
+    }).replaceAll("<", "\\u003c");
     const page = `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t.title)} · BioRoots</title><meta name="description" content="${esc(t.intro)}">
+<meta property="og:type" content="article"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.intro)}"><meta property="og:image" content="${esc(new URL("previews/" + id + ".webp", base))}"><meta property="og:url" content="${esc(canonical)}">
+<script type="application/ld+json">${structured}</script>
 <link rel="canonical" href="${esc(new URL(path, base))}"><link rel="icon" href="../../icon.svg">
 <script src="../../appearance.js"></script><link rel="stylesheet" href="../../article.css"><script type="module" src="../../assets/article.js"></script></head><body>
 <nav><a class="brand" href="../../">BioRoots</a><a href="../../#g/${index}">${esc(domain.name)}<span> →</span></a><select data-locale aria-label="Ngôn ngữ"></select></nav>

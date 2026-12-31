@@ -1,0 +1,14 @@
+{
+  "tim": {"0":"organ=heart&inside=1","1":"organ=heart&region=Các lá van có trong mẫu","4":"sheet=air-blood&layer=5"},
+  "hohap":{"1":"organ=diaphragm","2":"sheet=lung&layer=2","4":"organ=lung&breath=1"},
+  "tieuhoa":{"0":"organ=Oesophagus","1":"organ=Stomach&inside=1","2":"sheet=Liver&layer=4","4":"organ=colon"},
+  "than":{"0":"organ=Kidney&inside=1","1":"organ=Urinary bladder","2":"organ=pituitary","3":"organ=Thyroid gland","4":"organ=Pancreas"},
+  "da":{"0":"sheet=skin&layer=2","1":"sheet=muscle&layer=2","2":"organ=bone"},
+  "sinh":{"0":"sheet=ovary","1":"sheet=uterus&layer=4"},
+  "nao":{"0":"sheet=neuron","1":"sheet=synapse&layer=5","2":"sheet=neocortex","3":"organ=brain&region=Tiểu não","4":"sheet=cord&layer=3"},
+  "tebao":{"2":"sheet=mitochondrion&layer=3"},
+  "giacngu":{"0":"organ=brain&region=Vùng hạ đồi"},
+  "mien":{"3":"sheet=node"},
+  "giacquan":{"4":"sheet=stretch&layer=1"},
+  "vandong":{"1":"sheet=body&layer=2&state=run","3":"sheet=body&layer=5&state=run"}
+}

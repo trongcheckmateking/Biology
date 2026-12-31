@@ -1,3 +1,4 @@
+import { bibliography } from "./bibliography.js";
 import "./reader.css";
 import { groups } from "./data.js";
 import { mark } from "./symbols.js";
@@ -239,6 +240,7 @@ export function createReader({
               ${diagram}${note}${warning}
             </div>
           </div>
+          ${bibliography(t, t.g === 9 ? inheritanceLinks : backgroundLinks, external)}
           ${toolsFor(t.id, outbound)}
           <div class="readMore"><h2>Đọc tiếp</h2>${also}</div>
           ${references(t)}${sources(t.g)}
