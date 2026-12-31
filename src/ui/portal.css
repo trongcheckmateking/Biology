@@ -1046,3 +1046,27 @@ html:lang(vi) .languageHelp {
     right: 12px;
   }
 }
+#exampleQuestion {
+  display: none;
+}
+.start .finder:not(.searching) #exampleQuestion {
+  display: flex;
+  align-items: center;
+  margin: 14px auto 0;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  min-height: 38px;
+  color: var(--dark);
+  font: inherit;
+  font-size: 17px;
+  max-width: 100%;
+  cursor: pointer;
+}
+#exampleQuestion:hover span {
+  text-decoration: underline;
+}
+#exampleQuestion i {
+  display: flex;
+}

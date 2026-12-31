@@ -141,7 +141,7 @@ let generation = 0,
 function results(q) {
   const found = lookup.searchEntries(q);
   if (!found) return home();
-  const card = lookup.healthCard(q);
+  const card = lookup.healthCard(q) || lookup.answerCard(q, esc);
   const suggestions = card ? "" : lookup.quickLinks(found, esc);
   const list = found
     .slice(0, 60)
@@ -315,6 +315,11 @@ document.getElementById("browseFields").onclick = () => {
   const fields = document.getElementById("fields");
   fields.focus({ preventScroll: true });
   fields.scrollIntoView({ block: "start" });
+};
+document.getElementById("exampleQuestion").onclick = (event) => {
+  search.value = event.currentTarget.querySelector("span").textContent;
+  find();
+  search.focus({ preventScroll: true });
 };
 document.getElementById("random").onclick = () => {
   const choices = allTopics.filter((t) => t.id !== location.hash.split("/")[1]);

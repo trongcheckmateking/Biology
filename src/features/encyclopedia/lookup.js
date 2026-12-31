@@ -204,3 +204,4 @@ export function quickLinks(found, escape) {
     "</nav>"
   );
 }
+export { answerCard } from "./answers.js";
