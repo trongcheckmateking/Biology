@@ -57,6 +57,12 @@ function showOrgan(ctx, explore, discover, topic) {
       (i) => related[i] === key,
       (i) => choose(related[i], true),
     );
+  if (related.length > 1) {
+    const label = document.createElement("span");
+    label.className = "relatedTitle";
+    label.textContent = "Cùng hệ";
+    $("related").prepend(label);
+  }
   let copy = $("copy");
   if (mode === 2) {
     copy.innerHTML =

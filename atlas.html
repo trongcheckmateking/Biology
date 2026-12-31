@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="src/features/atlas/scales.css" />
     <link rel="stylesheet" href="src/features/atlas/workspace.css" />
     <link rel="stylesheet" href="src/features/atlas/body-guide.css" />
+    <link rel="stylesheet" href="src/features/atlas/organ-tools.css" />
   </head>
   <body>
     <button id="shade" tabindex="-1" aria-label="Đóng"></button>
@@ -152,6 +153,12 @@
             <div id="controls" role="group" aria-label="Góc nhìn">
               <button id="minus" data-icon="minus" aria-label="Thu nhỏ"></button
               ><button id="plus" data-icon="plus" aria-label="Phóng to"></button
+              ><button
+                id="recenter"
+                data-icon="rotate-ccw"
+                aria-label="Đặt lại góc nhìn"
+                title="Đặt lại góc nhìn"
+              ></button
               ><button id="reset">Toàn thân</button
               ><button id="flip" data-icon="rotate-3d">Xoay 180°</button>
               <button
@@ -397,11 +404,14 @@
           </div>
           <div id="lookup">
             <div id="picker">
-              <label for="pick">ĐỔI CƠ QUAN</label
+              <label for="pick"
+                ><span>Đổi cơ quan</span
+                ><i data-icon="chevron-right"></i></label
               ><select id="pick"></select>
             </div>
             <div class="cycle" id="cycle" hidden></div>
             <div id="lesson"></div>
+            <div id="regionSlot"></div>
             <div id="cutSlot" hidden></div>
             <div id="selection" hidden role="status">
               <strong></strong>
@@ -422,8 +432,22 @@
               <summary>Chọn vùng và cắt mô hình</summary>
               <div id="explore">
                 <div id="areaControls">
-                  <label for="area">VÙNG GIẢI PHẪU</label
-                  ><select id="area"></select>
+                  <div class="regionBar">
+                    <label for="area">Vùng giải phẫu</label>
+                    <select id="area"></select>
+                    <button
+                      id="regionBack"
+                      data-icon="arrow-left"
+                      aria-label="Vùng trước"
+                      title="Vùng trước"
+                    ></button>
+                    <button
+                      id="regionNext"
+                      data-icon="arrow-right"
+                      aria-label="Vùng tiếp theo"
+                      title="Vùng tiếp theo"
+                    ></button>
+                  </div>
                   <button id="focus" disabled>Tách vùng</button>
                   <button id="hideArea" data-icon="eye-off" disabled>
                     Ẩn vùng

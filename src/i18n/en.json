@@ -1,5 +1,12 @@
 {
   "ui": {
+    "Đặt lại góc nhìn": "Reset view",
+    "Đổi cơ quan": "Switch organ",
+    "Chọn vùng giải phẫu": "Choose a region",
+    "Vùng giải phẫu": "Anatomical region",
+    "Vùng trước": "Previous region",
+    "Vùng tiếp theo": "Next region",
+    "Tùy chỉnh mặt cắt": "Adjust the cut plane",
     "Mục trước": "Previous section",
     "Mục tiếp theo": "Next section",
     "Điều hướng bài viết": "Article navigation",

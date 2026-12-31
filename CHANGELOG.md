@@ -2,6 +2,9 @@
 
 ## Đang chờ duyệt
 
+- Thanh đọc trong 60 bài hiển thị mục hiện tại, chuyển đoạn, trở về mô hình và hỗ trợ đọc tập trung trên màn hình rộng. Các bản đọc tĩnh có mục lục ngay đầu bài.
+- Atlas nhóm cơ quan theo hệ, cho phép duyệt lần lượt các vùng giải phẫu và giữ vùng đã chọn khi mở hoặc đóng mặt cắt. Nút đặt lại góc nhìn giữ mô hình hiện tại và tiến trình mô phỏng.
+
 - Trang chủ có lối tắt, kết quả tìm kiếm có liên kết nhanh và mục lục cho phép thu gọn từng nhóm. Giao diện sức khỏe và bản tin tải khi sử dụng.
 - Gia phả hỗ trợ xem danh sách theo thế hệ, định vị người làm mốc và thêm thành viên theo quan hệ với người đang chọn. Dữ liệu gia phả tiếp tục dùng định dạng cũ.
 

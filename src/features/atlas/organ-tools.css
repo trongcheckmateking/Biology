@@ -1,0 +1,261 @@
+/* Share one native selector with study mode. Only the organ view has a heading row. */
+.browsing #lookup:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+}
+.browsing #lookup > :not(#lesson),
+.browsing #lesson > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.browsing #lookup #lesson h1 {
+  grid-area: 1/1;
+  font-size: clamp(32px, 2.8vw, 44px);
+  overflow-wrap: anywhere;
+  align-self: center;
+  margin: 4px 8px 6px 0;
+}
+.browsing #lookup #picker {
+  grid-area: 1/2;
+  align-self: center;
+  justify-self: end;
+  position: relative;
+  max-width: 144px;
+}
+#picker label i {
+  display: none;
+}
+.browsing #lookup #picker label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--atlas-accent);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+  padding: 7px 9px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--atlas-soft);
+  border: 1px solid var(--atlas-line);
+}
+.browsing #lookup #picker label i {
+  display: flex;
+  padding: 0;
+  transform: rotate(90deg);
+}
+.browsing #picker select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  margin: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.browsing #picker:focus-within {
+  outline: 2px solid var(--atlas-accent);
+  border-radius: 12px;
+  outline-offset: 2px;
+}
+.browsing #lookup #picker:hover label {
+  background: var(--atlas-tint);
+}
+.browsing #lookup #randomPart {
+  justify-self: start;
+}
+.browsing #lookup #purpose {
+  font-size: 18px;
+  line-height: 1.38;
+  margin: 0 0 10px;
+}
+.browsing #lookup #actions {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.browsing #lookup #actions button {
+  min-height: 44px;
+  justify-content: center;
+  flex: 1 0 auto;
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 8px;
+  font-size: 16px;
+}
+.browsing #lookup #actions #solo {
+  border: 1px solid var(--atlas-line);
+}
+#lookup:has(#lesson[hidden]) #regionSlot,
+#explore :is(#regionBack, #regionNext),
+#regionSlot #areaInfo,
+#regionSlot #areaControls:not(.hasArea) :is(#focus, #hideArea),
+body:not(.browsing) #controls #recenter {
+  display: none;
+}
+#regionSlot .regionBar {
+  display: flex;
+  align-items: center;
+  background: var(--atlas-soft);
+  padding: 3px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 13px;
+  gap: 3px;
+  margin: 0 0 4px;
+}
+#regionSlot label {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#regionSlot #area {
+  min-width: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 6px;
+  margin: 0;
+  height: 42px;
+  border: 0;
+  cursor: pointer;
+}
+#regionSlot option {
+  background: Canvas;
+  color: CanvasText;
+}
+#regionSlot :is(#regionNext, #regionBack) {
+  padding: 0;
+  margin: 0;
+  flex: none;
+  min-width: 42px;
+  min-height: 42px;
+  justify-content: center;
+  border: 0;
+  color: var(--atlas-accent);
+  background: transparent;
+}
+#regionSlot :is(#regionNext, #regionBack):hover {
+  background: var(--atlas-tint);
+}
+#regionSlot #areaControls > button {
+  min-height: 42px;
+  font-size: 16px;
+}
+#lookup #selection {
+  padding: 12px 14px;
+  margin: 6px 0;
+  border-radius: 4px 12px 12px 4px;
+  background: var(--atlas-soft);
+}
+#selection #clearRegion {
+  min-height: 36px;
+  margin: 0;
+}
+#selection strong {
+  font-size: 19px;
+}
+.browsing #lookup #tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 13px;
+  padding: 3px;
+  background: var(--atlas-soft);
+}
+#lookup #tabs button {
+  flex: 1 1 76px;
+  text-align: center;
+  min-width: 0;
+  padding: 6px 3px;
+  line-height: 1.15;
+  margin: 0;
+  border-radius: 10px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+#lookup #tabs button.active {
+  color: var(--atlas-accent);
+  background: var(--atlas-tint);
+  font-weight: bold;
+}
+#lookup #related button {
+  min-height: 42px;
+  font-size: 16px;
+}
+#lookup #related .relatedTitle {
+  display: block;
+  color: var(--atlas-muted);
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+#lookup .evidence summary {
+  min-height: 42px;
+  padding: 8px 0;
+}
+#lookup #more {
+  min-height: 42px;
+}
+.browsing #scaleNav:not(.neural) button:not([hidden]) {
+  font-size: 16px;
+}
+#stage #controls #recenter {
+  color: #a4f6d9;
+}
+#stage #controls #recenter:hover {
+  color: #143c36;
+}
+@media (max-width: 1100px) {
+  .browsing #lookup #picker label {
+    font-size: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .browsing #lookup #lesson h1 {
+    font-size: 30px;
+  }
+  .browsing #lookup #actions button {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .browsing #lookup #purpose {
+    font-size: 17px;
+  }
+  .browsing #lookup #picker {
+    max-width: 133px;
+  }
+  .browsing #lookup #picker label {
+    padding-inline: 6px;
+  }
+  .browsing #lookup #tabs button {
+    font-size: 15px;
+  }
+  .browsing #scaleNav:not(.neural) button:not([hidden]) {
+    font-size: 15px;
+  }
+}
+@media (max-width: 510px), (min-width: 741px) and (max-width: 940px) {
+  .browsing #stage #hint {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .browsing #stage #controls :is(#flip, #reset) {
+    font-size: 0;
+    gap: 0;
+  }
+  .browsing #stage #controls :is(#flip, #reset) svg {
+    display: block;
+  }
+  .browsing #stage #controls button {
+    min-width: 42px;
+    padding: 5px;
+  }
+}

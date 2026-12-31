@@ -75,13 +75,32 @@ def discovery(page):
         "window.__test.meshes.Stomach?.visible && !window.__test.dirty"
     )
     assert page.inner_text("#lesson h1") == "Dạ dày"
+    assert page.url.endswith("atlas.html?organ=Stomach")
     page.fill("#findPart", "tam that trai")
     page.press("#findPart", "Enter")
     assert page.input_value("#pick") == "heart"
     assert page.locator("#area option:checked").inner_text() == "Tâm thất trái"
     assert "mỏm tim" in page.inner_text("#selection")
+    page.click("#inside")
+    assert page.input_value("#cutTarget") == page.input_value("#area") != ""
+    assert page.inner_text("#selection strong") == "Tâm thất trái"
+    assert page.input_value("#depth") == "40"
+    assert page.url.endswith("atlas.html?organ=heart&inside=1")
+    page.click("#plus")
+    page.click("#recenter")
+    assert page.input_value("#slice") == "z" and page.input_value("#depth") == "40"
+    page.click("#inside")
+    assert page.inner_text("#selection strong") == "Tâm thất trái"
     page.click("#clearRegion")
     assert not page.is_visible("#selection")
+    assert page.locator("#pick optgroup").count() > 1
+    page.click("#regionNext")
+    first = page.input_value("#area")
+    page.click("#regionNext")
+    assert page.input_value("#area") != first
+    page.click("#regionBack")
+    assert page.input_value("#area") == first != ""
+    page.click("#clearRegion")
     page.fill("#findPart", "thap than")
     page.locator("#suggestions button").first.click()
     assert page.input_value("#specimen") == "Kidney"
@@ -154,7 +173,9 @@ def atlas(page):
              (k!=='heart' && (-plane.w<zone.box.min.z-tolerance || -plane.w>zone.box.max.z+tolerance)))
             throw Error('Region cutaway '+k+' '+option.text)
         }
+        const previous=regions.value
         t.$('inside').click()
+        if (t.$('area').value!==previous) throw Error('Region lost: '+k)
         if(plane.z!==0 || !t.$('cutSlot').hidden || t.key!==k)
           throw Error('Could not restore: '+k)
       }

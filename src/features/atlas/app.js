@@ -114,6 +114,7 @@ export function mountAtlas(renderer) {
     camera,
     pivot,
     home,
+    fitOrgan,
     shuffled,
     get sheets() {
       return sheets;
@@ -189,11 +190,7 @@ export function mountAtlas(renderer) {
       layers,
     });
     if (sheets.model) {
-      if (!sectioning) {
-        const params = studying ? { part: study.topic } : { organ: key };
-        if (!studying && $("slice").value !== "none") params.inside = 1;
-        replaceAddress(atlasAddress(params));
-      }
+      if (studying) replaceAddress(atlasAddress({ part: study.topic }));
       sheets.destroy();
       if (!sectioning && !studying) {
         home();

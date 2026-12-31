@@ -1,3 +1,5 @@
+import { atlasAddress, replaceAddress } from "./layer-link.js";
+import { regionControls } from "./region-controls.js";
 import { createCut } from "./cut.js";
 import content1 from "../../../content/atlas/catalog.json";
 import content2 from "../../../content/atlas/regions.json";
@@ -151,7 +153,23 @@ function createExplorer(ctx) {
     else apply();
   }
   const plane = createCut(ctx, bounds, selectChamber, selectRegion);
-  const cut = () => plane.render(reverse);
+  const placeRegions = regionControls(ctx);
+  // Address only restorable views, never input text or the continuous depth
+  // slider. Loading a copied link must not return to a previous organ.
+  function syncAddress() {
+    if (ctx.mode !== 0 || ctx.$("herbDialog").open) return;
+    const params = { organ: ctx.key };
+    if (!ctx.solo) params.body = 1;
+    else if (ctx.$("slice").value !== "none") params.inside = 1;
+    else if (ctx.breathing.active) params.breath = 1;
+    else if (isolated && area && regionNotes[ctx.key]?.[area.name])
+      params.region = area.name;
+    replaceAddress(atlasAddress(params));
+  }
+  function cut() {
+    plane.render(reverse);
+    placeRegions();
+  }
   function selectChamber(name, depth) {
     const zones = ctx.meshes.heart.userData.sections;
     const next = zones.find((s) => s.name === name);
@@ -166,16 +184,23 @@ function createExplorer(ctx) {
   }
   function toggleCut() {
     const opening = ctx.$("slice").value === "none";
+    // Carry the highlighted landmark into the cut. Use the same camera and
+    // depth presets as the explicit cutaway selector.
+    const selected =
+      area && regionNotes[ctx.key]?.[area.name] ? area.index : null;
     const refit = !ctx.solo || isolated || ctx.breathing.active;
     ctx.breathing.reset();
     reverse = isolated = false;
-    area = null;
+    if (opening) area = null;
     peeled.length = 0;
     ctx.$("slice").value = opening ? "z" : "none";
     ctx.$("depth").value = opening ? defaultDepth(ctx.key) : 50;
     if (refit) ctx.isolate();
     else apply();
-    if (opening) orient("front");
+    if (opening) {
+      if (selected !== null) plane.chooseTarget(String(selected));
+      orient("front");
+    }
     if (refit) ctx.$("inside").focus({ preventScroll: true });
   }
   function apply() {
@@ -185,9 +210,7 @@ function createExplorer(ctx) {
       sections = m.userData.sections;
     if (lastKey !== ctx.key) {
       lastKey = ctx.key;
-      ctx
-        .$("area")
-        .replaceChildren(new Option("Toàn bộ · " + catalog[ctx.key][1], ""));
+      ctx.$("area").replaceChildren(new Option("Chọn vùng giải phẫu", ""));
       for (const s of sections)
         if (s.name) ctx.$("area").add(new Option(s.name, s.index));
     }
@@ -204,7 +227,9 @@ function createExplorer(ctx) {
     ctx.$("drill").hidden = !drill;
     ctx.$("drillFocus").textContent = isolated ? "Ghép lại" : "Tách vùng";
     ctx.$("area").value = area?.index ?? "";
-    if (area && ctx.$("slice").value === "none") ctx.$("advanced").open = true;
+    ctx.$("areaControls").classList.toggle("hasArea", Boolean(area));
+    if (area && (isolated || ctx.mode !== 0) && ctx.$("slice").value === "none")
+      ctx.$("advanced").open = true;
     const description = area
       ? regionNotes[ctx.key]?.[area.name]
       : "Chọn vùng trong danh sách hoặc chạm trực tiếp lên mô hình.";
@@ -261,6 +286,7 @@ function createExplorer(ctx) {
     if (area && (!isolated || drill))
       m.material.userData.partIndex.value = area.index;
     cut();
+    syncAddress();
   }
   function pick(k, s) {
     if (!isolated) {
@@ -323,7 +349,10 @@ function createExplorer(ctx) {
     const refit = !ctx.solo || ctx.breathing.active;
     if (axis !== "none") ctx.breathing.reset();
     if (axis !== "none" && refit) ctx.isolate();
-    else cut();
+    else {
+      cut();
+      syncAddress();
+    }
     if (axis !== "none") orient({ x: "left", y: "top", z: "front" }[axis]);
   };
   ctx.$("reverse").onclick = () => {
@@ -351,7 +380,7 @@ function createExplorer(ctx) {
   }
   return {
     toggleCut,
-    reflectCut: () => plane.render(reverse),
+    reflectCut: cut,
     reset,
     bounds,
     apply,

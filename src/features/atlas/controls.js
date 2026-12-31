@@ -14,7 +14,7 @@ import data from "../../../content/atlas/catalog.json";
 const { herbs } = profiles,
   { courses } = lessons,
   { regionNotes } = regions,
-  { catalog } = data;
+  { catalog, topics } = data;
 export function bindControls(
   ctx,
   { breathing, explore, discover, motion, zoom },
@@ -42,6 +42,11 @@ export function bindControls(
   $("flip").onclick = () => {
     $("view").value = "custom";
     turnTo(pivot, pivot.rotation.x, pivot.rotation.y + Math.PI, draw);
+  };
+  // Reset the camera only. Keep the selected structure, cut and motion phase.
+  $("recenter").onclick = () => {
+    home();
+    if (ctx.solo && ctx.meshes[ctx.key]) ctx.fitOrgan();
   };
   $("reset").onclick = () => {
     if (ctx.mode === 1 || ctx.mode === 4) return home();
@@ -119,7 +124,7 @@ export function bindControls(
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   attachGestures(canvas, {
-    reset: () => $("reset").click(),
+    reset: () => $(ctx.mode === 0 ? "recenter" : "reset").click(),
     rotate(x, y) {
       stopView();
       $("view").value = "custom";
@@ -194,7 +199,14 @@ export function bindControls(
       }
     },
   });
-  for (const k of keys) $("pick").add(new Option(catalog[k][1], k));
+  topics.forEach((title, i) => {
+    const group = document.createElement("optgroup");
+    group.label = title;
+    for (const k of keys) {
+      if (catalog[k][0] === i) group.append(new Option(catalog[k][1], k));
+    }
+    if (group.childElementCount) $("pick").append(group);
+  });
   $("pick").onchange = (e) => choose(e.target.value, true);
 
   function connectTool(trigger, id, init) {
@@ -222,6 +234,7 @@ export function bindControls(
     const region = params.get("region");
     const part = params.get("part");
     if (keys.includes(organ)) {
+      if (params.get("body") === "1") return choose(organ);
       const area = Object.hasOwn(regionNotes[organ] ?? {}, region)
         ? region
         : undefined;

@@ -1,5 +1,12 @@
 {
   "ui": {
+    "Đặt lại góc nhìn": "重置视角",
+    "Đổi cơ quan": "切换器官",
+    "Chọn vùng giải phẫu": "选择解剖区域",
+    "Vùng giải phẫu": "解剖区域",
+    "Vùng trước": "上一区域",
+    "Vùng tiếp theo": "下一区域",
+    "Tùy chỉnh mặt cắt": "调整切面",
     "Mục trước": "上一节",
     "Mục tiếp theo": "下一节",
     "Điều hướng bài viết": "文章导航",

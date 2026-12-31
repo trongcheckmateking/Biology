@@ -15,6 +15,18 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     slot = $("cutSlot"),
     guide = $("cutGuide");
   let lastId;
+  function chooseTarget(value) {
+    const name =
+      value === ""
+        ? null
+        : ctx.meshes[ctx.key].userData.sections[Number(value)]?.name;
+    const i =
+      ctx.key === "heart"
+        ? chambers.findIndex(([chamber]) => chamber === name)
+        : -1;
+    if (i >= 0) selectChamber(name, depths[i]);
+    else selectRegion(value);
+  }
   function explain(id) {
     const { observation, ref } = guides[id];
     const paragraph = element("p", observation);
@@ -37,18 +49,7 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
         target.add(new Option(zone.name, zone.index));
     }
     target.hidden = target.options.length <= 1;
-    target.onchange = () => {
-      const name =
-        target.value === ""
-          ? null
-          : ctx.meshes[id].userData.sections[Number(target.value)]?.name;
-      const i =
-        id === "heart"
-          ? chambers.findIndex(([chamber]) => chamber === name)
-          : -1;
-      if (i >= 0) selectChamber(name, depths[i]);
-      else selectRegion(target.value);
-    };
+    target.onchange = () => chooseTarget(target.value);
     const jump = element("button", "");
     jump.id = "tissueJump";
     const label = element("span", "Xem trong mẫu mô");
@@ -146,5 +147,5 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     }
     ctx.draw();
   }
-  return { render };
+  return { render, chooseTarget };
 }

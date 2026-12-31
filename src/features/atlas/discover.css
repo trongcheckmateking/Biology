@@ -198,13 +198,6 @@
   order: 4;
   margin: 16px 0;
 }
-#related:not(:empty)::before {
-  display: block;
-  content: "Cùng hệ";
-  font-size: 16px;
-  margin-bottom: 6px;
-  color: #47675c;
-}
 #lookup #related button {
   font-size: 15px;
   border-radius: 9px;

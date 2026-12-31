@@ -31,9 +31,10 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
   $("notes").hidden = ctx.mode !== 3;
   icon(
     $("reset"),
-    "rotate-ccw",
+    ctx.mode === 0 ? "person-standing" : "rotate-ccw",
     studying || sectioning ? "Góc đầu" : "Toàn thân",
   );
+  $("reset").title = studying || sectioning ? "Góc đầu" : "Toàn thân";
   motion.show(ctx.mode === 0 ? meshes[ctx.key] : null);
   const [atlasTopic] = catalog[ctx.key];
   const topic = studying ? study.topic : sectioning ? sheets.topic : atlasTopic;
