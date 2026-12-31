@@ -60,7 +60,10 @@ function familyCanvas(select, selected) {
     y = 0,
     z = 1;
   const narrow = matchMedia("(max-width: 520px)");
-  let listed = false,
+  const touch = new Map();
+  let moved = false,
+    origin,
+    listed = false,
     current,
     selection;
   narrow.addEventListener("change", () => {
@@ -71,6 +74,10 @@ function familyCanvas(select, selected) {
   });
   const description = view.getAttribute("aria-label");
   function setList(next) {
+    // Touch gestures can end without a click. Never carry drag suppression
+    // or captured positions into the other view.
+    touch.clear();
+    moved = false;
     listed = next;
     view.classList.toggle("roster", next);
     view.setAttribute(
@@ -98,7 +105,6 @@ function familyCanvas(select, selected) {
   }
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const pair = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
-  const touch = new Map();
   function paint(animate = false) {
     // Keep some of the chart within reach after panning.
     x = clamp(
@@ -256,8 +262,6 @@ function familyCanvas(select, selected) {
     { passive: false },
   );
   const distance = (a, b) => Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
-  let moved = false,
-    origin;
   view.onpointerdown = (e) => {
     if (listed || e.button !== 0 || !layout.points.size) return;
     origin = { x: e.clientX, y: e.clientY };

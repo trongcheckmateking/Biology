@@ -67,6 +67,29 @@ def gestures(page):
     )
 
 
+def pinch_tree(page):
+    page.locator("#pedigree").scroll_into_view_if_needed()
+    bounds = page.locator("#pedigree").bounding_box()
+    x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
+    start = int(page.inner_text("#scale").strip("%"))
+    session = page.context.new_cdp_session(page)
+    for kind, offsets in [("Start", [-36, 36]), ("Move", [-70, 70]), ("End", [])]:
+        session.send(
+            "Input.dispatchTouchEvent",
+            {
+                "type": "touch" + kind,
+                "touchPoints": [
+                    {"id": i, "x": x + dx, "y": y} for i, dx in enumerate(offsets)
+                ],
+            },
+        )
+    session.detach()
+    page.wait_for_function(
+        "start=>parseInt(document.querySelector('#scale').textContent)>start*1.5",
+        arg=start,
+    )
+
+
 def mobile(browser, url):
     page = browser.new_page(
         viewport={"width": 320, "height": 568}, is_mobile=True, has_touch=True
@@ -109,27 +132,16 @@ def mobile(browser, url):
     assert page.input_value("#alias") == "Khánh"
     assert page.eval_on_selector("#editor", "el=>el.scrollWidth<=el.clientWidth")
     page.tap("#cancelEdit")
+    # A pinch may end without a click. The very next list tap must open
+    # the chosen person, even if the chart had been moving.
+    pinch_tree(page)
+    page.tap("#listView")
+    page.tap('.roster .node[value="5"]')
+    assert page.inner_text("#profile h2") == "Hà"
+    assert page.evaluate("document.activeElement.id==='profile'")
+    page.tap("#onTree")
     # After moving the tree, a tap on the empty-tree button must still work.
-    page.locator("#pedigree").scroll_into_view_if_needed()
-    bounds = page.locator("#pedigree").bounding_box()
-    x, y = bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2
-    start = int(page.inner_text("#scale").strip("%"))
-    session = page.context.new_cdp_session(page)
-    for kind, offsets in [("Start", [-36, 36]), ("Move", [-70, 70]), ("End", [])]:
-        session.send(
-            "Input.dispatchTouchEvent",
-            {
-                "type": "touch" + kind,
-                "touchPoints": [
-                    {"id": i, "x": x + dx, "y": y} for i, dx in enumerate(offsets)
-                ],
-            },
-        )
-    session.detach()
-    page.wait_for_function(
-        "start=>parseInt(document.querySelector('#scale').textContent)>start*1.5",
-        arg=start,
-    )
+    pinch_tree(page)
     page.once("dialog", lambda d: d.accept())
     page.tap("#blank")
     page.tap("#startTree")
