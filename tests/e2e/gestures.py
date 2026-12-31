@@ -98,6 +98,13 @@ def mobile(browser, url):
     assert "Khánh · cậu" in page.inner_text("#quickProfile")
     page.tap("#quickProfile")
     assert page.evaluate("document.activeElement.id==='profile'")
+    page.tap("#onTree")
+    page.tap("#listView")
+    page.tap('.roster .node[value="8"]')
+    assert page.evaluate("document.activeElement.id==='profile'")
+    page.tap("#onTree")
+    assert page.is_visible("#fit") and page.is_visible(".chosen")
+    page.tap("#quickProfile")
     page.tap("#editPerson")
     assert page.input_value("#alias") == "Khánh"
     assert page.eval_on_selector("#editor", "el=>el.scrollWidth<=el.clientWidth")

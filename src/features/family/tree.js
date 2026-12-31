@@ -2,7 +2,7 @@ import { portrait } from "../../ui/portraits.js";
 import { $, label, dates } from "./family-elements.js";
 // Generation order is independent of import order. Align shorter branches
 // with their children, then keep co-parents together where possible.
-function familyLayout({ byId, children, depth }) {
+function familyLayout({ byId, children, depth }, compact) {
   const levels = new Map(depth);
   const rows = Array.from({ length: Math.max(0, ...depth.values()) }, () => []);
   for (const id of [...byId.keys()].sort(
@@ -17,8 +17,8 @@ function familyLayout({ byId, children, depth }) {
       levels.set(p.id, levels.get(p.partner));
     rows[levels.get(p.id) - 1].push(p);
   }
-  const w = 166,
-    h = 176,
+  const w = compact ? 121 : 166,
+    h = compact ? 157 : 176,
     width = Math.max(1, ...rows.map((r) => r.length)) * w,
     height = rows.length * h;
   const points = new Map();
@@ -48,9 +48,9 @@ function familyLayout({ byId, children, depth }) {
       put(p.partner);
     }
   });
-  return { points, width, height };
+  return { points, width, height, step: w };
 }
-function familyCanvas(select) {
+function familyCanvas(select, selected) {
   const view = $("pedigree"),
     space = $("treeSpace"),
     nodes = new Map(),
@@ -59,6 +59,43 @@ function familyCanvas(select) {
     x = 0,
     y = 0,
     z = 1;
+  const narrow = matchMedia("(max-width: 520px)");
+  let listed = false,
+    current,
+    selection;
+  narrow.addEventListener("change", () => {
+    if (!current) return;
+    const last = selection;
+    show(current);
+    if (last) highlight(...last);
+  });
+  const description = view.getAttribute("aria-label");
+  function setList(next) {
+    listed = next;
+    view.classList.toggle("roster", next);
+    view.setAttribute(
+      "aria-label",
+      next ? "Danh sách thành viên" : description,
+    );
+    $("listView").setAttribute("aria-pressed", next);
+    $("chartView").setAttribute("aria-pressed", !next);
+    $("chartTools").hidden = next;
+    space.classList.remove("move");
+    view.scrollTop = 0;
+    if (next) {
+      const node = nodes.get(selected());
+      if (node && node.offsetTop + node.offsetHeight > view.clientHeight)
+        center(selected());
+    } else fit(false);
+  }
+  $("listView").onclick = () => setList(true);
+  $("chartView").onclick = () => setList(false);
+  function locate(id) {
+    setList(false);
+    center(id, false);
+    view.focus({ preventScroll: true });
+    view.scrollIntoView({ block: "nearest" });
+  }
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const pair = (a, b) => (a < b ? a + "-" + b : b + "-" + a);
   const touch = new Map();
@@ -80,6 +117,13 @@ function familyCanvas(select) {
     $("scale").textContent = Math.round(z * 100) + "%";
   }
   function center(id, animate = true) {
+    if (listed) {
+      const node = nodes.get(id);
+      if (node)
+        view.scrollTop =
+          node.offsetTop - (view.clientHeight - node.offsetHeight) / 2;
+      return;
+    }
     const point = layout.points.get(id);
     if (!point) return;
     z = Math.max(z, 0.79);
@@ -88,7 +132,7 @@ function familyCanvas(select) {
     paint(animate);
   }
   function fit(animate = true) {
-    if (!layout) return;
+    if (!layout || listed) return;
     z = Math.min(
       1.12,
       (view.clientWidth - 12) / layout.width,
@@ -112,10 +156,14 @@ function familyCanvas(select) {
     paint();
   }
   function show(tree) {
+    current = tree;
+    selection = null;
     const { byId } = tree;
     const prev = layout;
-    layout = familyLayout(tree);
-    const { points, width, height } = layout;
+    layout = familyLayout(tree, narrow.matches);
+    $("listView").disabled = !tree.byId.size;
+    if (!tree.byId.size && listed) setList(false);
+    const { points, width, height, step } = layout;
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("width", width);
     svg.setAttribute("height", height);
@@ -131,7 +179,7 @@ function familyCanvas(select) {
         y2 = q.y - 64,
         mid = (y1 + y2) / 2;
       const d = partner
-        ? Math.abs(q.x - p.x) === 166 && p.y === q.y
+        ? Math.abs(q.x - p.x) === step && p.y === q.y
           ? `M${p.x} ${p.y}H${q.x}`
           : `M${p.x} ${p.y} C${p.x} ${p.y - 115} ${q.x} ${q.y - 115} ${q.x} ${q.y}`
         : `M${p.x} ${y1} C${p.x} ${mid + 9} ${q.x} ${mid - 9} ${q.x} ${y2}`;
@@ -141,14 +189,23 @@ function familyCanvas(select) {
       svg.append(path);
       edges.set(pair(a, b), path);
     }
-    for (const [id, p] of byId) {
-      const pt = points.get(id);
+    // Reuse the same buttons, in visual order, for both views.
+    let previousY,
+      generation = 0;
+    for (const [id, pt] of points) {
+      const p = byId.get(id);
+      if (previousY !== pt.y) {
+        previousY = pt.y;
+        const heading = document.createElement("h3");
+        heading.append(label("span", "Thế hệ"), " " + ++generation);
+        space.append(heading);
+      }
       p.parents.forEach((a) => edge(a, id));
       if (p.partner && id < p.partner) edge(id, p.partner, true);
       const el = document.createElement("button");
       el.value = id;
       el.className = "node";
-      el.style.left = pt.x - 69 + "px";
+      el.style.left = pt.x - (narrow.matches ? 52 : 69) + "px";
       el.style.top = pt.y - 64 + "px";
       el.style.setProperty(
         "--lag",
@@ -160,7 +217,10 @@ function familyCanvas(select) {
         label("span", dates(p) || "Thành viên " + id),
       );
       el.title = p.name + " · #" + id;
-      el.onclick = () => select(id, z < 0.56);
+      el.onclick = () => {
+        select(id, !listed && z < 0.56);
+        if (listed && $("quickProfile").offsetHeight) $("quickProfile").click();
+      };
       el.onfocus = () => {
         if (el.matches(":focus-visible")) center(id);
       };
@@ -171,6 +231,7 @@ function familyCanvas(select) {
     else paint();
   }
   function highlight(anchor, active, trail) {
+    selection = [anchor, active, trail];
     const links = new Set();
     for (let i = 1; i < trail.length; i++)
       links.add(pair(trail[i - 1], trail[i]));
@@ -187,7 +248,7 @@ function familyCanvas(select) {
   view.addEventListener(
     "wheel",
     (e) => {
-      if (!e.ctrlKey && !e.metaKey) return;
+      if (listed || (!e.ctrlKey && !e.metaKey)) return;
       e.preventDefault();
       const r = view.getBoundingClientRect();
       zoom(Math.exp(-e.deltaY * 0.004), e.clientX - r.left, e.clientY - r.top);
@@ -198,7 +259,7 @@ function familyCanvas(select) {
   let moved = false,
     origin;
   view.onpointerdown = (e) => {
-    if (e.button !== 0 || !layout.points.size) return;
+    if (listed || e.button !== 0 || !layout.points.size) return;
     origin = { x: e.clientX, y: e.clientY };
     touch.set(e.pointerId, origin);
     moved = touch.size > 1;
@@ -244,6 +305,7 @@ function familyCanvas(select) {
     true,
   );
   view.onkeydown = (e) => {
+    if (listed) return;
     const offset = {
       ArrowLeft: [48, 0],
       ArrowRight: [-48, 0],
@@ -261,7 +323,7 @@ function familyCanvas(select) {
     e.preventDefault();
   };
   new ResizeObserver(() => fit(false)).observe(view);
-  return { show, highlight, center, fit };
+  return { show, highlight, center, fit, locate };
 }
 
 export { familyCanvas };

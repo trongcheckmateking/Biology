@@ -2,6 +2,9 @@
 
 ## Đang chờ duyệt
 
+- Trang chủ có lối tắt, kết quả tìm kiếm có liên kết nhanh và mục lục cho phép thu gọn từng nhóm. Giao diện sức khỏe và bản tin tải khi sử dụng.
+- Gia phả hỗ trợ xem danh sách theo thế hệ, định vị người làm mốc và thêm thành viên theo quan hệ với người đang chọn. Dữ liệu gia phả tiếp tục dùng định dạng cũ.
+
 - Atlas có chế độ phóng rộng giữ nguyên góc nhìn và tiến trình phát. Màn hình toàn thân tách phần mô phỏng, điều khiển lớp và tài liệu. Thanh bên trên điện thoại có nút đóng và hỗ trợ điều hướng bằng bàn phím.
 
 - Mô hình toàn thân dùng lưới giải phẫu Atlas, mô phỏng chuyển động tay chân và đồng bộ tim, phổi, cơ hoành ở bốn trạng thái. Có thể mở cửa sổ giải phẫu, quan sát cận cảnh, chọn bảy nhóm cấu trúc, tua và gửi liên kết. Bổ sung năm bài tổng quan liên quan, trong đó bốn bài mới, và hướng dẫn của NHLBI. Có bản đọc bằng tiếng Việt, Anh, Trung và Nga.

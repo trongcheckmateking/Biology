@@ -1,7 +1,14 @@
 import { confirmAction } from "../../core/language.ts";
 import { portrait } from "../../ui/portraits.js";
 import { $, button } from "./family-elements.js";
-export function createEditor({ getTree, fill, record, commit, graph }) {
+export function createEditor({
+  getTree,
+  getSelected,
+  fill,
+  record,
+  commit,
+  graph,
+}) {
   let child = null,
     editing = null,
     style = 0;
@@ -16,28 +23,58 @@ export function createEditor({ getTree, fill, record, commit, graph }) {
     return n;
   }
   function editor(p = null, link) {
-    child = link?.child ?? null;
-    const parent = link?.parent;
+    child = null;
 
     editing = p?.id ?? null;
     style = p?.style ?? 0;
     $("formError").textContent = "";
-    $("editing").textContent = p
-      ? "Sửa hồ sơ #" + p.id
-      : child
-        ? "Thêm cha mẹ"
-        : parent
-          ? "Thêm con"
-          : link?.partner
-            ? "Thêm bạn đời"
-            : "Thêm thành viên";
+    $("editing").textContent = p ? "Sửa hồ sơ #" + p.id : "Thêm thành viên";
     $("storePerson").textContent = p ? "Lưu thay đổi" : "Thêm vào cây";
     $("removePerson").hidden = !p;
     for (const key of fields)
       $(key).value = p?.[key === "alias" ? "name" : key] ?? "";
-    fill($("parent1"), parent ?? p?.parents[0], editing ?? 0);
+    fill($("parent1"), p?.parents[0], editing ?? 0);
     fill($("parent2"), p?.parents[1], editing ?? 0);
-    fill($("partner"), link?.partner ?? p?.partner, editing ?? 0, true);
+    fill($("partner"), p?.partner, editing ?? 0, true);
+    const related = getTree().byId.get(getSelected());
+    const choice = $("kinPreset");
+    $("linkChoice").hidden = !!p || !related;
+    $("parent1").disabled = $("partner").disabled = false;
+    choice.onchange = null;
+    if (!p && related) {
+      $("linkChoice").querySelector("bdi").textContent =
+        related.name + " · #" + related.id;
+      choice.querySelector('[value="parent"]').disabled =
+        related.parents.length >= 2;
+      choice.querySelector('[value="partner"]').disabled = !!related.partner;
+      choice.value = link?.child
+        ? "parent"
+        : link?.parent
+          ? "child"
+          : link?.partner
+            ? "partner"
+            : "";
+      const saved = {};
+      // Only manage the field supplied by the chosen relationship. Restore
+      // any previous manual input when the user changes their mind.
+      choice.onchange = () => {
+        const next = choice.value;
+        child = next === "parent" ? related.id : null;
+        for (const [key, role] of [
+          ["parent1", "child"],
+          ["partner", "partner"],
+        ]) {
+          const field = $(key);
+          if (field.disabled) field.value = saved[key];
+          field.disabled = role === next;
+          if (field.disabled) {
+            saved[key] = field.value;
+            field.value = related.id;
+          }
+        }
+      };
+      choice.onchange();
+    }
     function paint() {
       for (const [i, el] of [...$("looks").children].entries())
         el.setAttribute("aria-pressed", style === i);

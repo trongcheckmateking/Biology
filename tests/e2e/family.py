@@ -95,7 +95,21 @@ def family(page):
     assert page.locator(".node").count() == 9
     assert page.inner_text("#address strong") == "ông ngoại"
     assert page.inner_text("#address span") == "Xưng cháu"
+    page.click("#listView")
+    assert page.locator("#pedigree.roster h3").count() == 3
+    assert page.locator(".roster .node").count() == 9
+    page.click('.roster .node[value="8"]')
+    assert page.inner_text("#profile h2") == "Khánh"
+    assert page.inner_text("#address strong") == "cậu"
+    page.click("#onTree")
+    assert page.get_attribute("#chartView", "aria-pressed") == "true"
+    assert page.get_attribute('.node[value="8"]', "aria-pressed") == "true"
+    page.click("#locate")
+    assert page.input_value("#anchor") == "5"
+    page.click("#fit")
+    page.click('.node[value="1"]')
     page.click("#addChild")
+    assert page.input_value("#kinPreset") == "child"
     assert "1" in [page.input_value("#parent1"), page.input_value("#parent2")]
     page.click("#cancelEdit")
     page.click('.node[value="6"]')
@@ -119,6 +133,12 @@ def family(page):
         assert page.inner_text("#address > span bdi") == "con"
         assert page.inner_text("#profile h2") == "Dương"
     page.click("#newPerson")
+    assert page.input_value("#kinPreset") == ""
+    page.select_option("#parent1", "5")
+    page.select_option("#kinPreset", "child")
+    assert page.input_value("#parent1") == "4" and page.is_disabled("#parent1")
+    page.select_option("#kinPreset", "")
+    assert page.input_value("#parent1") == "5" and page.is_enabled("#parent1")
     page.fill("#alias", "Mai")
     page.fill("#year", "1990")
     page.fill("#bio", "Kỷ niệm <b>ở Huế</b>")
@@ -147,7 +167,9 @@ def family(page):
     data = file.value.path().read_bytes()
     assert json.loads(data)["terms"][0]["call"] == "tía"
     page.on("dialog", lambda dialog: dialog.accept())
+    page.click("#listView")
     page.click("#blank")
+    assert page.is_disabled("#listView") and page.is_visible("#startTree")
     assert page.locator(".node").count() == 0
     for payload, length in [
         (data, 10),

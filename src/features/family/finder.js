@@ -18,7 +18,9 @@ export function createFinder(getTree, optionName, select) {
       ...results.map((p) =>
         button(optionName(p), () => {
           hideList();
+          find.blur();
           select(p.id, true);
+          $("pedigree").focus({ preventScroll: true });
         }),
       ),
     );
@@ -32,10 +34,20 @@ export function createFinder(getTree, optionName, select) {
       list.querySelector("button")?.focus();
     }
   };
+  list.onkeydown = (event) => {
+    const target = event.target;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      target.nextElementSibling?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      (target.previousElementSibling ?? find).focus();
+    }
+  };
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !list.hidden) {
+      find.focus();
       hideList();
-      find.blur();
     }
   });
   for (const event of ["pointerdown", "focusin"])

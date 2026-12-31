@@ -15,7 +15,9 @@ function initFamily() {
     active = 1,
     dirty = false,
     example = true;
-  const graph = familyCanvas(select);
+  const graph = familyCanvas(select, () => active);
+  $("locate").onclick = () => graph.locate(tree.anchor);
+  $("onTree").onclick = () => graph.locate(active);
   const optionName = (p) =>
     p.name + (p.year ? " · " + p.year : "") + " (#" + p.id + ")";
   const record = () => kinship.serialize(tree);
@@ -72,7 +74,10 @@ function initFamily() {
       " tầng";
     $("region").value = tree.region;
     fill($("anchor"), tree.anchor);
-    $("anchor").disabled = $("findPerson").disabled = !tree.byId.size;
+    $("locate").disabled =
+      $("anchor").disabled =
+      $("findPerson").disabled =
+        !tree.byId.size;
     $("startTree").hidden = !!tree.byId.size;
     hideList();
     graph.show(tree);
@@ -99,6 +104,7 @@ function initFamily() {
   const hideList = createFinder(() => tree, optionName, select);
   const editor = createEditor({
     getTree: () => tree,
+    getSelected: () => active,
     fill,
     record,
     commit,

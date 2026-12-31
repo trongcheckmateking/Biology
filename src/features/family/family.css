@@ -218,27 +218,6 @@ aside {
   padding: 12px 17px;
   flex-wrap: wrap;
 }
-.toolbar {
-  border-bottom: 1px solid var(--line);
-}
-.toolbar label {
-  white-space: nowrap;
-}
-#anchor {
-  width: min(35%, 255px);
-  flex: auto;
-}
-.lookup {
-  position: relative;
-  width: min(38%, 260px);
-  margin-left: auto;
-}
-.lookup > span {
-  position: absolute;
-  left: 11px;
-  top: 12px;
-  pointer-events: none;
-}
 #findPerson {
   padding-left: 35px;
 }
@@ -713,13 +692,6 @@ form .actions {
   .viewbar {
     justify-content: center;
   }
-  .lookup {
-    width: 100%;
-  }
-  #anchor {
-    width: auto;
-    flex: 1;
-  }
   .heading {
     margin-top: 16px;
   }
@@ -795,15 +767,6 @@ form .actions {
     padding: 6px 8px;
     font-size: 15px;
   }
-  .toolbar {
-    gap: 5px 10px;
-  }
-  .lookup {
-    width: 40%;
-  }
-  #anchor {
-    width: 40%;
-  }
   .hint {
     display: none;
   }
@@ -851,32 +814,11 @@ form .actions {
   .top .logo svg {
     display: block;
   }
-  .toolbar {
-    font-size: 15px;
-    padding: 8px;
-  }
-  .toolbar label {
-    white-space: normal;
-    width: auto;
-    line-height: 1.1;
-  }
-  .lookup {
-    width: 39%;
-  }
-  #anchor,
-  #findPerson {
-    padding-inline: 7px;
-  }
-  .lookup > span {
-    display: none;
-  }
   .heading .actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .heading .actions svg {
-    display: none;
-  }
+
   .heading .actions button {
     padding-inline: 7px;
   }
@@ -1056,21 +998,5 @@ form .actions {
     font-size: 15px;
     justify-content: center;
     padding-inline: 4px;
-  }
-  .toolbar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .toolbar .lookup {
-    grid-row: 1;
-    grid-column: 1/-1;
-    width: 100%;
-  }
-  #anchor {
-    width: 100%;
-    max-width: 100%;
-  }
-  .toolbar label {
-    font-size: 16px;
   }
 }

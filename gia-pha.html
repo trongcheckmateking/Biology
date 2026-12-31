@@ -10,6 +10,7 @@
     <title>Gia phả · BioRoots</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="src/features/family/family.css" />
+    <link rel="stylesheet" href="src/features/family/views.css" />
     <link rel="stylesheet" href="src/ui/tool-theme.css" />
   </head>
   <body>
@@ -57,14 +58,29 @@
         </div>
       </div>
       <p id="treeGuide">
-        Chọn một người để xem hồ sơ và thêm người thân. Chọn Cây mới để bắt đầu
-        với gia đình bạn.
+        Chọn một người để xem cách xưng hô hoặc tạo cây mới cho gia đình bạn.
       </p>
       <div class="workspace">
         <div class="canvasPanel">
           <div class="toolbar">
-            <label for="anchor">Người làm mốc</label
-            ><select id="anchor"></select>
+            <div class="switchViews" role="group" aria-label="Hiển thị gia phả">
+              <button
+                id="chartView"
+                data-icon="git-fork"
+                aria-pressed="true"
+                aria-controls="pedigree"
+              >
+                Sơ đồ
+              </button>
+              <button
+                id="listView"
+                data-icon="list"
+                aria-pressed="false"
+                aria-controls="pedigree"
+              >
+                Danh sách
+              </button>
+            </div>
             <div class="lookup">
               <span data-icon="search"></span
               ><input
@@ -77,6 +93,16 @@
               />
               <div id="peopleList" hidden></div>
             </div>
+          </div>
+          <div class="anchorRow">
+            <label for="anchor">Người làm mốc</label>
+            <select id="anchor"></select>
+            <button
+              id="locate"
+              data-icon="focus"
+              aria-label="Tìm người làm mốc"
+              title="Tìm người làm mốc"
+            ></button>
           </div>
           <div
             id="pedigree"
@@ -132,7 +158,7 @@
           >
             <strong translate="no"></strong><span>Hồ sơ ↓</span>
           </button>
-          <div class="viewbar">
+          <div id="chartTools" class="viewbar">
             <span class="hint"
               >Kéo để di chuyển · Chọn một chân dung để xem hồ sơ</span
             >
@@ -144,6 +170,9 @@
         </div>
         <aside aria-label="Hồ sơ và cách xưng hô">
           <div id="profile" tabindex="-1"></div>
+          <button type="button" id="onTree" data-icon="map-pin">
+            Xem trên cây
+          </button>
           <div id="noProfile" hidden>
             <h2>Bắt đầu từ một người</h2>
             <p>
@@ -293,6 +322,15 @@
           <button type="button" id="cancelEdit">Đóng ×</button>
         </div>
         <div id="looks" aria-label="Chọn ảnh minh họa"></div>
+        <label id="linkChoice" hidden>
+          <span>Quan hệ với</span> <bdi translate="no"></bdi>
+          <select id="kinPreset">
+            <option value="">Tự chọn bên dưới</option>
+            <option value="parent">Là cha hoặc mẹ</option>
+            <option value="child">Là con</option>
+            <option value="partner">Là bạn đời</option>
+          </select>
+        </label>
         <div class="pair">
           <label
             >Họ tên hoặc bí danh<input id="alias" required maxlength="80"

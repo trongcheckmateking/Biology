@@ -22,6 +22,7 @@ export function showProfile({
   const actions = $("relations");
   actions.replaceChildren();
   actions.hidden = !p;
+  $("onTree").hidden = !p;
   $("noProfile").hidden = !!p;
   $("addressPane").hidden = !p;
   quickProfile.hidden = !p;
