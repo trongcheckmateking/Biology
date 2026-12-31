@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Hãy dùng trình đơn của trình duyệt để cài đặt.": "请通过浏览器菜单安装。",
+    "Cài BioRoots": "安装 BioRoots",
+    "Khi bật, chuyển tab hoặc ứng dụng sẽ khóa hồ sơ và đăng xuất tài khoản đồng bộ. Hãy lưu thay đổi trước.": "开启后，切换标签页或应用会锁定个人资料并退出同步账号。请先保存更改。",
+    "Bật": "开启",
+    "Tắt": "关闭",
+    "Khóa hồ sơ khi rời tab": "离开标签页时锁定个人资料",
     "Minh họa mô hình ABO thông thường, không xét Rh hay biến thể hiếm. Không dùng để xác định huyết thống hoặc chọn máu truyền.": "常见 ABO 模型，不含 Rh 或罕见变异。不能用于鉴定亲缘或输血选血。",
     "Chọn hai kiểu gen giả định. A và B đồng trội, O lặn. Một nhóm máu có thể ứng với nhiều kiểu gen.": "选择两个假设的基因型。A 和 B 共显性，O 隐性。同一血型可能对应不同基因型。",
     "Di truyền nhóm máu ABO": "ABO 血型遗传",

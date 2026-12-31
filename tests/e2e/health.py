@@ -163,7 +163,20 @@ def health(page):
     page.click('[data-panel="account"]')
     assert page.inner_text("#currentUser") == "Người dùng mẫu"
     page.select_option('[name="lock"]', "1")
+    page.select_option('[name="backgroundLock"]', "on")
     page.keyboard.press("Escape")
+    page.evaluate("""() => {
+        Object.defineProperty(document, 'hidden', {value:true,configurable:true})
+        document.dispatchEvent(new Event("visibilitychange"))
+        delete document.hidden
+        document.dispatchEvent(new Event("visibilitychange"))
+    }""")
+    local_login(page)
+    assert not page.locator("#avatar img, #miniAvatar img").count()
+    page.fill("#username", "testguest")
+    page.fill("#password", password)
+    page.click("#loginForm .primary")
+    page.wait_for_selector("#avatar img")
     page.clock.fast_forward(61000)
     local_login(page)
     assert not page.locator("#avatar img, #miniAvatar img").count()

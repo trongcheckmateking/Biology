@@ -29,7 +29,12 @@ export function mount(page: HTMLElement, kind: string) {
     if (!current) return;
     clearTimeout(timer);
     const delay = remaining();
-    if (delay <= 0) reset();
+    if (
+      delay <= 0 ||
+      (document.hidden &&
+        document.documentElement.dataset.backgroundLock === "on")
+    )
+      reset();
     else timer = window.setTimeout(reset, delay);
   }
   function touch() {

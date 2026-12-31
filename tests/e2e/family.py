@@ -55,6 +55,11 @@ def collateral_terms(page):
 def family(page):
     page.click("#openFamily")
     page.wait_for_selector(".node")
+    page.click("#showTimeline")
+    page.fill("#timeSearch", "1948")
+    assert page.locator("#events button").count() == 1
+    assert "An" in page.inner_text("#events")
+    page.click("#closeTimeline")
     collateral_terms(page)
     assert page.evaluate("""() => {
         const member=(id,gender,year,parents=[],partner=null)=>({id,name:String(id),gender,year,parents,partner})

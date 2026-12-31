@@ -13,6 +13,11 @@ export function start(reader: Reader) {
   const expires = last + 29 * 60000;
   let timer: number;
   function schedule(touched = false) {
+    if (
+      document.hidden &&
+      document.documentElement.dataset.backgroundLock === "on"
+    )
+      return signOut();
     clearTimeout(timer);
     const choice = document.documentElement.dataset.lock;
     const minutes = choice === "1" || choice === "5" ? Number(choice) : 10;

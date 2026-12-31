@@ -86,6 +86,12 @@ def discovery(page):
     assert page.inner_text("#selection strong") == "Tâm thất trái"
     assert page.input_value("#depth") == "40"
     assert page.url.endswith("atlas.html?organ=heart&inside=1")
+    page.click("#oblique summary")
+    page.locator("#tiltA").press("ArrowRight")
+    assert page.evaluate("window.__test.meshes.heart.material.userData.sectionPlane.value.x>0")
+    page.click("#straighten")
+    assert page.input_value("#tiltA") == "0"
+    page.click("#oblique summary")
     fitted = page.evaluate("window.__test.camera.zoom")
     page.click("#plus")
     page.click("#recenter")

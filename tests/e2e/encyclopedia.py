@@ -108,6 +108,9 @@ def encyclopedia(page, url):
         "OK · 60 illustrated exhibits, 180 parts, isolate, restore and per-note sources",
         flush=True,
     )
+    page.click("#exampleQuestion")
+    page.wait_for_selector('.answerCard a[href*="state=run"]')
+    assert page.url.endswith("#s/")
     page.fill("#q", "đột quỵ")
     page.wait_for_selector('.healthCard a[href="tel:115"]')
     assert not page.locator('.more a[href="#t/hanhvi"]').count()

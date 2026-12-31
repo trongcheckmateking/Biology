@@ -50,6 +50,8 @@ function settings() {
         <a id="manageAccount" href="#ho-so"></a>
         <p id="accountInfo"></p>
         <label class="settingLine">Tự khóa khi không hoạt động<select name="lock"><option value="1">1 phút</option><option value="5">5 phút</option><option value="10">10 phút</option></select></label>
+        <label class="settingLine">Khóa hồ sơ khi rời tab<select name="backgroundLock"><option value="off">Tắt</option><option value="on">Bật</option></select></label>
+        <p>Khi bật, chuyển tab hoặc ứng dụng sẽ khóa hồ sơ và đăng xuất tài khoản đồng bộ. Hãy lưu thay đổi trước.</p>
         <button class="endSession">Đăng xuất</button>
       </section>
       <section data-pane="data">
@@ -57,6 +59,7 @@ function settings() {
         <div class="settingLine"><b id="bookCount"></b><button class="clearSaved">Xóa dấu trang</button></div>
         <p id="savedInfo"></p>
         <div class="settingLine"><b>Đọc ngoại tuyến</b><button class="saveOffline">Lưu thư viện</button></div>
+        <button class="installApp" hidden>Cài BioRoots</button>
         <p class="libraryStatus" role="status"></p>
       </section>
       <div class="notice" role="status"></div>
@@ -131,7 +134,7 @@ export function setupSettings(bookmarks) {
             String(btn.dataset[key] === root.dataset[key]),
           ),
         );
-    for (const key of ["size", "font", "lock"])
+    for (const key of ["size", "font", "lock", "backgroundLock"])
       find('[name="' + key + '"]').value = root.dataset[key];
     find('[name="motion"]').checked = root.dataset.motion === "reduce";
   }
@@ -244,6 +247,24 @@ export function setupSettings(bookmarks) {
   });
   offline();
   find(".saveOffline").onclick = () => save.click();
+  const install = find(".installApp");
+  const clearPrompt = () => {
+    install.hidden = true;
+    install.onclick = null;
+  };
+  window.addEventListener("beforeinstallprompt", (event) => {
+    if (!event.prompt) return;
+    event.preventDefault();
+    install.hidden = false;
+    install.onclick = () => {
+      clearPrompt();
+      event.prompt().catch(() => {
+        find(".libraryStatus").textContent =
+          "Hãy dùng trình đơn của trình duyệt để cài đặt.";
+      });
+    };
+  });
+  window.addEventListener("appinstalled", clearPrompt);
   find(".endSession").onclick = () => {
     dialog.close();
     logout();
