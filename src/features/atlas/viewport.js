@@ -1,6 +1,28 @@
 import { detailRatio } from "../../ui/resolution.ts";
 import * as T from "three";
 import { stopView } from "../../ui/ui.js";
+const closeViews = new Set([
+  "neuron",
+  "nerve",
+  "reflex",
+  "stretch",
+  "cord",
+  "autonomic",
+]);
+// The body viewport reserves clearance for its caption and controls in CSS.
+// Fit the long axis to the current pose, including tall phone screens.
+function cameraHeight(mode, sample, ratio, lyingDown) {
+  if (mode === 4) {
+    if (sample === "body")
+      return lyingDown
+        ? Math.max(1.1, 2.095 / ratio)
+        : Math.max(2.09, 1.07 / ratio);
+    return Math.max(closeViews.has(sample) ? 1.94 : 2.86, 2.94 / ratio);
+  }
+  return mode === 1
+    ? Math.max(2.65, 2.72 / ratio)
+    : Math.max(1.06, 0.44 / ratio);
+}
 export function createViewport(ctx) {
   const { canvas, camera, body, pivot, meshes, scene, $ } = ctx;
   let dirty = false;
@@ -26,31 +48,12 @@ export function createViewport(ctx) {
       canvas.height !== Math.floor(h * renderer.getPixelRatio())
     )
       renderer.setSize(w, h, false);
-    camera.top =
-      ctx.mode === 4 && $("specimen").value === "body"
-        ? Math.max(
-            2.14 / ratio,
-            matchMedia("(max-width: 740px)").matches
-              ? 2.11
-              : Math.max(2.4, 1.97 / Math.max(0.52, 1 - 132 / h)),
-          )
-        : ctx.mode === 4
-          ? Math.max(
-              [
-                "neuron",
-                "nerve",
-                "reflex",
-                "stretch",
-                "cord",
-                "autonomic",
-              ].includes($("specimen").value)
-                ? 1.94
-                : 2.86,
-              2.94 / ratio,
-            )
-          : ctx.mode === 1
-            ? Math.max(2.65, 2.72 / ratio)
-            : Math.max(1.06, 0.44 / ratio);
+    camera.top = cameraHeight(
+      ctx.mode,
+      $("specimen").value,
+      ratio,
+      ctx.lyingDown,
+    );
     camera.bottom = -camera.top;
     camera.right = ratio * camera.top;
     camera.left = -camera.right;

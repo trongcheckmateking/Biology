@@ -128,8 +128,12 @@ function createSections(ctx) {
     while (hidden.includes(i));
     select(i);
   }
-  ctx.$("previousLayer").onclick = () => step(-1);
-  ctx.$("nextLayer").onclick = () => step(1);
+  function browseLayer(direction) {
+    step(direction);
+    if (id === "body") body.showLayer();
+  }
+  ctx.$("previousLayer").onclick = () => browseLayer(-1);
+  ctx.$("nextLayer").onclick = () => browseLayer(1);
   ctx.$("fadeOthers").onclick = () => {
     fade = !fade;
     show();
@@ -146,6 +150,7 @@ function createSections(ctx) {
       block: model.scenario.block,
       branch: model.scenario.branch,
       state: model.scenario.state,
+      pane: model.scenario.pane,
       window: model.scenario.window,
     };
   }
@@ -171,8 +176,11 @@ function createSections(ctx) {
     model.spread(+ctx.$("spread").value / 100);
     ctx.draw();
   };
-  ctx.$("openBody").onclick = () => open("body");
-  ctx.$("openSheets").onclick = () =>
+  const showingBody = () => ctx.mode === 4 && id === "body" && model;
+  ctx.$("openBody").onclick = () =>
+    showingBody() ? body.navigate("motion") : open("body");
+  ctx.$("openSheets").onclick = () => {
+    if (showingBody()) return body.navigate("layers");
     open(
       ctx.mode === 1
         ? forTopic(ctx.study.topic)
@@ -180,6 +188,7 @@ function createSections(ctx) {
           ? id
           : ctx.key,
     );
+  };
   ctx.$("specimen").onchange = (e) => open(e.target.value);
   ctx.$("toCourse").onclick = () => ctx.study.openCourse(current().topic);
   function showReference(layer) {
@@ -276,8 +285,10 @@ function createSections(ctx) {
         .flatMap((g) => g.children.filter((o) => o.visible)),
       false,
     )[0];
-    if (hit) select(hit.object.userData.layer, twice);
-    else if (twice) ctx.home();
+    if (hit) {
+      select(hit.object.userData.layer, twice);
+      if (id === "body") body.showLayer();
+    } else if (twice) ctx.home();
   }
   function destroy() {
     playback.show(null);

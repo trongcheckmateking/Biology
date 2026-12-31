@@ -67,6 +67,7 @@ function createGallery({ groups, allTopics, arrow, byId }) {
       <div><h1>Bộ sưu tập 3D</h1><p>Chọn một mẫu để xoay, tách từng phần và đọc thêm về cấu trúc đang quan sát.</p></div>
       <a class="surprise" data-icon="shuffle" href="#t/${topics[Math.floor(Math.random() * topics.length)].id}">Ngẫu nhiên</a>
      </div>
+     ${domain === null || domain === byId.tim.g || domain === byId.vandong.g ? '<a class="motionEntry" href="atlas.html?sheet=body"><span data-icon="activity"></span>Mô phỏng toàn thân ' + arrow + "</a>" : ""}
      <div class="galleryTools">
        <label><span data-icon="layers"></span><select id="galleryDomain" aria-label="Nhóm lĩnh vực"><option value="">Tất cả lĩnh vực</option>${options.join("")}</select></label>
        <strong role="status">${cube} ${topics.length}</strong>

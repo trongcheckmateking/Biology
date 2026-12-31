@@ -1,4 +1,6 @@
 import * as T from "three";
+import { Footprints, Armchair, MoonStar, Zap } from "lucide";
+import { icon } from "../../ui/icons.js";
 import { signals } from "./body-state.js";
 import { stateNotes, validState } from "./body-notes.js";
 
@@ -10,6 +12,28 @@ export function bodyGuide(ctx, refresh, playback) {
   const cursor = panel.querySelector("line");
   const cut = $("bodyCut");
   let scenario, chestZoom;
+  const tabs = [...$("bodyTabs").children];
+  const names = Object.fromEntries(
+    modes.map((button) => [button.dataset.state, button.textContent.trim()]),
+  );
+  const pictograms = {
+    run: Footprints,
+    rest: Armchair,
+    sleep: MoonStar,
+    stress: Zap,
+  };
+  for (const mode of modes) icon(mode, pictograms[mode.dataset.state]);
+  function switchPane(pane) {
+    scenario.pane = pane;
+    $("sections").dataset.pane = pane;
+    for (const tab of tabs)
+      tab.setAttribute("aria-pressed", tab.dataset.pane === pane);
+  }
+  for (const tab of tabs) tab.onclick = () => switchPane(tab.dataset.pane);
+  function showLayer() {
+    if (scenario.pane === "motion") switchPane("layers");
+    if (!$("wideModel").open && window.scrollY > 0) window.scrollTo(0, 0);
+  }
   function chart() {
     for (const [index, key] of ["beat", "breath"].entries()) {
       const state = {};
@@ -24,6 +48,7 @@ export function bodyGuide(ctx, refresh, playback) {
         "aria-pressed",
         button.dataset.state === scenario.state,
       );
+    $("sectionCaption").firstElementChild.textContent = names[scenario.state];
     $("bodyNote").textContent = stateNotes[scenario.state];
     cut.setAttribute("aria-pressed", scenario.window);
   }
@@ -69,11 +94,21 @@ export function bodyGuide(ctx, refresh, playback) {
   }
   $("bodyChest").onclick = focusChest;
   return {
+    showLayer,
+    navigate(pane) {
+      ctx.closeMenu();
+      switchPane(pane);
+      window.scrollTo(0, 0);
+    },
     enter(id, options, pending) {
       panel.hidden = id !== "body";
-      if (panel.hidden) return;
+      if (panel.hidden) {
+        delete $("sections").dataset.pane;
+        return;
+      }
       chestZoom = undefined;
       scenario = options;
+      switchPane(pending?.pane ?? "motion");
       scenario.state = validState(pending?.state);
       scenario.window = pending?.window ?? true;
       chart();

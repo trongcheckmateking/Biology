@@ -233,6 +233,7 @@ def scales(page, url):
     page.mouse.click(*target)
     page.wait_for_selector('#sheetList button:first-child[aria-pressed="true"]')
     page.locator("#sheetList button").nth(3).click()
+    page.click('#bodyTabs [data-pane="motion"]')
     for state in ("run", "stress"):
         page.click(f'#bodyModes [data-state="{state}"]')
         assert page.url.endswith("?sheet=body&layer=4&state=" + state)
@@ -247,6 +248,33 @@ def scales(page, url):
     assert page.get_attribute("#bodyCut", "aria-pressed") == "false"
     assert page.get_attribute('[data-state="stress"]', "aria-pressed") == "true"
     assert page.inner_text("#layerNumber") == "4 / 7"
+    assert not page.is_visible("#peel")
+    page.click("#plus")
+    before = page.evaluate(pose)
+    page.click("#expandModel")
+    assert page.locator("#wideModel[open] canvas").count() == 1
+    page.locator("#wideModel #sectionCycle input").press("End")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#wideModel", state="hidden")
+    assert page.input_value("#sectionCycle input") == "1000"
+    assert page.evaluate(pose) == before
+    assert page.evaluate("document.activeElement.id") == "expandModel"
+    page.click('#bodyTabs [data-pane="read"]')
+    assert page.is_visible("#sectionInfo") and not page.is_visible("#bodyModes")
+    page.click("#openSheets")
+    assert page.is_visible("#peel") and page.is_visible("#sheetList")
+    page.click("#openBody")
+    viewport = page.viewport_size
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.wait_for_function("""() => {
+        const run = document.querySelector('#sectionCycle .run').getBoundingClientRect()
+        return run.height && run.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth
+    }""")
+    page.click("#menu")
+    page.click("#closeSidebar")
+    assert page.get_attribute("#menu", "aria-expanded") == "false"
+    page.set_viewport_size(viewport)
+    print("OK · expanded model, playback, body panels and mobile menu", flush=True)
     print("OK · body states, shared skeleton, cutaway, chest view and return links", flush=True)
     print("OK · autonomic branches, target selection, adrenal pathway and state restoration", flush=True)
     print("OK · spinal pathways, independent sensory and motor blocks and restored phases", flush=True)

@@ -1,4 +1,5 @@
 import * as T from "three";
+import { bindViewer } from "./viewer.js";
 import { layerIndex } from "./layer-link.js";
 import { atlas } from "./atlas.js";
 import { specimens } from "./specimens.js";
@@ -34,6 +35,7 @@ export function bindControls(
     update,
     isolate,
   } = ctx;
+  bindViewer(ctx);
   const ray = new T.Raycaster();
   $("plus").onclick = () => zoom(1.3);
   $("minus").onclick = () => zoom(1 / 1.3);
@@ -65,6 +67,10 @@ export function bindControls(
     const open = narrow.matches === document.body.classList.contains("fold");
     $("menu").setAttribute("aria-expanded", String(open));
   }
+  $("shade").onclick = $("closeSidebar").onclick = () => {
+    closeMenu();
+    $("menu").focus({ preventScroll: true });
+  };
   $("menu").onclick = () => {
     document.body.classList.toggle("fold");
     reflectMenu();
@@ -72,7 +78,7 @@ export function bindControls(
       $("sidebar")
         .querySelector(".current, [aria-current]")
         ?.scrollIntoView({ block: "nearest" });
-      $("sidebar").querySelector(".toHome").focus({ preventScroll: true });
+      $("closeSidebar").focus({ preventScroll: true });
     }
   };
   narrow.addEventListener("change", () => {
@@ -81,7 +87,22 @@ export function bindControls(
   });
   reflectMenu();
   document.addEventListener("keydown", (e) => {
+    if (!narrow.matches || !document.body.classList.contains("fold")) return;
     if (e.key === "Escape") closeMenu();
+    if (e.key !== "Tab") return;
+    const links = Array.from(
+      $("sidebar").querySelectorAll("a,button,select,summary"),
+    ).filter((el) => el.getClientRects().length && !el.disabled);
+    const first = links[0],
+      last = links.at(-1);
+    if (
+      e.shiftKey
+        ? document.activeElement === first
+        : document.activeElement === last
+    ) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
   });
   document.querySelector("main").addEventListener("click", (e) => {
     if (!e.target.closest("#menu")) closeMenu();

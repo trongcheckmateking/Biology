@@ -110,7 +110,7 @@ const iconMap = {
   "map-pin": MapPin,
 };
 function icon(target, name, text = target.textContent.trim(), after = false) {
-  const svg = createElement(iconMap[name]);
+  const svg = createElement(typeof name === "string" ? iconMap[name] : name);
   for (const [key, value] of Object.entries({
     width: 18,
     height: 18,

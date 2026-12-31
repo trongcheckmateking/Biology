@@ -31,11 +31,16 @@ def encyclopedia(page, url):
     page.click('.exTop a[href="#3d"]')
     page.wait_for_selector(".exGrid .exCard")
     assert page.locator(".exGrid .exCard").count() == COUNTS["topics"]
+    assert page.get_attribute(".motionEntry", "href") == "atlas.html?sheet=body"
+    page.select_option("#galleryDomain", "2")
+    page.wait_for_selector('.exGrid .exCard[href="#t/tim"]')
+    assert page.is_visible(".motionEntry")
     page.select_option("#galleryDomain", "3")
     page.wait_for_selector('.exGrid .exCard[href="#t/gene"]')
     page.wait_for_function("document.querySelectorAll('.exGrid .exCard').length === 6")
     assert page.input_value("#galleryDomain") == "3"
     assert page.url.endswith("#3d/3")
+    assert not page.is_visible(".motionEntry")
     assert page.locator(".exGrid .exCard").count() == COUNTS["entries"][3]
     page.click('.exCard[href="#t/gene"]')
     page.wait_for_selector(".exOpen")

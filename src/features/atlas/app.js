@@ -57,6 +57,9 @@ export function mountAtlas(renderer) {
     get study() {
       return study;
     },
+    get lyingDown() {
+      return sheets.model?.scenario.state === "sleep";
+    },
     get bounds() {
       return breathing.bounds ?? explore.bounds();
     },

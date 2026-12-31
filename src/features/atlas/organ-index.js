@@ -47,10 +47,11 @@ export function createOrganIndex(ctx, visit) {
         else links.append(a);
       }
       buttons[topic].after(links);
-      const panel = ctx.$("sidebar");
+      const panel = ctx.$("browseIndex");
       if (panel.clientHeight && links.offsetHeight) {
-        const top = buttons[topic].getBoundingClientRect().top;
-        const bottom = links.getBoundingClientRect().bottom;
+        const start = panel.getBoundingClientRect().top;
+        const top = buttons[topic].getBoundingClientRect().top - start;
+        const bottom = links.getBoundingClientRect().bottom - start;
         panel.scrollTop += Math.min(
           top - 6,
           Math.max(0, bottom - panel.clientHeight + 6),

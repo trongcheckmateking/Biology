@@ -22,8 +22,11 @@
     <link rel="stylesheet" href="src/ui/tool-theme.css" />
     <link rel="stylesheet" href="src/ui/safety.css" />
     <link rel="stylesheet" href="src/features/atlas/scales.css" />
+    <link rel="stylesheet" href="src/features/atlas/workspace.css" />
+    <link rel="stylesheet" href="src/features/atlas/body-guide.css" />
   </head>
   <body>
+    <button id="shade" tabindex="-1" aria-label="Đóng"></button>
     <aside id="sidebar">
       <a class="toHome" href="index.html" data-icon="arrow-left"
         >Bách khoa sự sống</a
@@ -34,6 +37,7 @@
           ><span id="localeCode" aria-hidden="true">VI</span
           ><select data-locale aria-label="Ngôn ngữ"></select
         ></label>
+        <button id="closeSidebar" data-icon="x" aria-label="Đóng"></button>
       </div>
       <span id="localeStatus" role="status"></span>
       <nav id="extras">
@@ -41,9 +45,28 @@
         <button id="openSheets" data-icon="layers" aria-pressed="false">
           Bóc lớp 3D
         </button>
-        <button id="openBody" data-icon="activity">
-          Cơ thể trong hoạt động
-        </button>
+        <button id="openBody" data-icon="activity">Mô phỏng toàn thân</button>
+      </nav>
+      <div id="browseIndex">
+        <div id="bodyIndex">
+          <small>HỆ CƠ QUAN</small>
+          <nav id="systems" aria-label="Khám phá theo hệ"></nav>
+        </div>
+        <details id="desk">
+          <summary><span data-icon="book-open">Góc học tập</span></summary>
+          <nav id="modes"></nav>
+          <div id="progress">
+            <span id="count"></span
+            ><progress
+              max="36"
+              value="0"
+              aria-label="Tiến độ tự kiểm tra"
+            ></progress>
+          </div>
+          <nav id="topics" aria-label="Chuyên đề học"></nav>
+        </details>
+      </div>
+      <nav id="atlasTools" aria-label="Công cụ">
         <button id="openTutor" data-icon="message-circle-question">
           Hỏi về cơ thể
         </button>
@@ -51,23 +74,6 @@
         <button id="openHerbs" data-icon="leaf">Dược liệu</button>
         <a data-icon="heart-pulse" href="circulation.html">Tim & hồng cầu</a>
       </nav>
-      <div id="bodyIndex">
-        <small>HỆ CƠ QUAN</small>
-        <nav id="systems" aria-label="Khám phá theo hệ"></nav>
-      </div>
-      <details id="desk">
-        <summary><span data-icon="book-open">Góc học tập</span></summary>
-        <nav id="modes"></nav>
-        <div id="progress">
-          <span id="count"></span
-          ><progress
-            max="36"
-            value="0"
-            aria-label="Tiến độ tự kiểm tra"
-          ></progress>
-        </div>
-        <nav id="topics" aria-label="Chuyên đề học"></nav>
-      </details>
     </aside>
     <main>
       <header>
@@ -143,11 +149,18 @@
               </select>
             </div>
             <div id="loading" role="status">Đang dựng mô hình tim…</div>
-            <div id="controls">
+            <div id="controls" role="group" aria-label="Góc nhìn">
               <button id="minus" data-icon="minus" aria-label="Thu nhỏ"></button
               ><button id="plus" data-icon="plus" aria-label="Phóng to"></button
               ><button id="reset">Toàn thân</button
               ><button id="flip" data-icon="rotate-3d">Xoay 180°</button>
+              <button
+                id="expandModel"
+                data-icon="maximize-2"
+                title="Phóng rộng mô hình"
+                aria-label="Phóng rộng mô hình"
+                aria-haspopup="dialog"
+              ></button>
             </div>
             <div id="hint"></div>
           </div>
@@ -177,6 +190,17 @@
           </nav>
           <div id="sections" hidden>
             <div id="bodyLab" hidden>
+              <div
+                id="bodyTabs"
+                role="group"
+                aria-label="Cơ thể trong hoạt động"
+              >
+                <button data-pane="motion" data-icon="activity">
+                  Mô phỏng
+                </button>
+                <button data-pane="layers" data-icon="layers">Các lớp</button>
+                <button data-pane="read" data-icon="book-open">Tìm hiểu</button>
+              </div>
               <div role="group" id="bodyModes" aria-label="Trạng thái cơ thể">
                 <button data-state="run">Chạy bộ</button>
                 <button data-state="rest">Nghỉ ngơi</button>
@@ -184,9 +208,13 @@
                 <button data-state="stress">Căng thẳng</button>
               </div>
               <div id="bodyViews">
-                <button id="bodyCut" aria-pressed="true">Mở bên trong</button>
-                <button id="bodyChest">Gần tim phổi</button>
-                <button id="bodyFit">Toàn thân</button>
+                <button id="bodyCut" data-icon="scan" aria-pressed="true">
+                  Bên trong
+                </button>
+                <button id="bodyChest" data-icon="heart-pulse">
+                  Gần tim phổi
+                </button>
+                <button id="bodyFit" data-icon="focus">Toàn thân</button>
               </div>
               <div id="bodyChart">
                 <span>Tim co</span><span>Hít vào</span>
@@ -481,6 +509,7 @@
         >
       </footer>
     </main>
+    <dialog id="wideModel" aria-label="Mô hình 3D tương tác"></dialog>
     <dialog id="herbDialog" aria-labelledby="herbTitle">
       <form method="dialog" class="bar">
         <h2 id="herbTitle">Thư viện dược liệu</h2>

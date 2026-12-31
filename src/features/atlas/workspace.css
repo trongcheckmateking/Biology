@@ -1,0 +1,504 @@
+/* Atlas shell and controls shared by the anatomical and tissue views. */
+:root {
+  --atlas-line: #d8e5df;
+  --atlas-soft: #f3f8f6;
+  --atlas-tint: #e1f3eb;
+  --atlas-accent: #0b624f;
+  --atlas-muted: #48615d;
+}
+:root[data-mode="dark"] {
+  --atlas-line: #35423e;
+  --atlas-soft: #101615;
+  --atlas-tint: #1b3b32;
+  --atlas-accent: #92e6ca;
+  --atlas-muted: #bfccc7;
+}
+#shade,
+#closeSidebar,
+body:not(.browsing, .sectioning) #expandModel {
+  display: none;
+}
+#sidebar {
+  width: clamp(240px, 18vw, 286px);
+  padding: 14px;
+  border-color: var(--atlas-line);
+  overflow-wrap: anywhere;
+}
+#sidebar .atlasBrand {
+  margin: 0 0 14px;
+  gap: 5px;
+}
+#sidebar .atlasBrand h2 {
+  font-size: 26px;
+}
+#sidebar .toHome {
+  font-size: 15px;
+  padding: 6px;
+  margin: 0 0 10px;
+}
+#sidebar #extras {
+  gap: 3px;
+  padding-bottom: 13px;
+  border-color: var(--atlas-line);
+}
+#sidebar #extras > .iconLabel {
+  padding: 9px 12px;
+  min-height: 43px;
+  gap: 12px;
+  font-size: 17px;
+  border-radius: 11px;
+}
+#sidebar #extras svg {
+  width: 20px;
+  height: 20px;
+}
+#sidebar #extras > .active {
+  color: var(--atlas-accent);
+  background: var(--atlas-tint);
+  box-shadow: inset 3px 0 var(--atlas-accent);
+}
+#browseIndex {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #75988b66 transparent;
+}
+#bodyIndex small {
+  margin: 18px 10px 9px;
+  color: var(--atlas-muted);
+}
+#sidebar #systems button {
+  min-height: 40px;
+}
+#sidebar #systemOrgans a {
+  min-height: 37px;
+}
+#sidebar #desk {
+  margin: 8px 0;
+  border-color: var(--atlas-line);
+}
+#sidebar #atlasTools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--atlas-line);
+  padding-top: 10px;
+  gap: 3px;
+}
+#sidebar #atlasTools .iconLabel {
+  font-size: 15px;
+  line-height: 1.15;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  gap: 6px;
+  color: inherit;
+}
+#atlasTools svg {
+  flex: none;
+  color: var(--atlas-accent);
+}
+@media (min-height: 640px) {
+  body:not(.fold) #sidebar {
+    flex-direction: column;
+  }
+  #sidebar {
+    overflow: hidden;
+  }
+  @media (min-width: 1051px) {
+    body:not(.fold) #sidebar {
+      display: flex;
+    }
+  }
+  @media (max-width: 1050px) {
+    .fold #sidebar {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .fold #sidebar {
+    width: min(90vw, 330px);
+    box-shadow: none;
+    left: 0;
+    top: 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  }
+  .fold #shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: #051b21a6;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fold #menu {
+    visibility: hidden;
+  }
+  html:has(.fold #sidebar) {
+    overflow: hidden;
+  }
+  #closeSidebar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--atlas-line);
+  }
+  #sidebar .atlasBrand {
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  #sidebar .atlasBrand h2 {
+    margin-right: auto;
+  }
+  #sidebar #systems button,
+  #sidebar #systemOrgans a,
+  #sidebar #extras > .iconLabel {
+    min-height: 44px;
+  }
+}
+@media (max-height: 639px) {
+  #sidebar #browseIndex {
+    overflow: visible;
+  }
+}
+
+#menu,
+#findPart {
+  min-height: 42px;
+}
+#menu {
+  min-width: 42px;
+  justify-content: center;
+}
+#findPart {
+  border-radius: 13px;
+}
+#findBody {
+  max-width: min(415px, 45%);
+}
+#findPart:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 2px;
+}
+#title {
+  overflow-wrap: anywhere;
+}
+#stage {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #315463,
+    #142e3c 64%,
+    #0b202d
+  );
+  isolation: isolate;
+}
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#c0f5fe0a 1px, transparent 1px),
+    linear-gradient(90deg, #c0f5fe0a 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse, transparent 21%, #000 88%);
+}
+#stage #controls {
+  align-items: center;
+  padding: 3px;
+  gap: 0;
+  border: 1px solid #d4e7f03d;
+  border-radius: 15px;
+  background: #0b212dea;
+  box-shadow: 0 4px 16px #00131f30;
+}
+:is(.browsing, .sectioning) #stage #controls {
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+  width: max-content;
+}
+:is(.browsing, .sectioning) #stage #controls button {
+  justify-content: center;
+  padding: 6px 11px;
+  font-size: 15px;
+  line-height: 1.05;
+  min-height: 42px;
+  min-width: 42px;
+  gap: 7px;
+  border-radius: 10px;
+  margin: 0;
+}
+#stage #controls button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+#stage #controls #expandModel {
+  color: #94ebd5;
+}
+#stage #controls #expandModel:hover {
+  color: #133c38;
+}
+:is(.browsing, .sectioning) #stage #hint {
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  text-align: center;
+  font-size: 13px;
+}
+#stage #layerSteps button {
+  min-width: 42px;
+  min-height: 44px;
+}
+#sectionCaption span {
+  color: #b3e0da;
+}
+#stage #layerSteps {
+  background: #0d2231c9;
+}
+#stage #layersToggle,
+#stage #appearance :is(button, select) {
+  min-height: 40px;
+  font-size: 14px;
+}
+#stage #layersToggle {
+  background: #102a36;
+  color: #fff;
+}
+#stage #layersToggle[aria-expanded="true"] {
+  background: #c3f5df;
+  color: #0e3e33;
+}
+#stage #layersToggle svg {
+  width: 16px;
+}
+:is(.browsing, .sectioning) .cycle {
+  border-radius: 15px;
+  border-color: var(--atlas-line);
+  font-size: 16px;
+}
+:is(.browsing, .sectioning) .cycle .transport :is(select, button) {
+  min-height: 42px;
+  min-width: 42px;
+}
+:is(.browsing, .sectioning) .cycle .transport button.run {
+  min-width: 80px;
+  justify-content: center;
+}
+.cycle .transport input {
+  height: 32px;
+  cursor: pointer;
+}
+#lookup #tabs button {
+  font-size: 16px;
+  min-height: 43px;
+}
+#sections :is(.actions, .sampleBar, .spreadRow) button,
+#sheetList button {
+  min-height: 44px;
+}
+#scaleNav:not([hidden]) {
+  border: 1px solid var(--atlas-line);
+  background: var(--atlas-soft);
+}
+#scaleNav button[aria-pressed="true"] {
+  background: var(--atlas-tint);
+  color: var(--atlas-accent);
+}
+#scaleNav button:enabled:hover {
+  background: var(--atlas-tint);
+  color: var(--atlas-accent);
+}
+@media (max-width: 740px) {
+  #findBody {
+    max-width: none;
+  }
+  header {
+    height: 56px;
+    gap: 9px;
+  }
+  #stage #appearance :is(button, select),
+  .browsing.solo #stage #layersToggle {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 6px;
+  }
+  #stage #appearance select {
+    padding-right: 22px;
+    max-width: 95px;
+  }
+  #stage #appearance {
+    gap: 4px;
+  }
+  :is(.browsing, .sectioning) #stage #controls button {
+    min-width: 40px;
+    padding: 5px 8px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  :is(.browsing, .sectioning) #stage #hint {
+    font-size: 12px;
+  }
+  .browsing.solo #stage #controls {
+    bottom: 29px;
+  }
+  .sectioning .layout #stage {
+    padding-bottom: 0;
+  }
+  .sectioning .layout #stage #controls {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin: 0 0 7px;
+  }
+  .sectioning .layout #stage #hint {
+    position: static;
+    margin: 0 6px 9px;
+  }
+  body.sectioning .layout #stage canvas {
+    height: clamp(162px, calc(50dvh - 135px), 360px);
+  }
+  #layerSteps button {
+    padding: 4px;
+  }
+  #lookup #tabs button {
+    font-size: 15px;
+  }
+  article {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 380px) {
+  #stage #controls :is(#reset, #flip) svg {
+    display: none;
+  }
+  #stage #appearance :is(button, select),
+  .browsing.solo #stage #layersToggle {
+    font-size: 12px;
+  }
+  #stage #appearance select {
+    max-width: 84px;
+  }
+  #stage #appearance button {
+    max-width: 92px;
+  }
+  .cycle .transport {
+    gap: 4px;
+  }
+  :is(.browsing, .sectioning) .cycle .transport button.run {
+    min-width: 64px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 740px) and (max-height: 650px) {
+  body.sectioning .layout section,
+  body.browsing.solo .layout section {
+    position: relative;
+  }
+}
+@media (min-width: 741px) and (min-height: 716px) {
+  body:is(.browsing, .sectioning) .layout canvas {
+    height: calc(100dvh - 90px);
+    min-height: 0;
+  }
+}
+@media (min-width: 741px) and (max-height: 715px) {
+  .sectioning .layout #stage {
+    padding-block: 54px 86px;
+  }
+  body.sectioning .layout #stage canvas {
+    height: max(138px, calc(100dvh - 216px));
+  }
+}
+html:has(#wideModel[open]) {
+  overflow: hidden;
+}
+#wideModel {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: white;
+  background: #0b202d;
+}
+#wideModel > section {
+  display: flex;
+  flex-direction: column;
+  position: static;
+  height: 100%;
+  background: inherit;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#wideModel #stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+body #wideModel #stage canvas {
+  min-height: 0;
+  height: 0;
+  flex: 1;
+}
+#wideModel #sampleHeading:not([hidden]) {
+  position: static;
+  order: -1;
+  margin: 10px 14px;
+}
+#wideModel #stage #controls {
+  position: static;
+  transform: none;
+  align-self: center;
+  margin: 5px 0;
+}
+#wideModel #stage #hint {
+  position: static;
+  margin: 5px 0 9px;
+}
+#wideModel .cycle {
+  margin: 0;
+  padding: 10px max(12px, calc((100% - 590px) / 2));
+  border-top: 1px solid #ffffff26;
+  border-radius: 0;
+}
+#wideModel .cycleTitle {
+  margin-bottom: 4px;
+}
+#wideModel .transport :is(button, select):not(.run) {
+  background: #173e46;
+  color: white;
+  border-color: #49757a;
+}
+@media (max-height: 530px) {
+  #wideModel #stage #hint,
+  #wideModel .cycleTitle {
+    display: none;
+  }
+  #wideModel #stage #controls {
+    position: absolute;
+    left: auto;
+    right: 8px;
+    bottom: 8px;
+  }
+  #wideModel #sampleHeading:not([hidden]) {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+}

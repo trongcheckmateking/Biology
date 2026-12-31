@@ -1,0 +1,286 @@
+/* Reuse the atlas controls and their selection state across all three views. */
+.wholeBody article,
+#sections[data-pane]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wholeBody #sections {
+  order: -1;
+}
+.wholeBody #scaleNav {
+  margin: 14px 0;
+}
+#bodyLab:not([hidden]) {
+  display: contents;
+}
+#bodyTabs,
+#bodyModes,
+#bodyViews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+#bodyTabs {
+  order: -10;
+  border-bottom: 1px solid var(--atlas-line);
+  gap: 0;
+}
+#sections #bodyLab button {
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 7px 5px;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.16;
+  border: 1px solid var(--atlas-line);
+  color: var(--atlas-muted);
+  border-radius: 12px;
+  scroll-margin-top: 53dvh;
+}
+#sections #bodyLab button:hover {
+  background: var(--atlas-soft);
+}
+#sections #bodyLab button[aria-pressed="true"] {
+  color: var(--atlas-accent);
+  background: var(--atlas-tint);
+  border-color: var(--atlas-accent);
+  font-weight: bold;
+}
+#sections #bodyTabs button[data-pane] {
+  border-radius: 0;
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  gap: 6px;
+  padding: 9px 3px;
+}
+#sections #bodyTabs button[data-pane][aria-pressed="true"] {
+  border-color: var(--atlas-accent);
+}
+#sections #bodyTabs svg {
+  width: 18px;
+  height: 18px;
+}
+#bodyModes {
+  order: -9;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#sections #bodyLab #bodyModes button {
+  display: flex;
+  flex-direction: column;
+  min-height: 86px;
+  gap: 10px;
+  padding: 10px 3px;
+  border-radius: 14px;
+}
+#sections #bodyLab #bodyModes button[aria-pressed="true"] {
+  color: white;
+  background: #106551;
+  border-color: #106551;
+}
+#sections #bodyModes svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.6;
+}
+#sections[data-pane] #sectionCycle {
+  order: -8;
+  margin: 0 0 12px;
+  background: var(--atlas-soft);
+  color: inherit;
+  border: 1px solid var(--atlas-line);
+  padding: 12px;
+}
+#sections[data-pane] .phaseNames {
+  color: var(--atlas-accent);
+}
+#bodyViews {
+  order: -7;
+  margin: 0 0 16px;
+}
+#sections #bodyViews .iconLabel {
+  gap: 5px;
+  font-size: 15px;
+}
+#sections #bodyViews .iconLabel svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+#bodyChart {
+  order: -6;
+  display: grid;
+  grid-template-columns: minmax(65px, 24%) 1fr;
+  grid-template-rows: 38px 38px auto;
+  gap: 0 9px;
+  align-items: center;
+  border-radius: 16px;
+  padding: 13px 16px;
+  background: #102f3b;
+  font-size: 16px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+#bodyChart span:first-child {
+  color: #ffb69a;
+}
+#bodyChart span:nth-child(2) {
+  color: #80ecd7;
+}
+#bodyChart svg {
+  grid-column: 2;
+  grid-row: 1/3;
+  width: 100%;
+  height: 76px;
+  fill: none;
+  stroke-width: 1.6;
+  background: repeating-linear-gradient(
+    90deg,
+    #99d3d12b 0 1px,
+    transparent 1px 10%
+  );
+}
+#bodyChart :is(polyline, line) {
+  vector-effect: non-scaling-stroke;
+}
+#bodyChart small {
+  grid-column: 1/-1;
+  color: #cfe1e5;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: normal;
+  margin: 9px 0 0;
+}
+#bodyNote {
+  order: -5;
+  line-height: 1.5;
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+#sections[data-pane] :is(label[for="specimen"], #specimen) {
+  order: 3;
+}
+#sections[data-pane] label[for="specimen"] {
+  margin-top: 20px;
+}
+#sections[data-pane] #specimen {
+  min-height: 44px;
+  max-width: 100%;
+  margin-right: 0;
+}
+#sections[data-pane="layers"] #sectionCycle {
+  order: 0;
+}
+#sections[data-pane="layers"] #bodyViews {
+  order: -2;
+}
+#sections[data-pane] .spreadRow {
+  order: -5;
+}
+#sections[data-pane] .actions {
+  order: -4;
+  display: flex;
+  gap: 5px;
+  margin: 8px 0;
+}
+#sections[data-pane] .actions button {
+  flex: auto;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 4px;
+}
+#sections[data-pane] #sectionInfo {
+  order: -3;
+  margin: 10px 0;
+}
+#sections[data-pane] #sampleCitations {
+  order: -2;
+}
+#sections[data-pane] #sheetList {
+  order: -1;
+  margin: 0 0 6px;
+}
+#sections[data-pane] .sampleBar {
+  margin: 6px 0 8px;
+}
+#sections[data-pane] #sheetList .active {
+  background: var(--atlas-tint);
+  color: var(--atlas-accent);
+}
+#sections[data-pane] #sheetList button {
+  border-radius: 11px;
+  margin: 0;
+}
+#sections[data-pane] #sampleNote,
+#sections[data-pane] #sectionNote {
+  display: none;
+}
+#sections[data-pane]:not([data-pane="motion"])
+  :is(#bodyChart, #bodyModes, #bodyNote),
+#sections[data-pane]:not([data-pane="layers"])
+  :is(.spreadRow, .actions, #sheetList, #fadeOthers),
+#sections[data-pane]:not([data-pane="read"])
+  :is(#cellHint, #sectionSources, #sheetLinks, #sampleCitations),
+#sections[data-pane="read"] :is(#bodyViews, #sectionCycle),
+#sections[data-pane="motion"] #sectionInfo {
+  display: none;
+}
+@media (max-width: 740px) {
+  #bodyTabs,
+  #bodyModes {
+    margin-bottom: 10px;
+  }
+  #sections #bodyLab #bodyModes button {
+    min-height: 72px;
+    gap: 6px;
+    font-size: 15px;
+    padding: 6px 2px;
+  }
+  #sections #bodyLab #bodyModes svg {
+    width: 21px;
+    height: 21px;
+  }
+  #sections[data-pane] #sectionCycle {
+    padding: 9px 10px;
+    margin-bottom: 9px;
+  }
+  #bodyViews {
+    margin-bottom: 12px;
+  }
+  #sections #bodyViews button.iconLabel {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+  #bodyModes {
+    gap: 5px;
+  }
+  #sections[data-pane] :is(button, input, select, a) {
+    scroll-margin-top: 54dvh;
+  }
+}
+@media (max-width: 385px), (min-width: 741px) and (max-width: 1120px) {
+  #sections #bodyViews .iconLabel svg,
+  #sections #bodyTabs svg,
+  #sections[data-pane] .actions svg {
+    display: none;
+  }
+  #sections #bodyLab #bodyModes button {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 741px) and (min-height: 716px) {
+  body.wholeBody .layout #stage {
+    padding-block: 64px 88px;
+  }
+  body.wholeBody .layout #stage canvas {
+    height: calc(100dvh - 242px);
+  }
+}

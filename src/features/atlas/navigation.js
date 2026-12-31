@@ -15,12 +15,15 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
     sectioning = ctx.mode === 4;
   document.body.classList.toggle("sectioning", sectioning);
   $("sections").hidden = $("sampleHeading").hidden = !sectioning;
-  $("openBody").classList.toggle("active", sectioning && sheets.id === "body");
+  const whole = sectioning && sheets.id === "body";
+  document.body.classList.toggle("wholeBody", whole);
+  $("openBody").classList.toggle("active", whole);
+  $("openBody").setAttribute("aria-pressed", String(whole));
   $("openSheets").classList.toggle(
     "active",
     sectioning && sheets.id !== "body",
   );
-  $("openSheets").setAttribute("aria-pressed", sectioning);
+  $("openSheets").setAttribute("aria-pressed", sectioning && !whole);
   document.body.classList.toggle("studying", studying);
   for (const id of ["diagram", "instruments", "study"])
     $(id).hidden = !studying;
@@ -78,7 +81,8 @@ export function showNavigation(ctx, { motion, discover, explore, layers }) {
   study.progress();
   discover.refresh(topic);
   sheets.scales.render();
-  $("title").textContent =
-    (sectioning ? "Bóc lớp" : names[ctx.mode]) + " / " + topics[topic];
+  $("title").textContent = whole
+    ? "Cơ thể trong hoạt động"
+    : (sectioning ? "Bóc lớp" : names[ctx.mode]) + " / " + topics[topic];
   return { studying, sectioning, topic };
 }
