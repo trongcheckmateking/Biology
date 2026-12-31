@@ -240,3 +240,99 @@ details p {
     font-size: 16px;
   }
 }
+#printLesson {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+.worksheet {
+  display: none;
+}
+@page {
+  margin: 16mm;
+}
+@media print {
+  :root,
+  body,
+  article,
+  article * {
+    background: white !important;
+    color: black !important;
+  }
+  header,
+  main > small,
+  h1,
+  .lead,
+  section,
+  #key,
+  .top svg {
+    display: none;
+  }
+  main.wrap,
+  article,
+  .layout,
+  .worksheet {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  body {
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  .worksheet b {
+    font-size: 17pt;
+  }
+  .writeIn {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12mm;
+    margin: 6mm 0;
+  }
+  .writeIn span {
+    display: flex;
+    gap: 2mm;
+  }
+  .writeIn span::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid;
+  }
+  h2 {
+    font-size: 19pt;
+    margin: 2mm 0 5mm;
+  }
+  h3 {
+    font-size: 13pt;
+    margin: 4mm 0 1mm;
+  }
+  ol {
+    margin: 1mm 0 4mm;
+  }
+  li {
+    padding: 1mm;
+  }
+  .ruled,
+  .ruled::before,
+  .ruled::after {
+    border-bottom: 1px solid #888;
+  }
+  .ruled {
+    height: 25.5mm;
+  }
+  .ruled::before,
+  .ruled::after {
+    content: "";
+    display: block;
+    height: 8mm;
+  }
+  .sketch {
+    border: 1px solid #888;
+    height: 49mm;
+    margin: 3mm 0;
+  }
+  #lessonAddress {
+    font-size: 10pt;
+  }
+}

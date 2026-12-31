@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Vẽ và chú thích cấu trúc bạn vừa quan sát.": "Draw and label the structure you observed.",
+    "Giải thích lựa chọn bằng một chi tiết trên mô hình.": "Explain your choice using one detail from the model.",
+    "Ngày": "Date",
+    "Họ và tên": "Name",
+    "Phiếu quan sát 3D": "3D observation sheet",
+    "In phiếu quan sát": "Print worksheet",
     "Hãy dùng trình đơn của trình duyệt để cài đặt.": "Use your browser menu to install the app.",
     "Cài BioRoots": "Install BioRoots",
     "Khi bật, chuyển tab hoặc ứng dụng sẽ khóa hồ sơ và đăng xuất tài khoản đồng bộ. Hãy lưu thay đổi trước.": "When enabled, switching tabs or apps locks your profile and signs you out of sync. Save changes first.",

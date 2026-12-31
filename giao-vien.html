@@ -54,7 +54,8 @@
           <input id="share" type="url" readonly />
           <div class="actions">
             <button id="copy" type="button">Sao chép liên kết</button
-            ><a id="openLesson">Mở thử bài học ↗</a>
+            ><button type="button" id="printLesson">In phiếu quan sát</button>
+            <a id="openLesson">Mở thử bài học ↗</a>
           </div>
           <p id="feedback" role="status"></p>
           <p class="muted">
@@ -63,6 +64,10 @@
           </p>
         </section>
         <article aria-live="polite">
+          <div class="worksheet">
+            <b>BioRoots</b> · <span>Phiếu quan sát 3D</span>
+            <div class="writeIn"><span>Họ và tên</span><span>Ngày</span></div>
+          </div>
           <div class="top">
             <span id="meta"></span
             ><svg
@@ -86,6 +91,13 @@
           <h3>Tự kiểm tra</h3>
           <p id="question"></p>
           <ol type="A" id="options"></ol>
+          <div class="worksheet">
+            <h3>Giải thích lựa chọn bằng một chi tiết trên mô hình.</h3>
+            <div class="ruled"></div>
+            <h3>Vẽ và chú thích cấu trúc bạn vừa quan sát.</h3>
+            <div class="sketch"></div>
+            <p id="lessonAddress" translate="no"></p>
+          </div>
           <details id="key">
             <summary>Xem đáp án và giải thích</summary>
             <p id="answer"></p>

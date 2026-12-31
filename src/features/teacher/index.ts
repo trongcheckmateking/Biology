@@ -23,6 +23,7 @@ export function mountTeacher() {
     const path = "atlas.html?part=" + i + "&view=" + j;
     open.href = path;
     link.value = new URL(path, base).href;
+    field("lessonAddress").textContent = link.value;
     feedback.textContent = "";
     field("meta").replaceChildren("Bài ", String(j + 1), " · ", levels[j]);
     for (const key of ["heading", "task", "question"] as const)
@@ -54,6 +55,7 @@ export function mountTeacher() {
   course.onchange = change;
   level.onchange = view;
   change();
+  field("printLesson").onclick = () => window.print();
   field("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText(link.value);

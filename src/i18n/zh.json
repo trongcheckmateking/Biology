@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Vẽ và chú thích cấu trúc bạn vừa quan sát.": "画出并标注你观察到的结构。",
+    "Giải thích lựa chọn bằng một chi tiết trên mô hình.": "结合模型中的一个细节解释你的选择。",
+    "Ngày": "日期",
+    "Họ và tên": "姓名",
+    "Phiếu quan sát 3D": "3D 观察记录单",
+    "In phiếu quan sát": "打印观察记录单",
     "Hãy dùng trình đơn của trình duyệt để cài đặt.": "请通过浏览器菜单安装。",
     "Cài BioRoots": "安装 BioRoots",
     "Khi bật, chuyển tab hoặc ứng dụng sẽ khóa hồ sơ và đăng xuất tài khoản đồng bộ. Hãy lưu thay đổi trước.": "开启后，切换标签页或应用会锁定个人资料并退出同步账号。请先保存更改。",

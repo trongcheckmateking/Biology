@@ -92,6 +92,13 @@ def teacher(page, base):
             assert page.text_content("#answer").startswith(step["answers"][0])
             count += 1
     assert count == COUNTS["lessons"]
+    page.click("#key summary")
+    page.emulate_media(media="print", color_scheme="dark")
+    assert page.is_hidden("#key") and page.is_hidden("section")
+    assert page.is_visible(".sketch")
+    assert page.inner_text("#lessonAddress") == page.input_value("#share")
+    page.emulate_media(media="screen", color_scheme="light")
+    assert page.is_hidden(".sketch")
     page.click("#copy")
     page.wait_for_function("document.querySelector('#feedback').textContent.length>0")
     page.click("#openLesson")
