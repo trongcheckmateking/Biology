@@ -261,11 +261,15 @@ def scales(page, url):
     assert page.evaluate("document.activeElement.id") == "expandModel"
     page.click('#bodyTabs [data-pane="read"]')
     assert page.is_visible("#sectionInfo") and not page.is_visible("#bodyModes")
-    page.click("#openSheets")
-    assert page.is_visible("#peel") and page.is_visible("#sheetList")
-    page.click("#openBody")
     viewport = page.viewport_size
     page.set_viewport_size({"width": 390, "height": 844})
+    page.click("#menu")
+    page.click("#openSheets")
+    assert page.is_visible("#peel") and page.is_visible("#sheetList")
+    assert not page.is_visible("#sidebar")
+    page.click("#menu")
+    page.click("#openBody")
+    assert not page.is_visible("#sidebar")
     page.wait_for_function("""() => {
         const run = document.querySelector('#sectionCycle .run').getBoundingClientRect()
         return run.height && run.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth
