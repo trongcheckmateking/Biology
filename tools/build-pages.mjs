@@ -55,14 +55,14 @@ for (const [index, domain] of domains.entries()) {
 <link rel="canonical" href="${esc(new URL(path, base))}"><link rel="icon" href="../../icon.svg">
 <script src="../../appearance.js"></script><link rel="stylesheet" href="../../article.css"><script type="module" src="../../assets/article.js"></script></head><body>
 <nav><a class="brand" href="../../">BioRoots</a><a href="../../#g/${index}">${esc(domain.name)}<span> →</span></a><select data-locale aria-label="Ngôn ngữ"></select></nav>
-<main><article data-id="${id}"><span class="eyebrow">Bách khoa sự sống</span><h1>${esc(t.title)}</h1><p class="intro">${esc(t.intro)}</p><p class="languageHelp">Bản dịch có hỗ trợ tự động. Chọn tiếng Việt để đối chiếu bản gốc.</p>
+<main id="top"><article data-id="${id}"><span class="eyebrow">Bách khoa sự sống</span><h1>${esc(t.title)}</h1><p class="intro">${esc(t.intro)}</p><p class="languageHelp">Bản dịch có hỗ trợ tự động. Chọn tiếng Việt để đối chiếu bản gốc.</p>
+<details class="index"><summary>${t.notes.length} mục trọng tâm</summary><ol>${t.notes.map(([name], i) => `<li><a href="#muc-${i + 1}">${esc(name)}</a></li>`).join("")}</ol></details>
 <figure><img width="960" height="540" src="../../previews/${id}.webp" alt="${esc(t.exhibit.title)}"><figcaption><span>${esc(t.exhibit.title)}</span> · Minh họa giản lược, không theo tỉ lệ.</figcaption>
 <a class="launch" href="../../#t/${id}">Khám phá mô hình 3D →</a></figure>
-<ol>${t.notes.map(([name], i) => `<li><a href="#muc-${i + 1}">${esc(name)}</a></li>`).join("")}</ol>
 ${notes}
 <section><h2>Đọc tiếp</h2><p>${t.related.map((k) => `<a data-related="${k}" href="../${k}/">${esc(topics.get(k).title)}</a>`).join(" · ")}</p></section>
 <p><small>${esc(reviewText(t.review))}. Nội dung tham khảo, không dùng để chẩn đoán hay điều trị.</small></p></article></main>
-<footer><a href="../../credits.html">Ghi công và giấy phép</a><a href="${esc(reportUrl(t))}" rel="noopener noreferrer" target="_blank">Báo lỗi ↗</a></footer></body></html>`;
+<footer><a href="#top"><span>Về đầu trang</span> ↑</a><a href="../../credits.html">Ghi công và giấy phép</a><a href="${esc(reportUrl(t))}" rel="noopener noreferrer" target="_blank">Báo lỗi ↗</a></footer></body></html>`;
     mkdirSync("dist/" + path, { recursive: true });
     writeFileSync("dist/" + path + "index.html", page);
   }

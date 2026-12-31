@@ -6,9 +6,7 @@
 .fieldLink,
 .fieldTopics a,
 .domainIntro,
-.allModels,
-.focusTitle,
-.topicReader section h2 a {
+.allModels {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -23,8 +21,7 @@
   font-size: clamp(28px, 2.45vw, 38px);
   margin-top: 4px;
 }
-.libraryHead button,
-.focusTitle button {
+.libraryHead button {
   min-height: 42px;
   color: var(--leaf);
   font-size: 16px;
@@ -208,102 +205,11 @@
   font-size: 18px;
   font-weight: bold;
 }
-.topicReader .intro {
-  max-width: 800px;
-  margin-bottom: 12px;
-}
-.topicReader .reviewBar {
-  margin: 12px 0 24px;
-}
-.readingColumns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.17fr) minmax(350px, 1fr);
-  gap: clamp(22px, 3.2vw, 60px);
-  align-items: start;
-}
-.readerModel {
-  grid-column: 2;
-  grid-row: 1;
-  position: sticky;
-  top: 98px;
-}
-.textColumn {
-  grid-row: 1;
-  grid-column: 1;
-  min-width: 0;
-}
-.readerModel .exFrame {
-  margin: 0;
-}
-.readerModel .exTop {
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-.readerModel .exTop h2 {
-  font-size: 22px;
-}
-.readerModel .exParts {
-  gap: 6px;
-}
-.readerModel .exParts button {
-  font-size: 16px;
-}
-.readerModel .exControls {
-  gap: 5px;
-}
-.readerModel .exControls button:not([data-op="solo"]) {
-  width: 40px;
-}
-.topicReader section h2 a {
-  font-size: 24px;
-  align-items: baseline;
-}
-.topicReader section h2 a > span {
-  font-size: 16px;
-  height: 29px;
-  width: 29px;
-  background: #dfece3;
-}
-.topicReader .hit h2 a > span {
-  color: white;
-  background: var(--leaf);
-}
-.topicReader section p {
-  line-height: 1.5;
-}
-.topicReader .citation {
-  font-size: 16px;
-}
-.topicReader .citation a {
-  overflow-wrap: anywhere;
-}
-.textColumn > section:focus {
-  outline: none;
-}
-.focusTitle {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-}
-.focusTitle h2 {
-  margin: 0;
-  font-size: 22px;
-}
-.textColumn > section:first-of-type {
-  border-top: none;
-  margin-top: 0;
-}
-.textColumn .small {
-  margin-top: 20px;
-}
 .readMore {
   margin-block: 32px 20px;
 }
 .readMore .row {
   font-size: 18px;
-}
-.quickIndex {
-  display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .fieldCard,
@@ -314,11 +220,6 @@
   }
   .fieldCard:hover .fieldLink .arrow {
     transform: translateX(3px);
-  }
-}
-@media (max-height: 715px) {
-  .readerModel {
-    position: static;
   }
 }
 @media (max-width: 1200px) {
@@ -333,63 +234,6 @@
   }
   .shelfFilters {
     gap: 16px;
-  }
-}
-@media (max-width: 1090px) {
-  .readingColumns {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .readerModel {
-    position: static;
-  }
-  .quickIndex {
-    display: block;
-    background: #edf3ea;
-    border-radius: 13px;
-    margin: 0 0 20px;
-    padding: 0 15px;
-    font-size: 18px;
-    color: var(--leaf);
-  }
-  .quickIndex summary::-webkit-details-marker {
-    display: none;
-  }
-  .quickIndex summary::after {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    transform: rotate(45deg);
-    margin: 0 4px 4px 12px;
-  }
-  .quickIndex[open] summary::after {
-    transform: rotate(225deg);
-    margin-top: 7px;
-  }
-  .quickIndex summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    list-style: none;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 12px 0;
-  }
-  .quickIndex .points {
-    padding-bottom: 9px;
-  }
-  .quickIndex .points a {
-    min-height: 45px;
-  }
-  .readerModel .exStage {
-    aspect-ratio: 1.55;
-  }
-  .topicReader {
-    max-width: 760px;
-    margin: auto;
   }
 }
 @media (min-width: 861px) and (max-width: 1010px) {
@@ -528,22 +372,6 @@
   }
   .topicCluster .exCard strong {
     font-size: 15px;
-  }
-  .topicReader .intro {
-    font-size: 19px;
-  }
-  .topicReader section h2 a {
-    font-size: 22px;
-    gap: 9px;
-  }
-  .topicReader section p {
-    font-size: 18px;
-  }
-  .topicReader section .citation {
-    font-size: 16px;
-  }
-  .readerModel .exStage {
-    aspect-ratio: 1.16;
   }
 }
 @media (max-width: 410px) {

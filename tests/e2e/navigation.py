@@ -84,6 +84,24 @@ def navigate(page, base):
     page.click('.quickIndex [href="#t/hohap/2"]')
     page.wait_for_selector('[data-section="2"].hit')
     width_ok(page)
+    # The sticky control must not cause an implicit scroll to an earlier note.
+    page.wait_for_selector('.quickIndex [aria-current][href="#t/hohap/2"]', state="attached")
+    page.tap(".readNext")
+    page.wait_for_selector('[data-section="3"].hit')
+    page.tap(".readBack")
+    page.wait_for_selector('[data-section="2"].hit')
+    page.tap(".switchReading")
+    page.wait_for_function("document.querySelector('.readerModel').getBoundingClientRect().top < 100")
+    page.tap(".switchReading")
+    page.wait_for_function("""() => {
+        const b = document.querySelector('.readTools').getBoundingClientRect()
+        const y = document.querySelector('.hit h2').getBoundingClientRect().top
+        return y>=b.bottom && y<innerHeight-70
+    }""")
+    page.go_back()
+    page.wait_for_selector('[data-section="3"].hit')
+    page.go_back()
+    page.wait_for_selector('[data-section="2"].hit')
     page.go_back()
     page.wait_for_selector(".topicReader:not(:has(.hit))")
     page.click("#menuButton")
@@ -95,6 +113,10 @@ def navigate(page, base):
 
     page.set_viewport_size({"width": 1360, "height": 860})
     page.wait_for_selector("#rail #contents")
+    page.click(".switchReading")
+    assert not page.is_visible(".readerModel")
+    page.click(".switchReading")
+    assert page.is_visible(".readerModel")
     positions = "links => links.map(a=>[a.offsetLeft,a.offsetTop])"
     before = page.locator("#railQuick a").evaluate_all(positions)
     assert len(before) == 8

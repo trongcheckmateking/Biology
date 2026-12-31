@@ -20,8 +20,15 @@ figcaption{margin:10px 0 20px}
 h2{font-size:1.45em;line-height:1.2;letter-spacing:-.02em}
 section{border-top:1px solid #cedbd1;margin-top:27px;padding-top:24px;scroll-margin-top:20px}
 .references a{display:block;overflow-wrap:anywhere;margin:6px 0}
-ol{padding-left:25px}
-ol li{margin-top:6px}
+.index{margin-top:22px;border:1px solid #cedbd1;border-radius:14px}
+summary{font-weight:bold;padding:11px 16px;cursor:pointer}
+ol{padding-left:42px;margin:0 10px 12px 0}
+ol a{display:block;padding:7px 0}
+section:target{border-top:2px solid currentColor}
+section:target h2{color:#116552}
+[data-mode=dark] section:target h2{color:#92dbbf}
+[data-mode=dark] .index{border-color:#3d4542}
+@media print{nav,footer,.launch,.index{display:none}section,figure{break-inside:avoid}}
 footer{margin-block:34px 60px;padding-top:22px;border-top:1px solid #cedbd1}
 @media(max-width:600px){body{font-size:18px}nav{font-size:16px}.brand{font-size:23px}figcaption{font-size:16px}}
 [data-mode=dark] body{background:#000000;color:#e9efed}

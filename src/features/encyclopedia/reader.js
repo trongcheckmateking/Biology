@@ -1,3 +1,7 @@
+import "./reader.css";
+import { groups } from "./data.js";
+import { mark } from "./symbols.js";
+export { mountReader } from "./reading-tools.js";
 import { reportUrl, reviewText } from "../../core/review.ts";
 import content4 from "../../../content/genetics/references.json";
 import content5 from "../../../content/encyclopedia/references.json";
@@ -6,18 +10,6 @@ const { referenceIds, backgroundLinks } = content5;
 import { byId } from "./data.js";
 export { groups, allTopics, byId, exhibits } from "./data.js";
 export { referenceIds, backgroundLinks, inheritanceLinks };
-const titles = [
-  "Thực vật",
-  "Động vật",
-  "Con người",
-  "Vi mô",
-  "Hệ sinh thái",
-  "Đời sống",
-  "Cổ truyền",
-  "Y khoa",
-  "Khoa học",
-  "Di truyền y học",
-];
 const models = {
   "pha-he": [
     ["Mở cây gia phả", "family=1"],
@@ -153,7 +145,6 @@ function toolsFor(id, outbound) {
 }
 export function createReader({
   esc,
-  crumb,
   row,
   gallery,
   external,
@@ -194,9 +185,17 @@ export function createReader({
     const index = t.notes.map(
       ([name], n) => `<a href="${url}/${n}"><span>${n + 1}</span>${name}</a>`,
     );
-    const summary = `<details class="quickIndex">
-      <summary>${t.notes.length} mục trọng tâm</summary>
-      <div class="points">${index.join("")}</div></details>`;
+    const summary = `<nav class="readTools" aria-label="Điều hướng bài viết">
+      <details class="quickIndex">
+        <summary><i data-icon="list"></i><span class="nowReading">Mục lục</span><i data-icon="chevron-right"></i></summary>
+        <div class="points">${index.join("")}</div>
+      </details>
+      <button class="readBack" data-icon="arrow-left" aria-label="Mục trước" title="Mục trước"></button>
+      <button class="readNext" data-icon="arrow-right" aria-label="Mục tiếp theo" title="Mục tiếp theo"></button>
+      <button class="switchReading" aria-controls="readingBody"></button>
+      <button class="openDirectory" data-icon="panel-left" title="Mục lục" aria-label="Mục lục"></button>
+      <button class="articleTop" data-icon="arrow-left" title="Về đầu trang" aria-label="Về đầu trang"></button>
+    </nav>`;
     const note = t.notes
       .map(([name, body, ref], i) => {
         const selected = String(i) === hit ? ' class="hit"' : "";
@@ -222,30 +221,28 @@ export function createReader({
       import.meta.env.MODE === "portable" || import.meta.env.DEV;
     const plain = standalone ? "" : `<a href="chu-de/${t.id}/">Bản đọc</a>`;
     const diagram = t.id === "pha-he" ? familyDiagram() : "";
-    return `${crumb(t.title, t.g)}
+    return `<div class="crumb readingPath"><a href="#home">Trang chủ</a><b>›</b><a href="#g/${t.g}">${mark(t.g)}${groups[t.g].name}</a></div>
       <article class="article topicReader" data-topic="${t.id}">
-        <div class="eyebrow">${titles[t.g]}</div>
         <h1>${t.title}</h1>
         <p class="intro">${t.intro}</p><p class="languageHelp">Bản dịch có hỗ trợ tự động. Chọn tiếng Việt để đối chiếu bản gốc.</p>
         <div class="reviewBar">
           <button data-save="${t.id}" type="button"></button>
-          <span>${esc(reviewText(t.review))}</span>${plain}
+          ${plain}
           <a target="_blank" rel="noopener noreferrer" href="${esc(reportUrl(t))}">Báo lỗi ${outbound}</a>
+          <span>${esc(reviewText(t.review))}</span>
         </div>
-        ${summary}
-        <div class="readingColumns">
-          <div class="readerModel">${gallery.panel(t)}</div>
-          <div class="textColumn">
-            <div class="focusTitle">
-              <h2>${t.notes.length} mục trọng tâm</h2>
-              <button type="button" class="openDirectory">Mục lục</button>
+        <div id="readingBody">
+          ${summary}
+          <div class="readingColumns">
+            <div class="readerModel" tabindex="-1">${gallery.panel(t)}</div>
+            <div class="textColumn">
+              ${diagram}${note}${warning}
             </div>
-            ${diagram}${note}${warning}
           </div>
+          ${toolsFor(t.id, outbound)}
+          <div class="readMore"><h2>Đọc tiếp</h2>${also}</div>
+          ${references(t)}${sources(t.g)}
         </div>
-        ${toolsFor(t.id, outbound)}
-        <div class="readMore"><h2>Đọc tiếp</h2>${also}</div>
-        ${references(t)}${sources(t.g)}
       </article>`;
   }
   return reading;

@@ -1,5 +1,10 @@
 {
   "ui": {
+    "Mục trước": "Previous section",
+    "Mục tiếp theo": "Next section",
+    "Điều hướng bài viết": "Article navigation",
+    "Đọc tập trung": "Focus on text",
+    "Xem mô hình 3D": "View 3D model",
     "Nguồn": "Sources",
     "Ngôn ngữ": "Language",
     "Bách khoa sinh học": "Biology encyclopedia",

@@ -118,14 +118,14 @@ function resources() {
     "</div>"
   );
 }
-let reading, lookup;
+let reading, mountReader, lookup;
 // Keep new searches out of URLs, retaining support for existing #s/<query> links.
 let privateSearch = "";
 async function loadReader() {
   const data = await import("./reader.js");
+  mountReader = data.mountReader;
   reading ??= data.createReader({
     esc,
-    crumb,
     row,
     gallery,
     external,
@@ -166,7 +166,7 @@ function results(q) {
 }
 function positionReader(hit, frame) {
   const focus = page.querySelector(".hit");
-  if (focus) focus.scrollIntoView({ block: "center" });
+  if (focus) focus.scrollIntoView({ block: "start" });
   else if (/^p[012]$/.test(hit) && frame)
     frame.scrollIntoView({ block: "start" });
   else window.scrollTo(0, 0);
@@ -268,7 +268,7 @@ async function render(keepText = false) {
   page
     .querySelectorAll("[data-icon]")
     .forEach((el) => icon(el, el.dataset.icon));
-  unmount = mount?.(page, kind);
+  unmount = topic ? mountReader(page) : mount?.(page, kind);
   updateNavigator({ kind, id, hit, topic });
   showShelves();
   const domainChoice = page.querySelector("#galleryDomain");

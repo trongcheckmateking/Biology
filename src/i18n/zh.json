@@ -1,5 +1,10 @@
 {
   "ui": {
+    "Mục trước": "上一节",
+    "Mục tiếp theo": "下一节",
+    "Điều hướng bài viết": "文章导航",
+    "Đọc tập trung": "专注阅读",
+    "Xem mô hình 3D": "查看三维模型",
     "Nguồn": "来源",
     "Ngôn ngữ": "语言",
     "Bách khoa sinh học": "生物百科",
