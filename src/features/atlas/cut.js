@@ -1,3 +1,4 @@
+import { sectionPlane } from "./section-plane.js";
 import { icon } from "../../ui/icons.js";
 import { readingLink } from "../../ui/reading.js";
 import { element } from "../../ui/element.js";
@@ -15,6 +16,10 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     slot = $("cutSlot"),
     guide = $("cutGuide");
   let lastId;
+  function straighten() {
+    $("tiltA").value = $("tiltB").value = "0";
+    $("angleA").value = $("angleB").value = "0°";
+  }
   function chooseTarget(value) {
     const name =
       value === ""
@@ -105,15 +110,17 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     if (!active) return;
     const box = bounds(),
       depth = $("depth").valueAsNumber;
-    plane[axis] = reverse ? -1 : 1;
-    const location =
-      box.max[axis] - (depth / 100) * (box.max[axis] - box.min[axis]);
-    plane.w = -location * plane[axis];
+    const a = $("tiltA").valueAsNumber,
+      b = $("tiltB").valueAsNumber;
+    $("angleA").value = a + "°";
+    $("angleB").value = b + "°";
+    sectionPlane(plane, box, axis, depth, reverse, a, b);
     $("cutInfo").replaceChildren(
       "Độ sâu ",
       String(depth),
-      "% · Giữ phần ",
-      kept[axis][Number(reverse)],
+      ...(a || b
+        ? ["% · ", "Mặt cắt xiên"]
+        : ["% · Giữ phần ", kept[axis][Number(reverse)]]),
     );
     if (lastId !== ctx.key) {
       lastId = ctx.key;
@@ -147,5 +154,5 @@ export function createCut(ctx, bounds, selectChamber, selectRegion) {
     }
     ctx.draw();
   }
-  return { render, chooseTarget };
+  return { render, chooseTarget, straighten };
 }

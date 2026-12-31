@@ -11,6 +11,7 @@ const routes = new Map([
   ["Kidney", ["glomerulus", "Mặt cắt", "than"]],
 ]);
 const parents = new Map(Array.from(routes, ([parent, [id]]) => [id, parent]));
+parents.set("mitochondrion", "heart");
 parents.set("nerve", "cord");
 parents.set("stretch", "cord");
 parents.set("autonomic", "cord");
@@ -48,6 +49,7 @@ export function createScales(ctx) {
   const samples = new Map();
   const controls = new Map([
     ["neocortex", $("openCortex")],
+    ["mitochondrion", $("openMito")],
     ["synapse", $("openSynapse")],
     ["nerve", $("openNerve")],
     ["stretch", $("openStretch")],
@@ -93,6 +95,7 @@ export function createScales(ctx) {
     icon(organ, "box", route ? catalog[root][1] : "Cơ quan");
     icon(tissue, "layers", route?.[1] ?? "Bóc lớp mô");
     cell.hidden = !route;
+    nav.classList.toggle("cardiac", root === "heart");
     nav.classList.toggle("neural", root === "brain" || root === "cord");
     for (const [key, button] of controls)
       button.hidden = parents.get(key) !== root;

@@ -106,6 +106,7 @@ function createExplorer(ctx) {
     return key === "heart" ? 32 : 50;
   }
   function reset(regionName, cutKey) {
+    plane.straighten();
     cancelDrill();
     peeled.length = 0;
     target = regionName;
@@ -129,6 +130,7 @@ function createExplorer(ctx) {
   // Move the plane just inside the near face of the selected region.
   // Its box is model-space geometry, never a patient measurement.
   function selectRegion(index) {
+    plane.straighten();
     const mesh = ctx.meshes[ctx.key];
     const next = index === "" ? null : mesh.userData.sections[Number(index)];
     const refit = isolated;
@@ -171,6 +173,7 @@ function createExplorer(ctx) {
     placeRegions();
   }
   function selectChamber(name, depth) {
+    plane.straighten();
     const zones = ctx.meshes.heart.userData.sections;
     const next = zones.find((s) => s.name === name);
     if (!next) return;
@@ -183,6 +186,7 @@ function createExplorer(ctx) {
     apply();
   }
   function toggleCut() {
+    plane.straighten();
     const opening = ctx.$("slice").value === "none";
     // Carry the highlighted landmark into the cut. Use the same camera and
     // depth presets as the explicit cutaway selector.
@@ -343,6 +347,7 @@ function createExplorer(ctx) {
     ctx.isolate();
   };
   ctx.$("slice").onchange = () => {
+    plane.straighten();
     reverse = false;
     ctx.$("depth").value = 50;
     const axis = ctx.$("slice").value;
@@ -365,7 +370,14 @@ function createExplorer(ctx) {
     orient(sides[ctx.$("slice").value][Number(reverse)]);
     cut();
   };
-  ctx.$("depth").oninput = cut;
+  ctx.$("depth").oninput =
+    ctx.$("tiltA").oninput =
+    ctx.$("tiltB").oninput =
+      cut;
+  ctx.$("straighten").onclick = () => {
+    plane.straighten();
+    cut();
+  };
   function pickable(hit) {
     if (
       peeled.length &&

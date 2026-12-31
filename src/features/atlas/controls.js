@@ -1,3 +1,4 @@
+import { createMarker } from "./marker.js";
 import * as T from "three";
 import { bindViewer } from "./viewer.js";
 import { layerIndex } from "./layer-link.js";
@@ -36,6 +37,7 @@ export function bindControls(
     isolate,
   } = ctx;
   bindViewer(ctx);
+  const labelHit = createMarker(ctx);
   const ray = new T.Raycaster();
   $("plus").onclick = () => zoom(1.3);
   $("minus").onclick = () => zoom(1 / 1.3);
@@ -179,7 +181,9 @@ export function bindControls(
         )
         .find(explore.pickable);
       if (hit) {
-        explore.pick(hit.object.name, atlas.regionAt(hit));
+        const region = atlas.regionAt(hit);
+        explore.pick(hit.object.name, region);
+        if (!twice) labelHit(e, region);
         if (twice) {
           ctx.key = hit.object.name;
           ctx.mode = 0;

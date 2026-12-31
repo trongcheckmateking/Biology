@@ -191,6 +191,7 @@
             <button id="openCortex" hidden>6 lớp</button>
             <button id="openNerve" hidden>Dây thần kinh</button>
             <button id="openCell" data-icon="microscope">Tế bào</button>
+            <button id="openMito" hidden>Ty thể</button>
             <button id="openSynapse" hidden>Synapse</button>
             <button id="openStretch" hidden>Gối</button>
             <button id="openAutonomic" hidden>Tự chủ</button>
@@ -484,6 +485,38 @@
                           Đảo phía giữ lại
                         </button>
                       </div>
+                      <details id="oblique">
+                        <summary>Mặt cắt xiên</summary>
+                        <label for="tiltA"
+                          ><span>Xoay ngang</span
+                          ><output id="angleA" for="tiltA">0°</output></label
+                        >
+                        <input
+                          id="tiltA"
+                          type="range"
+                          min="-90"
+                          max="90"
+                          value="0"
+                        />
+                        <label for="tiltB"
+                          ><span>Nghiêng dọc</span
+                          ><output id="angleB" for="tiltB">0°</output></label
+                        >
+                        <input
+                          id="tiltB"
+                          type="range"
+                          min="-90"
+                          max="90"
+                          value="0"
+                        />
+                        <button
+                          type="button"
+                          id="straighten"
+                          data-icon="rotate-ccw"
+                        >
+                          Đặt lại góc cắt
+                        </button>
+                      </details>
                       <div id="cutGuide"></div>
                     </div>
                   </div>

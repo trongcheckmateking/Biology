@@ -18,6 +18,9 @@ const tissue = (() => {
     Spleen: 7,
     adrenal: 7,
     Pancreas: 7,
+    "Thyroid gland": 7,
+    pituitary: 7,
+    Gallbladder: 9,
     artery: 8,
     vein: 8,
     Stomach: 9,
@@ -168,7 +171,9 @@ const tissue = (() => {
               tint=vec3(1.08,.97+broad*.65,.93+broad*.58);
               gloss-=.03;
             }else if(kind>10.5){
-              tint=vec3(1.04,1.01,.95);
+              // Smooth cartilage with fine connective-tissue variation.
+              tint=vec3(1.04,1.01,.95)+vec3(.07,.05,.03)*(mid.b-.5);
+              gloss-=.028;
               value*=.6;
             }else if(kind>9.5){
               value=broad*.35+grain*.09;
@@ -176,6 +181,13 @@ const tissue = (() => {
             }else if(kind>8.5){
               value+=.08*(mid.b-.4);
               tint=mix(vec3(1.02,1.,1.),vec3(.91,.64,.60),.57*(1.-smoothstep(.02,.18,mid.g)));
+            }
+            else if(kind>7.5){
+              // Adventitial grain on the vessel surface. No extra anatomy.
+              float grainVessel=(pores.a-.5)*fade;
+              value=.48*broad+.08*grainVessel;
+              gloss-=.04-.02*grainVessel;
+              tint=vec3(1.025,1.+.45*broad,1.+.23*broad);
             }
             relief=(kind>2.5&&kind<3.5?.00013:.00024)*(value+grain*.12);
             gloss=clamp(gloss+.20*broad+.045*grain,-.075,.09);
@@ -205,7 +217,13 @@ const tissue = (() => {
           // Orthographic cameras have parallel view rays, also while zooming.
           vec3 tissueView=isOrthographic ? vec3(0.,0.,1.) : normalize(vViewPosition);
           float rim=pow(1.-clamp(dot(normal,tissueView),0.,1.),3.);
-          outgoingLight+=amp*diffuseColor.rgb*vec3(.32,.14,.095)*rim;
+          // Soft grazing light, limited to the natural tissue palette.
+          float soft=1.-smoothstep(.0,.68,dot(normal,tissueView));
+          outgoingLight+=amp*diffuseColor.rgb*(vec3(.30,.14,.09)*rim+vec3(.08,.045,.032)*soft);
+          #ifdef ATLAS_SURFACE
+            if(!gl_FrontFacing && length(sectionPlane.xyz)>.5)
+              outgoingLight*=vec3(.87,.84,.82);
+          #endif
           #include <opaque_fragment>
         `,
           );
