@@ -8,6 +8,7 @@
     font: ["serif", "sans"],
     motion: ["system", "reduce"],
     lock: ["10", "5", "1"],
+    backgroundLock: ["off", "on"],
   };
   const system = matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
@@ -49,7 +50,7 @@
   document.addEventListener("preferences", ({ detail }) => {
     apply(
       detail.reset
-        ? { lock: root.dataset.lock }
+        ? { lock: root.dataset.lock, backgroundLock: root.dataset.backgroundLock }
         : { ...root.dataset, ...detail },
     );
     const values = Object.fromEntries(

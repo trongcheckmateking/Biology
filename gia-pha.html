@@ -9,14 +9,15 @@
     <script src="./appearance.js" ></script>
     <title>Gia phả · BioRoots</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/gia-pha-CGPxnKeq.js"></script>
+    <script type="module" crossorigin src="./assets/gia-pha-DzoPUP7q.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/offline-rWqux4Gk.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-D-LU6XqW.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-5trzNzTz.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-ayHLpHPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/photo-BHSqM1HC.js">
+    <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
     <link rel="modulepreload" crossorigin href="./assets/storage-BMPpTStO.js">
     <link rel="modulepreload" crossorigin href="./assets/portraits-BmXa8HM8.js">
-    <link rel="modulepreload" crossorigin href="./assets/normalize-j9bYZoyz.js">
-    <link rel="stylesheet" crossorigin href="./assets/gia-pha-DOBSaHyd.css">
+    <link rel="stylesheet" crossorigin href="./assets/gia-pha-ChYMwQcW.css">
     <link rel="stylesheet" crossorigin href="./assets/tool-theme-CJOl5MHN.css">
   </head>
   <body>
@@ -57,6 +58,7 @@
           </div>
         </div>
         <div class="actions">
+          <button id="showTimeline" data-icon="list">Dòng thời gian</button>
           <button id="blank" data-icon="git-fork">Cây mới</button>
           <button id="newPerson" class="primary" data-icon="plus">
             Thêm người
@@ -164,10 +166,21 @@
           >
             <strong translate="no"></strong><span>Hồ sơ ↓</span>
           </button>
+          <p id="arrangeTip" hidden>
+            Kéo hoặc chọn hai người cùng hàng để đổi chỗ. Bố cục chỉ giữ đến khi
+            sửa cây. Nhấn lại nút để thoát.
+          </p>
           <div id="chartTools" class="viewbar">
             <span class="hint"
               >Kéo để di chuyển · Chọn một chân dung để xem hồ sơ</span
             >
+            <button
+              id="arrange"
+              aria-pressed="false"
+              data-icon="rotate-3d"
+              aria-label="Đổi vị trí cùng hàng"
+              title="Đổi vị trí cùng hàng"
+            ></button>
             <button id="zoomOut" aria-label="Thu nhỏ" data-icon="minus"></button
             ><output id="scale"></output
             ><button id="zoomIn" data-icon="plus" aria-label="Phóng to"></button
@@ -223,6 +236,9 @@
             accept=".json,application/json"
             hidden
           />
+          <button id="secureCopy" data-icon="download">
+            Tải bản sao có mật khẩu
+          </button>
           <button id="exportTree" data-icon="download">Tải bản sao JSON</button>
         </div>
         <label
@@ -320,13 +336,102 @@
           >
         </p>
       </details>
+      <details id="abo" class="help">
+        <summary>Di truyền nhóm máu ABO</summary>
+        <p>
+          Chọn hai kiểu gen giả định. A và B đồng trội, O lặn. Một nhóm máu có
+          thể ứng với nhiều kiểu gen.
+        </p>
+        <div class="cross">
+          <label>Bên thứ nhất<select id="aboFirst"></select></label
+          ><label>Bên thứ hai<select id="aboSecond"></select></label>
+        </div>
+        <div id="aboOutcome" role="status"></div>
+        <p>
+          Minh họa mô hình ABO thông thường, không xét Rh hay biến thể hiếm.
+          Không dùng để xác định huyết thống hoặc chọn máu truyền.
+        </p>
+        <a
+          href="https://www.ncbi.nlm.nih.gov/books/NBK2267/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCBI · The ABO blood group ↗</a
+        >
+      </details>
     </main>
+    <dialog id="timeline" aria-labelledby="timeTitle">
+      <div class="titleRow">
+        <h2 id="timeTitle">Dòng thời gian</h2>
+        <button id="closeTimeline" data-icon="x" aria-label="Đóng"></button>
+      </div>
+      <input
+        id="timeSearch"
+        type="search"
+        placeholder="Tên, nơi ở hoặc năm…"
+        autocomplete="off"
+        aria-label="Tìm trong dòng thời gian"
+      />
+      <div id="events"></div>
+    </dialog>
+    <dialog id="copyDialog" aria-labelledby="copyTitle">
+      <form id="copyForm" autocomplete="off">
+        <div class="titleRow">
+          <h2 id="copyTitle">Bản sao có mật khẩu</h2>
+          <button
+            id="cancelCopy"
+            type="button"
+            data-icon="x"
+            aria-label="Đóng"
+          ></button>
+        </div>
+        <p id="copyHelp">
+          Mật khẩu này chỉ bảo vệ tệp tải về. Mất mật khẩu sẽ không thể mở tệp.
+          Hãy gửi mật khẩu riêng cho người nhận.
+        </p>
+        <label
+          >Mật khẩu của tệp<input
+            id="copyKey"
+            type="password"
+            minlength="12"
+            maxlength="256"
+            autocomplete="new-password"
+            required
+        /></label>
+        <label id="confirmCopyLabel"
+          >Nhập lại mật khẩu<input
+            id="confirmCopyKey"
+            type="password"
+            minlength="12"
+            maxlength="256"
+            autocomplete="new-password"
+        /></label>
+        <p id="copyError" role="alert"></p>
+        <button type="submit" id="submitCopy" class="primary">
+          Tải bản sao có mật khẩu
+        </button>
+      </form>
+    </dialog>
     <dialog id="editor" aria-labelledby="editing">
       <form id="personForm" autocomplete="off">
         <div class="titleRow">
           <h2 id="editing">Thêm thành viên</h2>
           <button type="button" id="cancelEdit">Đóng ×</button>
         </div>
+        <details class="albumEditor">
+          <summary>Ảnh gia đình</summary>
+          <p>
+            Chọn tối đa ba ảnh. Ảnh đầu tiên là chân dung. Chỉ thêm ảnh khi được
+            đồng ý.
+          </p>
+          <div id="photoStrip"></div>
+          <input
+            type="file"
+            id="familyPhoto"
+            aria-label="Thêm ảnh"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <p id="photoError" role="alert"></p>
+        </details>
         <div id="looks" aria-label="Chọn ảnh minh họa"></div>
         <label id="linkChoice" hidden>
           <span>Quan hệ với</span> <bdi translate="no"></bdi>
