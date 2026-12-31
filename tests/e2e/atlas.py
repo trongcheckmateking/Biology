@@ -86,8 +86,16 @@ def discovery(page):
     assert page.inner_text("#selection strong") == "Tâm thất trái"
     assert page.input_value("#depth") == "40"
     assert page.url.endswith("atlas.html?organ=heart&inside=1")
+    fitted = page.evaluate("window.__test.camera.zoom")
     page.click("#plus")
     page.click("#recenter")
+    page.wait_for_function("!window.__test.dirty")
+    # Check the actual orthographic projection, not only the zoom property.
+    assert page.evaluate("""expected => {
+        const {camera} = window.__test
+        const rendered = camera.projectionMatrix.elements[5] * camera.top
+        return expected > 1 && Math.abs(rendered - expected) < 1e-6
+    }""", fitted)
     assert page.input_value("#slice") == "z" and page.input_value("#depth") == "40"
     page.click("#inside")
     assert page.inner_text("#selection strong") == "Tâm thất trái"

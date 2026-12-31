@@ -98,6 +98,7 @@ export function createViewport(ctx) {
     ctx.bounds.getCenter(body.position).negate();
     fittedHeight = canvas.clientHeight;
     camera.zoom = fittedZoom();
+    camera.updateProjectionMatrix();
     body.position.y += (0.045 * camera.top) / camera.zoom;
   }
   function zoom(f) {
