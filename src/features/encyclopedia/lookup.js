@@ -172,3 +172,35 @@ export function searchEntries(query) {
   }
   return lookup(query);
 }
+
+// Reuse ranked, localized results. Only suggest destinations with a close
+// title match, without recording searches or reading private user data.
+export function quickLinks(found, escape) {
+  const choices = new Map();
+  for (const { e, priority } of found) {
+    if (priority < 4 || choices.size === 3) break;
+    const key = e.url.startsWith("#t/")
+      ? "book-open"
+      : e.url.startsWith("atlas.html")
+        ? "box"
+        : "arrow-right";
+    if (!choices.has(key)) choices.set(key, e);
+  }
+  if (!choices.size) return "";
+  return (
+    '<nav class="quickMatches" aria-label="Gợi ý khám phá">' +
+    [...choices]
+      .map(
+        ([icon, e]) =>
+          '<a href="' +
+          escape(e.url) +
+          '"><span data-icon="' +
+          icon +
+          '"></span>' +
+          escape(e.title) +
+          "</a>",
+      )
+      .join("") +
+    "</nav>"
+  );
+}

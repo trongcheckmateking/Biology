@@ -1,6 +1,6 @@
 /* The rail scrolls independently, between the brand and the account button. */
 .portal {
-  --rail: clamp(244px, 19vw, 280px);
+  --rail: clamp(258px, 20vw, 294px);
   --bar: 68px;
   --dock: 72px;
   --rail-bg: #ffffff;
@@ -234,29 +234,17 @@
 #rail .extraNav {
   color: var(--dim);
 }
-#rail #contents .shelfName {
-  margin-top: 15px;
-  letter-spacing: 0.7px;
-}
-#rail #contents .shelfName:first-child {
-  margin-top: 6px;
-}
+
 #rail #contents a {
   font-size: 16px;
-  min-height: 39px;
-  gap: 11px;
+  min-height: 43px;
+  gap: 10px;
 }
 #rail #contents .domainLink {
   color: var(--ink);
 }
 #rail .domainLink .arrow {
-  opacity: 0;
-}
-#rail .domainLink:is(:focus-visible, :hover) .arrow {
-  opacity: 1;
-}
-#rail #contents .mark {
-  color: var(--dim);
+  opacity: 0.65;
 }
 #rail #contents .branchTitle {
   font-size: 20px;
@@ -287,8 +275,8 @@
   #railQuick a {
     font-size: 15px;
     gap: 6px;
-    min-height: 39px;
-    padding: 6px 4px;
+    min-height: 43px;
+    padding: 7px 5px;
     margin: 0;
     line-height: 1.1;
     overflow-wrap: anywhere;
@@ -371,13 +359,13 @@
   flex: 0 0 100%;
   max-width: 100%;
   text-align: center;
-  padding: clamp(42px, 6.3vh, 84px) 0 20px;
+  padding: 32px 0 26px;
 }
 .start .finder h1 {
   display: block;
   font-size: clamp(34px, 3.45vw, 56px);
   text-wrap: balance;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
   font-weight: 500;
   line-height: 1.13;
   letter-spacing: -0.035em;
@@ -386,7 +374,7 @@
   color: var(--dark);
 }
 .start #searchbar {
-  max-width: 720px;
+  max-width: min(720px, 86%);
   margin: auto;
   box-shadow:
     0 4px 18px #162f2510,
@@ -415,7 +403,7 @@
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 .suggestions > * {
   font-size: 15px;
@@ -564,7 +552,7 @@ html {
     max-width: none;
   }
   .start .finder {
-    padding: 32px 0 14px;
+    padding: 24px 0 16px;
   }
   .start .finder h1 {
     font-size: clamp(32px, 6.8vw, 43px);
@@ -632,12 +620,12 @@ html {
 }
 @media (max-width: 550px) {
   .start .finder h1 {
-    max-width: 345px;
+    max-width: 300px;
   }
   .start .suggestions {
     flex-wrap: wrap;
   }
-  .suggestions a:nth-of-type(3) {
+  .suggestions a[href="gia-pha.html"] {
     display: none;
   }
   .suggestions > * {
@@ -933,5 +921,128 @@ html:lang(vi) .languageHelp {
   }
   #page:has(.urgent, .healthCard) > .crumb {
     margin-block: 6px;
+  }
+}
+/* Keep the lookup at the top on short screens, even with the keyboard open. */
+.start #homeSearch {
+  max-width: 1050px;
+}
+.fronds {
+  display: none;
+}
+.start .finder:not(.searching) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    105deg,
+    var(--active),
+    color-mix(in srgb, var(--active) 40%, var(--surface)),
+    var(--active)
+  );
+  border-radius: 24px;
+}
+.start .finder:not(.searching) .fronds {
+  display: block;
+  position: absolute;
+  bottom: -8%;
+  right: -1%;
+  height: 100%;
+  max-width: 22%;
+  z-index: -1;
+  color: var(--dark);
+  opacity: 0.18;
+}
+.start .suggestions > * {
+  background: var(--surface);
+  min-height: 42px;
+  justify-content: center;
+}
+.start .suggestions > *:hover {
+  background: var(--active);
+}
+.quickMatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.quickMatches a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  background: var(--active);
+  color: var(--dark);
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}
+.quickMatches a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .start .finder:not(.searching) {
+    border-radius: 18px;
+    padding-inline: 10px;
+  }
+  .start #searchbar {
+    max-width: 100%;
+  }
+  .start .finder h1 {
+    font-size: clamp(28px, 6vw, 36px);
+    margin-bottom: 16px;
+  }
+  .start .finder:not(.searching) .fronds {
+    top: -24%;
+    right: -4%;
+    max-width: 29%;
+  }
+  .start .suggestions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .start .suggestions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .start .suggestions > * {
+    padding: 5px 2px;
+    border-radius: 11px;
+    overflow-wrap: anywhere;
+  }
+  .start .suggestions svg {
+    flex: none;
+  }
+  .start .finder h1 {
+    max-width: 85%;
+  }
+  .start .finder:not(.searching) .fronds {
+    opacity: 0.13;
+    top: -31%;
+  }
+}
+#returnTop {
+  position: fixed;
+  z-index: 10;
+  right: 18px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--dark);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 10px #12272122;
+}
+#returnTop svg {
+  transform: rotate(90deg);
+}
+@media (max-width: 860px) {
+  #returnTop {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    right: 12px;
   }
 }

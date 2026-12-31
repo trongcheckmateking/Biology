@@ -63,8 +63,8 @@ export function directory(groups, mark, chev) {
 
   const all = shelves
     .map(
-      (s) =>
-        `<div class="shelfName">${s.name}</div>${s.ids.map(route).join("")}`,
+      (s, i) =>
+        `<details open data-group="${i}"><summary class="shelfName">${s.name}${chev}</summary>${s.ids.map(route).join("")}</details>`,
     )
     .join("");
 

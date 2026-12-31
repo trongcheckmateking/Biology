@@ -1,3 +1,5 @@
+import "../personal/personal.css";
+import "./news.css";
 import briefs from "../../../content/bulletin-summaries.json";
 const notes: Record<string, string[]> = briefs;
 import { news, groups } from "../../../content/bulletin.json";

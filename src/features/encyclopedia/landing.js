@@ -50,7 +50,7 @@ export function landing({
     return `<div class="front">
     ${featured(byId)}
     <div class="libraryHead">
-      <div><h2>Duyệt theo lĩnh vực</h2></div>
+      <h2 id="fields" tabindex="-1">Duyệt theo lĩnh vực</h2>
       <button id="listMode" type="button" aria-pressed="false">Xem ${allTopics.length} chủ đề</button>
     </div>
     <div class="shelfFilters" role="group" aria-label="Nhóm lĩnh vực">

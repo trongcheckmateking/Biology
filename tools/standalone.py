@@ -125,6 +125,10 @@ def build():
             lambda m: "<style>" + read(m[1]) + "</style>",
             source,
         )
+        if compiled[name + ".css"]:
+            source = source.replace(
+                "</head>", "<style>" + compiled[name + ".css"] + "</style></head>"
+            )
         payload = json.dumps(assets.get(name, {}), ensure_ascii=False).replace(
             "<", r"\u003c"
         )

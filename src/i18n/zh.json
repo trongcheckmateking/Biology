@@ -1,5 +1,6 @@
 {
   "ui": {
+    "Nguồn": "来源",
     "Ngôn ngữ": "语言",
     "Bách khoa sinh học": "生物百科",
     "Bách khoa sự sống": "生命百科",
@@ -1739,7 +1740,22 @@
     "Căng thẳng cấp có thể khiến tim và nhịp thở tăng dù chân vẫn đứng yên. Đây là một ví dụ về đáp ứng giao cảm. Mỗi người có thể phản ứng khác nhau.": "即使站着不动，急性应激也可能使心跳和呼吸加快。这是交感神经反应的一个例子，个体反应会有差异。",
     "Tìm hiểu": "深入了解",
     "Mô phỏng toàn thân": "全身模拟",
-    "Bên trong": "内部"
+    "Bên trong": "内部",
+    "Lĩnh vực": "领域",
+    "Thế hệ": "世代",
+    "Hiển thị gia phả": "家谱视图",
+    "Sơ đồ": "树状图",
+    "Danh sách": "列表",
+    "Danh sách thành viên": "家庭成员列表",
+    "Xem trên cây": "在家谱中查看",
+    "Tìm người làm mốc": "定位参照人",
+    "Chọn một người để xem cách xưng hô hoặc tạo cây mới cho gia đình bạn.": "选择成员查看越南语亲属称谓，或为自己的家庭新建家谱。",
+    "Về đầu trang": "返回顶部",
+    "Quan hệ với": "与以下成员的关系",
+    "Tự chọn bên dưới": "在下方手动选择",
+    "Là cha hoặc mẹ": "父母",
+    "Là con": "子女",
+    "Là bạn đời": "伴侣"
   },
   "topics": {
     "hinh": {

@@ -31,7 +31,14 @@ export function createNavigator(groups) {
   let branch = "";
   let active = -1;
   let overview = false;
+  const folded = new Set();
   function render() {
+    // Read before replacing the groups. A native toggle event may still
+    // be pending when someone starts filtering or changes language.
+    for (const group of menu.querySelectorAll("details")) {
+      if (group.open) folded.delete(group.dataset.group);
+      else folded.add(group.dataset.group);
+    }
     const term = normalizeText(query.value);
     clear.hidden = !query.value;
     menu.classList.toggle("filtered", Boolean(term));
@@ -48,6 +55,12 @@ export function createNavigator(groups) {
     } else {
       menu.innerHTML = branch || tree.all;
     }
+    for (const group of menu.querySelectorAll("details"))
+      if (
+        folded.has(group.dataset.group) &&
+        !group.querySelector("[aria-current]")
+      )
+        group.open = false;
     viewport.scrollTop = 0;
     if (!term && !overview) reveal();
   }

@@ -1,3 +1,4 @@
+import "./personal.css";
 import { confirmAction } from "../../core/language.ts";
 import { active, signOut } from "../cloud/state.ts";
 import { account, login } from "./account.ts";

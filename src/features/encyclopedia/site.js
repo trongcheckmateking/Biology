@@ -142,6 +142,7 @@ function results(q) {
   const found = lookup.searchEntries(q);
   if (!found) return home();
   const card = lookup.healthCard(q);
+  const suggestions = card ? "" : lookup.quickLinks(found, esc);
   const list = found
     .slice(0, 60)
     .map(({ e }) =>
@@ -157,6 +158,7 @@ function results(q) {
     (found.length + Number(!!card)) +
     " <span>kết quả</span></p>" +
     card +
+    suggestions +
     '<div class="more">' +
     (list || (card ? "" : lookup.emptyResults)) +
     "</div>"
@@ -289,6 +291,16 @@ function find() {
   render(true);
 }
 search.addEventListener("input", find);
+const topButton = document.getElementById("returnTop");
+function showTop() {
+  topButton.hidden = window.scrollY < window.innerHeight;
+}
+window.addEventListener("scroll", showTop, { passive: true });
+window.addEventListener("resize", showTop);
+topButton.onclick = () => {
+  window.scrollTo(0, 0);
+  document.getElementById("menuButton").focus({ preventScroll: true });
+};
 document.getElementById("searchbar").onsubmit = (e) => {
   e.preventDefault();
   if (!search.value.trim()) {
@@ -297,6 +309,11 @@ document.getElementById("searchbar").onsubmit = (e) => {
   }
   find();
   search.blur();
+};
+document.getElementById("browseFields").onclick = () => {
+  const fields = document.getElementById("fields");
+  fields.focus({ preventScroll: true });
+  fields.scrollIntoView({ block: "start" });
 };
 document.getElementById("random").onclick = () => {
   const choices = allTopics.filter((t) => t.id !== location.hash.split("/")[1]);

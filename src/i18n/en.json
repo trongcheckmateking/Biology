@@ -1,5 +1,6 @@
 {
   "ui": {
+    "Nguồn": "Sources",
     "Ngôn ngữ": "Language",
     "Bách khoa sinh học": "Biology encyclopedia",
     "Bách khoa sự sống": "Encyclopedia of life",
@@ -1739,7 +1740,22 @@
     "Căng thẳng cấp có thể khiến tim và nhịp thở tăng dù chân vẫn đứng yên. Đây là một ví dụ về đáp ứng giao cảm. Mỗi người có thể phản ứng khác nhau.": "Acute stress can speed up heartbeat and breathing even when standing still. This is one example of a sympathetic response. Individual reactions vary.",
     "Tìm hiểu": "Learn more",
     "Mô phỏng toàn thân": "Whole body simulation",
-    "Bên trong": "Inside"
+    "Bên trong": "Inside",
+    "Lĩnh vực": "Fields",
+    "Thế hệ": "Generation",
+    "Hiển thị gia phả": "Family tree view",
+    "Sơ đồ": "Tree",
+    "Danh sách": "List",
+    "Danh sách thành viên": "Family members",
+    "Xem trên cây": "Show in tree",
+    "Tìm người làm mốc": "Locate reference person",
+    "Chọn một người để xem cách xưng hô hoặc tạo cây mới cho gia đình bạn.": "Select someone to see how to address them in Vietnamese, or start your own tree.",
+    "Về đầu trang": "Back to top",
+    "Quan hệ với": "Relationship to",
+    "Tự chọn bên dưới": "Choose manually below",
+    "Là cha hoặc mẹ": "Parent",
+    "Là con": "Child",
+    "Là bạn đời": "Partner"
   },
   "topics": {
     "hinh": {
