@@ -1,3 +1,5 @@
+import { connectFiles } from "./files.js";
+import { bindTimeline } from "./memories.js";
 import { confirmAction, translate } from "../../core/language.ts";
 import { keys, readLocal, saveLocal, clearLocal } from "../../core/storage.ts";
 import { familyCanvas } from "./tree.js";
@@ -101,6 +103,14 @@ function initFamily() {
       optionName,
     });
   }
+  bindTimeline(
+    () => tree,
+    (id) => {
+      select(id);
+      graph.locate(id);
+      if ($("quickProfile").offsetHeight) $("quickProfile").click();
+    },
+  );
   const hideList = createFinder(() => tree, optionName, select);
   const editor = createEditor({
     getTree: () => tree,
@@ -174,48 +184,32 @@ function initFamily() {
       $("treeError").textContent = error.message;
     }
   };
-  function replaceTree(data) {
+  function replaceTree(data, encrypted = false) {
     if (
       (!tree.byId.size && !dirty) ||
       confirmAction(
         "Thay cây hiện tại? Hãy xuất bản sao trước nếu muốn giữ cây cũ.",
       )
     ) {
+      if (encrypted && remember.checked) {
+        if (
+          !confirmAction(
+            "Mở tệp trong phiên riêng và tắt tự lưu? Bản lưu cũ trên máy vẫn được giữ.",
+          )
+        )
+          return;
+        remember.checked = false;
+      }
       commit(data, data.anchor, true);
     }
   }
   $("blank").onclick = () => replaceTree([]);
-  $("exportTree").onclick = () => {
-    const anchor = document.createElement("a");
-    anchor.href = URL.createObjectURL(
-      new Blob([JSON.stringify(record(), null, 2)], {
-        type: "application/json",
-      }),
-    );
-    anchor.download = "BioRoots-gia-pha.json";
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(anchor.href), 1500);
+  connectFiles(record, replaceTree, () => {
     dirty = false;
     if (!remember.checked)
       $("saveState").textContent =
         "Đã yêu cầu tải tệp · Kiểm tra bản sao trước khi rời trang.";
-  };
-  $("importTree").onclick = () => $("treeFile").click();
-  $("treeFile").onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    e.target.value = "";
-    try {
-      if (file.size > 12 * 1024 * 1024) throw Error("Tệp vượt quá 12 MB.");
-      const data = JSON.parse(await file.text());
-      kinship.validate(data);
-      replaceTree(data);
-    } catch (error) {
-      $("treeError").textContent =
-        error instanceof SyntaxError ? "Tệp JSON không hợp lệ." : error.message;
-      $("treeError").scrollIntoView({ block: "nearest" });
-    }
-  };
+  });
   remember.onchange = () => {
     if (remember.checked) {
       if (

@@ -1,3 +1,4 @@
+import { editAlbum } from "./memories.js";
 import { confirmAction } from "../../core/language.ts";
 import { portrait } from "../../ui/portraits.js";
 import { $, button } from "./family-elements.js";
@@ -12,6 +13,7 @@ export function createEditor({
   let child = null,
     editing = null,
     style = 0;
+  const album = editAlbum();
   const fields = ["alias", "year", "died", "gender", "place", "job", "bio"];
   for (const id of ["year", "died"]) $(id).max = new Date().getFullYear();
   function nextId() {
@@ -25,6 +27,7 @@ export function createEditor({
   function editor(p = null, link) {
     child = null;
 
+    album.open(p?.photos);
     editing = p?.id ?? null;
     style = p?.style ?? 0;
     $("formError").textContent = "";
@@ -101,6 +104,7 @@ export function createEditor({
     const id = editing ?? nextId(),
       partner = Number($("partner").value) || null;
     const entry = {
+      photos: album.photos,
       id,
       style,
       partner,

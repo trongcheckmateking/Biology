@@ -1,3 +1,4 @@
+import { photo } from "./memories.js";
 import { portrait } from "../../ui/portraits.js";
 import { label, $, dates, button } from "./family-elements.js";
 import { kinship } from "./kinship.ts";
@@ -33,7 +34,21 @@ export function showProfile({
   if (center) graph.center(id);
   const header = document.createElement("div");
   header.className = "bioHead";
-  header.innerHTML = portrait(p.style, id % 6);
+  if (p.photos?.length) {
+    header.append(photo(p.photos[0]));
+    const album = document.createElement("div");
+    album.className = "album";
+    for (const data of p.photos) {
+      const image = photo(data);
+      const pick = button("", () => {
+        header.querySelector("img").src = data;
+      });
+      pick.setAttribute("aria-label", "Ảnh gia đình");
+      pick.append(image);
+      album.append(pick);
+    }
+    if (p.photos.length > 1) box.append(album);
+  } else header.innerHTML = portrait(p.style, id % 6);
   const names = document.createElement("div");
   names.append(
     label("h2", p.name),
@@ -43,7 +58,7 @@ export function showProfile({
   const edit = button("Sửa", () => editor(p));
   edit.id = "editPerson";
   header.append(names, edit);
-  box.append(header);
+  box.prepend(header);
   const same = base.id === id;
   const call = same ? "Bản thân" : (r?.call ?? "Chưa rõ quan hệ");
   quickProfile.firstElementChild.textContent = p.name + " · " + call;

@@ -1,3 +1,4 @@
+import { photo } from "./memories.js";
 import { portrait } from "../../ui/portraits.js";
 import { $, label, dates } from "./family-elements.js";
 // Generation order is independent of import order. Align shorter branches
@@ -72,6 +73,28 @@ function familyCanvas(select, selected) {
     show(current);
     if (last) highlight(...last);
   });
+  let shifting = false,
+    drag,
+    picked;
+  const slots = new Map();
+  function arrange(enabled) {
+    shifting = enabled;
+    picked = null;
+    $("arrange").setAttribute("aria-pressed", String(enabled));
+    $("arrangeTip").hidden = !enabled;
+    view.classList.toggle("arranging", enabled);
+  }
+  $("arrange").onclick = () => arrange(!shifting);
+  function swap(from, to) {
+    const a = layout.points.get(from),
+      b = layout.points.get(to);
+    if (!a || !b || a.y !== b.y || from === to) return;
+    slots.set(from, b.x);
+    slots.set(to, a.x);
+    const last = selection;
+    show(current);
+    if (last) highlight(...last);
+  }
   const description = view.getAttribute("aria-label");
   function setList(next) {
     // Touch gestures can end without a click. Never carry drag suppression
@@ -79,6 +102,7 @@ function familyCanvas(select, selected) {
     touch.clear();
     moved = false;
     listed = next;
+    arrange(false);
     view.classList.toggle("roster", next);
     view.setAttribute(
       "aria-label",
@@ -162,6 +186,10 @@ function familyCanvas(select, selected) {
     paint();
   }
   function show(tree) {
+    if (current !== tree || layout?.step !== (narrow.matches ? 121 : 166)) {
+      slots.clear();
+      arrange(false);
+    }
     current = tree;
     selection = null;
     const { byId } = tree;
@@ -170,6 +198,7 @@ function familyCanvas(select, selected) {
     $("listView").disabled = !tree.byId.size;
     if (!tree.byId.size && listed) setList(false);
     const { points, width, height, step } = layout;
+    for (const [id, left] of slots) points.get(id).x = left;
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("width", width);
     svg.setAttribute("height", height);
@@ -217,13 +246,24 @@ function familyCanvas(select, selected) {
         "--lag",
         100 * Math.min(5, tree.depth.get(id) - 1) + "ms",
       );
-      el.innerHTML = portrait(p.style, id % 6);
+      if (p.photos?.length) el.append(photo(p.photos[0]));
+      else el.innerHTML = portrait(p.style, id % 6);
       el.append(
         label("strong", p.name),
         label("span", dates(p) || "Thành viên " + id),
       );
       el.title = p.name + " · #" + id;
       el.onclick = () => {
+        if (shifting) {
+          if (picked != null) {
+            swap(picked, id);
+            picked = null;
+          } else {
+            picked = id;
+            select(id);
+          }
+          return;
+        }
         select(id, !listed && z < 0.56);
         if (listed && $("quickProfile").offsetHeight) $("quickProfile").click();
       };
@@ -267,6 +307,15 @@ function familyCanvas(select, selected) {
     origin = { x: e.clientX, y: e.clientY };
     touch.set(e.pointerId, origin);
     moved = touch.size > 1;
+    if (drag) {
+      drag.node.classList.remove("dragging");
+      drag.node.style.translate = "";
+      drag = null;
+    }
+    const node = e.target.closest(".node");
+    if (shifting && node && !moved) {
+      drag = { node, id: Number(node.value), pid: e.pointerId };
+    }
     e.target.setPointerCapture(e.pointerId);
   };
   view.onpointermove = (e) => {
@@ -275,6 +324,11 @@ function familyCanvas(select, selected) {
     const p = { x: e.clientX, y: e.clientY };
     if (!moved && distance(origin, p) < 6) return;
     moved = true;
+    if (drag && drag.pid === e.pointerId) {
+      drag.node.classList.add("dragging");
+      drag.node.style.translate = (p.x - origin.x) / z + "px 0";
+      return;
+    }
     const other = [...touch].find(([id]) => id !== e.pointerId)?.[1];
     touch.set(e.pointerId, p);
     if (other) {
@@ -295,7 +349,22 @@ function familyCanvas(select, selected) {
   view.onpointerup =
     view.onpointercancel =
     view.onlostpointercapture =
-      (e) => touch.delete(e.pointerId);
+      (e) => {
+        touch.delete(e.pointerId);
+        if (!drag || drag.pid !== e.pointerId) return;
+        const { node, id } = drag;
+        drag = null;
+        node.classList.remove("dragging");
+        node.style.translate = "";
+        if (e.type !== "pointerup" || !moved) return;
+        picked = null;
+        const from = layout.points.get(id);
+        const x = from.x + (e.clientX - origin.x) / z;
+        const target = Array.from(layout.points).find(
+          ([, pt]) => pt.y === from.y && Math.abs(pt.x - x) < layout.step / 2,
+        );
+        if (target) swap(id, target[0]);
+      };
   // Suppress a drag's follow-up click only on the chart. The empty-tree
   // button must remain usable even when the last gesture was a pinch.
   space.addEventListener(

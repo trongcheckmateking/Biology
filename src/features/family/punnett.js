@@ -25,3 +25,27 @@ if (location.hash === "#bang-lai") {
   $("alleles").open = true;
   $("alleles").scrollIntoView({ block: "start" });
 }
+import { abo, genotypes } from "./abo.js";
+function groups() {
+  const results = abo($("aboFirst").value, $("aboSecond").value);
+  $("aboOutcome").replaceChildren(
+    ...Object.entries(results).map(([key, value]) => {
+      const row = document.createElement("div");
+      const bar = document.createElement("progress");
+      bar.max = 100;
+      bar.value = value;
+      bar.setAttribute("aria-label", key);
+      row.append(key, bar, value + "%");
+      return row;
+    }),
+  );
+}
+for (const [id, initial] of [
+  ["aboFirst", "AO"],
+  ["aboSecond", "BO"],
+]) {
+  for (const g of genotypes) $(id).add(new Option(g, g));
+  $(id).value = initial;
+  $(id).onchange = groups;
+}
+groups();

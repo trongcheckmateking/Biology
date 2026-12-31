@@ -11,6 +11,7 @@ export interface Person {
   place: string;
   job: string;
   bio: string;
+  photos?: string[];
 }
 interface Override {
   from: number;
@@ -62,6 +63,7 @@ function validate(input: unknown): Family {
   if (!Array.isArray(rows) || rows.length > MAX_PEOPLE)
     throw Error("Cần tệp gia phả BioRoots với tối đa 1.000 người.");
   const byId = new Map<number, Person>();
+  let imageSize = 0;
   for (const row of rows as unknown[]) {
     if (
       !record(row) ||
@@ -91,7 +93,25 @@ function validate(input: unknown): Family {
       throw Error("Hai vị trí cha mẹ phải khác nhau.");
     if (partner !== null && (!validId(partner) || partner === id))
       throw Error("Liên kết bạn đời không hợp lệ.");
+    const photos: string[] = [];
+    if (row.photos !== undefined) {
+      if (!Array.isArray(row.photos) || row.photos.length > 3)
+        throw Error("Ảnh gia đình không hợp lệ.");
+      for (const data of row.photos) {
+        if (
+          typeof data !== "string" ||
+          data.length > 180000 ||
+          !/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/u.test(data)
+        )
+          throw Error("Ảnh gia đình không hợp lệ.");
+        imageSize += data.length;
+        if (imageSize > 6 * 1024 * 1024)
+          throw Error("Tổng dung lượng ảnh vượt 6 MB.");
+        photos.push(data);
+      }
+    }
     byId.set(id, {
+      ...(photos.length ? { photos } : {}),
       id,
       name,
       year,

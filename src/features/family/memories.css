@@ -1,0 +1,131 @@
+#events {
+  display: grid;
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 12px;
+}
+#events button {
+  border: none;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  min-height: 66px;
+  border-radius: 0;
+  text-align: left;
+  gap: 10px;
+}
+#events button:hover {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+#events button span {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  display: grid;
+  align-content: center;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+#events button span:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+}
+#events small {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 400;
+}
+#events strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+#events .portrait {
+  width: 44px;
+  height: 44px;
+}
+#copyDialog input,
+#timeline input {
+  width: 100%;
+  min-height: 46px;
+  margin: 6px 0 12px;
+}
+#copyDialog label {
+  display: block;
+}
+#copyDialog p,
+.albumEditor p,
+#abo p {
+  font-size: 16px;
+  line-height: 1.48;
+}
+#copyError,
+#photoError {
+  color: var(--gold);
+}
+img.portrait {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.albumEditor {
+  padding: 8px 0 14px;
+}
+.albumEditor summary {
+  cursor: pointer;
+}
+#photoStrip,
+.album {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#photoStrip div {
+  display: grid;
+  gap: 5px;
+}
+#familyPhoto {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+}
+#aboOutcome {
+  max-width: 460px;
+  margin: 14px 0;
+}
+#aboOutcome div {
+  display: grid;
+  grid-template-columns: 37px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 8px;
+}
+#aboOutcome progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+#arrange[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--paper);
+}
+.arranging .node {
+  cursor: grab;
+}
+.arranging .node.dragging {
+  z-index: 6;
+  cursor: grabbing;
+  opacity: 0.85;
+}
+#arrangeTip {
+  font-size: 16px;
+  padding: 8px 14px;
+  margin: 0;
+  color: var(--green);
+}

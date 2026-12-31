@@ -1,3 +1,4 @@
+import { encoder, base64, bytes, derive } from "../../core/encryption.ts";
 import type { Entry } from "./metrics.ts";
 export type Profile = {
   name: string;
@@ -9,36 +10,6 @@ export type Profile = {
   entries: Entry[];
 };
 export const bloodGroups = ["A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"];
-const encoder = new TextEncoder();
-function base64(bytes: Uint8Array) {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 8192)
-    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  return btoa(binary);
-}
-function bytes(value: string) {
-  return Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
-}
-async function derive(
-  password: string,
-  salt: Uint8Array<ArrayBuffer>,
-  exportable = false,
-) {
-  const source = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", iterations: 600000, salt, hash: "SHA-256" },
-    source,
-    { name: "AES-GCM", length: 256 },
-    exportable,
-    ["encrypt", "decrypt"],
-  );
-}
 async function unwrap(code: string, wrapped: string) {
   const clean = code.replace(/[\s-]/g, "").toLowerCase();
   if (!/^[0-9a-f]{64}$/.test(clean) || !wrapped) throw Error();
