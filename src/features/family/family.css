@@ -131,7 +131,8 @@ nav,
 }
 .top .wrap {
   min-height: 72px;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 8px 30px;
 }
 .logo {
   font-size: 31px;
@@ -154,6 +155,7 @@ nav,
   pointer-events: none;
 }
 nav {
+  flex-wrap: wrap;
   margin-left: auto;
   gap: 24px;
 }
@@ -702,8 +704,6 @@ form .actions {
   aside {
     max-height: calc(clamp(424px, 58dvh, 648px) + 170px);
   }
-}
-@media (max-width: 760px) {
   .top .wrap {
     gap: 13px;
     min-height: 57px;
@@ -715,9 +715,6 @@ form .actions {
   .logo svg {
     width: 27px;
   }
-  .home {
-    display: none;
-  }
   nav {
     gap: 14px;
   }
@@ -727,6 +724,11 @@ form .actions {
   .atlas {
     font-size: 15px;
     padding: 6px 10px;
+  }
+}
+@media (max-width: 860px) {
+  .home {
+    display: none;
   }
   #quickProfile {
     display: flex;
@@ -752,7 +754,7 @@ form .actions {
     grid-template-columns: 100%;
   }
   #pedigree {
-    height: clamp(300px, 46dvh, 480px);
+    height: clamp(360px, 50dvh, 500px);
   }
   .heading {
     margin: 15px 0 10px;

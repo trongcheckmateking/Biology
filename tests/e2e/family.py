@@ -126,12 +126,22 @@ def family(page):
     page.fill("#self", "con")
     page.click("#termsForm button[type=submit]")
     assert page.inner_text("#address strong") == "tía"
+    viewport = page.viewport_size
+    page.set_viewport_size({"width": 768, "height": 860})
     for code in ["en", "zh", "ru", "vi"]:
         page.select_option("[data-locale]", code)
         page.wait_for_selector(f'html[lang^="{code}"]')
         assert page.inner_text("#address strong") == "tía"
         assert page.inner_text("#address > span bdi") == "con"
         assert page.inner_text("#profile h2") == "Dương"
+        for view in ("listView", "chartView"):
+            page.click("#" + view)
+            assert page.evaluate("""() => {
+                const atlas = document.querySelector(".top .atlas").getBoundingClientRect()
+                return atlas.width > 0 && atlas.right <= innerWidth &&
+                    document.documentElement.scrollWidth <= innerWidth
+            }"""), (code, view)
+    page.set_viewport_size(viewport)
     page.click("#newPerson")
     assert page.input_value("#kinPreset") == ""
     page.select_option("#parent1", "5")

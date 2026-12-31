@@ -342,7 +342,8 @@
   }
 }
 @media (max-width: 520px) {
-  .top nav .atlas {
+  .top .wrap nav .atlas {
+    display: inline-flex;
     font-size: 0;
     gap: 0;
     width: 40px;
