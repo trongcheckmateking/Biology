@@ -55,8 +55,15 @@ const entries = [
     summary: "Theo dõi cân nặng, huyết áp và nhịp tim.",
   },
   {
+    title: "Thư viện nghiên cứu",
+    terms: "nghiên cứu paper bài báo khoa học PubMed DOI PMID toàn văn",
+    url: "#tin/thu-vien",
+    tag: "Bản tin",
+    summary: "Tra cứu bài báo và đọc toàn văn",
+  },
+  {
     title: "Bản tin y tế",
-    terms: "nghiên cứu paper bài báo khoa học y tế PubMed",
+    terms: "tin tức y tế",
     url: "#tin",
     tag: "Bản tin",
     summary: "Đọc tin sức khỏe và tìm bài tổng quan khoa học.",

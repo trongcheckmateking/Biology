@@ -63,7 +63,7 @@ export function landing({
     <a href="atlas.html?organ=lung&amp;breath=1"><span data-icon="activity"></span><span><b>Quan sát nhịp thở</b><small>Phổi và cơ hoành 3D</small></span>${arrow}</a>
     <a href="#bmi"><span data-icon="calculator"></span><span><b>Tính BMI</b><small>Chỉ số khối cơ thể ở người lớn</small></span>${arrow}</a>
     <a href="#suc-khoe"><span data-icon="heart-pulse"></span><span><b>Sức khỏe của tôi</b><small>Cân nặng, huyết áp và nhịp tim</small></span>${arrow}</a>
-    <a href="#tin"><span data-icon="newspaper"></span><span><b>Đọc nghiên cứu</b><small>Tin y tế và bài báo khoa học</small></span>${arrow}</a>
+    <a href="#tin/thu-vien"><span data-icon="newspaper"></span><span><b>Đọc nghiên cứu</b><small>Tin y tế và bài báo khoa học</small></span>${arrow}</a>
     </div>
     <div class="extrasGrid">${familyPanel()}
     <a class="classroom" href="giao-vien.html"><div><small>Dành cho giáo viên</small><h2>Chia sẻ một bài học 3D</h2><p>Chọn nội dung và gửi đường dẫn kèm câu hỏi tự kiểm tra.</p></div><strong>Tạo liên kết ${arrow}</strong></a>

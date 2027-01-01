@@ -14,7 +14,7 @@ Tín hiệu hormone làm nang trứng trưởng thành trải qua nhiều thay �
 
 [Buồng trứng · nang noãn](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=ovary>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/39331957/>) · [DOI 10.1093/humupd/dmae027](<https://doi.org/10.1093/humupd/dmae027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11696709/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/39331957>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/39331957/>) · [DOI 10.1093/humupd/dmae027](<https://doi.org/10.1093/humupd/dmae027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11696709/>)
 
 ### PMID 39293852
 
@@ -28,7 +28,7 @@ Chất nhầy giữ lại hạt hít vào, còn lông chuyển đẩy lớp nh�
 
 [Khí quản · thành trước](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Trachea>) · [Phế quản trong phổi](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=bronchi>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/39293852/>) · [DOI 10.1183/16000617.0073-2024](<https://doi.org/10.1183/16000617.0073-2024>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11409054/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/39293852>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/39293852/>) · [DOI 10.1183/16000617.0073-2024](<https://doi.org/10.1183/16000617.0073-2024>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11409054/>)
 
 ### PMID 38551996
 
@@ -42,7 +42,7 @@ Khi vận động vừa sức, thông khí phế nang thường tăng tương �
 
 [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/38551996/>) · [DOI 10.1113/ep091506](<https://doi.org/10.1113/ep091506>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11291877/>) · [XML · CC BY 4.0](<toan-van/PMC11291877.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/38551996>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/38551996/>) · [DOI 10.1113/ep091506](<https://doi.org/10.1113/ep091506>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11291877/>) · [XML · CC BY 4.0](<toan-van/PMC11291877.xml>)
 
 ### PMID 38446400
 
@@ -56,7 +56,7 @@ Biên độ gập gối khi chân trụ chỉ là một trong nhiều yếu tố
 
 [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/38446400/>) · [DOI 10.1007/s40279-024-01997-3](<https://doi.org/10.1007/s40279-024-01997-3>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11127892/>) · [XML · CC BY 4.0](<toan-van/PMC11127892.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/38446400>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/38446400/>) · [DOI 10.1007/s40279-024-01997-3](<https://doi.org/10.1007/s40279-024-01997-3>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11127892/>) · [XML · CC BY 4.0](<toan-van/PMC11127892.xml>)
 
 ### PMID 36793196
 
@@ -70,7 +70,7 @@ Màng trong ty thể gấp thành các mào chứa những phức hợp tạo n�
 
 [Ty thể · hai lớp màng](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=mitochondrion>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/36793196/>) · [DOI 10.1089/ars.2022.0173](<https://doi.org/10.1089/ars.2022.0173>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10615093/>) · [XML · CC BY 4.0](<toan-van/PMC10615093.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/36793196>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/36793196/>) · [DOI 10.1089/ars.2022.0173](<https://doi.org/10.1089/ars.2022.0173>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10615093/>) · [XML · CC BY 4.0](<toan-van/PMC10615093.xml>)
 
 ### PMID 36731030
 
@@ -84,7 +84,7 @@ Nielsen, Morten S và cộng sự · Physiological reviews · 2023
 
 [Tế bào cơ tim · đĩa xen](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=cardiomyocyte>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/36731030/>) · [DOI 10.1152/physrev.00021.2022](<https://doi.org/10.1152/physrev.00021.2022>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10191137/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/36731030>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/36731030/>) · [DOI 10.1152/physrev.00021.2022](<https://doi.org/10.1152/physrev.00021.2022>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10191137/>)
 
 ### PMID 37251706
 
@@ -98,7 +98,7 @@ Hàng rào khí – máu rất mỏng giúp trao đổi khí hiệu quả. Bài 
 
 [Phế nang · hàng rào khí – máu](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=air-blood>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/37251706/>) · [DOI 10.3389/fnetp.2023.1142245](<https://doi.org/10.3389/fnetp.2023.1142245>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10213913/>) · [XML · CC BY](<toan-van/PMC10213913.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/37251706>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/37251706/>) · [DOI 10.3389/fnetp.2023.1142245](<https://doi.org/10.3389/fnetp.2023.1142245>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10213913/>) · [XML · CC BY](<toan-van/PMC10213913.xml>)
 
 ### PMID 36510697
 
@@ -112,7 +112,7 @@ Santuz và Akay mô tả sợi cơ trong thoi và các đầu tận cùng cảm 
 
 [Phản xạ gối](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=stretch>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/36510697/>) · [DOI 10.1113/jp282563](<https://doi.org/10.1113/jp282563>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10483674/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/36510697>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/36510697/>) · [DOI 10.1113/jp282563](<https://doi.org/10.1113/jp282563>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC10483674/>)
 
 ### PMID 36187113
 
@@ -126,7 +126,7 @@ Nhiều tín hiệu kiểm soát các bước thu nhận iod và tổng hợp ho
 
 [Tuyến giáp · nang tuyến](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Thyroid%20gland>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/36187113/>) · [DOI 10.3389/fendo.2022.992883](<https://doi.org/10.3389/fendo.2022.992883>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9519864/>) · [XML · CC BY 4.0](<toan-van/PMC9519864.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/36187113>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/36187113/>) · [DOI 10.3389/fendo.2022.992883](<https://doi.org/10.3389/fendo.2022.992883>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC9519864/>) · [XML · CC BY 4.0](<toan-van/PMC9519864.xml>)
 
 ### PMID 33637009
 
@@ -140,7 +140,7 @@ Trong đơn vị co cơ, tương tác giữa myosin và actin làm các sợi tr
 
 [Cơ vân · từ bó đến tơ cơ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=muscle>) · [Tế bào cơ tim · đĩa xen](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=cardiomyocyte>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/33637009/>) · [DOI 10.1146/annurev-biophys-110320-062613](<https://doi.org/10.1146/annurev-biophys-110320-062613>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/33637009>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/33637009/>) · [DOI 10.1146/annurev-biophys-110320-062613](<https://doi.org/10.1146/annurev-biophys-110320-062613>)
 
 ### PMID 33239761
 
@@ -154,7 +154,7 @@ Rasband và Peles mô tả cách sợi trục và tế bào thần kinh đệm t
 
 [Neuron · dẫn truyền nhảy cóc](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=neuron>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/33239761/>) · [DOI 10.1038/s41583-020-00406-8](<https://doi.org/10.1038/s41583-020-00406-8>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/33239761>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/33239761/>) · [DOI 10.1038/s41583-020-00406-8](<https://doi.org/10.1038/s41583-020-00406-8>)
 
 ### PMID 32031903
 
@@ -168,7 +168,7 @@ Biến động hormone trong chu kỳ liên quan đến bong và tái tạo lớ
 
 [Tử cung · thành thân tử cung](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=uterus>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/32031903/>) · [DOI 10.1152/physrev.00031.2019](<https://doi.org/10.1152/physrev.00031.2019>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/32031903>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/32031903/>) · [DOI 10.1152/physrev.00031.2019](<https://doi.org/10.1152/physrev.00031.2019>)
 
 ### PMID 31608304
 
@@ -182,7 +182,7 @@ Mồ hôi bay hơi giúp cơ thể tản nhiệt. Nồng độ các chất trong
 
 [Da · tuyến mồ hôi](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=skin>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/31608304/>) · [DOI 10.1080/23328940.2019.1632145](<https://doi.org/10.1080/23328940.2019.1632145>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6773238/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/31608304>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/31608304/>) · [DOI 10.1080/23328940.2019.1632145](<https://doi.org/10.1080/23328940.2019.1632145>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC6773238/>)
 
 ### PMID 29212789
 
@@ -196,7 +196,7 @@ Thay đổi điện thế màng tế bào beta kích hoạt dòng canxi đi vào
 
 [Tụy · nang và đảo tụy](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Pancreas>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/29212789/>) · [DOI 10.1152/physrev.00008.2017](<https://doi.org/10.1152/physrev.00008.2017>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5866358/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/29212789>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/29212789/>) · [DOI 10.1152/physrev.00008.2017](<https://doi.org/10.1152/physrev.00008.2017>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5866358/>)
 
 ### PMID 28961064
 
@@ -210,7 +210,7 @@ Koch và cộng sự tổng hợp nghiên cứu chủ yếu ở chuột về cá
 
 [Cung phản xạ rút tay](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=reflex>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/28961064/>) · [DOI 10.1146/annurev-physiol-022516-034303](<https://doi.org/10.1146/annurev-physiol-022516-034303>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5891508/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/28961064>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/28961064/>) · [DOI 10.1146/annurev-physiol-022516-034303](<https://doi.org/10.1146/annurev-physiol-022516-034303>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5891508/>)
 
 ### PMID 29608990
 
@@ -224,7 +224,7 @@ Hoạt động thần kinh tự chủ thay đổi theo giai đoạn ngủ. Nhị
 
 [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/29608990/>) · [DOI 10.1016/j.neubiorev.2018.03.027](<https://doi.org/10.1016/j.neubiorev.2018.03.027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5993613/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/29608990>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/29608990/>) · [DOI 10.1016/j.neubiorev.2018.03.027](<https://doi.org/10.1016/j.neubiorev.2018.03.027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5993613/>)
 
 ### PMID 28731034
 
@@ -238,7 +238,7 @@ Gan dự trữ glucose sau ăn và giải phóng glucose khi đói. Insulin, glu
 
 [Gan · tiểu thùy cổ điển](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Liver>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/28731034/>) · [DOI 10.1038/nrendo.2017.80](<https://doi.org/10.1038/nrendo.2017.80>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5777172/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/28731034>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/28731034/>) · [DOI 10.1038/nrendo.2017.80](<https://doi.org/10.1038/nrendo.2017.80>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5777172/>)
 
 ### PMID 26278377
 
@@ -252,7 +252,7 @@ Sóng co cơ trơn đi dọc bể thận và niệu quản, đẩy nước tiể
 
 [Niệu quản · đoạn trên](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Ureter>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/26278377/>) · [DOI 10.1016/j.autneu.2015.07.425](<https://doi.org/10.1016/j.autneu.2015.07.425>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/26278377>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/26278377/>) · [DOI 10.1016/j.autneu.2015.07.425](<https://doi.org/10.1016/j.autneu.2015.07.425>)
 
 ### PMID 26786210
 
@@ -266,7 +266,7 @@ Tế bào chuyên biệt tạo và dẫn truyền xung điện để các buồn
 
 [Tim · thành tâm thất](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=heart>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/26786210/>) · [DOI 10.1242/dev.124883](<https://doi.org/10.1242/dev.124883>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/26786210>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/26786210/>) · [DOI 10.1242/dev.124883](<https://doi.org/10.1242/dev.124883>)
 
 ### PMID 27402663
 
@@ -280,7 +280,7 @@ Stöhr, Eric J và cộng sự · American journal of physiology. Heart and circ
 
 [Tim · thành tâm thất](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=heart>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/27402663/>) · [DOI 10.1152/ajpheart.00104.2016](<https://doi.org/10.1152/ajpheart.00104.2016>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/27402663>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/27402663/>) · [DOI 10.1152/ajpheart.00104.2016](<https://doi.org/10.1152/ajpheart.00104.2016>)
 
 ### PMID 25499856
 
@@ -294,7 +294,7 @@ Tế bào mô đệm tạo khung và phát tín hiệu giúp tế bào miễn d�
 
 [Hạch bạch huyết](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=node>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25499856/>) · [DOI 10.1016/j.it.2014.11.003](<https://doi.org/10.1016/j.it.2014.11.003>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25499856>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25499856/>) · [DOI 10.1016/j.it.2014.11.003](<https://doi.org/10.1016/j.it.2014.11.003>)
 
 ### PMID 25834232
 
@@ -308,7 +308,7 @@ Cơ đang vận động cần nhiều oxy hơn. Giãn mạch tại cơ và đi�
 
 [Tim · thành tâm thất](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=heart>) · [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25834232/>) · [DOI 10.1152/physrev.00035.2013](<https://doi.org/10.1152/physrev.00035.2013>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4551211/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25834232>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25834232/>) · [DOI 10.1152/physrev.00035.2013](<https://doi.org/10.1152/physrev.00035.2013>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4551211/>)
 
 ### PMID 26038200
 
@@ -322,7 +322,7 @@ Các lớp của vỏ thượng thận có nhiệm vụ tổng hợp hormone kh�
 
 [Tuyến thượng thận](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=adrenal>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/26038200/>) · [DOI 10.1016/j.ecl.2015.02.001](<https://doi.org/10.1016/j.ecl.2015.02.001>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4486052/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/26038200>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/26038200/>) · [DOI 10.1016/j.ecl.2015.02.001](<https://doi.org/10.1016/j.ecl.2015.02.001>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4486052/>)
 
 ### PMID 25918223
 
@@ -336,7 +336,7 @@ Nội mô mao mạch, các tế bào có chân và chất nền giữa chúng c�
 
 [Cầu thận · hàng rào lọc](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=glomerulus>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25918223/>) · [DOI 10.1083/jcb.201410017](<https://doi.org/10.1083/jcb.201410017>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4411276/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25918223>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25918223/>) · [DOI 10.1083/jcb.201410017](<https://doi.org/10.1083/jcb.201410017>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4411276/>)
 
 ### PMID 25622573
 
@@ -350,7 +350,7 @@ Harris và Shepherd so sánh mạch vỏ não giữa các vùng và các loài. 
 
 [Tân vỏ não · sáu lớp](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=neocortex>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25622573/>) · [DOI 10.1038/nn.3917](<https://doi.org/10.1038/nn.3917>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4889215/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25622573>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25622573/>) · [DOI 10.1038/nn.3917](<https://doi.org/10.1038/nn.3917>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4889215/>)
 
 ### PMID 25589275
 
@@ -364,7 +364,7 @@ McDougal và Gamlin mô tả đường qua hạch mi tới cơ thắt và đư�
 
 [Thần kinh tự chủ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25589275/>) · [DOI 10.1002/cphy.c140014](<https://doi.org/10.1002/cphy.c140014>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4919817/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25589275>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25589275/>) · [DOI 10.1002/cphy.c140014](<https://doi.org/10.1002/cphy.c140014>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4919817/>)
 
 ### PMID 24598768
 
@@ -378,7 +378,7 @@ Bài tổng quan dùng cả dữ liệu từ mô hình chuột để phân tích
 
 [Tinh hoàn · ống sinh tinh](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=testis>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/24598768/>) · [DOI 10.1016/j.semcdb.2014.02.012](<https://doi.org/10.1016/j.semcdb.2014.02.012>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4043871/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/24598768>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/24598768/>) · [DOI 10.1016/j.semcdb.2014.02.012](<https://doi.org/10.1016/j.semcdb.2014.02.012>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4043871/>)
 
 ### PMID 24692351
 
@@ -392,7 +392,7 @@ Hormone tuyến giáp tác động lên nhiều mô, ảnh hưởng đến tiêu
 
 [Tuyến giáp · nang tuyến](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Thyroid%20gland>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/24692351/>) · [DOI 10.1152/physrev.00030.2013](<https://doi.org/10.1152/physrev.00030.2013>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4044302/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/24692351>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/24692351/>) · [DOI 10.1152/physrev.00030.2013](<https://doi.org/10.1152/physrev.00030.2013>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4044302/>)
 
 ### PMID 25063240
 
@@ -406,7 +406,7 @@ Một vùng phổi trao đổi khí hiệu quả khi lượng khí đến phế 
 
 [Phổi · chùm phế nang](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=lung>) · [Phế nang · hàng rào khí – máu](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=air-blood>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/25063240/>) · [DOI 10.1183/09031936.00037014](<https://doi.org/10.1183/09031936.00037014>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/25063240>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/25063240/>) · [DOI 10.1183/09031936.00037014](<https://doi.org/10.1183/09031936.00037014>)
 
 ### PMID 26993396
 
@@ -420,7 +420,7 @@ Khi cơ bắp chân co, máu trong tĩnh mạch sâu được đẩy lên trên.
 
 [Tĩnh mạch chi](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=vein>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/26993396/>) · [DOI 10.1016/j.jvsv.2013.10.053](<https://doi.org/10.1016/j.jvsv.2013.10.053>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/26993396>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/26993396/>) · [DOI 10.1016/j.jvsv.2013.10.053](<https://doi.org/10.1016/j.jvsv.2013.10.053>)
 
 ### PMID 23415112
 
@@ -434,7 +434,7 @@ Các giả thuyết về sự gấp nếp vỏ não xét đến tốc độ tăn
 
 [Não · hồi và rãnh vỏ não](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=brain>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/23415112/>) · [DOI 10.1016/j.tins.2013.01.006](<https://doi.org/10.1016/j.tins.2013.01.006>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/23415112>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/23415112/>) · [DOI 10.1016/j.tins.2013.01.006](<https://doi.org/10.1016/j.tins.2013.01.006>)
 
 ### PMID 23897680
 
@@ -448,7 +448,7 @@ Tế bào gan vận chuyển các thành phần của mật vào vi quản mật
 
 [Gan · tiểu thùy cổ điển](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Liver>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/23897680/>) · [DOI 10.1002/cphy.c120027](<https://doi.org/10.1002/cphy.c120027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4091928/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/23897680>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/23897680/>) · [DOI 10.1002/cphy.c120027](<https://doi.org/10.1002/cphy.c120027>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4091928/>)
 
 ### PMID 24183019
 
@@ -462,7 +462,7 @@ Südhof tổng hợp bằng chứng về cách cảm biến Ca²⁺ phối hợp
 
 [Synapse hóa học · glutamate](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=synapse>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/24183019/>) · [DOI 10.1016/j.neuron.2013.10.022](<https://doi.org/10.1016/j.neuron.2013.10.022>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3866025/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/24183019>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/24183019/>) · [DOI 10.1016/j.neuron.2013.10.022](<https://doi.org/10.1016/j.neuron.2013.10.022>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3866025/>)
 
 ### PMID 24665400
 
@@ -476,7 +476,7 @@ Peltonen và cộng sự phân biệt ba lớp mô liên kết và giải thích
 
 [Dây thần kinh ngoại biên](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=nerve>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/24665400/>) · [DOI 10.4161/tisb.24956](<https://doi.org/10.4161/tisb.24956>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3867511/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/24665400>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/24665400/>) · [DOI 10.4161/tisb.24956](<https://doi.org/10.4161/tisb.24956>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3867511/>)
 
 ### PMID 22392290
 
@@ -490,7 +490,7 @@ Mạng neuron trong thành ruột nhận tín hiệu tại chỗ và điều ch�
 
 [Hỗng tràng](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Jejunum>) · [Thần kinh tự chủ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/22392290/>) · [DOI 10.1038/nrgastro.2012.32](<https://doi.org/10.1038/nrgastro.2012.32>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/22392290>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/22392290/>) · [DOI 10.1038/nrgastro.2012.32](<https://doi.org/10.1038/nrgastro.2012.32>)
 
 ### PMID 22411950
 
@@ -504,7 +504,7 @@ Cơ hoành co và hạ xuống khi hít vào. Hình ảnh học có thể giúp 
 
 [Cơ hoành · vùng vòm](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=diaphragm>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/22411950/>) · [DOI 10.1148/rg.322115127](<https://doi.org/10.1148/rg.322115127>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/22411950>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/22411950/>) · [DOI 10.1148/rg.322115127](<https://doi.org/10.1148/rg.322115127>)
 
 ### PMID 22707940
 
@@ -518,7 +518,7 @@ Mighiu và Heximer phân tích cách tín hiệu hai nhánh hội tụ ở nút 
 
 [Thần kinh tự chủ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/22707940/>) · [DOI 10.3389/fphys.2012.00204](<https://doi.org/10.3389/fphys.2012.00204>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3374348/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/22707940>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/22707940/>) · [DOI 10.3389/fphys.2012.00204](<https://doi.org/10.3389/fphys.2012.00204>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC3374348/>)
 
 ### PMID 23798300
 
@@ -532,7 +532,7 @@ Undem và Potenzieri mô tả vai trò nổi bật của phó giao cảm trong �
 
 [Thần kinh tự chủ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/23798300/>) · [DOI 10.1002/cphy.c110032](<https://doi.org/10.1002/cphy.c110032>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/23798300>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/23798300/>) · [DOI 10.1002/cphy.c110032](<https://doi.org/10.1002/cphy.c110032>)
 
 ### PMID 21527736
 
@@ -546,7 +546,7 @@ Các protein SGLT sử dụng chênh lệch natri để đưa glucose qua màng.
 
 [Hỗng tràng](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Jejunum>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/21527736/>) · [DOI 10.1152/physrev.00055.2009](<https://doi.org/10.1152/physrev.00055.2009>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/21527736>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/21527736/>) · [DOI 10.1152/physrev.00055.2009](<https://doi.org/10.1152/physrev.00055.2009>)
 
 ### PMID 20716669
 
@@ -560,7 +560,7 @@ Traynelis và cộng sự phân tích cách thụ thể glutamate dạng kênh b
 
 [Synapse hóa học · glutamate](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=synapse>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/20716669/>) · [DOI 10.1124/pr.109.002451](<https://doi.org/10.1124/pr.109.002451>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2964903/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/20716669>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/20716669/>) · [DOI 10.1124/pr.109.002451](<https://doi.org/10.1124/pr.109.002451>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2964903/>)
 
 ### PMID 19469025
 
@@ -574,7 +574,7 @@ Ulrich-Lai, Yvonne M và cộng sự · Nature reviews. Neuroscience · 2009
 
 [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/19469025/>) · [DOI 10.1038/nrn2647](<https://doi.org/10.1038/nrn2647>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4240627/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/19469025>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/19469025/>) · [DOI 10.1038/nrn2647](<https://doi.org/10.1038/nrn2647>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4240627/>)
 
 ### PMID 18057140
 
@@ -588,7 +588,7 @@ Tín hiệu RANKL thúc đẩy hình thành tế bào hủy xương. Tương qua
 
 [Xương đặc · osteon](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=bone>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/18057140/>) · [DOI 10.1210/er.2007-0014](<https://doi.org/10.1210/er.2007-0014>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2528846/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/18057140>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/18057140/>) · [DOI 10.1210/er.2007-0014](<https://doi.org/10.1210/er.2007-0014>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2528846/>)
 
 ### PMID 18490916
 
@@ -602,7 +602,7 @@ Não, tủy sống và dây thần kinh ngoại biên phối hợp để bàng q
 
 [Bàng quang · thành bên](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Urinary%20bladder>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/18490916/>) · [DOI 10.1038/nrn2401](<https://doi.org/10.1038/nrn2401>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2897743/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/18490916>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/18490916/>) · [DOI 10.1038/nrn2401](<https://doi.org/10.1038/nrn2401>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2897743/>)
 
 ### PMID 18549814
 
@@ -616,7 +616,7 @@ Chất nhầy, bicarbonat, tế bào biểu mô và dòng máu tại chỗ cùng
 
 [Dạ dày · thành thân vị](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Stomach>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/18549814/>) · [DOI 10.1053/j.gastro.2008.05.030](<https://doi.org/10.1053/j.gastro.2008.05.030>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/18549814>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/18549814/>) · [DOI 10.1053/j.gastro.2008.05.030](<https://doi.org/10.1053/j.gastro.2008.05.030>)
 
 ### PMID 19120098
 
@@ -630,7 +630,7 @@ Khi cơ thể gặp căng thẳng, vỏ và tủy thượng thận trao đổi t
 
 [Tuyến thượng thận](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=adrenal>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/19120098/>) · [DOI 10.1196/annals.1410.053](<https://doi.org/10.1196/annals.1410.053>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/19120098>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/19120098/>) · [DOI 10.1196/annals.1410.053](<https://doi.org/10.1196/annals.1410.053>)
 
 ### PMID 17457963
 
@@ -644,7 +644,7 @@ Khi nuốt, lớp cơ vòng thu hẹp lòng thực quản còn lớp cơ dọc l
 
 [Thực quản · đoạn ngực](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Oesophagus>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/17457963/>) · [DOI 10.3748/wjg.v13.i9.1335](<https://doi.org/10.3748/wjg.v13.i9.1335>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4146916/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/17457963>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/17457963/>) · [DOI 10.3748/wjg.v13.i9.1335](<https://doi.org/10.3748/wjg.v13.i9.1335>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4146916/>)
 
 ### PMID 17514198
 
@@ -658,7 +658,7 @@ Các kênh ion đóng mở theo điện thế tạo ra xung thần kinh. Sự kh
 
 [Não · hồi và rãnh vỏ não](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=brain>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/17514198/>) · [DOI 10.1038/nrn2148](<https://doi.org/10.1038/nrn2148>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/17514198>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/17514198/>) · [DOI 10.1038/nrn2148](<https://doi.org/10.1038/nrn2148>)
 
 ### PMID 17761027
 
@@ -672,7 +672,7 @@ Vasopressin giúp thận điều chỉnh lượng nước giữ lại. Để hi�
 
 [Tuyến yên · hai đường tiết](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=pituitary>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/17761027/>) · [DOI 10.1258/000456307781646030](<https://doi.org/10.1258/000456307781646030>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/17761027>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/17761027/>) · [DOI 10.1258/000456307781646030](<https://doi.org/10.1258/000456307781646030>)
 
 ### PMID 16716488
 
@@ -686,7 +686,7 @@ Các thí nghiệm trên động vật cho thấy tủy sống có mạng neuron
 
 [Tủy sống · lát ngang](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=cord>) · [Phản xạ gối](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=stretch>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/16716488/>) · [DOI 10.1016/j.pneurobio.2006.04.001](<https://doi.org/10.1016/j.pneurobio.2006.04.001>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/16716488>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/16716488/>) · [DOI 10.1016/j.pneurobio.2006.04.001](<https://doi.org/10.1016/j.pneurobio.2006.04.001>)
 
 ### PMID 17209861
 
@@ -700,7 +700,7 @@ Bicarbonat góp phần trung hòa axit từ dạ dày. Các nghiên cứu về d
 
 [Tá tràng · đoạn xuống](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Duodenum>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/17209861/>) · [DOI 10.1111/j.1365-2036.2006.00041.x](<https://doi.org/10.1111/j.1365-2036.2006.00041.x>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/17209861>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/17209861/>) · [DOI 10.1111/j.1365-2036.2006.00041.x](<https://doi.org/10.1111/j.1365-2036.2006.00041.x>)
 
 ### PMID 16056254
 
@@ -714,7 +714,7 @@ Tủy đỏ giúp lọc các hồng cầu kém biến dạng khỏi máu. Tủy 
 
 [Lách · tủy đỏ và tủy trắng](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Spleen>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/16056254/>) · [DOI 10.1038/nri1669](<https://doi.org/10.1038/nri1669>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/16056254>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/16056254/>) · [DOI 10.1038/nri1669](<https://doi.org/10.1038/nri1669>)
 
 ### PMID 11427691
 
@@ -728,7 +728,7 @@ Vi khuẩn đại tràng lên men một phần chất xơ và tinh bột kháng,
 
 [Kết tràng ngang](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=colon>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/11427691/>) · [DOI 10.1152/physrev.2001.81.3.1031](<https://doi.org/10.1152/physrev.2001.81.3.1031>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/11427691>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/11427691/>) · [DOI 10.1152/physrev.2001.81.3.1031](<https://doi.org/10.1152/physrev.2001.81.3.1031>)
 
 ### PMID 11686863
 
@@ -742,7 +742,7 @@ Tế bào phế nang loại II tiết chất hoạt diện và tham gia sửa ch
 
 [Phổi · chùm phế nang](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=lung>) · [Phế nang · hàng rào khí – máu](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=air-blood>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/11686863/>) · [DOI 10.1186/rr36](<https://doi.org/10.1186/rr36>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC59567/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/11686863>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/11686863/>) · [DOI 10.1186/rr36](<https://doi.org/10.1186/rr36>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC59567/>)
 
 ### PMID 11369436
 
@@ -756,7 +756,7 @@ Danbolt tổng hợp vai trò của các chất vận chuyển ở tế bào đ�
 
 [Synapse hóa học · glutamate](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=synapse>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/11369436/>) · [DOI 10.1016/s0301-0082(00)00067-8](<https://doi.org/10.1016/s0301-0082(00)00067-8>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/11369436>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/11369436/>) · [DOI 10.1016/s0301-0082(00)00067-8](<https://doi.org/10.1016/s0301-0082(00)00067-8>)
 
 ### PMID 10467216
 
@@ -770,7 +770,7 @@ Sóng áp lực do tim tạo ra truyền dọc động mạch và phản xạ tr
 
 [Động mạch cơ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=artery>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/10467216/>) · [DOI 10.1016/s0002-8703(99)70313-3](<https://doi.org/10.1016/s0002-8703(99)70313-3>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/10467216>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/10467216/>) · [DOI 10.1016/s0002-8703(99)70313-3](<https://doi.org/10.1016/s0002-8703(99)70313-3>)
 
 ### PMID 10213912
 
@@ -784,7 +784,7 @@ Tổng quan phân biệt tác động của dây thần kinh lên mạch máu v�
 
 [Thần kinh tự chủ](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=autonomic>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/10213912/>) · [DOI 10.1159/000026376](<https://doi.org/10.1159/000026376>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/10213912>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/10213912/>) · [DOI 10.1159/000026376](<https://doi.org/10.1159/000026376>)
 
 ### PMID 9039043
 
@@ -798,7 +798,7 @@ Vasopressin điều chỉnh số kênh nước trên màng tế bào ống góp.
 
 [Thận · mặt cắt dọc](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Kidney>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/9039043/>) · [DOI 10.1152/ajprenal.1997.272.1.f3](<https://doi.org/10.1152/ajprenal.1997.272.1.f3>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/9039043>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/9039043/>) · [DOI 10.1152/ajprenal.1997.272.1.f3](<https://doi.org/10.1152/ajprenal.1997.272.1.f3>)
 
 ### PMID 8248838
 
@@ -812,4 +812,4 @@ Túi mật co để đưa mật xuống ruột sau bữa ăn. Bài viết phân 
 
 [Túi mật · thành tự do](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=Gallbladder>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/8248838/>) · [DOI 10.1016/s0039-6109(16)46191-8](<https://doi.org/10.1016/s0039-6109(16)46191-8>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/8248838>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/8248838/>) · [DOI 10.1016/s0039-6109(16)46191-8](<https://doi.org/10.1016/s0039-6109(16)46191-8>)

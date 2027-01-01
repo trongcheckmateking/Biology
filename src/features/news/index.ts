@@ -1,4 +1,3 @@
-import { library } from "./library.ts";
 import "../personal/personal.css";
 import "./news.css";
 import briefs from "../../../content/bulletin-summaries.json";
@@ -107,21 +106,14 @@ export function mount(page: HTMLElement) {
   root.innerHTML = `<div class="eyebrow">Thư viện / Tin và bài báo</div>
  <h1>Bản tin y tế</h1>
  <p>Chọn chủ đề để đọc tóm tắt và mở bài gốc từ từng mục.</p>
+ <a class="libraryLink" href="#tin/thu-vien"><strong>Thư viện nghiên cứu</strong><span>Tra cứu bài báo và đọc toàn văn</span></a>
  <div class="filters" role="group" aria-label="Chuyên mục"></div>
- <a class="libraryLink" href="#tin/atlas">Thư viện nghiên cứu Atlas</a>
  <div class="sheet">
  <div class="feedHead"><h2></h2><button class="primary" id="refresh">Cập nhật từ Europe PMC</button></div>
  <p class="fine" id="feedInfo"></p><p role="status"></p><div class="stories"></div></div>
  <p class="fine">BioRoots diễn giải tin báo chí và phần tóm tắt do tác giả công bố. Bài báo có thể được sửa đổi hoặc thu hồi. Hãy đọc bản gốc và kiểm tra thông báo của tạp chí trước khi trích dẫn. Nội dung không thay thế tư vấn y khoa.</p>`;
   page.append(root);
-  const libraryLink = root.querySelector<HTMLAnchorElement>(".libraryLink")!;
   const section = location.hash.split("/")[1];
-  if (section === "atlas") {
-    libraryLink.href = "#tin";
-    libraryLink.textContent = "Bản tin y tế";
-    root.querySelector(".filters")!.remove();
-    return library(root.querySelector<HTMLElement>(".sheet")!);
-  }
   const heading = root.querySelector("h2")!,
     info = root.querySelector("#feedInfo")!,
     status = root.querySelector("[role=status]")!,

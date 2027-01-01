@@ -207,6 +207,7 @@ def atlas():
 def catalogue(records, files, locations):
     links = [
         "# Thư viện bài báo BioRoots",
+        link("Tìm kiếm theo chủ đề và đọc toàn văn trên BioRoots", SITE + "#tin/thu-vien"),
         f"**{len(records)} công trình khoa học** · **{len(files)} bản XML tại chỗ** · [Về thư mục tài liệu](../README.md)",
         """| Chuyên mục | Tìm gì ở đây |
 | --- | --- |
@@ -243,6 +244,8 @@ def build():
     atlas_notes = load("atlas-summaries")
     news = load("bulletin")
     summaries = load("bulletin-summaries")
+    research = load("research")
+    require(set(research["papers"]) == set(records), "Research catalogue differs from RIS")
     locations = {}
     sections = {}
 
@@ -255,7 +258,8 @@ def build():
         authors = info["AU"]
         author = authors[0] + (" và cộng sự" if len(authors) > 1 else "")
         description = f"{author} · {info['JO']} · {info['PY']}"
-        links = []
+        slug = key if key.isdigit() else "sen-1997"
+        links = [link("Mở trên BioRoots", SITE + "#tin/thu-vien/" + slug)]
         if key.isdigit():
             links.append(link("PubMed", info["UR"]))
         if info.get("DO"):
@@ -267,8 +271,10 @@ def build():
         lines.extend(
             ["### " + heading, "**" + name + "**", html.escape(info["TI"]), description]
         )
-        if note:
-            lines.append(note)
+        note = note or research["papers"][key][2]
+        if key in research["scopeOnly"]:
+            note = "*Giới thiệu theo thông tin thư mục.* " + note
+        lines.append(note)
         if context:
             lines.append(join(context))
         lines.append(join(links))

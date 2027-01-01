@@ -66,7 +66,7 @@ Tổng quan phân biệt thuốc nhắm trực tiếp vào cơ chế điều hò
 
 [Bản tin Tim mạch](<https://trongcheckmateking.github.io/Biology/#tin/1>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/42781940/>) · [DOI 10.1093/ehjcvp/pvag075](<https://doi.org/10.1093/ehjcvp/pvag075>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13730576/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/42781940>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/42781940/>) · [DOI 10.1093/ehjcvp/pvag075](<https://doi.org/10.1093/ehjcvp/pvag075>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13730576/>)
 
 ### PMID 41919950
 
@@ -80,7 +80,7 @@ Nhóm tác giả khảo sát các chương trình hỗ trợ thay đổi hành v
 
 [Bản tin Tim mạch](<https://trongcheckmateking.github.io/Biology/#tin/1>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/41919950/>) · [DOI 10.1097/jnc.0000000000000632](<https://doi.org/10.1097/jnc.0000000000000632>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/41919950>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/41919950/>) · [DOI 10.1097/jnc.0000000000000632](<https://doi.org/10.1097/jnc.0000000000000632>)
 
 ### PMID 41841645
 
@@ -94,7 +94,7 @@ Ngoài số giờ ngủ, tổng quan nhấn mạnh thời điểm ngủ và sự
 
 [Bản tin Tim mạch](<https://trongcheckmateking.github.io/Biology/#tin/1>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/41841645/>) · [DOI 10.1097/hco.0000000000001290](<https://doi.org/10.1097/hco.0000000000001290>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/41841645>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/41841645/>) · [DOI 10.1097/hco.0000000000001290](<https://doi.org/10.1097/hco.0000000000001290>)
 
 ### PMID 41708399
 
@@ -108,7 +108,7 @@ Bài tổng quan phân tích sự tương tác giữa rối loạn hô hấp khi
 
 [Bản tin Tim mạch](<https://trongcheckmateking.github.io/Biology/#tin/1>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/41708399/>) · [DOI 10.1016/j.ebiom.2026.106157](<https://doi.org/10.1016/j.ebiom.2026.106157>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12988546/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/41708399>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/41708399/>) · [DOI 10.1016/j.ebiom.2026.106157](<https://doi.org/10.1016/j.ebiom.2026.106157>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12988546/>)
 
 ## Đái tháo đường
 
@@ -124,7 +124,7 @@ Nhóm tác giả đề xuất đánh giá chế độ ăn trên cả ba mặt s�
 
 [Bản tin Đái tháo đường](<https://trongcheckmateking.github.io/Biology/#tin/2>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43175062/>) · [DOI 10.3390/nu18234097](<https://doi.org/10.3390/nu18234097>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13861808/>) · [XML · CC BY 4.0](<toan-van/PMC13861808.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43175062>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43175062/>) · [DOI 10.3390/nu18234097](<https://doi.org/10.3390/nu18234097>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13861808/>) · [XML · CC BY 4.0](<toan-van/PMC13861808.xml>)
 
 ### PMID 43182244
 
@@ -138,7 +138,7 @@ Sau khi rà soát tài liệu và lấy ý kiến chuyên gia, nhóm nghiên c�
 
 [Bản tin Đái tháo đường](<https://trongcheckmateking.github.io/Biology/#tin/2>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43182244/>) · [DOI 10.1016/j.eclinm.2026.104380](<https://doi.org/10.1016/j.eclinm.2026.104380>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43182244>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43182244/>) · [DOI 10.1016/j.eclinm.2026.104380](<https://doi.org/10.1016/j.eclinm.2026.104380>)
 
 ### PMID 43011226
 
@@ -152,7 +152,7 @@ Các nghiên cứu được tổng hợp gợi ý rằng chuyển hóa và môi 
 
 [Bản tin Đái tháo đường](<https://trongcheckmateking.github.io/Biology/#tin/2>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43011226/>) · [DOI 10.1007/s13340-026-00948-9](<https://doi.org/10.1007/s13340-026-00948-9>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13748145/>) · [XML · CC BY 4.0](<toan-van/PMC13748145.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43011226>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43011226/>) · [DOI 10.1007/s13340-026-00948-9](<https://doi.org/10.1007/s13340-026-00948-9>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13748145/>) · [XML · CC BY 4.0](<toan-van/PMC13748145.xml>)
 
 ### PMID 42955715
 
@@ -166,7 +166,7 @@ Tổng quan xem xét các chương trình phòng đái tháo đường ở cộn
 
 [Bản tin Đái tháo đường](<https://trongcheckmateking.github.io/Biology/#tin/2>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/42955715/>) · [DOI 10.5888/pcd23.260050](<https://doi.org/10.5888/pcd23.260050>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13721288/>) · [XML · CC BY 4.0](<toan-van/PMC13721288.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/42955715>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/42955715/>) · [DOI 10.5888/pcd23.260050](<https://doi.org/10.5888/pcd23.260050>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13721288/>) · [XML · CC BY 4.0](<toan-van/PMC13721288.xml>)
 
 ## Hô hấp
 
@@ -182,7 +182,7 @@ Người tham dự đánh giá khá tích cực hình thức kết hợp trực 
 
 [Bản tin Hô hấp](<https://trongcheckmateking.github.io/Biology/#tin/3>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/42261267/>) · [DOI 10.1093/atsscholar/aapag030](<https://doi.org/10.1093/atsscholar/aapag030>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13797253/>) · [XML · CC BY 4.0](<toan-van/PMC13797253.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/42261267>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/42261267/>) · [DOI 10.1093/atsscholar/aapag030](<https://doi.org/10.1093/atsscholar/aapag030>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13797253/>) · [XML · CC BY 4.0](<toan-van/PMC13797253.xml>)
 
 ### PMID 43041165
 
@@ -196,7 +196,7 @@ Nhóm tác giả dùng AI kèm kiểm tra của con người để lập bản �
 
 [Bản tin Hô hấp](<https://trongcheckmateking.github.io/Biology/#tin/3>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43041165/>) · [DOI 10.1080/16549716.2026.2761841](<https://doi.org/10.1080/16549716.2026.2761841>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13779924/>) · [XML · CC BY 4.0](<toan-van/PMC13779924.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43041165>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43041165/>) · [DOI 10.1080/16549716.2026.2761841](<https://doi.org/10.1080/16549716.2026.2761841>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13779924/>) · [XML · CC BY 4.0](<toan-van/PMC13779924.xml>)
 
 ### PMID 42852718
 
@@ -210,7 +210,7 @@ Tổng quan xem xét tác động của hormone sinh dục đến chức năng p
 
 [Bản tin Hô hấp](<https://trongcheckmateking.github.io/Biology/#tin/3>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/42852718/>) · [DOI 10.1080/13697137.2026.2735783](<https://doi.org/10.1080/13697137.2026.2735783>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/42852718>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/42852718/>) · [DOI 10.1080/13697137.2026.2735783](<https://doi.org/10.1080/13697137.2026.2735783>)
 
 ### PMID 42812909
 
@@ -224,7 +224,7 @@ Sau một kích thích, đại thực bào phế nang và một số tế bào k
 
 [Bản tin Hô hấp](<https://trongcheckmateking.github.io/Biology/#tin/3>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/42812909/>) · [DOI 10.3389/fimmu.2026.1937777](<https://doi.org/10.3389/fimmu.2026.1937777>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13621243/>) · [XML · CC BY 4.0](<toan-van/PMC13621243.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/42812909>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/42812909/>) · [DOI 10.3389/fimmu.2026.1937777](<https://doi.org/10.3389/fimmu.2026.1937777>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13621243/>) · [XML · CC BY 4.0](<toan-van/PMC13621243.xml>)
 
 ## Giấc ngủ
 
@@ -240,7 +240,7 @@ Phân tích gộp ghi nhận khả năng cải thiện chất lượng giấc ng
 
 [Bản tin Giấc ngủ](<https://trongcheckmateking.github.io/Biology/#tin/4>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43240722/>) · [DOI 10.1016/j.ctim.2026.103532](<https://doi.org/10.1016/j.ctim.2026.103532>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43240722>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43240722/>) · [DOI 10.1016/j.ctim.2026.103532](<https://doi.org/10.1016/j.ctim.2026.103532>)
 
 ### PMID 43240656
 
@@ -254,7 +254,7 @@ Trong thử nghiệm kéo dài 12 tuần, nhóm tập aerobic có giám sát tro
 
 [Bản tin Giấc ngủ](<https://trongcheckmateking.github.io/Biology/#tin/4>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43240656/>) · [DOI 10.1053/j.jrn.2026.12.004](<https://doi.org/10.1053/j.jrn.2026.12.004>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43240656>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43240656/>) · [DOI 10.1053/j.jrn.2026.12.004](<https://doi.org/10.1053/j.jrn.2026.12.004>)
 
 ### PMID 43229618
 
@@ -268,7 +268,7 @@ Bài viết xem xét các cơ chế giả định liên quan đến Bifidobacter
 
 [Bản tin Giấc ngủ](<https://trongcheckmateking.github.io/Biology/#tin/4>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43229618/>) · [DOI 10.62641/aep.2237](<https://doi.org/10.62641/aep.2237>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43229618>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43229618/>) · [DOI 10.62641/aep.2237](<https://doi.org/10.62641/aep.2237>)
 
 ### PMID 43217045
 
@@ -282,4 +282,4 @@ Các khảo sát ở sinh viên đại học tại Ả Rập Xê Út ghi nhận 
 
 [Bản tin Giấc ngủ](<https://trongcheckmateking.github.io/Biology/#tin/4>)
 
-[PubMed](<https://pubmed.ncbi.nlm.nih.gov/43217045/>) · [DOI 10.1016/j.jtumed.2026.11.005](<https://doi.org/10.1016/j.jtumed.2026.11.005>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13886305/>) · [XML · CC BY 4.0](<toan-van/PMC13886305.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/43217045>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/43217045/>) · [DOI 10.1016/j.jtumed.2026.11.005](<https://doi.org/10.1016/j.jtumed.2026.11.005>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13886305/>) · [XML · CC BY 4.0](<toan-van/PMC13886305.xml>)

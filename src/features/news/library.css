@@ -1,0 +1,609 @@
+.researchLibrary {
+  max-width: 1080px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.researchLibrary h1 {
+  font-size: clamp(36px, 3.55vw, 52px);
+  line-height: 1.12;
+  margin: 14px 0 8px;
+  letter-spacing: -0.03em;
+}
+.libNav,
+.libBar,
+.libResult,
+.paperMeta,
+.paperFoot,
+.paperLinks,
+.pubTools,
+.pubType,
+.readingNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.libNav,
+.libBar,
+.paperFoot,
+.pubTools {
+  justify-content: space-between;
+}
+.libNav {
+  color: var(--dark);
+}
+.libNav .iconLabel,
+.pubTools .iconLabel,
+.paperLinks .iconLabel,
+.paperID,
+.readingNote .iconLabel,
+.moreReviews,
+.resetPapers {
+  min-height: 44px;
+  gap: 6px;
+  font-size: 16px;
+}
+.researchLibrary svg {
+  flex-shrink: 0;
+}
+.libIntro,
+.libNote,
+.journalName,
+.paperCount,
+.pubCredit,
+.pubOriginal,
+.readingNote,
+.scopeNote {
+  color: var(--dim);
+}
+.libIntro {
+  font-size: 18px;
+}
+.libIntro span:nth-of-type(odd):not(:last-child) {
+  font-weight: 700;
+  color: var(--ink);
+}
+.researchLibrary
+  :is(.risDownload, .moreReviews, .expandFilters, .pubTools button) {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 14px;
+  color: var(--dark);
+  background: var(--surface);
+  min-height: 44px;
+}
+.researchLibrary
+  :is(.risDownload, .moreReviews, .expandFilters, .pubTools button):hover,
+.researchLibrary .expandFilters[aria-expanded="true"] {
+  background: var(--active);
+}
+.paperTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(175px, 27%) auto;
+  gap: 10px;
+  margin: 26px 0 16px;
+}
+.paperSearch,
+.paperTools select,
+.paperContents {
+  background: var(--surface);
+  min-height: 50px;
+  padding: 0 13px;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font: 17px/1.3 var(--ui);
+  color: var(--ink);
+}
+.paperSearch,
+.expandFilters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.paperSearch {
+  padding-inline: 16px;
+  background: var(--paper);
+  border-color: color-mix(in srgb, var(--dim) 54%, var(--line));
+  color: var(--dim);
+}
+.paperSearch input {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  font-size: 18px;
+  color: var(--ink);
+}
+.paperSearch input::placeholder {
+  color: var(--dim);
+}
+.paperSearch:focus-within {
+  outline: 2px solid var(--dark);
+  outline-offset: 1px;
+}
+.paperSearch input:focus {
+  outline: 0;
+}
+.researchLibrary select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.expandFilters b {
+  color: white;
+  background: var(--action);
+  font-size: 14px;
+  border-radius: 50%;
+  padding: 0 6px;
+}
+#paperOptions {
+  grid-column: 1/-1;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--hover);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#paperOptions label {
+  font-size: 16px;
+  color: var(--dim);
+}
+#paperOptions select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+}
+.libBar {
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+.accessTabs {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.accessTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 24px;
+  font-size: 16px;
+  line-height: 1.22;
+  padding: 8px 14px;
+  min-height: 42px;
+  color: var(--dim);
+  border: 1px solid var(--line);
+}
+.accessTabs b {
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.accessTabs button:hover {
+  background: var(--hover);
+}
+.researchLibrary .accessTabs button[aria-pressed="true"],
+.researchLibrary .readHere {
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+}
+.libResult {
+  font-size: 16px;
+}
+.resetPapers {
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.papers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.paperCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 22px 24px 13px;
+  min-width: 0;
+  background: var(--surface);
+}
+.paperMeta,
+.pubType {
+  color: var(--dim);
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.paperTopic {
+  color: var(--dark);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paperTopic::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.paperTopic:is(
+    [data-subject="heart"],
+    [data-subject="birth"],
+    [data-subject="move"]
+  )::before {
+  background: #c56654;
+}
+.paperTopic:is(
+    [data-subject="brain"],
+    [data-subject="sleep"],
+    [data-subject="gen"],
+    [data-subject="cell"]
+  )::before {
+  background: #9776bc;
+}
+.paperTopic:is(
+    [data-subject="eco"],
+    [data-subject="lung"],
+    [data-subject="tech"],
+    [data-subject="micro"]
+  )::before {
+  background: #4686b1;
+}
+.paperTopic:is(
+    [data-subject="animal"],
+    [data-subject="endo"],
+    [data-subject="gut"]
+  )::before {
+  background: #c78a3e;
+}
+.paperMeta span + span::before,
+.pubType span + span::before {
+  content: "·";
+  margin-right: 9px;
+}
+.paperCard h2 {
+  display: flex;
+  font-size: clamp(22px, 1.7vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 10px 0 5px;
+}
+.paperCard h2 button {
+  text-align: left;
+  letter-spacing: inherit;
+}
+.paperCard h2 button:hover,
+.researchLibrary :is(.paperID, .infoLink, .paperLinks a, .readingNote a):hover,
+.libNav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.journalName {
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.36;
+}
+.scopeNote {
+  margin-top: 9px;
+  font-size: 15px;
+}
+.paperCard .newsSummary {
+  font-size: var(--reading, 18px);
+  line-height: 1.52;
+  margin: 12px 0 20px;
+}
+.paperFoot {
+  width: 100%;
+  gap: 0 8px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: 9px;
+}
+.paperFoot .paperLinks {
+  gap: 12px;
+}
+.paperLinks,
+.readingNote .iconLabel {
+  color: var(--dark);
+}
+.paperLinks .iconLabel,
+.readingNote .iconLabel {
+  font-weight: 600;
+}
+.readHere,
+.readPmc,
+.modelLinks .iconLabel {
+  border-radius: 10px;
+  padding: 6px 12px;
+  background: var(--active);
+}
+.paperCard .infoLink {
+  flex-direction: row-reverse;
+  gap: 1px;
+}
+.paperID {
+  font-size: 14px;
+  color: var(--dim);
+  gap: 3px;
+}
+.paperID svg {
+  width: 14px;
+}
+.researchLibrary .readHere:hover {
+  color: white;
+  background: color-mix(in srgb, var(--action) 83%, black);
+}
+.researchLibrary .moreReviews {
+  margin: 24px auto 0;
+  padding-inline: 28px;
+}
+.libNote {
+  max-width: 760px;
+  margin: 26px auto;
+  text-align: center;
+  font-size: 16px;
+}
+.libEmpty {
+  text-align: center;
+  padding: 48px 10px;
+}
+.libEmpty .iconLabel {
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--dim);
+}
+.libEmpty svg {
+  width: 32px;
+  height: 32px;
+}
+body:has(.paperDialog[open]) {
+  overflow: hidden;
+}
+.paperDialog {
+  background: var(--surface);
+  color: var(--ink);
+  width: min(820px, 94vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 80px #0003;
+}
+.paperDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.paperDialog::backdrop {
+  background: #071b18a0;
+  backdrop-filter: blur(3px);
+}
+.pubTools {
+  flex-shrink: 0;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+.paperContents {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+}
+.pubBody {
+  padding: 26px clamp(20px, 4vw, 46px);
+  overscroll-behavior: contain;
+  overflow: auto;
+  max-height: calc(90dvh - 80px);
+  font-size: var(--reading, 19px);
+  line-height: 1.62;
+}
+.pubBody h2 {
+  line-height: 1.18;
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 12px 0;
+  letter-spacing: -0.02em;
+}
+.pubBody h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 18px 0 9px;
+}
+.pubJournal {
+  font-weight: bold;
+  margin-top: 16px;
+}
+.pubCredit,
+.pubJournal,
+.pubOriginal {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.pubCredit {
+  max-height: 115px;
+  overflow: auto;
+}
+.pubIDs {
+  font-size: 15px;
+  margin-top: 6px;
+  color: var(--dim);
+}
+.pubOriginal {
+  font-style: italic;
+}
+.pubSummary {
+  border-left: 3px solid var(--dark);
+  padding: 0 0 0 18px;
+  margin: 24px 0;
+}
+.pubBody .paperLinks {
+  gap: 4px 16px;
+}
+.copyNotice {
+  color: var(--dark);
+  font-size: 16px;
+}
+.copyNotice input {
+  width: 100%;
+}
+.fullPaper:not(:empty) {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 18px;
+}
+.readingNote,
+.paperRights {
+  background: var(--hover);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 16px 0 28px;
+  font-size: 16px;
+}
+.readingNote p {
+  width: 100%;
+}
+.jats h3 {
+  scroll-margin-top: 12px;
+}
+.jats p {
+  margin: 0 0 0.95em;
+}
+.jats figure,
+.jats aside {
+  margin: 1em 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  overflow: auto;
+}
+.jats table {
+  border-collapse: collapse;
+  min-width: min(550px, 100%);
+  overflow-wrap: normal;
+}
+.jats td,
+.jats th {
+  border: 1px solid var(--line);
+  padding: 6px;
+}
+.jats math {
+  max-width: 100%;
+  overflow: auto;
+}
+@media (max-width: 1100px) {
+  .paperCard {
+    padding: 19px 17px 10px;
+  }
+  .paperFoot .paperLinks {
+    gap: 7px;
+  }
+  .paperFoot .iconLabel {
+    font-size: 15px;
+  }
+  .paperFoot .paperID {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px), (min-width: 861px) and (max-width: 1020px) {
+  .papers {
+    grid-template-columns: 100%;
+  }
+  .paperTools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin: 18px 0 12px;
+  }
+  .paperSearch {
+    grid-column: 1/-1;
+  }
+  .paperTools select {
+    min-height: 45px;
+  }
+  #paperOptions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .libBar {
+    margin-bottom: 10px;
+  }
+  .libIntro {
+    font-size: 16px;
+  }
+  .libResult {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 30px;
+  }
+  .accessTabs {
+    width: 100%;
+    gap: 5px;
+  }
+  .accessTabs button {
+    font-size: 15px;
+    padding: 6px 8px;
+    gap: 4px;
+    flex-grow: 1;
+    flex-wrap: wrap;
+  }
+  .accessTabs b {
+    font-size: 13px;
+  }
+  .researchLibrary h1 {
+    margin-top: 8px;
+  }
+  .libNav .iconLabel {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .portal:has(.researchLibrary) .finder {
+    display: none;
+  }
+  .portal:has(.researchLibrary) main {
+    padding-top: 12px;
+  }
+  .paperDialog {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    max-height: 100dvh;
+  }
+  .pubTools {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .pubBody {
+    padding: 19px 18px 40px;
+    max-height: none;
+    flex: 1;
+  }
+  .paperContents {
+    padding-inline: 6px;
+    font-size: 16px;
+  }
+  .researchLibrary .pubTools button {
+    padding: 6px 10px;
+  }
+  .researchLibrary .pubTools:has(select) button.iconLabel {
+    font-size: 0;
+    gap: 0;
+    flex: 0 0 44px;
+    justify-content: center;
+  }
+  .paperCard .newsSummary {
+    font-size: var(--reading, 17px);
+  }
+}

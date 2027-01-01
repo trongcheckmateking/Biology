@@ -1,6 +1,6 @@
 # BioRoots · Bách khoa sự sống
 
-**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Bộ sưu tập 3D](https://trongcheckmateking.github.io/Biology/#3d) · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html) · **[Thư viện bài báo, dữ liệu và báo cáo](tai-lieu/README.md)**
+**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Thư viện 141 bài báo](https://trongcheckmateking.github.io/Biology/#tin/thu-vien) · [Bộ sưu tập 3D](https://trongcheckmateking.github.io/Biology/#3d) · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html) · **[Thư viện bài báo, dữ liệu và báo cáo](tai-lieu/README.md)**
 
 BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn khám phá một câu hỏi rồi tìm hiểu tiếp theo sở thích. Có 10 lĩnh vực, 60 chủ đề và 300 mục ngắn. Không cần tài khoản hay khóa API.
 
@@ -85,6 +85,10 @@ Hai mũi tên trên mô hình chuyển qua các cấu trúc chưa bóc. Thanh ch
 - 27 mục trên atlas đều có mẫu tương ứng. Mười sáu mẫu bổ sung gồm hạch bạch huyết, buồng trứng, tử cung, ống sinh tinh, ty thể, tế bào cơ tim, hàng rào khí – máu, hàng rào lọc cầu thận, tân vỏ não, neuron có myelin, synapse hóa học, dây thần kinh ngoại biên, phản xạ rút tay, phản xạ gối, thần kinh tự chủ và cơ thể trong hoạt động. Có thể mở chúng qua thanh tìm kiếm hoặc danh sách mẫu.
 
 ## Đối chiếu thông tin y sinh
+
+Trong **Bản tin → [Thư viện nghiên cứu](https://trongcheckmateking.github.io/Biology/#tin/thu-vien)**, tìm theo tên bài, chủ đề, tác giả, DOI hoặc PMID, có thể gõ tiếng Việt không dấu. Kết hợp 18 chủ đề với năm, nguồn và cách đọc. Có thể sao chép liên kết từng bài hoặc tải cả danh mục RIS cho Zotero.
+
+Thư viện có 137 tóm tắt tiếng Việt và 4 mục chỉ giới thiệu phạm vi theo thông tin thư mục, có ghi rõ trên từng thẻ. Đây là nội dung giúp tra cứu, chưa qua thẩm định y khoa độc lập. Trong 68 bài có liên kết PubMed Central, 31 bài cho phép phân phối lại theo CC BY có bản đọc ngay trong BioRoots. Văn bản gốc từ JATS XML được tải khi mở bài. Xem hình, công thức, phụ lục và đối chiếu nội dung trên trang gốc. Các nguồn khác có thể yêu cầu quyền truy cập.
 
 Cả 300 mục đều có tài liệu ngay dưới đoạn giải thích. [Thư mục nguồn](https://trongcheckmateking.github.io/Biology/#nguon) tập hợp các tổ chức theo lĩnh vực. Nguồn gồm chương sách của OpenStax, bài báo khoa học, hướng dẫn của WHO, tài liệu của Cục Bảo tồn thiên nhiên và Đa dạng sinh học, Viện Dinh dưỡng Quốc gia và các bệnh viện Việt Nam. Nguồn được chọn theo nội dung từng mục. Một số mục chỉ có nguồn quốc tế.
 

@@ -218,3 +218,36 @@ def health(page):
     print(
         "OK · offline BMI, encrypted profile, recovery, login, photo, journal validation, deletion and research filters"
     )
+    page.click(".libraryLink")
+    page.wait_for_selector("#paperQuery")
+    assert page.locator(".paperCount b").inner_text() == "141"
+    page.fill("#paperQuery", "tuan hoan")
+    page.select_option("#paperSubject", "heart")
+    page.click(".expandFilters")
+    page.select_option("#paperYear", "2015")
+    page.select_option("#paperSource", "atlas")
+    assert page.locator(".paperCard").count() == 1
+    page.click(".paperCard h2 button")
+    assert "25834232" in page.inner_text(".pubIDs")
+    page.keyboard.press("Escape")
+    assert page.input_value("#paperQuery") == "tuan hoan"
+    page.fill("#paperQuery", "21977427")
+    page.wait_for_selector(".libEmpty")
+    page.click(".resetPapers")
+    page.click("[data-access=local]")
+    assert page.locator(".paperCount b").inner_text() == "31"
+    page.fill("#paperQuery", "21977427")
+    page.click(".paperCard .readHere")
+    page.wait_for_selector(".jats")
+    assert "lotus" in page.inner_text(".jats").lower()
+    assert page.locator(".pubTools").evaluate("el=>el.clientHeight<80")
+    assert page.locator(".pubBody").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    page.select_option(".paperContents", index=2)
+    page.click(".pubTools button:first-child")
+    assert not page.is_visible(".jats")
+    assert page.is_visible(".pubSummary")
+    page.click(".pubTools button:last-child")
+    page.wait_for_selector(".paperDialog", state="hidden")
+    assert page.input_value("#paperQuery") == "21977427"
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print("OK · 141 research papers, combined filters and offline JATS reader")

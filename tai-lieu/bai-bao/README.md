@@ -1,5 +1,7 @@
 # Thư viện bài báo BioRoots
 
+[Tìm kiếm theo chủ đề và đọc toàn văn trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien>)
+
 **141 công trình khoa học** · **31 bản XML tại chỗ** · [Về thư mục tài liệu](../README.md)
 
 | Chuyên mục | Tìm gì ở đây |

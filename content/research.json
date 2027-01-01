@@ -1,0 +1,587 @@
+{
+  "subjects": {
+    "heart": "Tim mạch",
+    "lung": "Hô hấp",
+    "brain": "Não và thần kinh",
+    "move": "Cơ xương và vận động",
+    "gut": "Tiêu hóa và dinh dưỡng",
+    "kidney": "Thận và tiết niệu",
+    "endo": "Nội tiết và chuyển hóa",
+    "birth": "Sinh sản",
+    "cell": "Tế bào và miễn dịch",
+    "sleep": "Giấc ngủ",
+    "plant": "Thực vật và nấm",
+    "animal": "Động vật",
+    "eco": "Sinh thái và môi trường",
+    "micro": "Vi sinh vật",
+    "gen": "Di truyền y học",
+    "herb": "Dược liệu và y học cổ truyền",
+    "health": "Sức khỏe cộng đồng",
+    "tech": "Khoa học và công nghệ"
+  },
+  "papers": {
+    "10467216": [
+      "heart"
+    ],
+    "25834232": [
+      "heart"
+    ],
+    "26786210": [
+      "heart"
+    ],
+    "26993396": [
+      "heart"
+    ],
+    "27402663": [
+      "heart"
+    ],
+    "36731030": [
+      "heart"
+    ],
+    "22707940": [
+      "heart"
+    ],
+    "11686863": [
+      "lung"
+    ],
+    "22411950": [
+      "lung"
+    ],
+    "25063240": [
+      "lung"
+    ],
+    "39293852": [
+      "lung"
+    ],
+    "37251706": [
+      "lung"
+    ],
+    "10213912": [
+      "lung"
+    ],
+    "23798300": [
+      "lung"
+    ],
+    "38551996": [
+      "lung"
+    ],
+    "16716488": [
+      "brain"
+    ],
+    "17514198": [
+      "brain"
+    ],
+    "23415112": [
+      "brain"
+    ],
+    "25622573": [
+      "brain"
+    ],
+    "33239761": [
+      "brain"
+    ],
+    "24183019": [
+      "brain"
+    ],
+    "20716669": [
+      "brain"
+    ],
+    "11369436": [
+      "brain"
+    ],
+    "24665400": [
+      "brain"
+    ],
+    "28961064": [
+      "brain"
+    ],
+    "25589275": [
+      "brain"
+    ],
+    "29608990": [
+      "brain"
+    ],
+    "18057140": [
+      "move"
+    ],
+    "33637009": [
+      "move"
+    ],
+    "36510697": [
+      "move"
+    ],
+    "38446400": [
+      "move"
+    ],
+    "8248838": [
+      "gut"
+    ],
+    "11427691": [
+      "gut"
+    ],
+    "17209861": [
+      "gut"
+    ],
+    "17457963": [
+      "gut"
+    ],
+    "18549814": [
+      "gut"
+    ],
+    "21527736": [
+      "gut"
+    ],
+    "22392290": [
+      "gut"
+    ],
+    "23897680": [
+      "gut"
+    ],
+    "9039043": [
+      "kidney"
+    ],
+    "17761027": [
+      "kidney"
+    ],
+    "18490916": [
+      "kidney"
+    ],
+    "26278377": [
+      "kidney"
+    ],
+    "25918223": [
+      "kidney"
+    ],
+    "19120098": [
+      "endo"
+    ],
+    "24692351": [
+      "endo"
+    ],
+    "26038200": [
+      "endo"
+    ],
+    "28731034": [
+      "endo"
+    ],
+    "29212789": [
+      "endo"
+    ],
+    "31608304": [
+      "endo"
+    ],
+    "36187113": [
+      "endo"
+    ],
+    "19469025": [
+      "endo"
+    ],
+    "24598768": [
+      "birth"
+    ],
+    "32031903": [
+      "birth"
+    ],
+    "39331957": [
+      "birth"
+    ],
+    "16056254": [
+      "cell"
+    ],
+    "25499856": [
+      "cell"
+    ],
+    "36793196": [
+      "cell"
+    ],
+    "42781940": [
+      "heart"
+    ],
+    "41919950": [
+      "heart"
+    ],
+    "41841645": [
+      "heart"
+    ],
+    "41708399": [
+      "heart"
+    ],
+    "43175062": [
+      "endo"
+    ],
+    "43182244": [
+      "endo"
+    ],
+    "43011226": [
+      "endo"
+    ],
+    "42955715": [
+      "endo"
+    ],
+    "42261267": [
+      "lung"
+    ],
+    "43041165": [
+      "lung"
+    ],
+    "42852718": [
+      "lung"
+    ],
+    "42812909": [
+      "lung"
+    ],
+    "43240722": [
+      "sleep"
+    ],
+    "43240656": [
+      "sleep"
+    ],
+    "43229618": [
+      "sleep"
+    ],
+    "43217045": [
+      "sleep"
+    ],
+    "36255533": [
+      "eco",
+      "Độ mặn và tảo phù du ở cửa sông Mekong",
+      "Khảo sát các cửa sông nhiều phù sa cho thấy quần xã tảo phù du thay đổi theo mùa. Độ mặn là một trong những yếu tố cần theo dõi để hiểu loài nào chiếm ưu thế khi dòng nước thay đổi."
+    ],
+    "25740146": [
+      "gen",
+      "Bộ gen của một gia đình người Kinh",
+      "So sánh bộ gen của cha, mẹ và con giúp nhận diện các biến thể di truyền và một số trình tự ít được mô tả. Một gia đình chỉ phản ánh một phần nhỏ sự đa dạng di truyền ở Việt Nam."
+    ],
+    "28122930": [
+      "health",
+      "Tăng trưởng chiều cao của trẻ ở Việt Nam và Bangladesh",
+      "Tại các địa bàn khảo sát, chiều cao theo tuổi của trẻ cải thiện từ năm 2010 đến 2014. Phân tích cho thấy thay đổi về điều kiện sống và chăm sóc cũng góp phần giải thích xu hướng này."
+    ],
+    "28364605": [
+      "eco",
+      "Đất rừng ngập mặn giữ carbon ra sao?",
+      "Ở khu vực nghiên cứu tại Việt Nam, việc mất rừng ngập mặn làm biến đổi đất và khiến một phần carbon tích trữ thoát ra môi trường. Điều này ảnh hưởng đến khả năng lưu giữ carbon lâu dài của hệ sinh thái."
+    ],
+    "19431935": [
+      "eco",
+      "Cá rạn san hô ở khu bảo tồn biển Việt Nam",
+      "Nhóm nghiên cứu so sánh các rạn được bảo vệ với điểm đối chứng. Tại vùng biển Hòn Ông được bảo vệ trong sáu năm, họ ghi nhận cá có mật độ cao hơn, đa dạng hơn và kích thước trung bình lớn hơn."
+    ],
+    "32368006": [
+      "health",
+      "Cận thị ở học sinh trung học cơ sở nông thôn",
+      "Nghiên cứu cắt ngang tại Việt Nam ghi nhận tỷ lệ cận thị có xu hướng cao hơn ở các khối lớp lớn. Kiểu khảo sát này cho thấy mối liên hệ nhưng chưa xác định nguyên nhân gây cận."
+    ],
+    "11719941": [
+      "herb",
+      "Tuệ Tĩnh và nền y học cổ truyền Việt Nam",
+      "Bài viết lịch sử giới thiệu Tuệ Tĩnh và vai trò của ông trong quá trình hình thành truyền thống y học Việt Nam. Trọng tâm là nhân vật và di sản y học."
+    ],
+    "17641789": [
+      "herb",
+      "Hải Thượng Lãn Ông trong lịch sử y học",
+      "Bài viết theo dõi cuộc đời Lê Hữu Trác, lần ông được triệu ra phủ chúa Trịnh và ảnh hưởng lâu dài của các trước tác đối với y học cổ truyền Việt Nam từ thế kỷ XIX."
+    ],
+    "11659560": [
+      "herb",
+      "Y đức của Hải Thượng Lãn Ông",
+      "Bài viết bàn về tư tưởng đạo đức nghề y của Hải Thượng Lãn Ông. Đây là nguồn đọc lịch sử về trách nhiệm của người thầy thuốc trong truyền thống y học Việt Nam."
+    ],
+    "21412484": [
+      "herb",
+      "Chữ viết và tri thức y học cổ truyền Việt Nam",
+      "Bài viết đặt vấn đề về mối liên hệ giữa khả năng đọc viết và việc tiếp cận, truyền lại tri thức y học cổ truyền ở Việt Nam."
+    ],
+    "21977427": [
+      "plant",
+      "Vì sao lá sen rất khó bị ướt?",
+      "Các nhú nhỏ và lớp sáp trên bề mặt lá làm giảm diện tích tiếp xúc của giọt nước. Nghiên cứu liên hệ khả năng đẩy nước với việc bảo vệ mặt trên của lá, nơi có các khí khổng."
+    ],
+    "32793267": [
+      "plant",
+      "Hương hoa thay đổi theo giờ ở Hawaii",
+      "Hai loài Schiedea được bướm đêm thụ phấn có thành phần mùi khác nhau rõ nhất vào buổi tối. Sự khác biệt này gợi ý bướm có thể dựa vào nhiều tín hiệu khi tìm hoa."
+    ],
+    "31649811": [
+      "plant",
+      "Tín hiệu cực tím giúp côn trùng nhận ra hoa",
+      "Khi thay đổi khả năng phản xạ tia cực tím của hoa Hypoxis, hành vi ghé thăm của côn trùng cũng thay đổi. Trong nghiên cứu này, sự hiện diện của tín hiệu quan trọng hơn hình dạng cụ thể của hoa văn."
+    ],
+    "20377574": [
+      "plant",
+      "Hoa lan bắt chước tín hiệu của bạn tình",
+      "Một số loài lan thu hút côn trùng bằng tín hiệu giống bạn tình của chúng. Bài tổng quan xem xét cách cảm giác và hành vi của côn trùng góp phần duy trì chiến lược thụ phấn này."
+    ],
+    "36637156": [
+      "plant",
+      "Đồng hồ sinh học của hoa hướng dương",
+      "Trên một cụm hướng dương, hàng trăm hoa nhỏ có thể nở đồng bộ theo từng đợt. Nhịp sinh học phối hợp với tín hiệu môi trường để điều khiển thời gian và vị trí nở."
+    ],
+    "35696932": [
+      "plant",
+      "Khoang khí hình thành trong rễ lúa",
+      "Mô hình theo tuổi của tế bào rễ gợi ý tín hiệu ethylene tại chỗ góp phần khởi động sớm quá trình tạo mô khí. Các khoảng trống trong mô giúp khí di chuyển bên trong rễ."
+    ],
+    "26802362": [
+      "plant",
+      "Khí carbon dioxide thoát ra từ thân tre",
+      "Nhóm tác giả ghi nhận nồng độ CO₂ cao trong các đốt rỗng và dòng khí thoát qua bề mặt thân, mắt và chồi. Khi tính cân bằng carbon của cả rừng tre, cần xét thêm đất và các bộ phận khác."
+    ],
+    "16710561": [
+      "plant",
+      "Những nhánh mang rễ của cây đước đỏ",
+      "Qua so sánh cấu tạo, tác giả đề xuất một số cấu trúc trông như rễ chống ở đước đỏ là nhánh chuyên hóa mang rễ. Chúng có đặc điểm giải phẫu giống thân nhưng không tạo lá."
+    ],
+    "36849914": [
+      "plant",
+      "Vì sao cà phê có hạt tròn?",
+      "So sánh hoạt động của gen ở hạt cà phê Arabica dạng tròn và dạng thông thường cho thấy những khác biệt liên quan đến quá trình phát triển hạt. Các gen được đề xuất vẫn cần được kiểm chứng thêm."
+    ],
+    "25802150": [
+      "plant",
+      "Nấm phát sáng theo nhịp ngày đêm",
+      "Ở loài nấm được khảo sát, cường độ phát sáng biến đổi theo đồng hồ sinh học. Ánh sáng rõ hơn về đêm có thể thu hút côn trùng và giúp bào tử phát tán dưới tán rừng ít gió."
+    ],
+    "18931485": [
+      "animal",
+      "Sao la nằm ở đâu trên cây tiến hóa?",
+      "Nhóm tác giả so sánh nhiễm sắc thể của 11 loài thuộc họ Trâu bò để tìm hiểu quan hệ họ hàng của sao la. Vị trí các vùng tổ chức hạch nhân cung cấp thêm dấu hiệu để so sánh giữa các loài."
+    ],
+    "16618938": [
+      "animal",
+      "Sự phát triển của các ngón cánh dơi",
+      "Các ngón chi trước của dơi dài ra trong quá trình phát triển phôi và nâng đỡ màng cánh. Nghiên cứu cho thấy đường truyền tín hiệu BMP có thể góp phần tạo nên đặc điểm này."
+    ],
+    "30537045": [
+      "animal",
+      "Hình dạng mỏ chim và cách kiếm ăn",
+      "So sánh nhiều loài cho thấy mỏ có thể được sử dụng linh hoạt cho nhiều nhiệm vụ. Sự đa dạng của mỏ còn chịu ảnh hưởng của giới hạn cơ học và sự đánh đổi giữa các chức năng."
+    ],
+    "36283388": [
+      "animal",
+      "Theo dấu những chuyến di cư của chim",
+      "Bài tổng quan kết nối thông tin về hành trình, hành vi và môi trường của chim di cư. Hiểu nơi chim dừng chân và những thay đổi trên đường bay giúp xác định ưu tiên bảo tồn."
+    ],
+    "39011279": [
+      "animal",
+      "Chim non ghi nhớ và học tiếng hót",
+      "Chim non ghi nhớ tiếng hót mẫu rồi điều chỉnh vận động phát âm trong lúc luyện tập. Tổng quan đề xuất mẫu trí nhớ thính giác và mẫu vận động có thể đảm nhiệm các vai trò khác nhau theo tuổi."
+    ],
+    "12840759": [
+      "animal",
+      "Chân có màng tạo lực đẩy dưới nước thế nào?",
+      "Khi chim quạt chân, lực cản tạo lực đẩy ở đầu nhịp. Về cuối nhịp, chuyển động của bàn chân có màng có thể tạo lực nâng thủy động, giúp duy trì lực đẩy."
+    ],
+    "29849147": [
+      "animal",
+      "Giác quan điện ở cá mập và cá đuối",
+      "Các tế bào cảm giác của hai nhóm cá phản ứng khác nhau với tín hiệu điện yếu. Khác biệt về đặc tính của kênh ion giúp giải thích sự thích nghi của giác quan này với lối sống từng nhóm."
+    ],
+    "18298279": [
+      "animal",
+      "Lưỡi chẻ của rắn dò dấu mùi ra sao?",
+      "Nghiên cứu kiểm tra giả thuyết hai nhánh lưỡi giúp rắn nhận ra rìa của vệt mùi. Kết quả gợi ý lưỡi chẻ có thể chủ yếu mở rộng vùng lấy mẫu hóa học."
+    ],
+    "22776476": [
+      "animal",
+      "Điệu múa lắc của ong mật và nguồn thức ăn",
+      "Tác giả dùng mô hình toán học để phân tích việc ong chia sẻ vị trí thức ăn. Trong các điều kiện so sánh, đàn có truyền tin bằng điệu múa ghé các nguồn thức ăn thường xuyên hơn."
+    ],
+    "24514244": [
+      "animal",
+      "Màu sắc cấu trúc trên cánh bướm",
+      "Các vi cấu trúc trên vảy cánh Papilio blumei tương tác với ánh sáng để tạo màu. Mô phỏng quang học giúp giải thích vì sao hình dạng và vật liệu của vảy ảnh hưởng đến sắc độ và độ sáng."
+    ],
+    "33503962": [
+      "animal",
+      "Ấu trùng chuồn chuồn bắt mồi dưới nước",
+      "Cơ quan bắt mồi có thể vươn nhanh về phía con mồi. Các phần cắt có tính chất cơ học thay đổi theo vị trí, giúp xuyên qua bộ xương ngoài của con mồi và hạn chế mài mòn."
+    ],
+    "31683791": [
+      "animal",
+      "Kiến có thể lần theo dấu mùi của loài khác",
+      "Thí nghiệm cho thấy một số loài kiến nhận biết và đi theo tín hiệu hóa học do loài khác để lại. Điều này cho phép chúng khai thác thông tin về đường đi trong cùng quần xã."
+    ],
+    "37327080": [
+      "animal",
+      "Bạch tuộc điều khiển tám tay như thế nào?",
+      "Các dây thần kinh dọc tay bạch tuộc vừa tham gia xử lý tại chỗ vừa trao đổi tín hiệu với não. Bài tổng quan xem xét cách hai cấp điều khiển phối hợp khi tay uốn và vươn."
+    ],
+    "29695447": [
+      "animal",
+      "Cách một đàn cá cùng đổi hướng",
+      "Khi một số cá thể quay đầu, tín hiệu lan sang các cá thể lân cận. Mô hình cho thấy xu hướng làm theo số đông có thể giải thích nhiều đặc điểm của những lần cả đàn đổi hướng."
+    ],
+    "38753790": [
+      "animal",
+      "Rái cá biển dùng công cụ để bảo vệ răng",
+      "Quan sát rái cá biển cho thấy việc dùng công cụ giúp xử lý con mồi cứng và hạn chế tổn thương răng. Khả năng này đặc biệt hữu ích khi nguồn thức ăn ưa thích khan hiếm."
+    ],
+    "16959865": [
+      "animal",
+      "Chim cánh cụt hoàng đế giữ ấm khi ấp trứng",
+      "Khi chim đực tụ thành nhóm, diện tích cơ thể tiếp xúc với lạnh giảm đi. Theo dõi thân nhiệt cho thấy hành vi này giúp tiết kiệm năng lượng trong thời gian dài nhịn ăn để ấp trứng."
+    ],
+    "27065167": [
+      "animal",
+      "Ngủ đông và khả năng giảm chuyển hóa",
+      "Một số động vật có thể hạ nhu cầu năng lượng khi gặp điều kiện bất lợi. Tổng quan so sánh các trạng thái giảm chuyển hóa và cách mô chịu đựng thiếu oxy hoặc thời gian dài ít vận động."
+    ],
+    "30336163": [
+      "gut",
+      "Chất xơ, hệ vi sinh ruột và butyrate",
+      "Vi sinh vật trong ruột lên men một số loại chất xơ và tạo ra axit béo chuỗi ngắn. Tổng quan tập trung vào butyrate và phân biệt bằng chứng từ tế bào, động vật với tác dụng còn cần kiểm chứng ở người."
+    ],
+    "41174251": [
+      "micro",
+      "Điều gì tạo nên hệ vi sinh riêng trên da?",
+      "Thành phần vi sinh vật trên da thay đổi theo cá nhân và môi trường. Bài tổng quan xem xét các yếu tố tạo nên sự khác biệt này và giới hạn khi dùng dấu hiệu vi sinh trong pháp y."
+    ],
+    "40111688": [
+      "micro",
+      "Nước bọt duy trì cân bằng vi sinh trong miệng",
+      "Nước bọt giúp rửa trôi chất bám, điều hòa môi trường miệng và cung cấp nhiều thành phần tương tác với vi sinh vật. Bài tổng quan giải thích cách những chức năng này góp phần duy trì hệ vi sinh miệng."
+    ],
+    "36359144": [
+      "micro",
+      "Vi sinh vật ở dạ cỏ giúp tiêu hóa thực vật",
+      "Động vật nhai lại dựa vào cộng đồng vi sinh vật dạ cỏ để phân giải tinh bột và cellulose. Bài viết tổng hợp vai trò của các nhóm enzyme trong việc chuyển hóa hai loại carbohydrate này."
+    ],
+    "24695895": [
+      "micro",
+      "Sữa chua và tiêu hóa lactose",
+      "Vi khuẩn sống trong sữa chua có thể hỗ trợ phân giải đường lactose. Tổng quan lưu ý những lợi ích khác được đề xuất cho sức khỏe đường ruột có thể khác nhau tùy chủng vi khuẩn."
+    ],
+    "22457982": [
+      "micro",
+      "Virus biển và chu trình vật chất đại dương",
+      "Virus ảnh hưởng đến số lượng vi sinh vật và sự luân chuyển vật chất trong biển. Tác giả phân biệt các vai trò sinh thái đã được ghi nhận với những câu hỏi còn bỏ ngỏ."
+    ],
+    "41190279": [
+      "gen",
+      "Dấu tích retrovirus trong bộ gen người",
+      "Một phần bộ gen người chứa các trình tự có nguồn gốc từ retrovirus cổ. Tổng quan xem xét mối liên hệ giữa hoạt động của chúng và bệnh ở người, đồng thời nêu các giới hạn khi diễn giải và ứng dụng lâm sàng."
+    ],
+    "32076638": [
+      "eco",
+      "Nguồn gốc sự sống dưới góc nhìn hành tinh",
+      "Bài viết đặt sự hình thành sự sống trong bối cảnh địa chất và hóa học của các hành tinh. Những môi trường cổ được bảo tồn trên sao Hỏa có thể giúp đặt câu hỏi về điều kiện trên Trái Đất sơ khai."
+    ],
+    "31780684": [
+      "eco",
+      "Cát sông ở đồng bằng Mekong được bù đắp ra sao?",
+      "Tại khu vực được khảo sát, lượng vật liệu trầm tích tự nhiên từ thượng nguồn không đủ bù lượng cát khai thác. Kết quả cho thấy cần tính đến cân bằng trầm tích khi đánh giá tác động lên lòng sông."
+    ],
+    "32784115": [
+      "eco",
+      "Thảm cỏ biển và vùng ươm cá non",
+      "Nghiên cứu ở vùng biển nhiệt đới ghi nhận vai trò của thảm cỏ biển và bãi tảo đỏ vôi hóa đối với trứng và ấu trùng cá. Lập bản đồ các sinh cảnh này giúp xác định nơi cần bảo vệ."
+    ],
+    "41169748": [
+      "animal",
+      "Bộ gen ty thể của cheo cheo lưng bạc",
+      "Công trình công bố bộ gen ty thể hoàn chỉnh của cheo cheo lưng bạc. So sánh với các loài gần giúp xác định vị trí tiến hóa của loài và bổ sung dữ liệu cho bảo tồn."
+    ],
+    "27657496": [
+      "eco",
+      "Thiết kế hành lang di chuyển cho động vật",
+      "Mô hình tách các giai đoạn di chuyển của hươu để tìm những tuyến nối sinh cảnh. Khi so sánh với kịch bản thiếu đường giao thông, nhóm tác giả xác định những đoạn đường có thể cản trở di chuyển."
+    ],
+    "30537679": [
+      "brain",
+      "Khi sự chú ý trở thành thói quen",
+      "Trải nghiệm trước đó có thể khiến ta tự động chú ý đến một đặc điểm dù nó đã ít giá trị. Bài viết xem xét những điểm tương đồng giữa sự chọn lọc chú ý và quá trình hình thành thói quen."
+    ],
+    "31220691": [
+      "move",
+      "Trao đổi năng lượng trong từng pha bước đi",
+      "Nghiên cứu so sánh sự chuyển đổi giữa động năng và thế năng khi đi bộ ở người khỏe mạnh và người sau đột quỵ. Mối liên hệ với thời gian cả hai chân chạm đất khác nhau giữa hai nhóm."
+    ],
+    "34813593": [
+      "move",
+      "Năng lượng đàn hồi khi chạy",
+      "Mô hình cơ học mô tả cách năng lượng được tích trữ rồi hoàn trả trong bước chạy. Ngay cả khi cơ chế đàn hồi tiết kiệm năng lượng, cơ bắp vẫn phải bù phần hao hụt trên mặt phẳng và đường dốc."
+    ],
+    "36521698": [
+      "herb",
+      "Các chuỗi đường phức trong cây sen",
+      "Tổng quan mô tả cấu trúc và hoạt tính sinh học được nghiên cứu của polysaccharide từ sen. Các kết quả trên hợp chất riêng lẻ chưa đủ để kết luận về hiệu quả điều trị khi dùng sen trong đời sống."
+    ],
+    "30412749": [
+      "herb",
+      "Tri thức cây thuốc của người Vân Kiều",
+      "Khảo sát tại khu bảo tồn thiên nhiên Bắc Hướng Hóa ghi nhận tri thức sử dụng cây thuốc được truyền qua nhiều thế hệ. Dữ liệu có giá trị văn hóa và bảo tồn, còn hiệu quả chữa bệnh cần được đánh giá riêng."
+    ],
+    "32663000": [
+      "herb",
+      "Gừng tươi và gừng khô khác nhau thế nào?",
+      "Quá trình làm khô có thể làm thay đổi thành phần gingerol và shogaol. Tác giả lý giải vì sao cần xét dạng gừng và thành phần cụ thể khi so sánh các nghiên cứu về tác dụng sinh học."
+    ],
+    "21056845": [
+      "herb",
+      "Các tác dụng bất lợi của cứu ngải",
+      "Tổng quan hệ thống ghi nhận các báo cáo về bỏng, dị ứng và nhiễm trùng liên quan đến cứu ngải. Dữ liệu hiện có trong tổng quan chưa cho phép ước tính chắc chắn tần suất xảy ra."
+    ],
+    "37137794": [
+      "herb",
+      "Y học Kampo và bệnh lý tai",
+      "Bài tổng quan tập hợp nghiên cứu ở Nhật Bản về các bài thuốc Kampo trong bệnh lý tai và thần kinh tai. Cần xét chất lượng bằng chứng của từng công thức và từng bệnh trước khi diễn giải kết quả."
+    ],
+    "32182772": [
+      "tech",
+      "Đo nhịp tim khi cổ tay chuyển động",
+      "Chuyển động làm nhiễu tín hiệu quang học dùng để ước tính nhịp tim trên thiết bị đeo. Trong thử nghiệm đi nhanh và chạy, việc kết hợp nhiều kênh tín hiệu giúp giảm sai số đo."
+    ],
+    "39284097": [
+      "tech",
+      "Nguy cơ tương đối, nguy cơ tuyệt đối và lợi ích điều trị",
+      "Bài viết giới thiệu ba cách mô tả tác động của điều trị. Để hiểu mức lợi ích với người bệnh, cần xét nguy cơ ban đầu, thay đổi tuyệt đối và số người cần điều trị để có thêm một kết quả có lợi."
+    ],
+    "32015837": [
+      "eco",
+      "Khi vị trí lấy mẫu làm lệch bản đồ loài cá",
+      "Từ nghiên cứu cá tầm thìa trong mạng lưới sông suối, nhóm tác giả cho thấy nơi thu thập dữ liệu và độ phức tạp của mô hình có thể ảnh hưởng đến dự đoán vùng phân bố."
+    ],
+    "34133992": [
+      "tech",
+      "Hành trình của tri thức y học Hy Lạp",
+      "Công trình tìm hiểu vai trò của học giả viết tiếng Syriac trong việc truyền lại kiến thức y học Hy Lạp. Những mô tả về tổn thương thần kinh cho thấy cách quan sát lâm sàng được kết nối với giải phẫu."
+    ],
+    "18792771": [
+      "gen",
+      "Vì sao cần thống nhất ký hiệu phả hệ?",
+      "Khi ghi nhận tiền sử gia đình, ký hiệu dùng chung giúp các nhóm lâm sàng và nghiên cứu hiểu cùng một sơ đồ. Bài viết rà lại khuyến nghị về ký hiệu và việc áp dụng chúng trong hồ sơ y tế."
+    ],
+    "36106433": [
+      "gen",
+      "Cập nhật cách biểu diễn phả hệ y học",
+      "Bản sửa đổi đề xuất cách thể hiện thông tin về giới và tình trạng mang biến thể di truyền. Mục tiêu là tôn trọng cách mỗi cá nhân nhận diện bản thân và giữ thông tin cần thiết cho di truyền lâm sàng."
+    ],
+    "35023007": [
+      "gen",
+      "Biến thể gen HBB ở miền Nam Việt Nam",
+      "Nghiên cứu mô tả phổ biến thể gen HBB ở 696 người mắc hoặc mang gen beta thalassemia. Mẫu được lựa chọn theo tình trạng bệnh và mang gen nên không dùng để suy ra tỷ lệ trong toàn dân."
+    ],
+    "39012246": [
+      "heart",
+      "Nhìn sâu vào cấu trúc tim người trưởng thành",
+      "Kỹ thuật chụp cắt lớp tương phản pha cho phép quan sát mẫu tim người từ toàn bộ cơ quan đến chi tiết ở thang micromet mà không phải cắt mô. Nghiên cứu thực hiện trên mẫu tim ngoài cơ thể."
+    ],
+    "38408804": [
+      "endo",
+      "Serotonin và tuyến thượng thận",
+      "Tổng quan xem xét vai trò của serotonin và protein vận chuyển serotonin trong tủy thượng thận. Các bằng chứng phát triển và sinh lý học gợi ý một cơ chế điều hòa ngoại vi của đáp ứng với căng thẳng."
+    ],
+    "10.1007/s004250050096": [
+      "plant",
+      "Bề mặt tự làm sạch của lá sen",
+      "Trên những lá có cấu trúc vi mô và lớp sáp đẩy nước, giọt nước tròn có thể cuốn theo bụi khi lăn đi. Công trình gốc mô tả mối liên hệ giữa cấu trúc bề mặt, khả năng thấm ướt và tự làm sạch."
+    ]
+  },
+  "scopeOnly": [
+    "11719941",
+    "11659560",
+    "21412484",
+    "39284097"
+  ]
+}

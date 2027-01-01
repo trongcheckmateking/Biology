@@ -178,10 +178,12 @@ async function render(keepText = false) {
   const urgent = !!q && needsUrgentHelp(q);
   if (!keepText) search.value = q;
   const personal = ["bmi", "suc-khoe", "ho-so"].includes(kind);
+  const library = kind === "tin" && (id === "thu-vien" || id === "atlas");
   let html, headline, topic, mount;
   try {
     if (personal) mount = (await import("../personal/index.ts")).mount;
-    if (kind === "tin") mount = (await import("../news/index.ts")).mount;
+    if (library) mount = (await import("../news/library.ts")).mount;
+    else if (kind === "tin") mount = (await import("../news/index.ts")).mount;
     if (kind === "t" && Object.hasOwn(byId, id))
       topic = (await loadReader()).byId[id];
     if (q && !urgent && !lookup) lookup = await import("./lookup.js");
@@ -209,8 +211,9 @@ async function render(keepText = false) {
     return;
   }
   if (mount) {
-    headline =
-      kind === "tin"
+    headline = library
+      ? "Thư viện nghiên cứu"
+      : kind === "tin"
         ? "Bản tin y tế"
         : kind === "ho-so"
           ? "Hồ sơ cá nhân"

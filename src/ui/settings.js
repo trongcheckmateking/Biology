@@ -196,8 +196,9 @@ export function setupSettings(bookmarks) {
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      get("q").focus();
-      get("q").select();
+      const input = get("paperQuery") ?? get("q");
+      input.focus();
+      input.select();
     }
   });
   dialog.onclick = (e) => {
