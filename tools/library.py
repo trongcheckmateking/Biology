@@ -268,6 +268,10 @@ def build():
             links.append(link("Đọc trên PMC", info["L2"]))
         if key in files:
             links.append(files[key])
+        notice = research["corrections"].get(key)
+        if notice:
+            require(re.fullmatch(r"PMC[0-9]+", notice), notice)
+            links.append(link("Đính chính của tạp chí", f"https://pmc.ncbi.nlm.nih.gov/articles/{notice}/"))
         lines.extend(
             ["### " + heading, "**" + name + "**", html.escape(info["TI"]), description]
         )

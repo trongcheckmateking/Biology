@@ -1,4 +1,5 @@
-import { node } from "./paper-ui.ts";
+import { translate } from "../../core/language.ts";
+import { external, node } from "./paper-ui.ts";
 
 // Construct a new, inert reading view. Never insert markup, resource URLs,
 // event handlers or styling from the publisher's XML into the document.
@@ -23,7 +24,6 @@ const tags = new Map<string, keyof HTMLElementTagNameMap>([
   ["tr", "tr"],
   ["td", "td"],
   ["th", "th"],
-  ["ref", "p"],
   ["break", "br"],
   ["boxed-text", "aside"],
   ["disp-formula", "div"],
@@ -49,6 +49,55 @@ const mathTags = new Set(
 );
 const mml = "http://www.w3.org/1998/Math/MathML";
 
+// JATS can store two versions of the same citation. Prefer the formatted
+// one and keep any retraction notice next to that reference only.
+function reference(ref: Element) {
+  const line = node("p", "", "journalRef");
+  const label = ref.querySelector(":scope > label")?.textContent;
+  if (label) line.append(node("b", label), " ");
+  const citation =
+    ref.querySelector("mixed-citation") ??
+    ref.querySelector("element-citation") ??
+    ref;
+  function text(n: Node): string {
+    if (n.nodeType === Node.TEXT_NODE || n.nodeType === Node.CDATA_SECTION_NODE)
+      return n.textContent?.trim() ?? "";
+    if (
+      !(n instanceof Element) ||
+      ["label", "related-article", "object-id"].includes(n.localName)
+    )
+      return "";
+    if (n.localName === "etal") return "et al.";
+    const value = Array.from(n.childNodes, text).filter(Boolean).join(" ");
+    if (n.localName === "pub-id")
+      return [n.getAttribute("pub-id-type")?.toUpperCase(), value]
+        .filter(Boolean)
+        .join(" ");
+    return n.localName === "lpage" ? "–" + value : value;
+  }
+  line.append(
+    text(citation)
+      .replace(/ +([,;.):])/g, "$1")
+      .replace(/\( +/g, "(")
+      .replace(/ +–(?=\d)/g, "–"),
+  );
+  for (const notice of ref.querySelectorAll(
+    'related-article[related-article-type="retraction-forward"]',
+  )) {
+    const id = notice.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+    if (id && /^PMC\d+$/.test(id)) {
+      const warning = external(
+        translate("Tài liệu tham khảo này đã bị rút"),
+        "https://pmc.ncbi.nlm.nih.gov/articles/" + id + "/",
+        "paperNotice",
+      );
+      warning.lang = document.documentElement.lang;
+      line.prepend(warning);
+    }
+  }
+  return line;
+}
+
 function append(source: Element, target: Element) {
   for (const child of source.childNodes) {
     if (
@@ -61,6 +110,10 @@ function append(source: Element, target: Element) {
     if (!(child instanceof Element)) continue;
     const name = child.localName;
     if (skip.has(name)) continue;
+    if (name === "ref") {
+      target.append(reference(child));
+      continue;
+    }
     if (name === "alternatives") {
       const best =
         child.querySelector("math") ?? child.querySelector("tex-math");

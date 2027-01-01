@@ -67,3 +67,9 @@ it("keeps local texts a subset of PMC and resolves the matching XML", async () =
     expect(xml).toContain('pub-id-type="pmid">' + p.pmid + "</article-id>");
   }
 });
+
+it("attaches verified correction notices to the original publications", () => {
+  expect(find("20716669")[0].correction).toBe("PMC4180338");
+  expect(find("38446400")[0].correction).toBe("PMC11985672");
+  expect(find("21977427")[0].correction).toBeUndefined();
+});

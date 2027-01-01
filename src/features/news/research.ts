@@ -1,5 +1,10 @@
 import ris from "../../../tai-lieu/bai-bao/bioroots.ris?raw";
-import { subjects, papers, scopeOnly } from "../../../content/research.json";
+import {
+  subjects,
+  papers,
+  scopeOnly,
+  corrections,
+} from "../../../content/research.json";
 import { reviews, evidenceByOrgan } from "../../../content/atlas/sources.json";
 import atlasNotes from "../../../content/atlas-summaries.json";
 import newsNotes from "../../../content/bulletin-summaries.json";
@@ -15,6 +20,7 @@ export const collections = {
 export type Collection = keyof typeof collections;
 export type Subject = keyof typeof subjects;
 type Dictionary<T> = Record<string, T>;
+const notices: Dictionary<string> = corrections;
 const entries: Dictionary<string[]> = papers;
 const atlas: Dictionary<(string | number)[]> = reviews;
 const notes: Dictionary<string[]> = newsNotes;
@@ -81,6 +87,7 @@ function parse(block: string) {
     title,
     brief,
     scope: scopeOnly.includes(id),
+    correction: notices[id],
     models: models.get(id) ?? [],
   };
 }

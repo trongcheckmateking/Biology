@@ -327,6 +327,21 @@
   padding: 6px 12px;
   background: var(--active);
 }
+.researchLibrary .paperNotice {
+  color: var(--dark);
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+}
+.journalRef {
+  font-size: 16px;
+  line-height: 1.53;
+}
+.journalRef .paperNotice {
+  display: flex;
+  font-weight: bold;
+}
 .paperCard .infoLink {
   flex-direction: row-reverse;
   gap: 1px;

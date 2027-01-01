@@ -37,12 +37,20 @@ export const pmcLink = (p: Paper) =>
     "https://pmc.ncbi.nlm.nih.gov/articles/" + p.pmc + "/",
     "readPmc",
   );
+export function correction(p: Paper) {
+  return external(
+    "Đính chính của tạp chí",
+    "https://pmc.ncbi.nlm.nih.gov/articles/" + p.correction + "/",
+    "paperNotice",
+  );
+}
 export function bibliography(p: Paper) {
   const nav = node("div", "", "paperLinks");
   if (p.pmid)
     nav.append(
       external("PubMed", "https://pubmed.ncbi.nlm.nih.gov/" + p.pmid + "/"),
     );
+  if (p.correction) nav.append(correction(p));
   if (p.doi) nav.append(external("DOI", "https://doi.org/" + p.doi));
   return nav;
 }
@@ -104,6 +112,7 @@ export function card(p: Paper, open: (p: Paper, reading: boolean) => void) {
   el.append(meta, heading, journal);
   if (p.scope)
     el.append(node("small", "Giới thiệu theo thông tin thư mục", "scopeNote"));
+  if (p.correction) el.append(correction(p));
   el.append(summary, footer);
   return el;
 }

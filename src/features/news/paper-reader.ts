@@ -1,5 +1,12 @@
 import { collections, originalFor, subjects, type Paper } from "./research.ts";
-import { node, action, pmcLink, bibliography, modelsFor } from "./paper-ui.ts";
+import {
+  correction,
+  node,
+  action,
+  pmcLink,
+  bibliography,
+  modelsFor,
+} from "./paper-ui.ts";
 import { readingView } from "./jats.ts";
 import { translate } from "../../core/language.ts";
 
@@ -163,6 +170,7 @@ export function paperReader(root: HTMLElement) {
           pmcLink(p),
           xmlButton,
         );
+        if (p.correction) info.append(correction(p));
         const heading = node("h2", p.original);
         heading.translate = false;
         heading.tabIndex = -1;

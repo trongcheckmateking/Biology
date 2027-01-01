@@ -56,7 +56,7 @@ Biên độ gập gối khi chân trụ chỉ là một trong nhiều yếu tố
 
 [Cơ thể trong hoạt động](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=body>)
 
-[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/38446400>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/38446400/>) · [DOI 10.1007/s40279-024-01997-3](<https://doi.org/10.1007/s40279-024-01997-3>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11127892/>) · [XML · CC BY 4.0](<toan-van/PMC11127892.xml>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/38446400>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/38446400/>) · [DOI 10.1007/s40279-024-01997-3](<https://doi.org/10.1007/s40279-024-01997-3>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11127892/>) · [XML · CC BY 4.0](<toan-van/PMC11127892.xml>) · [Đính chính của tạp chí](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11985672/>)
 
 ### PMID 36793196
 
@@ -560,7 +560,7 @@ Traynelis và cộng sự phân tích cách thụ thể glutamate dạng kênh b
 
 [Synapse hóa học · glutamate](<https://trongcheckmateking.github.io/Biology/atlas.html?sheet=synapse>)
 
-[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/20716669>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/20716669/>) · [DOI 10.1124/pr.109.002451](<https://doi.org/10.1124/pr.109.002451>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2964903/>)
+[Mở trên BioRoots](<https://trongcheckmateking.github.io/Biology/#tin/thu-vien/20716669>) · [PubMed](<https://pubmed.ncbi.nlm.nih.gov/20716669/>) · [DOI 10.1124/pr.109.002451](<https://doi.org/10.1124/pr.109.002451>) · [Đọc trên PMC](<https://pmc.ncbi.nlm.nih.gov/articles/PMC2964903/>) · [Đính chính của tạp chí](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4180338/>)
 
 ### PMID 19469025
 
