@@ -112,7 +112,7 @@ def health(page):
     assert "giảm 0,5 kg" in page.inner_text("#history")
     data = page.evaluate(private)
     assert len(data) == 1
-    for plain in ["testguest", password, "Người dùng mẫu", "jpeg", "systolic", "blood","reader@example.test","555 0114"]:
+    for plain in ["testguest", password, "Người dùng mẫu", "data:image/jpeg", '"systolic"', '"blood"', "reader@example.test","555 0114"]:
         assert plain not in str(data)
     page.click("#accountLink")
     page.click("#signOut")
@@ -250,4 +250,15 @@ def health(page):
     page.wait_for_selector(".paperDialog", state="hidden")
     assert page.input_value("#paperQuery") == "21977427"
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    print("OK · 141 research papers, combined filters and offline JATS reader")
+    page.fill("#paperQuery", "38446400")
+    page.click(".paperCard .readHere")
+    page.wait_for_selector(".jats")
+    assert "PMC11985672" in page.get_attribute(".readingNote .paperNotice", "href")
+    page.click(".pubTools button:last-child")
+    page.fill("#paperQuery", "PMC12580410")
+    page.click(".paperCard .readHere")
+    page.wait_for_selector(".jats")
+    assert page.locator(".journalRef .paperNotice").count() == 2
+    assert not page.locator(".readingNote .paperNotice").count()
+    page.click(".pubTools button:last-child")
+    print("OK · 141 papers, combined filters, offline reader and citation notices")

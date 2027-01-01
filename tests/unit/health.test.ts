@@ -55,9 +55,29 @@ test("profile persists only ciphertext, handles stale sessions, bad passwords, l
   };
   await session.save(profile);
   const encoded = JSON.stringify([...storage]);
-  expect(encoded).not.toMatch(
-    /ví dụ|VÍ DỤ|Tài khoản thử|SamplePass00|jpeg|blood/,
-  );
+  // Base64 may contain short words such as "jpeg" by chance. Check the
+  // complete data URL prefix and reject any extra plaintext fields.
+  expect(storage.size).toBe(1);
+  const record = JSON.parse([...storage.values()][0]);
+  expect(Object.keys(record).sort()).toEqual(["cipher", "iv", "salt"]);
+  for (const field of Object.values(record)) {
+    expect(field).toMatch(/^[a-zA-Z0-9+/]+={0,2}$/);
+  }
+  for (const value of [
+    "ví dụ",
+    "VÍ DỤ",
+    profile.name,
+    "SamplePass00",
+    "data:image/jpeg",
+    '"blood"',
+    '"photo"',
+  ]) {
+    expect(
+      [...storage.entries()].some(
+        ([k, v]) => k.includes(value) || v.includes(value),
+      ),
+    ).toBe(false);
+  }
   const stale = await login();
   expect(stale.data).toEqual(profile);
   await session.save(profile);
