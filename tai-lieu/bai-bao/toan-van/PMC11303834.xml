@@ -1,0 +1,1493 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">2635</journal-id><journal-id journal-id-type="pmc-domain">rsnasd</journal-id><journal-title-group><journal-title>Radiology</journal-title><abbrev-journal-title>Radiology</abbrev-journal-title></journal-title-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC11303834</article-id><article-id pub-id-type="pmcaid">11303834</article-id><article-id pub-id-type="pmcaiid">11303834</article-id><article-id pub-id-type="pmid">39012246</article-id><article-id pub-id-type="doi">10.1148/radiol.232731</article-id><title-group><article-title>Multidimensional Analysis of the Adult Human Heart in Health and
+Disease Using Hierarchical Phase-Contrast Tomography</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Brunet</surname><given-names initials="J">Joseph</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref><xref ref-type="author-notes" rid="_fncrsp93pmc__">✉</xref></contrib><contrib><name name-style="western"><surname>Cook</surname><given-names initials="AC">Andrew C</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Walsh</surname><given-names initials="CL">Claire L</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Cranley</surname><given-names initials="J">James</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Tafforeau</surname><given-names initials="P">Paul</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Engel</surname><given-names initials="K">Klaus</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Arthurs</surname><given-names initials="O">Owen</given-names></name><degrees>FRCR, PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Berruyer</surname><given-names initials="C">Camille</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Burke O’Leary</surname><given-names initials="E">Emer</given-names></name><degrees>MA</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Bellier</surname><given-names initials="A">Alexandre</given-names></name><degrees>MD, PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Torii</surname><given-names initials="R">Ryo</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Werlein</surname><given-names initials="C">Christopher</given-names></name><degrees>MD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Jonigk</surname><given-names initials="DD">Danny D</given-names></name><degrees>MD, PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Ackermann</surname><given-names initials="M">Maximilian</given-names></name><degrees>MD, PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Dollman</surname><given-names initials="K">Kathleen</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib><contrib><name name-style="western"><surname>Lee</surname><given-names initials="PD">Peter D</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="aff1">1</xref></contrib></contrib-group><contrib-group content-type="editor"><contrib><name name-style="western"><surname>Vliegenthart</surname><given-names initials="R">Rozemarijn</given-names></name></contrib></contrib-group><aff id="aff1"><label>1</label>From the Department of Mechanical Engineering, University College London, London, England (J.B., C.L.W., C.B., E.B.O.L., R.T., P.D.L.); European Synchrotron Radiation Facility, 71 Av des Martyrs, 38000 Grenoble, France (J.B., P.T., C.B., K.D.); UCL Institute of Cardiovascular Science, London, England (A.C.C.); Wellcome Sanger Institute, Hinxton, England (J.C.); Siemenst Healthineers, Erlangen, Germany (K.E.); Department of Radiology, Great Ormond Street Hospital for Children NHS Foundation Trust, London, England (O.A.); Laboratoire d’Anatomie des Alpes Françaises, Université Grenoble Alpes, Grenoble, France (A.B.); Institute of Pathology, Hannover Medical School, Hannover, Germany (C.W.); Biomedical Research in Endstage and Obstructive Lung Disease Hannover, German Center for Lung Research (DZL), Hannover, Germany (D.D.J.); Institute of Pathology, Faculty of Medicine, RWTH Aachen University, Aachen, Germany (D.D.J., M.A.); Institute of Pathology and Molecular Pathology, Helios University Clinic Wuppertal, Universität Witten/Herdecke, Wuppertal, Germany (M.A.); Institute of Functional and Clinical Anatomy, University Medical Center of the Johannes Gutenberg–University Mainz, Mainz, Germany (M.A.); and Research Complex at Harwell, Didcot, England (P.D.L.).</aff><author-notes><fn id="cor1"><label>✉</label><p><bold>Address correspondence to</bold> J.B. (email:
+<italic><email>j.brunet@ucl.ac.uk</email></italic>).</p></fn><fn id="fn1"><p><bold>Author contributions:</bold> Guarantors of integrity of entire study,
+<bold>J.B., A.C.C., C.L.W., P.T., K.E., P.D.L.</bold>; study
+concepts/study design or data acquisition or data analysis/interpretation,
+all authors; manuscript drafting or manuscript revision for important
+intellectual content, all authors; approval of final version of submitted
+manuscript, all authors; agree to ensure any questions related to the work
+are appropriately resolved, all authors; literature research, <bold>J.B.,
+A.C.C., C.L.W., K.E., R.T., D.D.J., M.A.</bold>; clinical studies,
+<bold>J.B., O.A., M.A.</bold>; experimental studies, all authors;
+statistical analysis, <bold>J.B.</bold>; and manuscript editing, <bold>J.B.,
+A.C.C., C.L.W., P.T., K.E., O.A., R.T., C.W., D.D.J., M.A.,
+P.D.L.</bold></p></fn><fn id="_fncrsp93pmc__"><label>✉</label><p>Corresponding author.</p></fn></author-notes><pub-date><day>16</day><month>7</month><year>2024</year></pub-date><volume>312</volume><issue>1</issue><fpage>e232731</fpage><page-range>e232731</page-range><pub-history><event event-type="pmc-release"><date><day>1</day><month>7</month><year>2025</year></date></event></pub-history><permissions><license><license-p>© The Author(s) 2024. Published by the Radiological Society of North America under a <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/" ext-link-type="uri">https://creativecommons.org/licenses/by/4.0/</ext-link>CC BY 4.0 license.
+</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="radiol.232731.pdf" content-type="pmc-pdf"><?cloudpmc-path c50f/11303834/c3ee36532c6f/radiol.232731.pdf?><?cloudpmc-bucket app?><?size 2692279?></self-uri><related-article related-article-type="preprint"><bold>Previous version available:</bold> This article is based on a previously available preprint posted on bioRxiv on October 10, 2023: "<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10592740">Multidimensional Analysis of the Adult Human Heart in Health and Disease using Hierarchical Phase-Contrast Tomography (HiP-CT)</ext-link>".</related-article><abstract id="abstract1"><title>Abstract</title><sec id="sec1" disp-level="2"><title>Background</title><p>Current clinical imaging modalities such as CT and MRI provide resolution
+adequate to diagnose cardiovascular diseases but cannot depict detailed
+structural features in the heart across length scales. Hierarchical
+phase-contrast tomography (HiP-CT) uses fourth-generation synchrotron
+sources with improved x-ray brilliance and high energies to provide
+micron-resolution imaging of intact adult organs with unprecedented
+detail.</p></sec><sec id="sec2" disp-level="2"><title>Purpose</title><p>To evaluate the capability of HiP-CT to depict the macro- to microanatomy
+of structurally normal and abnormal adult human hearts ex vivo.</p></sec><sec id="sec3" disp-level="2"><title>Materials and Methods</title><p>Between February 2021 and September 2023, two adult human donor hearts
+were obtained, fixed in formalin, and prepared using a mixture of
+crushed agar in a 70% ethanol solution. One heart was from a 63-year-old
+White male without known cardiac disease, and the other was from an
+87-year-old White female with a history of multiple known cardiovascular
+pathologies including ischemic heart disease, hypertension, and atrial
+fibrillation. Nondestructive ex vivo imaging of these hearts without
+exogenous contrast agent was performed using HiP-CT at the European
+Synchrotron Radiation Facility.</p></sec><sec id="sec4" disp-level="2"><title>Results</title><p>HiP-CT demonstrated the capacity for high-spatial-resolution, multiscale
+cardiac imaging ex vivo, revealing histologic-level detail of the
+myocardium, valves, coronary arteries, and cardiac conduction system
+across length scales. Virtual sectioning of the cardiac conduction
+system provided information on fatty infiltration, vascular supply, and
+pathways between the cardiac nodes and adjacent structures. HiP-CT
+achieved resolutions ranging from gross (isotropic voxels of
+approximately 20 µm) to microscopic (approximately 6.4-µm
+voxel size) to cellular (approximately 2.3-µm voxel size) in
+scale. The potential for quantitative assessment of features in health
+and disease was demonstrated.</p></sec><sec id="sec5" disp-level="2"><title>Conclusion</title><p>HiP-CT provided high-spatial-resolution, three-dimensional images of
+structurally normal and diseased ex vivo adult human hearts. Whole-heart
+image volumes were obtained with isotropic voxels of approximately 20
+µm, and local regions of interest were obtained with resolution
+down to 2.3–6.4 µm without the need for sectioning,
+destructive techniques, or exogenous contrast agents.</p><p>© The Author(s) 2024. Published by the Radiological Society of North America under a CC BY 4.0 license.</p><p>
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">
+<italic>Supplemental material is available for this
+article.</italic>
+</ext-link>
+</p><p>See also the editorial by <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/full/10.1148/radiol.241706" ext-link-type="uri">Bluemke and Pourmorteza</ext-link> in this issue.</p></sec></abstract><abstract id="abstract2" abstract-type="graphical"><fig id="d101e420" position="float"><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.VA.jpg"><?cloudpmc-path blobs/c50f/11303834/ea2b8e15755f/radiol.232731.VA.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 720?><?original-width 1280?><?scaled-height 360?><?scaled-width 640?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.VA.gif"><?cloudpmc-path blobs/c50f/11303834/22469ed0164a/radiol.232731.VA.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-in-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2023 Oct 13; Revision requested 2023 Nov 3; Revised 2024 May 2; Accepted 2024 May 7; Collection date 2024 Jul.</p></sec></notes></front><body><boxed-text id="boxed-text1" position="float"><sec id="sec6" disp-level="1"><title>Summary</title><p>Hierarchical phase-contrast tomography (HiP-CT) enables ex vivo virtual autopsy
+cardiac imaging with high spatial resolution, providing nondestructive,
+three-dimensional, multiscale analysis of intact healthy and diseased adult
+human hearts without contrast agents.</p></sec></boxed-text><boxed-text id="boxed-text2" position="float"><sec id="sec7" disp-level="1"><title>Key Results</title><list list-type="simple"><list-item><p>■ Hierarchical phase-contrast tomography (HiP-CT) enabled
+nondestructive, microstructural, whole-heart imaging of two adult human
+hearts (one control and one pathologic) with isotropic voxels of
+approximately 20 µm without contrast agents.</p></list-item><list-item><p>■ HiP-CT allowed zoomed-in high-spatial-resolution imaging with
+microscopic (approximately 6.5-µm voxel size) to cellular-level
+(approximately 2.3-µm voxel size) detail, anywhere within the
+heart—including the myocardium, valves, and coronary
+arteries—without tissue sectioning.</p></list-item><list-item><p>■ Virtual multiplanar sectioning via HiP-CT of the cardiac
+conduction system revealed insights into the nodal areas, vascular
+supply, and surrounding structures.</p></list-item></list></sec></boxed-text><sec id="s1" disp-level="1"><title>Introduction</title><p>A comprehensive understanding of the structurally normal and diseased human heart is
+crucial to improve understanding of pathophysiologic processes and therefore
+diagnosis and treatment of cardiovascular diseases.</p><p>Synchrotron x-ray phase-contrast imaging has been used to image whole hearts but is
+limited in size to human fetal and small animal hearts. For these tiny hearts, image
+resolution down to 5.2 µm (<xref rid="r1" ref-type="bibr">1</xref>) has been
+achieved using x-ray phase-contrast imaging, with regions of interest depicted with
+resolution down to 0.65 µm (<xref rid="r2" ref-type="bibr">2</xref>). This is
+orders of magnitude better than current clinical imaging techniques such as CT
+(<xref rid="r3" ref-type="bibr">3</xref>–<xref rid="r5" ref-type="bibr">5</xref>) and does not require invasive dissection (<xref rid="r6" ref-type="bibr">6</xref>) but has been limited in size to a few centimeters. Other
+techniques—such as light-sheet fluorescence microscopy (<xref rid="r7" ref-type="bibr">7</xref>,<xref rid="r8" ref-type="bibr">8</xref>), laboratory micro-CT,
+and nanotomography (<xref rid="r9" ref-type="bibr">9</xref>–<xref rid="r12" ref-type="bibr">12</xref>)—require exogeneous contrast agents
+or are limited in field of view and to small sample. Three-dimensional (3D)
+diffusion-tensor MRI has promise for allowing inference of myocardial architecture,
+providing 500-µm voxel resolution in adult atria, but is unable to depict
+structure directly due to limited resolution (<xref rid="r13" ref-type="bibr">13</xref>). All of these limitations can potentially be addressed using x-ray
+phase-contrast imaging, as the brightness (x-ray intensity) of synchrotron sources
+eliminates the need for contrast agents and provides sufficient resolution to
+resolve cardiac microstructure directly (<xref rid="r12" ref-type="bibr">12</xref>).
+Nonetheless, imaging larger adult human hearts at high spatial resolution, while
+overcoming field-of-view and resolution limitations, has been challenging.</p><p>Recently, an x-ray phase-contrast imaging technique, hierarchical phase-contrast
+tomography (HiP-CT), was developed that is capable of imaging intact adult human
+organs with cellular resolution (<xref rid="r14" ref-type="bibr">14</xref>) using a
+synchrotron source at the European Synchrotron Radiation Facility, the Extremely
+Brilliant Source. This latest fourth-generation synchrotron advancement offers
+substantial improvements over previous machines in x-ray brilliance and high
+energies, enabling large organs to be rapidly scanned with high contrast and high
+spatial resolution (<xref rid="r15" ref-type="bibr">15</xref>).</p><p>Phase-contrast imaging differs from conventional x-ray imaging, which relies on x-ray
+absorption, in exploiting the phase shift (or refraction) of x-rays passing through
+tissues, rather than relying solely on x-ray absorption. It results in images with
+dramatically higher contrast and resolution, which is particularly beneficial for
+visualizing soft tissues and fine structures, as found in the heart, without the
+need for exogenous contrast agent. This study aimed to evaluate the capability of
+HiP-CT to depict the macro- to microanatomy of structurally normal and abnormal
+adult human hearts ex vivo.</p></sec><sec id="s2" disp-level="1"><title>Materials and Methods</title><sec id="sec10" disp-level="2"><title>Sample Preparation</title><p>In this exploratory study, between February 2021 and September 2023, two hearts
+were obtained from bodies donated to the Laboratoire d’Anatomie des Alpes
+Françaises, following French legislation for body donation. Transport and
+imaging protocols were approved by the United Kingdom Health Research Authority
+and Integrated Research Application System (200429) and the French Ministry of
+Health.</p><p>The first heart, from a 63-year-old White male, served as the control. No
+clinically significant cardiovascular disease had been recorded. The second
+heart was from an 87-year-old White female with a history of multiple cardiac
+and extracardiac comorbidities including ischemic heart disease, hypertension,
+and atrial fibrillation (<xref rid="tbl1" ref-type="table">Table</xref>).</p><table-wrap id="tbl1" position="float"><caption><p>Characteristics of the Two Heart Donors</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.tbl1.jpg"><?cloudpmc-path blobs/c50f/11303834/c155fd6ae231/radiol.232731.tbl1.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1007?><?original-width 2079?><?scaled-height 336?><?scaled-width 693?></graphic></table-wrap></sec><sec id="sec11" disp-level="2"><title>HiP-CT Imaging Procedure</title><p>Nondestructive ex vivo imaging without exogenous contrast agents was performed
+using HiP-CT at the European Synchrotron Radiation Facility. Hearts were
+prepared and imaged using beamline BM18 essentially as described in detail by
+Walsh et al (<xref rid="r14" ref-type="bibr">14</xref>)
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Appendix
+S1</ext-link>). Scanning was performed using a
+polychromatic parallel beam tuned using a combination of molybdenum attenuators,
+with an average energy range of 94–126 keV (see
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S1</ext-link> for schematic). A hierarchical approach
+to imaging was employed, starting with HiP-CT of the complete heart (isotropic
+voxel size of approximately 20 µm), followed by local
+“zoom” scans in regions of interest (isotropic voxel size of
+approximately 6.4 µm and approximately 2.3 µm; see
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Appendix
+S1</ext-link>). Comprehensive details regarding the
+scan parameters for the three distinct voxel sizes, including the scan time,
+number of projections, x-ray beam energy, and dose rate, are provided in
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Table
+S1</ext-link>.</p></sec><sec id="sec12" disp-level="2"><title>Data Processing and Analysis</title><p>Scans were reconstructed using a filtered back-projection algorithm coupled with
+single-distance phase retrieval (<xref rid="r16" ref-type="bibr">16</xref>) and
+a two-dimensional unsharp mask using the software package PyHST2 version 2022c
+(European Synchrotron Radiation Facility), a hybrid distributed reconstruction
+code (<xref rid="r17" ref-type="bibr">17</xref>) (<italic><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://software.pan-data.eu/software/74/pyhst2" ext-link-type="uri">https://software.pan-data.eu/software/74/pyhst2</ext-link></italic>).
+Following vertical concatenation of scans, ring artifact correction was
+performed on the reconstructed sections using an updated Lyckegaard algorithm
+(<xref rid="r18" ref-type="bibr">18</xref>). An overview and details of the
+reconstruction pipeline, adapted from Xian et al (<xref rid="r19" ref-type="bibr">19</xref>), can be found in <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Figure
+S2</ext-link>. Data size ranged from 150 to 915 GB per
+reconstructed volume and required ultra-high-performance computing to process
+and visualize as described by Brunet et al (<xref rid="r20" ref-type="bibr">20</xref>) (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Appendix
+S1</ext-link>). The data from this study are publicly
+accessible through the web interface Neuroglancer (<xref rid="r21" ref-type="bibr">21</xref>) (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Appendix
+S1</ext-link>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S3</ext-link>).</p><p>Volumes were manually registered for visualization and semiautomatically
+segmented using a bounded region growing algorithm in VGSTUDIO MAX 3.5.1 (Volume
+Graphics). For demonstration of normal heart anatomy and comparison with
+diseased heart anatomy, data sets were virtually sectioned and reviewed in
+multiple orthogonal planes. The 3D anatomic renderings were created using
+Cinematic Anatomy version VB11A (Siemens Healthineers) (<xref rid="r22" ref-type="bibr">22</xref>).</p></sec><sec id="sec13" disp-level="2"><title>Quantitative Analysis</title><p>To show the feasibility of quantitative measurements relevant to clinical
+cardiology, the thickness of the atrial walls (endocardium, myocardium, and
+epicardium), orientation of myocyte aggregates in the ventricles, and degree of
+mitral annular disjunction were calculated. Contrast-to-noise ratio was assessed
+in different tissue types: aorta, left ventricular wall, and epicardial fat.</p></sec><sec id="sec14" disp-level="2"><title>Measurement of Atrial Wall Thickness</title><p>Voxel size was predetermined and calibrated during the beamline setup prior to
+imaging. The thickness of the atrial wall and its constituent sublayers
+(endocardium, myocardium, and epicardium) were manually determined at 15 evenly
+distributed locations on calibrated data sets using the measurement function of
+Fiji software (<xref rid="r23" ref-type="bibr">23</xref>). Thickness
+measurements in the control and diseased hearts, and in the right versus left
+atrium, were compared. For more information see the Statistical Analysis
+section.</p></sec><sec id="sec15" disp-level="2"><title>Calculation of Myocyte Orientation</title><p>The local orientation of myocyte aggregates was determined using the structure
+tensor method (<xref rid="r1" ref-type="bibr">1</xref>). Briefly, intensity
+gradients were calculated for each voxel, using the Gaussian derivative method,
+along the three spatial orthogonal directions. Subsequently, the structure
+tensor was subjected to eigendecomposition, resulting in three eigenvalues and
+corresponding eigenvectors for each voxel. To identify the primary direction of
+the myocyte aggregates, the eigenvector associated with the smallest eigenvalue
+was selected, given that changes in image intensity are not expected to occur
+along the longitudinal axis of the cardiomyocytes. Finally, the helical angle
+was computed for each voxel. This angle represents the deviation between the
+transverse plane and the vector’s projection onto the local tangential
+plane within the cylindrical coordinate system of the heart. The centerline of
+the left ventricle was chosen as the center of the cylindrical system.</p></sec><sec id="sec16" disp-level="2"><title>Mitral Annular Disjunction Quantification</title><p>After finding the centerline of the left ventricle, the degree of displacement of
+the mitral valve hinge from the adjacent ventricular myocardium was measured in
+5° steps around the mural leaflet of the mitral valve in the control
+heart and the diseased heart.</p></sec><sec id="sec17" disp-level="2"><title>Contrast-To-Noise Ratio Quantification</title><p>Contrast-to-noise ratio (CNR) was quantified on the full-field images with Fiji
+using the following formula: </p><disp-formula id="eq1"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.eq1.jpg"><?cloudpmc-path blobs/c50f/11303834/44fcbc77ef9f/radiol.232731.eq1.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 519?><?original-width 2400?><?scaled-height 176?><?scaled-width 814?></graphic></disp-formula><p>To measure the variation of the CNR in different tissues, quantification was
+performed in the aorta, left ventricular wall, and epicardial fat. Five
+measurements were performed for each region. The agar gel was taken as the
+background. The CNR could not be quantified in zoom scans because no background
+could be defined. The results are displayed in the <xref rid="tbl1" ref-type="table">Table</xref>. These measurements are provided as quick indicators
+and should be interpreted with caution when comparing them with other imaging
+techniques, such as clinical CT (<xref rid="r24" ref-type="bibr">24</xref>).</p></sec><sec id="sec18" disp-level="2"><title>Statistical Analysis</title><p>Thickness measurements in the control and diseased hearts and in the right versus
+left atrium were compared using unpaired multiple <italic>t</italic> tests with
+multiple comparison correction applied via the Holm-Sidak method and a set
+α threshold of .05. Analyses were performed using Prism 10.1.2 software
+(GraphPad).</p></sec></sec><sec id="s3" disp-level="1"><title>Results</title><p>HiP-CT captured the microanatomy of both the control and diseased hearts at high
+spatial resolution (see <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Table
+S2</ext-link>, <xref rid="fig1" ref-type="fig">Figs
+1</xref>–<xref rid="fig6" ref-type="fig">6</xref>), demonstrating the
+feasibility of quantitative measurement (<xref rid="fig2" ref-type="fig">Figs
+2</xref>, <xref rid="fig3" ref-type="fig">3</xref>,
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">S4</ext-link>).</p><fig id="fig1" position="float"><?disp-level 2?><label>Figure 1:</label><caption><p>Three-dimensional cinematic renderings of the <bold>(A)</bold> control and
+<bold>(B)</bold> diseased hearts in anatomic orientation. Epicardial fat
+has been removed digitally to show the course of the major coronary arteries
+plus details of smaller arteries penetrating into the myocardium that are
+not typically seen on clinical CT scans. In the control heart, the coronary
+arteries remain close to the epicardial surface, while in the diseased
+heart, they are lifted away by epicardial fat, increasing the perfusion
+distance between the major coronary arteries and the myocardium.
+Segmentations and high-spatial-resolution details of coronary arteries in
+the diseased heart are also shown in <xref rid="fig5" ref-type="fig">Figure
+5</xref>.</p></caption><alt-text>Three-dimensional cinematic renderings of the (A) control and (B) diseased hearts in anatomic orientation. Epicardial fat has been removed digitally to show the course of the major coronary arteries plus details of smaller arteries penetrating into the myocardium that are not typically seen on clinical CT scans. In the control heart, the coronary arteries remain close to the epicardial surface, while in the diseased heart, they are lifted away by epicardial fat, increasing the perfusion distance between the major coronary arteries and the myocardium. Segmentations and high-spatial-resolution details of coronary arteries in the diseased heart are also shown in Figure 5.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig1.jpg"><?cloudpmc-path blobs/c50f/11303834/d3acb207eda4/radiol.232731.fig1.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 750?><?original-width 1654?><?scaled-height 300?><?scaled-width 661?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig1.gif"><?cloudpmc-path blobs/c50f/11303834/4aee08a45dec/radiol.232731.fig1.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><fig id="fig6" position="float"><?disp-level 2?><label>Figure 6:</label><caption><p>Hierarchical phase-contrast tomography scans of ventricular myocardium in
+<bold>(A–C)</bold> control and <bold>(D–F)</bold> diseased
+heart. <bold>(A, D)</bold> Long-axis views show the extent of myocardial
+infarction (MI) in the diseased heart, together with lipomatous hypertrophy,
+bright areas of calcification in the aortic valve and mitral annulus (yellow
+arrowheads in <bold>D</bold>), and stent in the right coronary artery (red
+arrowhead in <bold>D</bold>). <bold>(B, E)</bold> Zoom scans of boxes in
+<bold>A</bold> and <bold>D</bold> show the high spatial resolution
+obtained even at this voxel size and the extensive nature of the myocardial
+infarction that lies immediately beneath the trabecular myocardium (T).
+<bold>(C, F)</bold> High-spatial-resolution scans of the boxed areas in
+<bold>B</bold> and <bold>E</bold> show differences in myocardial
+aggregates, which are separated by replacement fibrosis in the diseased
+heart (yellow arrowheads in <bold>F</bold>) but tightly packed in the
+control heart. Ao = aorta, C = compact myocardium, LA = left atrium, LV =
+left ventricle, RV = right ventricle.</p></caption><alt-text>Hierarchical phase-contrast tomography scans of ventricular myocardium in (A–C) control and (D–F) diseased heart. (A, D) Long-axis views show the extent of myocardial infarction (MI) in the diseased heart, together with lipomatous hypertrophy, bright areas of calcification in the aortic valve and mitral annulus (yellow arrowheads in D), and stent in the right coronary artery (red arrowhead in D). (B, E) Zoom scans of boxes in A and D show the high spatial resolution obtained even at this voxel size and the extensive nature of the myocardial infarction that lies immediately beneath the trabecular myocardium (T). (C, F) High-spatial-resolution scans of the boxed areas in B and E show differences in myocardial aggregates, which are separated by replacement fibrosis in the diseased heart (yellow arrowheads in F) but tightly packed in the control heart. Ao = aorta, C = compact myocardium, LA = left atrium, LV = left ventricle, RV = right ventricle.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig6.jpg"><?cloudpmc-path blobs/c50f/11303834/66720dbfe47a/radiol.232731.fig6.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1480?><?original-width 2075?><?scaled-height 493?><?scaled-width 691?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig6.gif"><?cloudpmc-path blobs/c50f/11303834/406a5c575378/radiol.232731.fig6.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><fig id="fig2" position="float"><?disp-level 2?><label>Figure 2:</label><caption><p><bold>(A)</bold> Three-dimensional (3D) cinematic rendering from hierarchical
+phase-contrast tomography (HiP-CT) of the control heart, viewed from the
+left posterior aspect, with epicardial fat digitally removed using
+thresholding, shows the left atrium and the left atrial appendage (LAA),
+which can be seen running over the circumflex coronary artery (CX). This
+anatomic relationship is a key landmark for interventional closure of the
+left atrial appendage with devices. Ao = aorta, CS = coronary sinus, LAD =
+left anterior descending coronary artery, LPV = left pulmonary vein, LV =
+left ventricle, PT = pulmonary trunk. <bold>(B)</bold>
+High-spatial-resolution local HiP-CT scan of the wall of the left atrial
+appendage in the control heart (view plane is given by the dashed line in
+<bold>A</bold>) shows histologic spatial resolution of endocardial,
+myocardial, and epicardial layers, allowing measurement of thickness
+(lines). <bold>(C)</bold> Box and whiskers plots show the thickness of the
+endocardium (Endo), myocardium (Myo), and epicardium (Epi) in the left and
+right atria in the control heart and the diseased heart. Circles indicate
+individual measurements, the boundaries of boxes indicate the lower and
+upper quartiles, the red lines indicate medians, and the whiskers indicate
+ranges. Measurements were obtained manually at 15 distinct locations along
+the left and right atrial walls. Thickness measurements in the control and
+diseased hearts, and in right versus left atrium, were compared using
+unpaired multiple <italic>t</italic> tests with multiple comparison
+correction applied via the Holm-Sidak method and a set α threshold of
+.05. Statistical analysis revealed significant differences
+(<italic>P</italic> &lt; .001) in the thickness of the left and
+right atrial endocardium within the control heart and within the diseased
+heart and in the thickness of the left and right atrial epicardium between
+the control heart and the diseased heart.</p></caption><alt-text>(A) Three-dimensional (3D) cinematic rendering from hierarchical phase-contrast tomography (HiP-CT) of the control heart, viewed from the left posterior aspect, with epicardial fat digitally removed using thresholding, shows the left atrium and the left atrial appendage (LAA), which can be seen running over the circumflex coronary artery (CX). This anatomic relationship is a key landmark for interventional closure of the left atrial appendage with devices. Ao = aorta, CS = coronary sinus, LAD = left anterior descending coronary artery, LPV = left pulmonary vein, LV = left ventricle, PT = pulmonary trunk. (B) High-spatial-resolution local HiP-CT scan of the wall of the left atrial appendage in the control heart (view plane is given by the dashed line in A) shows histologic spatial resolution of endocardial, myocardial, and epicardial layers, allowing measurement of thickness (lines). (C) Box and whiskers plots show the thickness of the endocardium (Endo), myocardium (Myo), and epicardium (Epi) in the left and right atria in the control heart and the diseased heart. Circles indicate individual measurements, the boundaries of boxes indicate the lower and upper quartiles, the red lines indicate medians, and the whiskers indicate ranges. Measurements were obtained manually at 15 distinct locations along the left and right atrial walls. Thickness measurements in the control and diseased hearts, and in right versus left atrium, were compared using unpaired multiple t tests with multiple comparison correction applied via the Holm-Sidak method and a set α threshold of .05. Statistical analysis revealed significant differences (P &lt; .001) in the thickness of the left and right atrial endocardium within the control heart and within the diseased heart and in the thickness of the left and right atrial epicardium between the control heart and the diseased heart.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig2.jpg"><?cloudpmc-path blobs/c50f/11303834/0c5e76804c1d/radiol.232731.fig2.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 751?><?original-width 2075?><?scaled-height 250?><?scaled-width 691?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig2.gif"><?cloudpmc-path blobs/c50f/11303834/effa42c30637/radiol.232731.fig2.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><fig id="fig3" position="float"><?disp-level 2?><label>Figure 3:</label><caption><p>Mid-ventricular short-axis section of the ventricles in the control heart
+shows the feasibility of myomapping the orientation of myocyte aggregates on
+hierarchical phase-contrast tomography images at low spatial resolution.
+Myocyte orientation was calculated by means of structure tensor analysis
+with an in-house code based on the Python library structure-tensor (<xref rid="r5" ref-type="bibr">5</xref>,<xref rid="r6" ref-type="bibr">6</xref>). Colors represent the helical angle of aggregates of
+myocytes, which show a gradual transition in the thicker left ventricle from
+epicardium to endocardium.</p></caption><alt-text>Mid-ventricular short-axis section of the ventricles in the control heart shows the feasibility of myomapping the orientation of myocyte aggregates on hierarchical phase-contrast tomography images at low spatial resolution. Myocyte orientation was calculated by means of structure tensor analysis with an in-house code based on the Python library structure-tensor (5,6). Colors represent the helical angle of aggregates of myocytes, which show a gradual transition in the thicker left ventricle from epicardium to endocardium.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig3.jpg"><?cloudpmc-path blobs/c50f/11303834/75c4123c1e56/radiol.232731.fig3.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 764?><?original-width 1000?><?scaled-height 509?><?scaled-width 666?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig3.gif"><?cloudpmc-path blobs/c50f/11303834/d1bb7a2da6c8/radiol.232731.fig3.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><sec id="sec20" disp-level="2"><title>Structural Anatomy of the Control Heart with Approximately 20-µm Voxel
+Size</title><p>In the control heart, HiP-CT was able to depict subtle differences in density in
+all important tissue types with approximately 20-µm voxel size
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Table
+S2</ext-link>), with excellent contrast-to-noise ratio
+(<xref rid="tbl1" ref-type="table">Table</xref>). Anatomic boundaries were
+clear and distinct, facilitating straightforward 3D rendering, segmentation, and
+quantification (<xref rid="fig1" ref-type="fig">Figs 1</xref>, <xref rid="fig2" ref-type="fig">2</xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">S4</ext-link>; <xref rid="v2" ref-type="fig">Movie
+2</xref>). As an example of multiplanar quantification at this resolution,
+both the presence and degree of mitral annular disjunction (displacement of the
+mural leaflet of the mitral valve from the ventricular myocardium) and its
+distribution around the mural aspect of the left atrioventricular (AV) junction
+were measured and mapped (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S4A–S4D</ext-link>). The feasibility of mapping
+the orientation of myocytic aggregates within the compact myocardium using
+structure tensor analysis (myomapping) was confirmed, and myocyte orientation
+demonstrated the expected gradual transition in helical angle from epicardium to
+endocardium (<xref rid="fig3" ref-type="fig">Fig 3</xref>).</p><fig fig-type="video" id="v1" position="anchor"><?disp-level 3?><label>Movie 1:</label><caption><p>Control heart, rendered with Siemens Healthineers cinematic
+rendering.</p></caption><alternatives><media xmlns:xlink="http://www.w3.org/1999/xlink" content-type="streamable-video" xlink:href="ry232731suppm1-pmcvs_normal.mp4" mimetype="video" mime-subtype="mp4"><?cloudpmc-path blobs/c50f/11303834/029ccab8feb1/ry232731suppm1-pmcvs_normal.mp4?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?scaled-height 360?><?scaled-width 640?></media><media xmlns:xlink="http://www.w3.org/1999/xlink" content-type="original-video" xlink:href="ry232731suppm1.mp4" mimetype="video" mime-subtype="mp4"><?cloudpmc-path c50f/11303834/43fa6af5e06d/ry232731suppm1.mp4?><?cloudpmc-bucket app?><?size 106370124?></media></alternatives></fig><fig fig-type="video" id="v2" position="anchor"><?disp-level 3?><label>Movie 2:</label><caption><p>Diseased heart, rendered with Siemens Healthineers cinematic
+rendering.</p></caption><alternatives><media xmlns:xlink="http://www.w3.org/1999/xlink" content-type="streamable-video" xlink:href="ry232731suppm2-pmcvs_normal.mp4" mimetype="video" mime-subtype="mp4"><?cloudpmc-path blobs/c50f/11303834/591c0fcd5bc9/ry232731suppm2-pmcvs_normal.mp4?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?scaled-height 360?><?scaled-width 640?></media><media xmlns:xlink="http://www.w3.org/1999/xlink" content-type="original-video" xlink:href="ry232731suppm2.mp4" mimetype="video" mime-subtype="mp4"><?cloudpmc-path c50f/11303834/e81cb3b591ec/ry232731suppm2.mp4?><?cloudpmc-bucket app?><?size 210610614?></media></alternatives></fig></sec><sec id="sec21" disp-level="2"><title>High-Spatial-Resolution Zoom Scans with Approximately
+2.3–6.4-µm Voxel Size</title><p>In regions of interest viewed with higher spatial resolution, clinically relevant
+components could be traced in 3D and quantified. Measurement of the transmural
+thickness of the endo-, myo-, and epicardial layers of the left
+atrium—relevant to cryoablation for atrial
+fibrillation—highlighted significant differences in endo- and epicardial
+thickness of the left and right atria. Specifically, endocardial thickness was
+significantly greater (<italic>P</italic> &lt; .001) in the left atrium than
+the right atrium in both hearts. Meanwhile, epicardial thickness was
+significantly greater (<italic>P</italic> &lt; .001) in the diseased heart
+than the control heart for both the left and right atria (<xref rid="fig2" ref-type="fig">Fig 2</xref>).</p><p>HiP-CT was able to demonstrate details of the cardiac conduction system and its
+interconnectivity with surrounding structures. The sinus node was identified in
+cross-section as a distinct condensation of tightly packed cells containing
+small, dense, fibrous elements, surrounding the sinus nodal artery (<xref rid="fig4" ref-type="fig">Fig 4A</xref>). Multiple connections between the
+node and the tightly adjacent atrial myocardium and paranodal area could be
+traced throughout its length. The compact AV node was located by tracking its
+artery within the inferior pyramidal space until its first branch point (<xref rid="fig4" ref-type="fig">Fig 4B</xref>). Again, the compact node was
+tightly adjacent to the (vestibular) myocardium of the right atrium. Connections
+between the AV node and the atrial septum (potential fast pathway) and to the
+right and left vestibules on either side of the inferior pyramidal space could
+be traced through virtual multiplanar sectioning (<xref rid="fig4" ref-type="fig">Fig 4B, 4C</xref>). Likewise, multiple connections between the AV
+node and the underlying crest of the ventricular septum could be determined
+(potential nodoventricular pathways). Of interest, each pathway followed the
+course of microvasculature, which was accompanied by tissue of an AV nodal
+phenotype as the microvasculature broke through the fibrous AV insulating tissue
+(<xref rid="fig4" ref-type="fig">Fig 4C</xref>). The course of the
+penetrating bundle of His, and the proximal left and right bundle branches,
+could also be traced (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S5</ext-link>).</p><fig id="fig4" position="float"><?disp-level 3?><label>Figure 4:</label><caption><p>Hierarchical phase-contrast tomography images show the feasibility of
+identifying and tracing the conduction system with virtual multiplanar
+sectioning in <bold>(A–C)</bold> control and
+<bold>(D–F)</bold> diseased heart. In the control heart, the
+sinus and atrioventricular nodes are tightly adjacent to the surrounding
+atrial myocardium, paranodal area (PN), and terminal crest (TC), with
+multiple potential sites of connection. Multiplanar sectioning allows
+vascular connections from the atrioventricular node to be followed (red
+arrowheads in <bold>B, C, E, F</bold>). These connections can be seen
+breaking up the bright fibrous tissue between atrial and ventricular
+myocardium and represent potential sites of normal nodoventricular
+connection. In the diseased heart, there is fatty infiltration in the region
+of the sinus and atrioventricular nodes, separating the respective nodal
+tissue from surrounding right atrial (RA) myocardium (yellow arrowheads in
+<bold>B, C, E, F</bold>) and from the paranodal area. This fatty
+infiltration elongates the connections between nodal tissue and surrounding
+atrial myocardium (* in <bold>D</bold>). In particular, the
+connection between the atrioventricular node and the atrial septum (★
+in <bold>B, C, E, F</bold>), a potential fast pathway, is diminished in the
+diseased heart compared with the control heart. An attenuated connection
+with the vestibule of the right atrium (potential slow pathway) can also be
+seen in a more inferior section of the diseased heart, made across the
+inferior pyramidal space (* in <bold>F</bold>). ISR = inferoseptal
+recess (within the left ventricle), LA = left atrium.</p></caption><alt-text>Hierarchical phase-contrast tomography images show the feasibility of identifying and tracing the conduction system with virtual multiplanar sectioning in (A–C) control and (D–F) diseased heart. In the control heart, the sinus and atrioventricular nodes are tightly adjacent to the surrounding atrial myocardium, paranodal area (PN), and terminal crest (TC), with multiple potential sites of connection. Multiplanar sectioning allows vascular connections from the atrioventricular node to be followed (red arrowheads in B, C, E, F). These connections can be seen breaking up the bright fibrous tissue between atrial and ventricular myocardium and represent potential sites of normal nodoventricular connection. In the diseased heart, there is fatty infiltration in the region of the sinus and atrioventricular nodes, separating the respective nodal tissue from surrounding right atrial (RA) myocardium (yellow arrowheads in B, C, E, F) and from the paranodal area. This fatty infiltration elongates the connections between nodal tissue and surrounding atrial myocardium (* in D). In particular, the connection between the atrioventricular node and the atrial septum (★ in B, C, E, F), a potential fast pathway, is diminished in the diseased heart compared with the control heart. An attenuated connection with the vestibule of the right atrium (potential slow pathway) can also be seen in a more inferior section of the diseased heart, made across the inferior pyramidal space (* in F). ISR = inferoseptal recess (within the left ventricle), LA = left atrium.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig4.jpg"><?cloudpmc-path blobs/c50f/11303834/463522a01e8c/radiol.232731.fig4.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1338?><?original-width 2075?><?scaled-height 446?><?scaled-width 691?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig4.gif"><?cloudpmc-path blobs/c50f/11303834/acbdd34ae671/radiol.232731.fig4.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec22" disp-level="2"><title>Structural Anatomy of the Diseased Heart</title><p>In the diseased heart, multiple abnormalities in microstructure were visible with
+approximately 20-µm voxel resolution, with confirmation in
+high-resolution zoom scans (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Table
+S2</ext-link>). These abnormalities included an
+increased distance of coronary vasculature from the epicardial surface (<xref rid="fig1" ref-type="fig">Figs 1</xref>, <xref rid="fig5" ref-type="fig">5A</xref>), coronary stent with associated calcification (<xref rid="fig5" ref-type="fig">Fig 5B</xref>), atherosclerotic plaque with
+associated calcification (<xref rid="fig5" ref-type="fig">Fig 5C, 5D</xref>),
+lipomatous hypertrophy of the atrial septum and a thrombus in transit through a
+patent foramen ovale (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S6</ext-link>), calcification of the mitral annulus and
+aortic valvar leaflets (<xref rid="fig6" ref-type="fig">Figs 6</xref>,
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">S4</ext-link>), and changes in myocyte structure
+related to myocardial infarction (<xref rid="fig6" ref-type="fig">Fig 6</xref>).
+Quantitatively, the epicardium of both atria was thicker (<xref rid="fig2" ref-type="fig">Fig 2C</xref>) and there was a greater degree and extent of
+mitral annular disjunction (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig S4B,
+S4D</ext-link>) in the diseased heart compared with the
+control heart. The structure of the sinus node and the AV node was disrupted by
+fatty infiltration (<xref rid="fig4" ref-type="fig">Fig 4D–4F</xref>);
+the connections between a more stellate sinus node and the surrounding atrial
+myocardium plus paranodal area were attenuated (<xref rid="fig4" ref-type="fig">Fig 4D</xref>), as were the connections between the AV node and the
+adjacent atrial septum and atrial vestibules (potential disruption of both fast
+and slow pathways) (<xref rid="fig4" ref-type="fig">Fig 4E, 4F</xref>).</p><fig id="fig5" position="float"><?disp-level 3?><label>Figure 5:</label><caption><p><bold>(A, B)</bold> Three-dimensional cinematic renderings and <bold>(C,
+D)</bold> images from hierarchical phase-contrast tomography (HiP-CT)
+show segmentation of the coronary arterial and venous tree in the diseased
+heart. <bold>(A)</bold> The heart is viewed on its apex to show the course
+of the major coronary arteries and veins as well as smaller vessels such as
+the sinoatrial nodal artery (SNA). The coronary vasculature is lifted away
+from the epicardial surface by lipomatous hypertrophy, lengthening the
+penetrating arteries (see also <xref rid="fig1" ref-type="fig">Fig
+1</xref>). Box indicates the location of the stent shown in <bold>B</bold>;
+line indicates the cross-section shown in <bold>C. (B)</bold> Cinematic
+rendering of one of the coronary stents, along with surrounding
+calcification (purple), shows feasibility of imaging both soft and hard
+tissue with minimal artifacts. <bold>(C)</bold> High-spatial-resolution
+local tomography of the left descending coronary artery shows
+atherosclerotic plaque including calcification (box). <bold>(D)</bold>
+Digital zoom scan of box in <bold>C</bold> shows details of the
+atherosclerotic plaque and calcification within the intima. Adip = adipose
+tissue, Adv = tunica adventitia, Ao = aorta, Ath = atherosclerosis, C =
+calcification, LAD = left anterior descending coronary artery, Lum = lumen,
+Med = tunica media, RCA = right coronary artery, VV = vasa vasorum.</p></caption><alt-text>(A, B) Three-dimensional cinematic renderings and (C, D) images from hierarchical phase-contrast tomography (HiP-CT) show segmentation of the coronary arterial and venous tree in the diseased heart. (A) The heart is viewed on its apex to show the course of the major coronary arteries and veins as well as smaller vessels such as the sinoatrial nodal artery (SNA). The coronary vasculature is lifted away from the epicardial surface by lipomatous hypertrophy, lengthening the penetrating arteries (see also Fig 1). Box indicates the location of the stent shown in B; line indicates the cross-section shown in C. (B) Cinematic rendering of one of the coronary stents, along with surrounding calcification (purple), shows feasibility of imaging both soft and hard tissue with minimal artifacts. (C) High-spatial-resolution local tomography of the left descending coronary artery shows atherosclerotic plaque including calcification (box). (D) Digital zoom scan of box in C shows details of the atherosclerotic plaque and calcification within the intima. Adip = adipose tissue, Adv = tunica adventitia, Ao = aorta, Ath = atherosclerosis, C = calcification, LAD = left anterior descending coronary artery, Lum = lumen, Med = tunica media, RCA = right coronary artery, VV = vasa vasorum.</alt-text><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="radiol.232731.fig5.jpg"><?cloudpmc-path blobs/c50f/11303834/f22085a76ce3/radiol.232731.fig5.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1515?><?original-width 1700?><?scaled-height 606?><?scaled-width 680?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="radiol.232731.fig5.gif"><?cloudpmc-path blobs/c50f/11303834/6862a3f6c43c/radiol.232731.fig5.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec></sec><sec id="s4" disp-level="1"><title>Discussion</title><p>In this study, we showed the utility of hierarchical phase-contrast tomography
+(HiP-CT) for high-spatial-resolution imaging of intact structurally normal and
+diseased adult human hearts without the need for destructive methodology,
+sectioning, or exogenous contrast agents. HiP-CT provided multidimensional and
+histologic-level detail of the myocardium, valves, coronary arteries, and components
+of the cardiac conduction system across length scales. It provided resolutions
+ranging from gross (isotropic voxels of approximately 20-µm) to microscopic
+(approximately 6.4-µm voxel size) to cellular (approximately 2.3-µm
+voxel size) in scale. It adds to the growing set of x-ray phase-contrast imaging
+techniques and analyses being applied to biologic systems (<xref rid="r25" ref-type="bibr">25</xref>,<xref rid="r26" ref-type="bibr">26</xref>).</p><p>Multiple challenges and controversies still exist in the field of cardiovascular
+science and anatomy that HiP-CT has the potential to help resolve. Of note, we have
+shown that comprehensive analysis of the cardiac conduction system is technically
+feasible using HiP-CT, thus paving the way for more accurate interpretation of the
+anatomy underlying arrhythmia as well as strategies for treatment via ablation
+(<xref rid="r27" ref-type="bibr">27</xref>), while also keeping the conduction
+system in the context of whole-heart anatomy. For example, while indicators of
+atrial myocyte orientation—relevant to conduction between the sinus and AV
+nodes—can be visualized using other techniques (<xref rid="r13" ref-type="bibr">13</xref>), tracing normal and abnormal pathways between the nodes and
+underlying working myocardium at the histologic level has proven to be a difficult
+task, and is usually performed using destructive tissue sectioning (<xref rid="r28" ref-type="bibr">28</xref>). As a starting point, our analysis shows
+the potential to track such pathways in 3D using high-spatial-resolution HiP-CT data
+and shows that the connections surrounding the sinus node are likely multiple and
+are present, but attenuated, in the setting of lipomatous hypertrophy. Likewise, we
+were able to track the course of the AV node in our data sets and show its close
+proximity to the adjacent myocardium in the control heart. This feature, along with
+potential connections to the atrial septum (potential fast pathway), was disrupted
+by fatty infiltration in the diseased heart. Given the well-known association
+between obesity and arrhythmia (<xref rid="r29" ref-type="bibr">29</xref>), these
+findings are relevant not only for understanding the onset of cardiac rhythm
+abnormalities but also for the efficacy of ablation strategies to cure them (<xref rid="r30" ref-type="bibr">30</xref>). Furthermore, connections between the AV
+node and ventricular myocardium (potential nodoventricular connections) or between
+the nonbranching bundle of His or bundle branches and the ventricular septum
+(fasciculoventricular connections) are notoriously challenging to document
+histologically, not least because sections are often lost or omitted, even with
+expert serial sectioning. Again, we were able to trace these potential connections
+in an uninterrupted manner in our data sets. Of note, we demonstrated the presence
+of nodoventricular connections in both the healthy and diseased heart.</p><p>Besides anatomy related to the cardiac conduction system, we identified three further
+anatomic features with the potential to be investigated through quantitative
+analysis of HiP-CT data. First, we showed the feasibility of measuring atrial wall
+thickness (<xref rid="fig2" ref-type="fig">Fig 2</xref>), including the thickness of
+epicardial fat, which may be relevant to transmural cryoablation for atrial
+fibrillation. Second, measurement of the orientation of aggregates of myocytes was
+possible within an intact ventricular mass (<xref rid="fig3" ref-type="fig">Fig
+3</xref>). Continuing controversies exist in understanding the mural
+architecture of the compact myocardium; myomapping with the high spatial resolution
+of HiP-CT could not only aid in more accurate mathematical modeling of myocardial
+structure in health and disease but also help validate clinically relevant advanced
+imaging techniques, such as diffusion-tensor MRI. Third, we showed the feasibility
+of using HiP-CT to investigate mitral annular disjunction
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.rsna.org/doi/suppl/10.1148/radiol.232731" ext-link-type="uri">Fig
+S4</ext-link>), another clinically relevant yet
+controversial feature of anatomy. Of interest, mitral annular disjunction was
+demonstrated to be present in both the control and the diseased hearts but was more
+prominent in the diseased heart, which was from a patient who had both mitral
+regurgitation and atrial fibrillation.</p><p>We propose that HiP-CT, in bridging the gap between the whole-organ and cellular
+scales, represents a step change in radiologic techniques for ex vivo investigation
+of the heart. The potential to resolve broad-based anatomic questions relevant to
+the understanding and treatment of cardiovascular diseases makes HiP-CT a
+potentially powerful, nondestructive research tool. It could be useful not only for
+understanding acquired heart disease but also for prospective application in
+Biobanks of rare and complex congenital heart malformations.</p><p>Our study has several limitations. First, HiP-CT requires specialized equipment and
+expertise. Access to synchrotron radiation facilities worldwide is limited and
+expensive, which may hinder imaging the larger number of samples required for robust
+statistical comparison in preclinical series. Second, imaging was performed ex vivo
+and may not fully reflect the dynamic and muscular behavior of hearts in vivo. In
+vivo scanning using HiP-CT is currently limited by the high radiation dose
+associated with synchrotron imaging. Third, sample preservation and preparation, if
+not optimized, may induce morphologic deformations. In particular, maintaining full
+patency of vessels and chambers during standard whole-organ anatomic embalming, as
+used in our study, is challenging and can make segmentation and 3D reconstruction
+more difficult. Fourth, we did not have histopathologic evaluation to use as a
+reference standard, and the conclusions reached by studying only two hearts are
+inherently limited and may not be generalizable.</p><p>In conclusion, for ex vivo and virtual autopsy cardiac imaging, this study
+demonstrates the potential of hierarchical phase-contrast tomography (HiP-CT) to
+provide high-spatial-resolution, three-dimensional images of structurally normal and
+diseased adult human hearts. HiP-CT was used to obtain whole-heart image volumes
+with isotropic voxels of approximately 20 µm and local regions of interest
+with voxel size down to 2.3–6.4 µm without the need for tissue
+sectioning, destructive techniques, or exogenous contrast agents. The multiscale
+approach enables insights into cardiac macro- and microstructure. Because of its
+potential to provide a comprehensive view of cardiac anatomy and its alterations in
+disease, HiP-CT represents a promising tool for developing innovative diagnostic and
+treatment strategies for cardiovascular disease.</p></sec><sec id="ack1" sec-type="ack" disp-level="1"><title>Acknowledgments</title><sec id="sec24" disp-level="2"><title>Acknowledgments</title><p>We thank Sam Bayat (INSERM) for help during the test phase, Philippe Masson
+(LADAF) for dissections of donors’ bodies, Hector Dejea (ESRF) for help
+during the fiber orientation algorithm development, Harald Reichert (ESRF) for
+general support of the project, and Élodie Boller, Clémence
+Muzelle, Roberto Homs, Christophe Jarnias, Filippo Cianciosi, Philippe
+Carceller, Philip Cook, Luca Capasso and Alessandro Mirone for their help in
+setup developments and improvements. We also thank Christina
+Petzold-Mügge and Nicole Kroenke for help with histology and
+autopsies.</p></sec></sec><sec id="fn-group1" sec-type="fn-group" disp-level="1"><fn-group><fn id="fn2"><p><bold>Disclosures of conflicts of interest: </bold><bold>J.B.</bold> Support for the present study from the Chan Zuckerberg
+Initiative (grant DAF2020-225394), the European Synchrotron Radiation
+Facility (funding proposals md1252 and md1290), the Royal Academy of
+Engineering (CiET1819/10), and the Medical Research Council (MR/R025673/1).
+<bold>A.C.C.</bold> Research is enabled through the Noé Heart
+Centre Laboratories which are gratefully supported by the Rachel Charitable
+Trust via Great Ormond Street Hospital Children’s Charity (GOSH
+Charity). The Noé Heart Centre Laboratories are based in The Zayed
+Centre for Research into Rare Disease in Children, which was made possible
+thanks to Her Highness Sheikha Fatima bint Mubarak, wife of the late Sheikh
+Zayed bin Sultan Al Nahyan, founding father of the United Arab Emirates, as
+well as other generous funders. <bold>C.L.W.</bold> Support for the present
+study from the Chan Zuckerberg Initiative (grant DAF2020-225394), the
+European Synchrotron Radiation Facility (funding proposals md1252 and
+md1290), a Medical Research Council Skill Development Fellowship
+(MR/S007687/1), and an honorarium from Diamond Light Source for
+participation on a peer review panel. <bold>J.C.</bold> Support for the
+present study from a Wellcome Trust PhD Training Fellowship for Clinicians
+(360G-Wellcome-222918_Z_21_Z). <bold>P.T.</bold> Support for the present
+study from the Chan Zuckerberg Initiative (grant DAF2020-225394) and the
+European Synchrotron Radiation Facility (funding proposals md1252 and
+md1290). <bold>K.E.</bold> Employee and stockholder of Siemens Healthineers;
+support from the European Synchrotron Radiation Facility to attend a
+workshop at the facility; cinematic rendering is a technology patented by
+Siemens Healthineers. <bold>O.A.</bold> No relevant relationships.
+<bold>C.B.</bold> No relevant relationships. <bold>E.B.O.L.</bold> No
+relevant relationships. <bold>A.B.</bold> Grants for research projects from
+Université Genoble Alpes and Grenoble Alpes University Hospital and
+payment for presentations from AbbVie. <bold>R.T.</bold> No relevant
+relationships. <bold>C.W.</bold> Speaker fees from Boehringer Ingelheim.
+<bold>D.D.J.</bold> Support for the present study from the Chan
+Zuckerberg Initiative (grant DAF2020-225394). <bold>M.A.</bold> Support for
+the present study from the National Institutes of Health (grants HL94567 and
+HL134229). <bold>K.D.</bold> No relevant relationships. <bold>P.D.L.</bold>
+Support for the present study from the Chan Zuckerberg Initiative (grant
+DAF2020-225394), the European Synchrotron Radiation Facility (funding
+proposals md1252 and md1290), the Royal Academy of Engineering
+(CiET1819/10), the Medical Research Council (MR/R025673/1), and the CIFAR
+MacMillan Multiscale Human Program.</p></fn></fn-group></sec><sec id="fn-group2" sec-type="fn-group" disp-level="1"><fn-group><fn id="gloss1"><p>
+<def-list><title>Abbreviations:</title><def-item><term id="G1">3D</term><def><p>three-dimensional</p></def></def-item><def-item><term id="G2">AV</term><def><p>atrioventricular</p></def></def-item><def-item><term id="G3">HiP-CT</term><def><p>hierarchical phase-contrast tomography</p></def></def-item></def-list>
+</p></fn></fn-group></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="r1"><label>1.</label><mixed-citation><named-content content-type="citation-string">
+
+Garcia-Canadilla
+ 
+P
+, 
+Dejea
+ 
+H
+, 
+Bonnin
+ 
+A
+, et al
+. 
+Complex congenital heart
+disease associated with disordered myocardial architecture in a midtrimester
+human fetus
+. 
+Circ Cardiovasc
+Imaging
+ 
+2018. 
+;
+11
+(
+10
+):
+e007753
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1161/CIRCIMAGING.118.007753"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30354476"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Circ Cardiovasc Imaging&amp;title=Complex congenital heart disease associated with disordered myocardial architecture in a midtrimester human fetus&amp;volume=11&amp;issue=10&amp;publication_year=2018&amp;pages=e007753&amp;pmid=30354476&amp;doi=10.1161/CIRCIMAGING.118.007753&amp;"/></mixed-citation></ref><ref id="r2"><label>2.</label><mixed-citation><named-content content-type="citation-string">
+
+Dejea
+ 
+H
+, 
+Garcia-Canadilla
+ 
+P
+, 
+Cook
+ 
+AC
+, et al
+. 
+Comprehensive analysis
+of animal models of cardiovascular disease using multiscale x-ray phase
+contrast tomography
+. 
+Sci
+Rep
+ 
+2019. 
+;
+9
+(
+1
+):
+6996
+. 
+[Published
+correction appears in Sci Rep 2019;9(1):18278.]
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41598-019-43407-z"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6502928"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31061429"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Sci Rep&amp;title=Comprehensive analysis of animal models of cardiovascular disease using multiscale x-ray phase contrast tomography&amp;volume=9&amp;issue=1&amp;publication_year=2019&amp;pages=6996&amp;pmid=31061429&amp;doi=10.1038/s41598-019-43407-z&amp;"/></mixed-citation></ref><ref id="r3"><label>3.</label><mixed-citation><named-content content-type="citation-string">
+
+Gilbert
+ 
+SH
+, 
+Benoist
+ 
+D
+, 
+Benson
+ 
+AP
+, et al
+. 
+Visualization and
+quantification of whole rat heart laminar structure using high-spatial
+resolution contrast-enhanced MRI
+. 
+Am J
+Physiol Heart Circ
+Physiol
+ 
+2012. 
+;
+302
+(
+1
+):
+H287
+–
+H298
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1152/ajpheart.00824.2011"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3334235"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22021329"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Am J Physiol Heart Circ Physiol&amp;title=Visualization and quantification of whole rat heart laminar structure using high-spatial resolution contrast-enhanced MRI&amp;volume=302&amp;issue=1&amp;publication_year=2012&amp;pages=H287-H298&amp;pmid=22021329&amp;doi=10.1152/ajpheart.00824.2011&amp;"/></mixed-citation></ref><ref id="r4"><label>4.</label><mixed-citation><named-content content-type="citation-string">
+
+Lee
+ 
+L
+, 
+Genge
+ 
+CE
+, 
+Cua
+ 
+M
+, et al
+. 
+Functional assessment of
+cardiac responses of adult zebrafish (Danio rerio) to acute and chronic
+temperature change using high-resolution
+echocardiography
+. 
+PLoS
+One
+ 
+2016. 
+;
+11
+(
+1
+):
+e0145163
+. 
+[Published
+correction appears in PLoS One
+2016;11(2):e0149741.]
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/journal.pone.0145163"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4701665"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26730947"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLoS One&amp;title=Functional assessment of cardiac responses of adult zebrafish (Danio rerio) to acute and chronic temperature change using high-resolution echocardiography&amp;volume=11&amp;issue=1&amp;publication_year=2016&amp;pages=e0145163&amp;pmid=26730947&amp;doi=10.1371/journal.pone.0145163&amp;"/></mixed-citation></ref><ref id="r5"><label>5.</label><mixed-citation><named-content content-type="citation-string">
+
+Lee
+ 
+L
+, 
+Cui
+ 
+JZ
+, 
+Cua
+ 
+M
+, et al
+. 
+Aortic and cardiac
+structure and function using high-resolution echocardiography and optical
+coherence tomography in a mouse model of Marfan
+syndrome
+. 
+PLoS
+One
+ 
+2016. 
+;
+11
+(
+11
+):
+e0164778
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/journal.pone.0164778"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5100915"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27824871"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLoS One&amp;title=Aortic and cardiac structure and function using high-resolution echocardiography and optical coherence tomography in a mouse model of Marfan syndrome&amp;volume=11&amp;issue=11&amp;publication_year=2016&amp;pages=e0164778&amp;pmid=27824871&amp;doi=10.1371/journal.pone.0164778&amp;"/></mixed-citation></ref><ref id="r6"><label>6.</label><mixed-citation><named-content content-type="citation-string">
+
+Pichat
+ 
+J
+, 
+Iglesias
+ 
+JE
+, 
+Yousry
+ 
+T
+, 
+Ourselin
+ 
+S
+, 
+Modat
+ 
+M
+
+. 
+A
+survey of methods for 3D histology
+reconstruction
+. 
+Med Image
+Anal
+ 
+2018. 
+;
+46
+:
+73
+–
+105
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.media.2018.02.004"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29502034"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Med Image Anal&amp;title=A survey of methods for 3D histology reconstruction&amp;volume=46&amp;publication_year=2018&amp;pages=73-105&amp;pmid=29502034&amp;doi=10.1016/j.media.2018.02.004&amp;"/></mixed-citation></ref><ref id="r7"><label>7.</label><mixed-citation><named-content content-type="citation-string">
+
+Mai
+ 
+H
+, 
+Rong
+ 
+Z
+, 
+Zhao
+ 
+S
+, et al
+. 
+Scalable tissue labeling
+and clearing of intact human organs
+. 
+Nat
+Protoc
+ 
+2022. 
+;
+17
+(
+10
+):
+2188
+–
+2215
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41596-022-00712-8"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35859136"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nat Protoc&amp;title=Scalable tissue labeling and clearing of intact human organs&amp;volume=17&amp;issue=10&amp;publication_year=2022&amp;pages=2188-2215&amp;pmid=35859136&amp;doi=10.1038/s41596-022-00712-8&amp;"/></mixed-citation></ref><ref id="r8"><label>8.</label><mixed-citation><named-content content-type="citation-string">
+
+Zhao
+ 
+S
+, 
+Todorov
+ 
+MI
+, 
+Cai
+ 
+R
+, et al
+. 
+Cellular and molecular
+probing of intact human
+organs
+. 
+Cell
+ 
+2020. 
+;
+180
+(
+4
+):
+796
+–
+812.e19
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.cell.2020.01.030"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7557154"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32059778"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Cell&amp;title=Cellular and molecular probing of intact human organs&amp;volume=180&amp;issue=4&amp;publication_year=2020&amp;pages=796-812.e19&amp;pmid=32059778&amp;doi=10.1016/j.cell.2020.01.030&amp;"/></mixed-citation></ref><ref id="r9"><label>9.</label><mixed-citation><named-content content-type="citation-string">
+
+Lombardi
+ 
+CM
+, 
+Zambelli
+ 
+V
+, 
+Botta
+ 
+G
+, et al
+. 
+Postmortem microcomputed
+tomography (micro-CT) of small fetuses and
+hearts
+. 
+Ultrasound Obstet
+Gynecol
+ 
+2014. 
+;
+44
+(
+5
+):
+600
+–
+609
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/uog.13330"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24585450"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Ultrasound Obstet Gynecol&amp;title=Postmortem microcomputed tomography (micro-CT) of small fetuses and hearts&amp;volume=44&amp;issue=5&amp;publication_year=2014&amp;pages=600-609&amp;pmid=24585450&amp;doi=10.1002/uog.13330&amp;"/></mixed-citation></ref><ref id="r10"><label>10.</label><mixed-citation><named-content content-type="citation-string">
+
+Reichardt
+ 
+M
+, 
+Töpperwien
+ 
+M
+, 
+Khan
+ 
+A
+, 
+Alves
+ 
+F
+, 
+Salditt
+ 
+T
+
+. 
+Fiber
+orientation in a whole mouse heart reconstructed by laboratory
+phase-contrast micro-CT
+. 
+J Med Imaging
+(Bellingham)
+ 
+2020. 
+;
+7
+(
+2
+):
+023501
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1117/1.JMI.7.2.023501"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7055497"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32206684"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Med Imaging (Bellingham)&amp;title=Fiber orientation in a whole mouse heart reconstructed by laboratory phase-contrast micro-CT&amp;volume=7&amp;issue=2&amp;publication_year=2020&amp;pages=023501&amp;pmid=32206684&amp;doi=10.1117/1.JMI.7.2.023501&amp;"/></mixed-citation></ref><ref id="r11"><label>11.</label><mixed-citation><named-content content-type="citation-string">
+
+Walton
+ 
+LA
+, 
+Bradley
+ 
+RS
+, 
+Withers
+ 
+PJ
+, et al
+. 
+Morphological
+characterisation of unstained and intact tissue micro-architecture by x-ray
+computed micro- and nano-tomography
+. 
+Sci
+Rep
+ 
+2015. 
+;
+5
+(
+1
+):
+10074
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/srep10074"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4650804"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25975937"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Sci Rep&amp;title=Morphological characterisation of unstained and intact tissue micro-architecture by x-ray computed micro- and nano-tomography&amp;volume=5&amp;issue=1&amp;publication_year=2015&amp;pages=10074&amp;pmid=25975937&amp;doi=10.1038/srep10074&amp;"/></mixed-citation></ref><ref id="r12"><label>12.</label><mixed-citation><named-content content-type="citation-string">
+
+Dejea
+ 
+H
+, 
+Bonnin
+ 
+A
+, 
+Cook
+ 
+AC
+, 
+Garcia-Canadilla
+ 
+P
+
+. 
+Cardiac
+multi-scale investigation of the right and left ventricle <italic>ex
+vivo</italic>: a review
+. 
+Cardiovasc Diagn
+Ther
+ 
+2020. 
+;
+10
+(
+5
+):
+1701
+–
+1717
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.21037/cdt-20-269"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7666925"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33224784"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Cardiovasc Diagn Ther&amp;title=Cardiac multi-scale investigation of the right and left ventricle ex vivo: a review&amp;volume=10&amp;issue=5&amp;publication_year=2020&amp;pages=1701-1717&amp;pmid=33224784&amp;doi=10.21037/cdt-20-269&amp;"/></mixed-citation></ref><ref id="r13"><label>13.</label><mixed-citation><named-content content-type="citation-string">
+
+Pashakhanloo
+ 
+F
+, 
+Herzka
+ 
+DA
+, 
+Ashikaga
+ 
+H
+, et al
+. 
+Myofiber architecture of
+the human atria as revealed by submillimeter diffusion tensor
+imaging
+. 
+Circ Arrhythm
+Electrophysiol
+ 
+2016. 
+;
+9
+(
+4
+):
+e004133
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1161/CIRCEP.116.004133"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7035884"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27071829"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Circ Arrhythm Electrophysiol&amp;title=Myofiber architecture of the human atria as revealed by submillimeter diffusion tensor imaging&amp;volume=9&amp;issue=4&amp;publication_year=2016&amp;pages=e004133&amp;pmid=27071829&amp;doi=10.1161/CIRCEP.116.004133&amp;"/></mixed-citation></ref><ref id="r14"><label>14.</label><mixed-citation><named-content content-type="citation-string">
+
+Walsh
+ 
+CL
+, 
+Tafforeau
+ 
+P
+, 
+Wagner
+ 
+WL
+, et al
+. 
+Imaging intact human
+organs with local resolution of cellular structures using hierarchical
+phase-contrast tomography
+. 
+Nat
+Methods
+ 
+2021. 
+;
+18
+(
+12
+):
+1532
+–
+1541
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41592-021-01317-x"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC8648561"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="34737453"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nat Methods&amp;title=Imaging intact human organs with local resolution of cellular structures using hierarchical phase-contrast tomography&amp;volume=18&amp;issue=12&amp;publication_year=2021&amp;pages=1532-1541&amp;pmid=34737453&amp;doi=10.1038/s41592-021-01317-x&amp;"/></mixed-citation></ref><ref id="r15"><label>15.</label><mixed-citation><named-content content-type="citation-string">
+
+Chapman
+ 
+HN
+
+. 
+Fourth-generation
+light
+sources
+. 
+IUCrJ
+ 
+2023. 
+;
+10
+(
+Pt
+3
+):
+246
+–
+247
+.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1107/S2052252523003585"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10161768"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37144816"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=IUCrJ&amp;title=Fourth-generation light sources&amp;volume=10&amp;issue=Pt 3&amp;publication_year=2023&amp;pages=246-247&amp;pmid=37144816&amp;doi=10.1107/S2052252523003585&amp;"/></mixed-citation></ref><ref id="r16"><label>16.</label><mixed-citation><named-content content-type="citation-string">
+
+Paganin
+ 
+D
+, 
+Mayo
+ 
+SC
+, 
+Gureyev
+ 
+TE
+, 
+Miller
+ 
+PR
+, 
+Wilkins
+ 
+SW
+
+. 
+Simultaneous
+phase and amplitude extraction from a single defocused image of a
+homogeneous object
+. 
+J
+Microsc
+ 
+2002. 
+;
+206
+(
+Pt
+1
+):
+33
+–
+40
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1046/j.1365-2818.2002.01010.x"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="12000561"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Microsc&amp;title=Simultaneous phase and amplitude extraction from a single defocused image of a homogeneous object&amp;volume=206&amp;issue=Pt 1&amp;publication_year=2002&amp;pages=33-40&amp;pmid=12000561&amp;doi=10.1046/j.1365-2818.2002.01010.x&amp;"/></mixed-citation></ref><ref id="r17"><label>17.</label><mixed-citation><named-content content-type="citation-string">
+
+Mirone
+ 
+A
+, 
+Brun
+ 
+E
+, 
+Gouillart
+ 
+E
+, 
+Tafforeau
+ 
+P
+, 
+Kieffer
+ 
+J
+
+. 
+The
+PyHST2 hybrid distributed code for high speed tomographic reconstruction
+with iterative reconstruction and a priori knowledge
+capabilities
+. 
+Nucl Instrum Methods Phys Res
+B
+ 
+2014. 
+;
+324
+:
+41
+–
+48
+.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nucl Instrum Methods Phys Res B&amp;title=The PyHST2 hybrid distributed code for high speed tomographic reconstruction with iterative reconstruction and a priori knowledge capabilities&amp;volume=324&amp;publication_year=2014&amp;pages=41-48&amp;"/></mixed-citation></ref><ref id="r18"><label>18.</label><mixed-citation><named-content content-type="citation-string">
+
+Lyckegaard
+ 
+A
+, 
+Johnson
+ 
+G
+, 
+Tafforeau
+ 
+P
+
+. 
+Correction
+of ring artifacts in X-ray tomographic
+images
+. 
+Int J Tomogr
+Stat
+ 
+2011. 
+;
+18
+(
+F11
+):
+1
+–
+9
+.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Int J Tomogr Stat&amp;title=Correction of ring artifacts in X-ray tomographic images&amp;volume=18&amp;issue=F11&amp;publication_year=2011&amp;pages=1-9&amp;"/></mixed-citation></ref><ref id="r19"><label>19.</label><mixed-citation><named-content content-type="citation-string">
+
+Xian
+ 
+RP
+, 
+Walsh
+ 
+CL
+, 
+Verleden
+ 
+SE
+, et al
+. 
+A multiscale X-ray
+phase-contrast tomography dataset of a whole human left
+lung
+. 
+Sci
+Data
+ 
+2022. 
+;
+9
+(
+1
+):
+264
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41597-022-01353-y"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9163096"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35654864"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Sci Data&amp;title=A multiscale X-ray phase-contrast tomography dataset of a whole human left lung&amp;volume=9&amp;issue=1&amp;publication_year=2022&amp;pages=264&amp;pmid=35654864&amp;doi=10.1038/s41597-022-01353-y&amp;"/></mixed-citation></ref><ref id="r20"><label>20.</label><mixed-citation><named-content content-type="citation-string">
+
+Brunet
+ 
+J
+, 
+Walsh
+ 
+CL
+, 
+Wagner
+ 
+WL
+, et al
+. 
+Preparation of large
+biological samples for high-resolution, hierarchical, synchrotron
+phase-contrast tomography with multimodal imaging
+compatibility
+. 
+Nat
+Protoc
+ 
+2023. 
+;
+18
+(
+5
+):
+1441
+–
+1461
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/s41596-023-00804-z"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36859614"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nat Protoc&amp;title=Preparation of large biological samples for high-resolution, hierarchical, synchrotron phase-contrast tomography with multimodal imaging compatibility&amp;volume=18&amp;issue=5&amp;publication_year=2023&amp;pages=1441-1461&amp;pmid=36859614&amp;doi=10.1038/s41596-023-00804-z&amp;"/></mixed-citation></ref><ref id="r21"><label>21.</label><mixed-citation><named-content content-type="citation-string">
+
+Maitin-Shepard
+ 
+J
+, 
+Baden
+ 
+A
+
+. 
+Neuroglancer.
+GitHub
+. 
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://github.com/google/neuroglancer" ext-link-type="uri">https://github.com/google/neuroglancer</ext-link>. Published 2021.
+Accessed May 15, 2024
+.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="Maitin-Shepard J , Baden A . Neuroglancer. GitHub . https://github.com/google/neuroglancer. Published 2021. Accessed May 15, 2024 ."/></mixed-citation></ref><ref id="r22"><label>22.</label><mixed-citation><named-content content-type="citation-string">
+
+Engel
+ 
+K
+
+. 
+Real-time
+Monte-Carlo path tracing of medical volume
+data
+. 
+Presented at the 2016 GPU Technology
+Conference
+, 
+San Jose,
+Calif
+, 
+April 4–7,
+2016
+.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="Engel K . Real-time Monte-Carlo path tracing of medical volume data . Presented at the 2016 GPU Technology Conference , San Jose, Calif , April 4–7, 2016 ."/></mixed-citation></ref><ref id="r23"><label>23.</label><mixed-citation><named-content content-type="citation-string">
+
+Schindelin
+ 
+J
+, 
+Arganda-Carreras
+ 
+I
+, 
+Frise
+ 
+E
+, et al
+. 
+Fiji: an open-source
+platform for biological-image analysis
+. 
+Nat
+Methods
+ 
+2012. 
+;
+9
+(
+7
+):
+676
+–
+682
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/nmeth.2019"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3855844"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22743772"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nat Methods&amp;title=Fiji: an open-source platform for biological-image analysis&amp;volume=9&amp;issue=7&amp;publication_year=2012&amp;pages=676-682&amp;pmid=22743772&amp;doi=10.1038/nmeth.2019&amp;"/></mixed-citation></ref><ref id="r24"><label>24.</label><mixed-citation><named-content content-type="citation-string">
+
+Chatzaraki
+ 
+V
+, 
+Kubik-Huch
+ 
+RA
+, 
+Thali
+ 
+M
+, 
+Niemann
+ 
+T
+
+. 
+Quantifying
+image quality in chest computed tomography angiography: evaluation of
+different contrast-to-noise ratio measurement
+methods
+. 
+Acta
+Radiol
+ 
+2022. 
+;
+63
+(
+10
+):
+1353
+–
+1362
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1177/02841851211041813"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="34647842"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Acta Radiol&amp;title=Quantifying image quality in chest computed tomography angiography: evaluation of different contrast-to-noise ratio measurement methods&amp;volume=63&amp;issue=10&amp;publication_year=2022&amp;pages=1353-1362&amp;pmid=34647842&amp;doi=10.1177/02841851211041813&amp;"/></mixed-citation></ref><ref id="r25"><label>25.</label><mixed-citation><named-content content-type="citation-string">
+
+Barbone
+ 
+GE
+, 
+Bravin
+ 
+A
+, 
+Mittone
+ 
+A
+, et al
+. 
+High-spatial-resolution
+three-dimensional imaging of human spinal cord and column anatomy with
+postmortem x-ray phase-contrast
+micro-CT
+. 
+Radiology
+ 
+2021. 
+;
+298
+(
+1
+):
+135
+–
+146
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1148/radiol.2020201622"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33107800"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Radiology&amp;title=High-spatial-resolution three-dimensional imaging of human spinal cord and column anatomy with postmortem x-ray phase-contrast micro-CT&amp;volume=298&amp;issue=1&amp;publication_year=2021&amp;pages=135-146&amp;pmid=33107800&amp;doi=10.1148/radiol.2020201622&amp;"/></mixed-citation></ref><ref id="r26"><label>26.</label><mixed-citation><named-content content-type="citation-string">
+
+Lv
+ 
+WJ
+, 
+Zhao
+ 
+XY
+, 
+Hu
+ 
+DD
+, 
+Xin
+ 
+XH
+, 
+Qin
+ 
+LL
+, 
+Hu
+ 
+CH
+
+. 
+Insight
+into bile duct reaction to obstruction from a three-dimensional perspective
+using ex vivo phase-contrast
+CT
+. 
+Radiology
+ 
+2021. 
+;
+299
+(
+3
+):
+597
+–
+610
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1148/radiol.2021203967"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33876972"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Radiology&amp;title=Insight into bile duct reaction to obstruction from a three-dimensional perspective using ex vivo phase-contrast CT&amp;volume=299&amp;issue=3&amp;publication_year=2021&amp;pages=597-610&amp;pmid=33876972&amp;doi=10.1148/radiol.2021203967&amp;"/></mixed-citation></ref><ref id="r27"><label>27.</label><mixed-citation><named-content content-type="citation-string">
+
+Anderson
+ 
+RH
+, 
+Sanchez-Quintana
+ 
+D
+, 
+Mori
+ 
+S
+, 
+Cabrera
+ 
+JA
+, 
+Back
+Sternick
+ 
+E
+
+. 
+Re-evaluation
+of the structure of the atrioventricular node and its connections with the
+atrium
+. 
+Europace
+ 
+2020. 
+;
+22
+(
+5
+):
+821
+–
+830
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/europace/euaa031"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32304217"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Europace&amp;title=Re-evaluation of the structure of the atrioventricular node and its connections with the atrium&amp;volume=22&amp;issue=5&amp;publication_year=2020&amp;pages=821-830&amp;pmid=32304217&amp;doi=10.1093/europace/euaa031&amp;"/></mixed-citation></ref><ref id="r28"><label>28.</label><mixed-citation><named-content content-type="citation-string">
+
+Kalyanasundaram
+ 
+A
+, 
+Li
+ 
+N
+, 
+Augostini
+ 
+RS
+, 
+Weiss
+ 
+R
+, 
+Hummel
+ 
+JD
+, 
+Fedorov
+ 
+VV
+
+. 
+Three-dimensional
+functional anatomy of the human sinoatrial node for epicardial and
+endocardial mapping and ablation
+. 
+Heart
+Rhythm
+ 
+2023. 
+;
+20
+(
+1
+):
+122
+–
+133
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.hrthm.2022.08.039"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9897959"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36113768"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Heart Rhythm&amp;title=Three-dimensional functional anatomy of the human sinoatrial node for epicardial and endocardial mapping and ablation&amp;volume=20&amp;issue=1&amp;publication_year=2023&amp;pages=122-133&amp;pmid=36113768&amp;doi=10.1016/j.hrthm.2022.08.039&amp;"/></mixed-citation></ref><ref id="r29"><label>29.</label><mixed-citation><named-content content-type="citation-string">
+
+Wang
+ 
+TJ
+, 
+Parise
+ 
+H
+, 
+Levy
+ 
+D
+, et al
+. 
+Obesity and the risk of
+new-onset atrial
+fibrillation
+. 
+JAMA
+ 
+2004. 
+;
+292
+(
+20
+):
+2471
+–
+2477
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1001/jama.292.20.2471"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15562125"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=JAMA&amp;title=Obesity and the risk of new-onset atrial fibrillation&amp;volume=292&amp;issue=20&amp;publication_year=2004&amp;pages=2471-2477&amp;pmid=15562125&amp;doi=10.1001/jama.292.20.2471&amp;"/></mixed-citation></ref><ref id="r30"><label>30.</label><mixed-citation><named-content content-type="citation-string">
+
+Pambrun
+ 
+T
+, 
+Duchateau
+ 
+J
+, 
+Delgove
+ 
+A
+, et al
+. 
+Epicardial course of the
+septopulmonary bundle: anatomical considerations and clinical implications
+for roof line completion
+. 
+Heart
+Rhythm
+ 
+2021. 
+;
+18
+(
+3
+):
+349
+–
+357
+.
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.hrthm.2020.11.008"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33188900"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Heart Rhythm&amp;title=Epicardial course of the septopulmonary bundle: anatomical considerations and clinical implications for roof line completion&amp;volume=18&amp;issue=3&amp;publication_year=2021&amp;pages=349-357&amp;pmid=33188900&amp;doi=10.1016/j.hrthm.2020.11.008&amp;"/></mixed-citation></ref></ref-list></sec></sec></body></article>

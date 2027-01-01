@@ -1,6 +1,6 @@
 # BioRoots · Bách khoa sự sống
 
-**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Bộ sưu tập 3D](https://trongcheckmateking.github.io/Biology/#3d) · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html)
+**[Mở BioRoots](https://trongcheckmateking.github.io/Biology/)** · [Bộ sưu tập 3D](https://trongcheckmateking.github.io/Biology/#3d) · [Cây gia phả](https://trongcheckmateking.github.io/Biology/gia-pha.html) · [Phả hệ và di truyền y học](https://trongcheckmateking.github.io/Biology/#g/9) · [Atlas 3D](https://trongcheckmateking.github.io/Biology/atlas.html) · **[Thư viện bài báo, dữ liệu và báo cáo](tai-lieu/README.md)**
 
 BioRoots là bách khoa sinh học tiếng Việt cho người đọc muốn khám phá một câu hỏi rồi tìm hiểu tiếp theo sở thích. Có 10 lĩnh vực, 60 chủ đề và 300 mục ngắn. Không cần tài khoản hay khóa API.
 

@@ -1,0 +1,953 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="review-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Prev Chronic Dis</journal-id><journal-id journal-id-type="iso-abbrev">Prev Chronic Dis</journal-id><journal-id journal-id-type="pmc-domain-id">245</journal-id><journal-id journal-id-type="pmc-domain">prevchrond</journal-id><journal-id journal-id-type="nlm-id">101205018</journal-id><journal-id journal-id-type="publisher-id">PCD</journal-id><journal-title-group><journal-title>Preventing Chronic Disease</journal-title></journal-title-group><issn pub-type="epub">1545-1151</issn><?publisher_abbrev cdc?><publisher><publisher-name>Centers for Disease Control and Prevention</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC13721288</article-id><article-id pub-id-type="pmcid-ver">PMC13721288.1</article-id><article-id pub-id-type="pmcaid">13721288</article-id><article-id pub-id-type="pmcaiid">13721288</article-id><article-id pub-id-type="pmid">42955715</article-id><article-id pub-id-type="doi">10.5888/pcd23.260050</article-id><article-id pub-id-type="publisher-id">26_0050</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Systematic Review</subject></subj-group><series-title>Peer Reviewed</series-title></article-categories><title-group><article-title>Implementing Culturally Tailored Diabetes Prevention in Hispanic Communities: An Integrative Review Using the RE-AIM Framework</article-title></title-group><contrib-group><contrib contrib-type="author" corresp="yes"><name name-style="western"><surname>Nguyen</surname><given-names initials="R">Rachell</given-names></name><degrees>DNP</degrees><degrees>APRN</degrees><xref rid="aff1" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><aff id="aff1">
+<label>1</label>Texas Woman’s University College of Nursing, Houston, Texas</aff></contrib-group><author-notes><corresp id="cor1">Corresponding Author: Rachell Nguyen, DNP, APRN, Texas Woman’s University College of Nursing, 6700 Fannin St, Houston, TX 77030 (<email xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="rnguyen8@twu.edu">rnguyen8@twu.edu</email>).</corresp></author-notes><pub-date pub-type="collection"><year>2026</year></pub-date><pub-date pub-type="epub"><day>29</day><month>10</month><year>2026</year></pub-date><volume>23</volume><issue-id pub-id-type="pmc-issue-id">513792</issue-id><elocation-id>E59</elocation-id><pub-history><event event-type="pmc-release"><date><day>29</day><month>10</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>31</day><month>10</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-10-31 09:55:23.827"><day>31</day><month>10</month><year>2026</year></date></event></pub-history><permissions><copyright-year>2026</copyright-year><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>Preventing Chronic Disease is a publication of the U.S. Government. This publication is in the public domain and is therefore without copyright. All text from this work may be reprinted freely. Use of these materials should be properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="PCD-23-E59.pdf"><?pdf-name PCD-23-E59.pdf?><?pdf-size 790654?><?pdf-md5 babedd5ea38e7d1a05e10ed20618f025?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:4d0a/13721288/babedd5ea38e/PCD-23-E59.pdf?></self-uri><abstract><sec><title>Introduction</title><p>Hispanic adults in the US have disproportionately high rates of diabetes and face persistent barriers to accessing evidence-based prevention programs. Despite the demonstrated efficacy of culturally tailored diabetes prevention interventions, translation into routine community practice is markedly limited. This integrative review examined implementation processes, barriers, and facilitators of culturally tailored diabetes prevention interventions in Hispanic communities, using the Reach, Effectiveness, Adoption, Implementation, Maintenance (RE-AIM) framework to identify strategies that support population-level impact.</p></sec><sec><title>Methods</title><p>Comprehensive searches of 5 databases (PubMed, CINAHL, Web of Science, EMBASE, ScienceDirect) from 2005 through 2025 identified 69 sources; 37 (empirical studies, study protocols, and reviews) reporting implementation data were analyzed. Data extraction and synthesis aligned with the RE-AIM framework and used constant comparative methods. Quality appraisal used the Johns Hopkins Evidence-Based Practice tool. This review was not registered, consistent with integrative review methods.</p></sec><sec><title>Results</title><p>Implementation facilitators included cultural concordance, community health worker models, community-based delivery, and family-centered programming. Barriers included funding instability, workforce shortages, male underrepresentation, and limited maintenance data. Interventions achieved clinically meaningful weight loss (3.2 kg–5.8 kg), but real-world outcomes were smaller than those reported in efficacy trials. Community-based organizations were the primary adopters, although resource constraints were common. Only 18% of studies reported outcomes beyond 12 months, limiting the assessment of sustained impact.</p></sec><sec><title>Conclusion</title><p>Culturally tailored diabetes prevention interventions are effective and acceptable in Hispanic communities; however, implementation gaps in adoption, scaling ability, and sustainability limit population-level impact. Successful translation requires cultural concordance, community partnerships, flexible delivery models, and workforce development. Addressing structural barriers through policy support for community health worker integration, sustainable funding mechanisms, and health care–community partnerships is essential to achieving equitable diabetes prevention at scale.</p></sec></abstract><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta></custom-meta-group></article-meta></front><body><boxed-text id="SMa" content-type="summary" position="float" orientation="portrait"><caption><title>Summary</title></caption><sec sec-type="other1"><title>What is known on this topic?</title><p>Culturally tailored diabetes prevention interventions are effective at reducing diabetes risk among Hispanic adults; however, their translation into routine community practice is limited, despite the population’s high diabetes prevalence.</p></sec><sec sec-type="other2"><title>What is added by this report?</title><p>This Reach, Effectiveness, Adoption, Implementation, Maintenance (RE-AIM) framework analysis of 37 studies identified implementation gaps in adoption, sustainability, and male engagement, while documenting successful strategies including community health worker models, community-based delivery, and family-centered programming.</p></sec><sec sec-type="other3"><title>What are the implications for public health practice?</title><p>Achieving equitable diabetes prevention requires policy support for community health worker integration, sustainable funding mechanisms beyond time-limited grants, workforce development that addresses bilingual and bicultural shortages, and health care–community partnerships.</p></sec></boxed-text><sec sec-type="intro"><title>Introduction</title><p>Hispanic adults are the largest ethnic minority group in the US and have a disproportionately high prevalence of type 2 diabetes, nearly 50% higher than that of non-Hispanic White adults, with increased risk and earlier onset of complications, including retinopathy, nephropathy, and cardiovascular disease (<xref rid="R1" ref-type="bibr">1</xref>). Despite evidence supporting culturally tailored diabetes prevention interventions, translation into routine community practice is limited (<xref rid="R2" ref-type="bibr">2</xref>).</p><p>The persistent gap between “what works” in controlled research settings and “what gets implemented” in real-world practice is a barrier to reducing health disparities. Although the National Diabetes Prevention Program (NDPP) has demonstrated efficacy, data show that only 35.5% of participants complete core requirements, with even lower rates among Hispanic participants (<xref rid="R3" ref-type="bibr">3</xref>). Programs are limited in Hispanic communities, particularly in rural areas, along with retention challenges and cultural–linguistic barriers that undermine effectiveness (<xref rid="R4" ref-type="bibr">4</xref>,<xref rid="R5" ref-type="bibr">5</xref>).</p><p>Although African American and Asian American communities also have high diabetes risk and face culturally specific barriers to program implementation, each warranting dedicated investigation, the Hispanic population is uniquely underserved by existing NDPP infrastructure, with persistently lower enrollment and completion rates than other high-risk groups (<xref rid="R3" ref-type="bibr">3</xref>). The cultural, linguistic, and structural heterogeneity in Hispanic communities, including variation by country of origin, acculturation level, immigration status, and geographic distribution, requires a population-focused implementation science lens.</p><p>Implementation science provides frameworks for implementing, adapting, sustaining, and scaling evidence-based interventions across diverse real-world contexts (<xref rid="R6" ref-type="bibr">6</xref>). The Reach, Effectiveness, Adoption, Implementation, and Maintenance (RE-AIM) framework explicitly addresses implementation dimensions that are overlooked in traditional efficacy research (<xref rid="R7" ref-type="bibr">7</xref>). RE-AIM examines 5 interconnected dimensions: reach (proportion and representativeness of participants), effectiveness (impact in real-world settings), adoption (organizational uptake), implementation (fidelity, adaptation, and delivery consistency), and maintenance (sustained effects and organizational continuation).</p><p>Although previous reviews examined the effectiveness of culturally tailored diabetes prevention interventions (<xref rid="R8" ref-type="bibr">8</xref>), they offered limited guidance on implementation processes, organizational adoption patterns, strategies for balancing fidelity and adaptation, workforce constraints, and factors predicting sustainability.</p><p>Health care and public health workforces, including nurses, community health workers, and health educators, play a central role in translating evidence-based prevention into practice; however, implementation strategies that support their success are poorly characterized. This integrative review addresses these gaps by synthesizing implementation science evidence on culturally tailored diabetes prevention for Hispanic adults using the RE-AIM framework. This research sought to answer the following questions:</p><list list-type="order" id="L1"><list-item><p>What implementation facilitators and barriers affect culturally tailored diabetes prevention interventions for Hispanic adults across RE-AIM domains?</p></list-item><list-item><p>What evidence-based strategies support the successful adoption, delivery, and sustainability of culturally tailored diabetes prevention in Hispanic communities?</p></list-item></list></sec><sec sec-type="methods"><title>Methods</title><sec><title>Design</title><p>This integrative review used Whittemore and Knafl’s (<xref rid="R9" ref-type="bibr">9</xref>) 5-stage methodology, allowing inclusion of diverse study designs to provide a comprehensive understanding of implementation phenomena. The framework guided data extraction and synthesis across 5 implementation domains. The review followed PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) 2020 reporting standards for systematic reviews.</p></sec><sec><title>Search strategy</title><p>Comprehensive searches were conducted in PubMed, CINAHL, Web of Science, EMBASE, and ScienceDirect from January 2005 through December 2025. Search strategies combined 4 concept domains: diabetes prevention and prediabetes; Hispanic, Latino, Latina, and Latinx populations; cultural adaptation and tailoring; and implementation science constructs (ie, implementation, dissemination, adoption, scalability, feasibility, acceptability, sustainability, barriers and facilitators, community-based participatory research [CBPR], and fidelity).</p><p>After removing irrelevant articles, 320 records were obtained; this decreased to 296 unique records after removing 24 duplicates (<xref rid="F1" ref-type="fig">Figure</xref>). A full-text review of 296 articles identified 69 sources that met the initial inclusion criteria. Because only sources reporting implementation data relevant to at least 1 RE-AIM domain were retained for the main analysis, this number was reduced to 37 (<xref rid="R1" ref-type="bibr">1</xref>,<xref rid="R2" ref-type="bibr">2</xref>,<xref rid="R4" ref-type="bibr">4</xref>–<xref rid="R6" ref-type="bibr">6</xref>,<xref rid="R8" ref-type="bibr">8</xref>,<xref rid="R10" ref-type="bibr">10</xref>–<xref rid="R40" ref-type="bibr">40</xref>) and organized in Zotero reference manager. Consistent with integrative review methodology (<xref rid="R9" ref-type="bibr">9</xref>), the 37 sources include empirical studies, study protocols with implementation detail, and reviews; some contributed data to multiple domains and are therefore represented as separate analytic units.</p><fig position="float" id="F1" fig-type="figure" orientation="portrait"><label>Figure</label><caption><p>PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) 2020 flow diagram for systematic literature search and study selection process.</p></caption><long-desc>PRISMA flow diagram illustrating identification, screening, eligibility assessment, and inclusion of studies in the integrative review. In total, 320 records were identified from 5 databases: PubMed (n = 21), CINAHL (n = 5), Web of Science (n = 115), EMBASE (n = 100), and ScienceDirect (n = 79). Duplicate records (n = 24) were removed before screening, leaving 296 records to be screened. Of the screened records, 227 were excluded because of being non–US-based or being about non-Hispanic/non-Latino adults. After this exclusion, 69 reports were sought for retrieval and were assessed for eligibility. Of these, 32 reports were excluded because of irrelevancy, leaving 37 sources in the review.</long-desc><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="PCD-23-E59s01.webp"><?image-name PCD-23-E59s01.webp?><?image-size 38770?><?image-md5 7726acb138df3ecb3e86b55ad48f1f0b?><?image-image-server-status NEED_LOADING?><?image-original-height 1166?><?image-original-width 1000?><?image-scaled-height 1166?><?image-scaled-width 1000?><?image-cloudpmc-urn urn:cdn:blobs/4d0a/13721288/7726acb138df/PCD-23-E59s01.webp?><?thumb-name PCD-23-E59s01.gif?><?thumb-size 8363?><?thumb-md5 c7e6e76ddb4a70727e423b81fcda7400?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 200?><?thumb-scaled-width 172?><?thumb-cloudpmc-urn urn:cdn:blobs/4d0a/13721288/c7e6e76ddb4a/PCD-23-E59s01.gif?></graphic></fig><p>All screening, data extraction, and quality appraisal were conducted by a single reviewer (R.N.) with expertise in diabetes management and implementation science, using standardized tools and procedures to minimize bias. Title and abstract screening were conducted systematically using predetermined inclusion criteria. Full-text review applied explicit decision rules documented in an extraction protocol. Detailed characteristics of all 37 included studies, including design, population, intervention type, cultural adaptation strategy, and key findings by RE-AIM domain, were tabulated. </p></sec><sec><title>Sample</title><p>Inclusion criteria were peer-reviewed sources that were published in English between 2005 and 2025, were conducted in the US, involved Hispanic/Latino adults (aged ≥18 y), addressed diabetes prevention interventions, reported cultural adaptation components, and reported data on 1 or more RE-AIM domains. Consistent with integrative review methodology, which permits synthesis of empirical and nonempirical literature (<xref rid="R9" ref-type="bibr">9</xref>), both primary sources (empirical studies) and secondary sources (study protocols, reviews, and program summaries) were eligible when they described implementation processes, barriers, or facilitators. Study designs included randomized controlled trials (RCTs), quasi-experimental studies, mixed-methods studies, qualitative studies, program evaluations, CBPR studies, and feasibility or pilot studies when reporting implementation outcomes. Early phase feasibility and proof-of-concept studies were retained when they reported implementation processes relevant to domains, despite limited outcome data.</p><p>Exclusion criteria were sources with no implementation content (including reviews, commentaries, and protocols that described only intervention efficacy), studies on pediatric populations, studies with no cultural adaptation, efficacy trials without implementation context, and non–peer-reviewed literature.</p></sec><sec><title>Measurements</title><p>All studies meeting initial inclusion criteria were appraised by using the Johns Hopkins Evidence-Based Practice appraisal tool, which evaluates the level and quality of evidence. Of the 69 sources screened, 37 were retained and rated level I through level III, with high (A) or good (B) methodological quality; these 37 sources formed the basis for the results synthesis. Empirical studies were appraised on their design; protocols, reviews, and summaries were appraised as level III nonexperimental evidence on the basis of the implementation detail they provided. Lower-quality studies that provided unique contextual or implementation insights were retained but weighted accordingly in interpretation. Standardized forms captured study characteristics, population characteristics, intervention characteristics, cultural adaptation strategies, and implementation data for each domain. Many studies provided data relevant to multiple domains; the primary domain each study explicitly addressed was documented, while the results synthesis incorporated all relevant data across domains.</p></sec><sec><title>Analytic strategy</title><p>Data analysis used constant comparative methods and thematic synthesis. The initial analysis organized findings from the 37 sources by domain. Within each domain, iterative coding identified patterns and themes. Implementation barriers and facilitators were categorized by using multilevel socioecological frameworks. Given substantial heterogeneity, narrative synthesis rather than meta-analysis was used.</p></sec></sec><sec sec-type="results"><title>Results</title><sec><title>Study characteristics</title><p>Thirty-seven sources published from 2005 through 2025 informed the synthesis: 24 empirical studies (RCTs, quasi-experimental and pilot studies, and qualitative, observational, and mixed-methods studies), 6 study protocols with implementation detail, and 7 reviews or program summaries (<xref rid="T1" ref-type="table">Table 1</xref>). Sample sizes ranged from 21 to 143,000 participants, reflecting both intensive community-based feasibility studies and large-scale national program evaluations. Studies were geographically concentrated in regions with substantial Hispanic populations, particularly the Southwest (California, Texas, Arizona, New Mexico), with additional representation from Florida, Illinois, New York, and North Carolina. Approximately 44% of studies explicitly referenced implementation science frameworks or constructs. Methodological quality, assessed using the Johns Hopkins Evidence-Based Practice criteria, were rated either high or good (<xref rid="T2" ref-type="table">Table 2</xref>). All 37 studies contributed meaningfully to understanding the implementation of culturally tailored diabetes prevention across diverse Hispanic populations and settings.</p><table-wrap position="float" id="T1" orientation="portrait"><label>Table 1</label><caption><title>Methodological Quality Appraisal of Studies (N = 37) Assessed by Using the JHNEBP Tool<xref rid="T1FN1" ref-type="table-fn">a</xref> in an Integrative Review on Implementation Processes, Barriers, and Facilitators of Culturally Tailored Diabetes Prevention Interventions in Hispanic Communities, US, 2005–2025</title></caption><table frame="hsides" rules="groups"><col width="112" span="1"/><col width="79" span="1"/><col width="86" span="1"/><col width="67" span="1"/><col width="45" span="1"/><col width="40" span="1"/><col width="84" span="1"/><col width="87" span="1"/><thead><tr><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Study author (year)</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Study design</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Sample/setting</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">RE-AIM domain(s) informed</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">JHNEBP level<xref rid="T1FN2" ref-type="table-fn">b</xref>
+</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Quality (A–C)<xref rid="T1FN3" ref-type="table-fn">c</xref>
+</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key strengths</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key limitations</th></tr></thead><tbody><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ariel-Donges et al (<xref rid="R10" ref-type="bibr">10</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Observational</td><td valign="top" align="left" rowspan="1" colspan="1">Rural/urban NDPP</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Access disparities</td><td valign="top" align="left" rowspan="1" colspan="1">Descriptive</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Balan et al (<xref rid="R11" ref-type="bibr">11</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Program evaluation </td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic women</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Equity emphasis</td><td valign="top" align="left" rowspan="1" colspan="1">Executive summary</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Brown et al (<xref rid="R12" ref-type="bibr">12</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican American adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Rich participant voice</td><td valign="top" align="left" rowspan="1" colspan="1">No outcomes</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Burd et al (<xref rid="R2" ref-type="bibr">2</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Policy implementation </td><td valign="top" align="left" rowspan="1" colspan="1">Medicare NDPP</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">System-level insight</td><td valign="top" align="left" rowspan="1" colspan="1">No individual outcomes</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Cranston et al (<xref rid="R13" ref-type="bibr">13</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Community evaluation</td><td valign="top" align="left" rowspan="1" colspan="1">Inclusive DPP</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-driven</td><td valign="top" align="left" rowspan="1" colspan="1">Localized</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Dineen et al (<xref rid="R6" ref-type="bibr">6</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Community sites</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation depth</td><td valign="top" align="left" rowspan="1" colspan="1">No outcomes</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Fontil et al (<xref rid="R14" ref-type="bibr">14</xref>), 2016</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Low-income Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Digital adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Short follow-up</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Franklin et al (<xref rid="R15" ref-type="bibr">15</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Family-centered</td><td valign="top" align="left" rowspan="1" colspan="1">Early phase</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Gutierrez Chavez et al (<xref rid="R4" ref-type="bibr">4</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP coaches</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural delivery</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Horowitz et al (<xref rid="R16" ref-type="bibr">16</xref>), 2011</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed methods</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Strong CBPR approach</td><td valign="top" align="left" rowspan="1" colspan="1">Limited control</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Johnston et al (<xref rid="R5" ref-type="bibr">5</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Scoping review</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP reach</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Comprehensive</td><td valign="top" align="left" rowspan="1" colspan="1">Secondary data</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joiner et al (<xref rid="R17" ref-type="bibr">17</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Awareness focus</td><td valign="top" align="left" rowspan="1" colspan="1">No intervention</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joseph (<xref rid="R1" ref-type="bibr">1</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Narrative review </td><td valign="top" align="left" rowspan="1" colspan="1">Minority populations</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Equity framing</td><td valign="top" align="left" rowspan="1" colspan="1">Broad scope</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Kim et al (<xref rid="R18" ref-type="bibr">18</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Medicaid population</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Real-world context</td><td valign="top" align="left" rowspan="1" colspan="1">Selection bias</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Koh (<xref rid="R19" ref-type="bibr">19</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Integrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Nutrition focus</td><td valign="top" align="left" rowspan="1" colspan="1">Dietary self-report</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ling et al (<xref rid="R20" ref-type="bibr">20</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Narrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Minority adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Peer support</td><td valign="top" align="left" rowspan="1" colspan="1">Limited Hispanic-only data</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Loya et al (<xref rid="R21" ref-type="bibr">21</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Physical activity focus</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McCurley et al (<xref rid="R22" ref-type="bibr">22</xref>), 2017</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot trial</td><td valign="top" align="left" rowspan="1" colspan="1">Latina women</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural relevance</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McCurley et al (<xref rid="R8" ref-type="bibr">8</xref>), 2017</td><td valign="top" align="left" rowspan="1" colspan="1">Systematic review</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">A</td><td valign="top" align="left" rowspan="1" colspan="1">Strong synthesis</td><td valign="top" align="left" rowspan="1" colspan="1">Not implementation-focused</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McEwen et al (<xref rid="R23" ref-type="bibr">23</xref>), 2010</td><td valign="top" align="left" rowspan="1" colspan="1">Intervention trial</td><td valign="top" align="left" rowspan="1" colspan="1">Border populations</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Social support</td><td valign="top" align="left" rowspan="1" colspan="1">Older model</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Meulenberg et al (<xref rid="R24" ref-type="bibr">24</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Survey </td><td valign="top" align="left" rowspan="1" colspan="1">NDPP participants</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Barrier analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Self-report</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Miranda et al (<xref rid="R25" ref-type="bibr">25</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican-origin men</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural narratives</td><td valign="top" align="left" rowspan="1" colspan="1">Gender-specific</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ockene et al (<xref rid="R26" ref-type="bibr">26</xref>), 2012</td><td valign="top" align="left" rowspan="1" colspan="1">RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latino community adults</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">I</td><td valign="top" align="left" rowspan="1" colspan="1">A</td><td valign="top" align="left" rowspan="1" colspan="1">Randomization, objective outcomes</td><td valign="top" align="left" rowspan="1" colspan="1">Single region</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Patel et al (<xref rid="R27" ref-type="bibr">27</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Scoping review</td><td valign="top" align="left" rowspan="1" colspan="1">Population level</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">A</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel lens</td><td valign="top" align="left" rowspan="1" colspan="1">Heterogeneous data</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Risica et al (<xref rid="R28" ref-type="bibr">28</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Program rationale</td><td valign="top" align="left" rowspan="1" colspan="1">Outcomes pending</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R29" ref-type="bibr">29</xref>), 2016</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Rigorous design</td><td valign="top" align="left" rowspan="1" colspan="1">Clinic-based only</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R30" ref-type="bibr">30</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latino men</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Male engagement</td><td valign="top" align="left" rowspan="1" colspan="1">Gender-specific</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R31" ref-type="bibr">31</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Program description</td><td valign="top" align="left" rowspan="1" colspan="1">Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">V</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Patient engagement</td><td valign="top" align="left" rowspan="1" colspan="1">Limited follow-up</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R32" ref-type="bibr">32</xref>), 2024</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latina women</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">NA</td><td valign="top" align="left" rowspan="1" colspan="1">Innovative groceries</td><td valign="top" align="left" rowspan="1" colspan="1">Resource intensive</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Sanchez et al (<xref rid="R33" ref-type="bibr">33</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Latinx families</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Family dynamics</td><td valign="top" align="left" rowspan="1" colspan="1">Regional</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Saju et al (<xref rid="R34" ref-type="bibr">34</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Diverse adults</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Equity focus</td><td valign="top" align="left" rowspan="1" colspan="1">Recall bias</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Soltero et al (2019) (<xref rid="R35" ref-type="bibr">35</xref>), 2019</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Community settings</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">I</td><td valign="top" align="left" rowspan="1" colspan="1">A</td><td valign="top" align="left" rowspan="1" colspan="1">Multisector model</td><td valign="top" align="left" rowspan="1" colspan="1">Complex replication</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (<xref rid="R36" ref-type="bibr">36</xref>), 2007</td><td valign="top" align="left" rowspan="1" colspan="1">Feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican American adults</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Early cultural tailoring</td><td valign="top" align="left" rowspan="1" colspan="1">Dated context</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (2013) (<xref rid="R37" ref-type="bibr">37</xref>), 2013</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed methods</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican-descent adults</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Recruitment/retention focus</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (<xref rid="R38" ref-type="bibr">38</xref>), 2014</td><td valign="top" align="left" rowspan="1" colspan="1">Quasi-experimental</td><td valign="top" align="left" rowspan="1" colspan="1">Community based</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">II</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural tailoring</td><td valign="top" align="left" rowspan="1" colspan="1">No randomization</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joachim-Célestin et al (<xref rid="R39" ref-type="bibr">39</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Latina participants</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, implementation</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural insight</td><td valign="top" align="left" rowspan="1" colspan="1">Subjective data</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Lewis et al (<xref rid="R40" ref-type="bibr">40</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Longitudinal qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Vida Sana</td><td valign="top" align="left" rowspan="1" colspan="1">Maintenance</td><td valign="top" align="left" rowspan="1" colspan="1">III</td><td valign="top" align="left" rowspan="1" colspan="1">B</td><td valign="top" align="left" rowspan="1" colspan="1">Sustainability insight</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative only</td></tr></tbody></table><table-wrap-foot><fn><p>Abbreviations: DPP, diabetes prevention program; JHNEBP, Johns Hopkins Evidence-Based Practice; NA, not applicable; NDPP, National Diabetes Prevention Program; RCT, randomized controlled trial; RE-AIM, Reach, Effectiveness, Adoption, Implementation, and Maintenance.</p></fn><fn id="T1FN1"><label>a</label><p> This table summarizes the methodological quality appraisal of the 37 sources (empirical studies, study protocols, and reviews) included in the integrative review, using the JHNEBP appraisal tool.</p></fn><fn id="T1FN2"><label>b</label><p> Level I, experimental/RCT; Level II, quasi-experimental; Level III, nonexperimental, qualitative, mixed methods.</p></fn><fn id="T1FN3"><label>c</label><p> A indicates high quality, B indicates good quality, and C indicates low quality.</p></fn></table-wrap-foot></table-wrap><table-wrap position="float" id="T2" orientation="portrait"><label>Table 2</label><caption><title>Characteristics of Studies (N = 37) in an Integrative Review on Implementation Processes, Barriers, and Facilitators of Culturally Tailored Diabetes Prevention Interventions in Hispanic Communities, US, 2005–2025</title></caption><table frame="hsides" rules="groups"><col width="45" span="1"/><col width="58" span="1"/><col width="58" span="1"/><col width="67" span="1"/><col width="72" span="1"/><col width="58" span="1"/><col width="67" span="1"/><col width="56" span="1"/><col width="58" span="1"/><col width="58" span="1"/><thead><tr><th valign="top" align="left" scope="col" rowspan="1" colspan="1">Study author (year)</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Study design</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Sample population</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Setting</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Intervention type</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Cultural adaptation strategy</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Analytic approach</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key barriers</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key facilitators</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">RE-AIM domain(s)</th></tr></thead><tbody><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ariel-Donges et al (<xref rid="R10" ref-type="bibr">10</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Observational</td><td valign="top" align="left" rowspan="1" colspan="1">Rural/urban NDPP participants</td><td valign="top" align="left" rowspan="1" colspan="1">Rural and urban US communities</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP access comparison</td><td valign="top" align="left" rowspan="1" colspan="1">Geographic access analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Descriptive/comparative analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Fewer rural sites; transportation; geographic distance</td><td valign="top" align="left" rowspan="1" colspan="1">Identification of access disparities to inform targeted outreach</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Balan et al (<xref rid="R11" ref-type="bibr">11</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Program evaluation </td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic women</td><td valign="top" align="left" rowspan="1" colspan="1">Community/health system settings</td><td valign="top" align="left" rowspan="1" colspan="1">Diabetes prevention program evaluation</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-focused program design for Black and Hispanic women</td><td valign="top" align="left" rowspan="1" colspan="1">Executive summary/synthesis of lessons learned</td><td valign="top" align="left" rowspan="1" colspan="1">Resource constraints; need for tailored strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-driven program design; actionable lessons learned</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Brown et al (<xref rid="R12" ref-type="bibr">12</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican American adults (Starr County)</td><td valign="top" align="left" rowspan="1" colspan="1">Border community (Starr County, TX)</td><td valign="top" align="left" rowspan="1" colspan="1">Diabetes prevention focus groups</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based, border-region cultural framing</td><td valign="top" align="left" rowspan="1" colspan="1">Thematic/qualitative analysis of focus groups</td><td valign="top" align="left" rowspan="1" colspan="1">Limited program availability; no quantitative outcomes</td><td valign="top" align="left" rowspan="1" colspan="1">Rich participant voice on cultural perceptions and needs</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Burd et al (<xref rid="R2" ref-type="bibr">2</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Policy implementation </td><td valign="top" align="left" rowspan="1" colspan="1">Medicare NDPP beneficiaries (national)</td><td valign="top" align="left" rowspan="1" colspan="1">Medicare program/national health system</td><td valign="top" align="left" rowspan="1" colspan="1">Medicare expansion of NDPP lifestyle intervention</td><td valign="top" align="left" rowspan="1" colspan="1">National program adaptation for diverse populations</td><td valign="top" align="left" rowspan="1" colspan="1">Policy/translational analysis</td><td valign="top" align="left" rowspan="1" colspan="1">No individual-level outcomes; system-level barriers to uptake</td><td valign="top" align="left" rowspan="1" colspan="1">System-level insight; reimbursement pathway model</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Cranston et al (<xref rid="R13" ref-type="bibr">13</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Community evaluation</td><td valign="top" align="left" rowspan="1" colspan="1">Inclusive DPP participants</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based DPP sites</td><td valign="top" align="left" rowspan="1" colspan="1">Inclusive DPP</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-driven program adaptations for inclusion</td><td valign="top" align="left" rowspan="1" colspan="1">Program evaluation/descriptive analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Localized findings; limited generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-driven approach to inclusive program design</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Dineen et al (<xref rid="R6" ref-type="bibr">6</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Community site staff/participants</td><td valign="top" align="left" rowspan="1" colspan="1">2 Community-based DPP sites</td><td valign="top" align="left" rowspan="1" colspan="1">DPP implementation</td><td valign="top" align="left" rowspan="1" colspan="1">Community site–based delivery adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative implementation analysis</td><td valign="top" align="left" rowspan="1" colspan="1">No outcome data; site-specific findings</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation depth; site-level insights</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Fontil et al (<xref rid="R14" ref-type="bibr">14</xref>), 2016</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Low-income Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Safety-net hospital system + digital health partner</td><td valign="top" align="left" rowspan="1" colspan="1">Digital health diabetes prevention program</td><td valign="top" align="left" rowspan="1" colspan="1">Digital adaptation for low-income, Spanish-speaking patients</td><td valign="top" align="left" rowspan="1" colspan="1">Feasibility analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Short follow-up; digital literacy gaps</td><td valign="top" align="left" rowspan="1" colspan="1">Digital adaptation feasible in safety-net setting</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Franklin et al (<xref rid="R15" ref-type="bibr">15</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic/Latino adults at high risk for type 2 diabetes</td><td valign="top" align="left" rowspan="1" colspan="1">Community/family setting</td><td valign="top" align="left" rowspan="1" colspan="1">PrevenganT2 family-based diabetes prevention intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Family-based, culturally responsive program design</td><td valign="top" align="left" rowspan="1" colspan="1">Proof-of-concept/feasibility analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Early-phase program; limited outcome data</td><td valign="top" align="left" rowspan="1" colspan="1">Family-centered design promotes engagement</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Gutierrez Chavez et al (<xref rid="R4" ref-type="bibr">4</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP coaches</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP delivery sites</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP delivery (coach perspective)</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally responsive coaching strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative thematic analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample size</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural delivery strategies identified by coaches</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Horowitz et al (<xref rid="R16" ref-type="bibr">16</xref>), 2011</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed methods</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based intervention participants</td><td valign="top" align="left" rowspan="1" colspan="1">Historically underserved urban community</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based diabetes prevention translation model</td><td valign="top" align="left" rowspan="1" colspan="1">CBPR-driven community partnership model</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed methods (quantitative outcomes + qualitative process)</td><td valign="top" align="left" rowspan="1" colspan="1">Limited experimental control</td><td valign="top" align="left" rowspan="1" colspan="1">Strong CBPR approach; successful translation model</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Johnston et al (<xref rid="R5" ref-type="bibr">5</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Scoping review</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP participants (secondary data)</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP sites</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP reach analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Secondary analysis of reach across populations</td><td valign="top" align="left" rowspan="1" colspan="1">Secondary/observational data analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Secondary data limitations</td><td valign="top" align="left" rowspan="1" colspan="1">Comprehensive national reach data</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joiner et al (<xref rid="R17" ref-type="bibr">17</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults with prediabetes risk</td><td valign="top" align="left" rowspan="1" colspan="1">Community settings</td><td valign="top" align="left" rowspan="1" colspan="1">Prediabetes awareness exploration (no intervention)</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally grounded awareness framing</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative thematic analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Low prediabetes awareness; fatalistic beliefs</td><td valign="top" align="left" rowspan="1" colspan="1">Awareness-focused insights to inform recruitment messaging</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joseph (<xref rid="R1" ref-type="bibr">1</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Narrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Minority populations (national)</td><td valign="top" align="left" rowspan="1" colspan="1">US health system/policy context</td><td valign="top" align="left" rowspan="1" colspan="1">Diabetes prevention, treatment, and outcomes equity review</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-focused framing across diabetes care continuum</td><td valign="top" align="left" rowspan="1" colspan="1">Translational/narrative synthesis</td><td valign="top" align="left" rowspan="1" colspan="1">Broad scope limits specificity</td><td valign="top" align="left" rowspan="1" colspan="1">Equity framing applicable across implementation domains</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Kim et al (<xref rid="R18" ref-type="bibr">18</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Medicaid population</td><td valign="top" align="left" rowspan="1" colspan="1">Digital diabetes prevention program (Medicaid)</td><td valign="top" align="left" rowspan="1" colspan="1">Digital DPP adapted for Medicaid population</td><td valign="top" align="left" rowspan="1" colspan="1">Adaptation for low-income/Medicaid-insured population</td><td valign="top" align="left" rowspan="1" colspan="1">Nonrandomized comparative analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Selection bias; nonrandomized design</td><td valign="top" align="left" rowspan="1" colspan="1">Real-world implementation context for underserved population</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Koh (<xref rid="R19" ref-type="bibr">19</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Integrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic/Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based nutrition program</td><td valign="top" align="left" rowspan="1" colspan="1">Plant-based nutrition intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally tailored plant-based dietary adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Pre/post outcome analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Reliance on dietary self-report</td><td valign="top" align="left" rowspan="1" colspan="1">Nutrition-focused cultural tailoring</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ling et al (<xref rid="R20" ref-type="bibr">20</xref>), 2023</td><td valign="top" align="left" rowspan="1" colspan="1">Narrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Minority adults (diabetes prevention)</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based peer support program</td><td valign="top" align="left" rowspan="1" colspan="1">Peer-support intervention for diabetes prevention</td><td valign="top" align="left" rowspan="1" colspan="1">Peer-led culturally relevant support model</td><td valign="top" align="left" rowspan="1" colspan="1">Synthesis/comparative analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Limited Hispanic-specific data</td><td valign="top" align="left" rowspan="1" colspan="1">Peer support enhances engagement and retention</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Loya et al (<xref rid="R21" ref-type="bibr">21</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based physical activity program</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally tailored physical activity intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally adapted physical activity programming</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot/feasibility pre/post analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample size</td><td valign="top" align="left" rowspan="1" colspan="1">Physical activity focus shows feasibility and acceptability</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McCurley et al (<xref rid="R22" ref-type="bibr">22</xref>), 2017</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot trial</td><td valign="top" align="left" rowspan="1" colspan="1">Latina women</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care + community (Nuevo Amanecer-II)</td><td valign="top" align="left" rowspan="1" colspan="1">Nuevo Amanecer-II culturally appropriate DPP</td><td valign="top" align="left" rowspan="1" colspan="1">Promotora-led, Spanish-language, family-involved adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot pre/post analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample size</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural relevance and promotora delivery model</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McCurley et al (<xref rid="R8" ref-type="bibr">8</xref>), 2017</td><td valign="top" align="left" rowspan="1" colspan="1">Systematic review</td><td valign="top" align="left" rowspan="1" colspan="1">Hispanic adults</td><td valign="top" align="left" rowspan="1" colspan="1">Multiple community/clinical settings</td><td valign="top" align="left" rowspan="1" colspan="1">Synthesis of culturally tailored DPP interventions</td><td valign="top" align="left" rowspan="1" colspan="1">Synthesis of multiple cultural adaptation strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Systematic synthesis/narrative review</td><td valign="top" align="left" rowspan="1" colspan="1">Not implementation-focused</td><td valign="top" align="left" rowspan="1" colspan="1">Strong synthesis of effective adaptation strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">McEwen et al (<xref rid="R23" ref-type="bibr">23</xref>), 2010</td><td valign="top" align="left" rowspan="1" colspan="1">Intervention trial</td><td valign="top" align="left" rowspan="1" colspan="1">US–Mexico border populations</td><td valign="top" align="left" rowspan="1" colspan="1">Border community health setting</td><td valign="top" align="left" rowspan="1" colspan="1">Type 2 diabetes self-management social support intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Border-region, family/peer social support model</td><td valign="top" align="left" rowspan="1" colspan="1">Pre/post intervention analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Older program model; limited generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Social support drives sustained behavior change</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Meulenberg et al (<xref rid="R24" ref-type="bibr">24</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Survey</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP lifestyle coaches (Latino-serving)</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP delivery sites serving Latino participants</td><td valign="top" align="left" rowspan="1" colspan="1">NDPP delivery (coach-reported barriers/facilitators)</td><td valign="top" align="left" rowspan="1" colspan="1">Coach-identified cultural adaptation needs</td><td valign="top" align="left" rowspan="1" colspan="1">Survey/descriptive analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Self-report bias; coach-identified resource barriers</td><td valign="top" align="left" rowspan="1" colspan="1">Barrier analysis informs workforce/training needs</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Miranda et al (<xref rid="R25" ref-type="bibr">25</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican-origin men</td><td valign="top" align="left" rowspan="1" colspan="1">Community settings</td><td valign="top" align="left" rowspan="1" colspan="1">Nutrition/health discussion using cultural dichos</td><td valign="top" align="left" rowspan="1" colspan="1">Use of culturally rooted sayings (dichos) for health messaging</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative thematic analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Gender-specific findings limit generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural narratives (dichos) enhance engagement among men</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Ockene et al (<xref rid="R26" ref-type="bibr">26</xref>), 2012</td><td valign="top" align="left" rowspan="1" colspan="1">RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latino community adults (Lawrence, MA)</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based (Lawrence Latino Diabetes Prevention Project)</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based DPP-adapted lifestyle intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Spanish-language, community-delivered cultural adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">RCT with objective outcome measures</td><td valign="top" align="left" rowspan="1" colspan="1">Single-region sample limits generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Randomized design with community-based delivery success</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Patel et al (<xref rid="R27" ref-type="bibr">27</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Scoping review</td><td valign="top" align="left" rowspan="1" colspan="1">Population-level (multilevel interventions)</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel settings</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel diabetes prevention interventions</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel cultural and contextual adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Scoping/mixed-methods synthesis</td><td valign="top" align="left" rowspan="1" colspan="1">Heterogeneous data across contexts</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel lens applicable to adoption strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Risica et al (<xref rid="R28" ref-type="bibr">28</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol</td><td valign="top" align="left" rowspan="1" colspan="1">Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Community clinic-based program</td><td valign="top" align="left" rowspan="1" colspan="1">Vida Saludable/Healthy Life lifestyle change program</td><td valign="top" align="left" rowspan="1" colspan="1">Community clinic–based cultural tailoring</td><td valign="top" align="left" rowspan="1" colspan="1">Pilot methods/protocol-level analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Outcomes pending at time of publication</td><td valign="top" align="left" rowspan="1" colspan="1">Clear program rationale and clinic-based delivery model</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R29" ref-type="bibr">29</xref>), 2016</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care setting (Vida Sana)</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally adapted lifestyle intervention (Vida Sana)</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally adapted lifestyle program for cardiometabolic risk</td><td valign="top" align="left" rowspan="1" colspan="1">RCT with rigorous outcome evaluation</td><td valign="top" align="left" rowspan="1" colspan="1">Clinic-based delivery only</td><td valign="top" align="left" rowspan="1" colspan="1">Rigorous design demonstrates effectiveness in primary care</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R30" ref-type="bibr">30</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latino men (HOMBRE trial)</td><td valign="top" align="left" rowspan="1" colspan="1">Community/clinical settings</td><td valign="top" align="left" rowspan="1" colspan="1">HOMBRE intervention for obesity and prediabetes</td><td valign="top" align="left" rowspan="1" colspan="1">Male-targeted culturally tailored intervention</td><td valign="top" align="left" rowspan="1" colspan="1">RCT outcome analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Gender-specific design limits broader generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Male engagement model addresses underrepresentation</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R31" ref-type="bibr">31</xref>), 2018</td><td valign="top" align="left" rowspan="1" colspan="1">Program description</td><td valign="top" align="left" rowspan="1" colspan="1">Latino adults</td><td valign="top" align="left" rowspan="1" colspan="1">Patient-centered care setting (Vida Sana)</td><td valign="top" align="left" rowspan="1" colspan="1">Patient-centered diabetes prevention and weight loss approach</td><td valign="top" align="left" rowspan="1" colspan="1">Patient-centered cultural tailoring</td><td valign="top" align="left" rowspan="1" colspan="1">Patient-centered outcome analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Limited follow-up duration</td><td valign="top" align="left" rowspan="1" colspan="1">Strong patient engagement and acceptability</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Rosas et al (<xref rid="R32" ref-type="bibr">32</xref>), 2024</td><td valign="top" align="left" rowspan="1" colspan="1">Study protocol: RCT</td><td valign="top" align="left" rowspan="1" colspan="1">Latina women (Vida Sana y Completa)</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care setting</td><td valign="top" align="left" rowspan="1" colspan="1">Vida Sana y Completa culturally adapted DPP with grocery component</td><td valign="top" align="left" rowspan="1" colspan="1">Innovative grocery/food-access cultural adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">RCT protocol-based outcome analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Resource-intensive intervention model</td><td valign="top" align="left" rowspan="1" colspan="1">Innovative grocery-based component supports adherence</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Sanchez et al (<xref rid="R33" ref-type="bibr">33</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Latinx families</td><td valign="top" align="left" rowspan="1" colspan="1">Community/family settings</td><td valign="top" align="left" rowspan="1" colspan="1">Healthy living facilitators/barriers exploration</td><td valign="top" align="left" rowspan="1" colspan="1">Family-centered cultural framing (familismo)</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative thematic analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Regional sample limits generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Family dynamics identified as key facilitator</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Saju et al (<xref rid="R34" ref-type="bibr">34</xref>), 2022</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Diverse adults (including Hispanic/Latino) in lifestyle program</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based lifestyle intervention sites</td><td valign="top" align="left" rowspan="1" colspan="1">Lifestyle intervention weight-loss program</td><td valign="top" align="left" rowspan="1" colspan="1">Equity-focused exploration of race/ethnicity differences</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative/comparative analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Recall bias in self-reported data</td><td valign="top" align="left" rowspan="1" colspan="1">Equity focus highlights differential outcomes by group</td><td valign="top" align="left" rowspan="1" colspan="1">Reach</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Soltero et al (<xref rid="R35" ref-type="bibr">35</xref>), 2019</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Adults of Mexican descent (Maryvale community)</td><td valign="top" align="left" rowspan="1" colspan="1">Multisector community settings (Viva Maryvale)</td><td valign="top" align="left" rowspan="1" colspan="1">Community- and multi-level physical activity intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Multi-level, multi-sector cultural and environmental adaptation</td><td valign="top" align="left" rowspan="1" colspan="1">Multilevel program evaluation</td><td valign="top" align="left" rowspan="1" colspan="1">Complex model difficult to replicate</td><td valign="top" align="left" rowspan="1" colspan="1">Multisector model demonstrates strong adoption pathway</td><td valign="top" align="left" rowspan="1" colspan="1">Adoption</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (<xref rid="R36" ref-type="bibr">36</xref>), 2007</td><td valign="top" align="left" rowspan="1" colspan="1">Feasibility</td><td valign="top" align="left" rowspan="1" colspan="1">Mexican Americans</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based setting</td><td valign="top" align="left" rowspan="1" colspan="1">Early culturally tailored diabetes prevention intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Early-stage cultural tailoring for Mexican American adults</td><td valign="top" align="left" rowspan="1" colspan="1">Feasibility analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Dated context; limited modern applicability</td><td valign="top" align="left" rowspan="1" colspan="1">Early cultural tailoring established foundational model</td><td valign="top" align="left" rowspan="1" colspan="1">Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (<xref rid="R37" ref-type="bibr">37</xref>), 2013</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed methods</td><td valign="top" align="left" rowspan="1" colspan="1">Adults of Mexican descent</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based program</td><td valign="top" align="left" rowspan="1" colspan="1">Culturally tailored diabetes prevention program (recruitment/retention focus)</td><td valign="top" align="left" rowspan="1" colspan="1">Recruitment/retention-focused cultural strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Mixed-methods recruitment/retention analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Small sample size</td><td valign="top" align="left" rowspan="1" colspan="1">Recruitment and retention strategies identified</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Vincent et al (<xref rid="R38" ref-type="bibr">38</xref>), 2014</td><td valign="top" align="left" rowspan="1" colspan="1">Quasi-experimental</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based adults of Mexican descent</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based setting</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based culturally tailored diabetes prevention intervention</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based cultural tailoring for high-risk adults</td><td valign="top" align="left" rowspan="1" colspan="1">Quasi-experimental pre/post analysis</td><td valign="top" align="left" rowspan="1" colspan="1">No randomization</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural tailoring associated with positive outcomes</td><td valign="top" align="left" rowspan="1" colspan="1">Effectiveness</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Joachim-Célestin et al (<xref rid="R39" ref-type="bibr">39</xref>), 2020</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Latina participants (DPP enrollees)</td><td valign="top" align="left" rowspan="1" colspan="1">Diabetes prevention program setting</td><td valign="top" align="left" rowspan="1" colspan="1">Diabetes prevention program (participant perspective)</td><td valign="top" align="left" rowspan="1" colspan="1">Exploration of Latina cultural perspectives on DPP enrollment</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative thematic analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Subjective, self-reported data</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural insight into participant experience and motivation</td><td valign="top" align="left" rowspan="1" colspan="1">Reach, Implementation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Lewis et al (<xref rid="R40" ref-type="bibr">40</xref>), 2025</td><td valign="top" align="left" rowspan="1" colspan="1">Longitudinal qualitative</td><td valign="top" align="left" rowspan="1" colspan="1">Vida Sana participants</td><td valign="top" align="left" rowspan="1" colspan="1">Primary care/community setting</td><td valign="top" align="left" rowspan="1" colspan="1">Vida Sana culturally adapted lifestyle program evaluated via RE-AIM framework</td><td valign="top" align="left" rowspan="1" colspan="1">Long-term cultural adaptation sustainability strategies</td><td valign="top" align="left" rowspan="1" colspan="1">Longitudinal qualitative analysis</td><td valign="top" align="left" rowspan="1" colspan="1">Qualitative-only data limits generalizability</td><td valign="top" align="left" rowspan="1" colspan="1">Sustainability insight from long-term participant follow-up</td><td valign="top" align="left" rowspan="1" colspan="1">Maintenance</td></tr></tbody></table><table-wrap-foot><p>Abbreviations: CBPR, community-based participatory research; DPP, diabetes prevention program; NDPP, National Diabetes Prevention Program; RCT, randomized controlled trial; RE-AIM, Reach, Effectiveness, Adoption, Implementation, and Maintenance.</p></table-wrap-foot></table-wrap></sec><sec><title>Population characteristics</title><p>Mexican Americans were the most frequently represented subgroup across studies, followed by Puerto Ricans. Many studies reported participants as “Hispanic/Latino” without specifying their ethnic subgroup. Female participation averaged 78% (range, 65%–100%), with only 3 studies specifically studying men (<xref rid="R25" ref-type="bibr">25</xref>,<xref rid="R30" ref-type="bibr">30</xref>). Male participation ranged from 7% to 35% in mixed-sex studies, below population parity, despite Hispanic men experiencing comparable diabetes rates (<xref rid="R1" ref-type="bibr">1</xref>). Studies successfully reached high-risk populations: 64% enrolled low-income participants, 50% enrolled uninsured or Medicaid-insured participants, and 73% enrolled Spanish-speaking participants (<xref rid="R22" ref-type="bibr">22</xref>,<xref rid="R29" ref-type="bibr">29</xref>,<xref rid="R38" ref-type="bibr">38</xref>).</p><p>
+<xref rid="T3" ref-type="table">Table 3</xref> provides a summary of facilitators, barriers, and notable outcomes across all 5 RE-AIM domains.</p><table-wrap position="float" id="T3" orientation="portrait"><label>Table 3</label><caption><title>RE-AIM Domain Results Summary, Review on Implementation Processes, Barriers, and Facilitators of Culturally Tailored Diabetes Prevention Interventions in Hispanic Communities (N = 37), 2005–2025<xref rid="T3FN1" ref-type="table-fn">a</xref>
+</title></caption><table frame="hsides" rules="groups"><col width="63" span="1"/><col width="64" span="1"/><col width="165" span="1"/><col width="160" span="1"/><col width="146" span="1"/><thead><tr><th valign="top" align="left" scope="col" rowspan="1" colspan="1">RE-AIM domain</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">No. of studies reporting</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key facilitators</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Key barriers</th><th valign="bottom" align="left" scope="col" rowspan="1" colspan="1">Notable outcomes</th></tr></thead><tbody><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Reach</td><td valign="top" align="left" rowspan="1" colspan="1">18</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based recruitment via trusted venues (75%); promotora-led recruitment (52%); culturally tailored materials/messaging (68%); family-based, <italic toggle="yes">familismo</italic>-oriented recruitment (39%); CBPR approaches (25%)</td><td valign="top" align="left" rowspan="1" colspan="1">Low prediabetes awareness and fatalism (n = 12, 32%); language/health literacy barriers (n = 17, 46%); work schedule conflicts (n = 19, 51%); transportation/childcare barriers (n = 14, 38%); immigration concerns (n = 7, 19%); diabetes stigma (n = 9, 24%); gender-specific barriers for men (n = 6, 16%); digital access barriers (n = 8, 22%)</td><td valign="top" align="left" rowspan="1" colspan="1">Enrollment ranged from 18% to 67% of eligible people (median, 43%); community-based intensive engagement achieved 45% to 67% enrollment; NDPP completion was 35.5%, with lower completion among Hispanic participants</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Effectiveness</td><td valign="top" align="left" rowspan="1" colspan="1">36</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural concordance; multiple (vs single) cultural adaptation strategies; promotora-led delivery comparable to professional-led delivery; community-based settings matched or exceeded clinical settings</td><td valign="top" align="left" rowspan="1" colspan="1">Real-world effect sizes were smaller than those reported in the original DPP efficacy trial; heterogeneity in outcome reporting across studies</td><td valign="top" align="left" rowspan="1" colspan="1">Weight loss, 3.2 kg to 5.8 kg; BMI reduction, 1.1 kg/m<sup>2</sup> to 2.3 kg/m<sup>2</sup>; waist circumference reduction, 3.4 cm to 7.1 cm; HbA<sub>1C</sub> reduction, 0.2 to 0.6 percentage points; participant satisfaction, 85% to 95%; attending 9 or more of 16 NDPP sessions was associated with 2 to 3 times more weight loss</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Adoption</td><td valign="top" align="left" rowspan="1" colspan="1">27</td><td valign="top" align="left" rowspan="1" colspan="1">Mission alignment with health equity (33%); existing community relationships (43%); leadership support (22%); bilingual/bicultural staff (26%); external technical assistance (19%); funding availability (41%)</td><td valign="top" align="left" rowspan="1" colspan="1">Resource constraints/inadequate funding (37%); lack of bicultural workforce (27%); organizational readiness gaps (15%); competing priorities (19%); sustainability concerns related to time-limited grants (26%); adaptation–fidelity tensions associated with CDC recognition requirements (11%)</td><td valign="top" align="left" rowspan="1" colspan="1">Community-based organizations were the most common adopters; other adopting settings were faith-based organizations (33%), primary care clinics/FQHCs (26%), workplaces (7%), and educational settings (4%). Programs were delivered by CHWs/promotoras (52%), professional health educators (26%), or hybrid promotora–professional teams (15%).</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Implementation</td><td valign="top" align="left" rowspan="1" colspan="1">Multiple (cross-domain)</td><td valign="top" align="left" rowspan="1" colspan="1">Cultural concordance and bilingual/bicultural staff as trusted cultural brokers; community-based delivery settings; CBPR approaches supporting adaptation without compromising fidelity; flexible scheduling accommodating work, caregiving, and transportation constraints</td><td valign="top" align="left" rowspan="1" colspan="1">Limited time-bound funding constrained staffing and continuity; bicultural personnel shortages impeded scalability; digital literacy gaps challenged remote delivery; insufficient leadership buy-in within healthcare systems</td><td valign="top" align="left" rowspan="1" colspan="1">Promotora-led interventions achieved cultural acceptability and cost-effectiveness comparable to professional-led models; CBPR strengthened recruitment and adaptation</td></tr><tr><td valign="top" align="left" scope="row" rowspan="1" colspan="1">Maintenance</td><td valign="top" align="left" rowspan="1" colspan="1">1 (Primary focus); several others contributing related insights</td><td valign="top" align="left" rowspan="1" colspan="1">Integration within existing health care infrastructure; institutional ownership; reimbursement mechanisms (eg, NDPP alignment); workforce stability; family involvement, peer support, and ongoing group interaction</td><td valign="top" align="left" rowspan="1" colspan="1">Only 18% of studies reported outcomes beyond 12 months; sustainability was undermined by reliance on stand-alone, grant-funded initiatives; few studies included cost-effectiveness analyses or formal sustainability plans</td><td valign="top" align="left" rowspan="1" colspan="1">Programs integrated into primary care and community health organizations demonstrated greater continuity than externally funded stand-alone programs; NDPP reimbursement-aligned programs were more likely to be sustained</td></tr></tbody></table><table-wrap-foot><fn><p>Abbreviations: BMI, body mass index; CBPR, community-based participatory research; CDC, Centers for Disease Control and Prevention; CHW, community health worker; FQHC, federally qualified health center; HbA<sub>1c</sub>, hemoglobin A<sub>1c</sub>; NDPP, National Diabetes Prevention Program; RE-AIM, Reach, Effectiveness, Adoption, Implementation, and Maintenance. </p></fn><fn id="T3FN1"><label>a</label><p> Percentages are calculated on all 37 included sources; some sources contributed data to more than 1 domain.</p></fn></table-wrap-foot></table-wrap></sec><sec><title>Reach: participation and representativeness</title><p>Of the studies, 18 provided data relevant to the reach outcomes. Among those reporting participation rates, enrollment ranged from 18% to 67% of eligible people, with a median of 43% (<xref rid="R5" ref-type="bibr">5</xref>,<xref rid="R10" ref-type="bibr">10</xref>,<xref rid="R37" ref-type="bibr">37</xref>). A large-scale NDPP implementation study encountered challenges: only 35.5% of enrolled participants completed the core requirements, with even lower completion rates among Hispanic participants (<xref rid="R3" ref-type="bibr">3</xref>). Rural Hispanic adults faced limited access due to fewer available sites, geographic distances, and transportation issues (<xref rid="R10" ref-type="bibr">10</xref>). A community-based program using intensive engagement strategies reported higher enrollment rates, ranging from 45% to 67%, despite serving smaller eligible populations (<xref rid="R22" ref-type="bibr">22</xref>).</p><p>
+<bold>Reach facilitators.</bold> Community-based recruitment through trusted venues (churches, community centers) proved most effective (75% of studies). Promotora-led recruitment leveraged community health workers’ shared cultural backgrounds and existing trust relationships (52% of studies), achieving higher enrollment than professional recruiters (<xref rid="R22" ref-type="bibr">22</xref>). CBPR approaches were commonly associated with improved cultural appropriateness (25% of studies). Culturally tailored recruitment materials featuring Spanish language, culturally relevant imagery, and messaging emphasizing family health resonated powerfully with Hispanic adults (68% of studies) (<xref rid="R12" ref-type="bibr">12</xref>). Family-based recruitment, leveraging <italic toggle="yes">familismo</italic> values and flexible, low-barrier approaches that accommodate work schedules and reduce administrative burden, improved participation (39% of studies) (<xref rid="R13" ref-type="bibr">13</xref>,<xref rid="R15" ref-type="bibr">15</xref>,<xref rid="R33" ref-type="bibr">33</xref>).</p><p>
+<bold>Reach barriers. </bold>Low prediabetes awareness and fatalistic beliefs about diabetes undermined prevention messages (n =12 studies, 32%), with patients unaware of their prediabetes status or unfamiliar with available prevention options (<xref rid="R17" ref-type="bibr">17</xref>,<xref rid="R41" ref-type="bibr">41</xref>). Language and health literacy barriers persisted even with Spanish-language offerings, as technical verbiage intimidated prospective participants (n = 17, 46%). Work schedule conflicts affected low-income hourly workers without flexible schedules (n = 19, 51%) (<xref rid="R39" ref-type="bibr">39</xref>). Transportation and childcare barriers prevented attendance, especially in rural areas (n = 14, 38%). Immigration concerns deterred participation among undocumented immigrants and mixed-status families (n = 7, 19%). Diabetes-related stigma affected enrollment decisions (n = 9, 24%). Sex-specific barriers for Hispanic men included programs that men felt were designed for women, work inflexibility, discomfort with group settings, and cultural expectations of masculine self-sufficiency (n = 6, 16%). Digital access barriers limited the use of technology-delivered interventions among low-income participants (n = 8, 22%).</p></sec><sec><title>Effectiveness: real-world outcomes</title><p>Community-based interventions produced clinically meaningful weight loss averaging 3.2 kg to 5.8 kg, body mass index reductions of 1.1 kg/m<sup>2</sup> to 2.3 kg/m<sup>2</sup>, reductions in waist circumference of 3.4 cm to 7.1 cm, and reductions in hemoglobin A<sub>1C</sub> of 0.2 to 0.6 percentage points (<xref rid="R26" ref-type="bibr">26</xref>,<xref rid="R40" ref-type="bibr">40</xref>). These real-world effect sizes were smaller than those in the original Diabetes Prevention Program (DPP) efficacy trial but were clinically significant (<xref rid="R34" ref-type="bibr">34</xref>). Dietary and physical activity improvements were substantial (<xref rid="R21" ref-type="bibr">21</xref>), with participants reporting sustained adoption of healthier practices culturally adapted to Hispanic preferences, including remotely delivered plant-based culinary programs that demonstrated feasibility and cultural acceptability among Hispanic adults (<xref rid="R19" ref-type="bibr">19</xref>,<xref rid="R42" ref-type="bibr">42</xref>). Participant satisfaction ratings were high (85%–95%) (<xref rid="R36" ref-type="bibr">36</xref>).</p><p>
+<bold>Implementation context effects. </bold>A community-based setting achieved outcomes comparable to or exceeding clinical settings while achieving higher levels of engagement (<xref rid="R26" ref-type="bibr">26</xref>). A promotora-led intervention reached results comparable to professional-led interventions while improving cultural acceptability and cost-effectiveness (<xref rid="R22" ref-type="bibr">22</xref>). Per NDPP data, dose–response relationships underscored retention’s importance: participants completing 9 or more of 16 NDPP sessions achieved 2 to 3 times more weight loss than those attending fewer sessions (<xref rid="R3" ref-type="bibr">3</xref>). Interventions using multiple cultural adaptation strategies achieved superior outcomes compared with single-strategy adaptations (<xref rid="R31" ref-type="bibr">31</xref>,<xref rid="R40" ref-type="bibr">40</xref>).</p></sec><sec><title>Adoption: organizational settings and delivery personnel</title><p>Twenty-seven studies provided data on organizational adoption. Community-based organizations were the most common adopters, offering trusted venues and cultural concordance, although resource constraints were typical. Faith-based organizations (33%) successfully adopted programs by leveraging social networks and trusted religious leaders but faced challenges with volunteer-dependent delivery. Primary care clinics and federally qualified health centers (26%) integrated programs but faced capacity constraints and competing priorities (<xref rid="R11" ref-type="bibr">11</xref>,<xref rid="R28" ref-type="bibr">28</xref>). Workplace (7%) and educational settings (4%) showed promise but faced sustainability challenges,</p><p>Delivery personnel varied across studies: community health workers/promotoras (52%) brought shared cultural backgrounds and community trust but faced recruitment challenges and limited career pathways; professional health educators (26%) provided clinical expertise but with limited bilingual/bicultural availability; hybrid models (15%), which partnered promotoras with professionals, optimized cultural responsiveness and clinical quality.</p><p>
+<bold>Adoption facilitators.</bold> Mission alignment with health equity (33% of studies), existing community relationships (43%), leadership support (22%), bilingual/bicultural staff characteristics (26%), external technical assistance (19%), and funding availability (41%) facilitated organizational adoption.</p><p>
+<bold>Adoption barriers.</bold> Resource constraints, including limited staff capacity and inadequate funding (37%), lack of a bicultural workforce (27%), organizational readiness gaps (15%), competing priorities (19%), sustainability concerns about time-limited grants (26%), and adaptation-fidelity tensions related to Centers for Disease Control and Prevention recognition requirements (11%), impeded adoption.</p></sec><sec><title>Implementation</title><p>Implementation success across studies was linked to cultural concordance and to predominantly bilingual/bicultural staff serving as trusted cultural brokers (<xref rid="R22" ref-type="bibr">22</xref>). One program delivered in trusted community settings reduced structural barriers and increased acceptability (<xref rid="R35" ref-type="bibr">35</xref>). CBPR approaches strengthened recruitment and supported adaptation without compromising core components (<xref rid="R31" ref-type="bibr">31</xref>). Flexibility accommodating work schedules, caregiving responsibilities, and transportation constraints improved attendance and retention (<xref rid="R14" ref-type="bibr">14</xref>).</p><p>Implementation barriers identified across studies included limited time-bound funding, which constrained staffing and continuity; bicultural personnel shortages, which impeded scalability; digital literacy gaps, which challenged remotely delivered interventions (<xref rid="R18" ref-type="bibr">18</xref>); and insufficient leadership buy-in, which complicated implementation in health care systems (<xref rid="R2" ref-type="bibr">2</xref>,<xref rid="R24" ref-type="bibr">24</xref>).</p></sec><sec><title>Maintenance</title><p>Maintenance was the least consistently examined domain, with only 1 analytical study (<xref rid="R40" ref-type="bibr">40</xref>) clearly treating it as a primary focus, although several others provided maintenance-related insights. Only 18% of studies reported outcomes beyond 12 months. Sustainability was closely linked to integration within existing health care infrastructures rather than to stand-alone, grant-funded initiatives (<xref rid="R2" ref-type="bibr">2</xref>). Programs integrated into primary care or community health organizations demonstrated greater continuity than those dependent on short-term external funding.</p><p>At the individual level, sustained behavior change was supported by family involvement, peer support, and ongoing group interaction (<xref rid="R20" ref-type="bibr">20</xref>,<xref rid="R23" ref-type="bibr">23</xref>). Institutional ownership, reimbursement mechanisms, and workforce stability facilitated organizational sustainability. Programs aligned with NDPP reimbursement pathways were more likely to persist (<xref rid="R40" ref-type="bibr">40</xref>). Few studies reported cost-effectiveness analyses or formal sustainability plans, limiting assessment of long-term feasibility (<xref rid="R40" ref-type="bibr">40</xref>).</p></sec></sec><sec sec-type="discussion"><title>Discussion</title><p>This integrative review of 37 studies showed that culturally tailored diabetes prevention interventions for Hispanic adults are effective at reducing diabetes risk; however, their translation into sustained real-world practice is uneven. Applying the RE-AIM framework showed that, while reach and effectiveness are well documented, adoption, implementation, and maintenance lag, limiting population-level impact.</p><p>Interventions grounded in cultural concordance, community partnerships, and flexible delivery showed stronger implementation outcomes than clinic-based or technology-driven models alone (<xref rid="R16" ref-type="bibr">16</xref>,<xref rid="R35" ref-type="bibr">35</xref>). Promotora-led and family-centered approaches effectively fostered trust, relevance, and engagement, underscoring the importance of relational and culturally embedded strategies (<xref rid="R43" ref-type="bibr">43</xref>). However, persistent gaps, including male underrepresentation, workforce shortages, and sustainability limitations, underscore the need for intentional implementation planning that addresses structural barriers alongside intervention design.</p><p>The persistent gap between reach/effectiveness and the downstream domains of adoption, implementation, and maintenance reflects well-documented patterns in implementation science; interventions that demonstrate efficacy under controlled conditions frequently encounter structural, organizational, and resource barriers that impede real-world translation. Community-based organizations, while culturally aligned, frequently lack the infrastructure, reimbursement mechanisms, and workforce stability to sustain programming beyond initial grant periods, a phenomenon consistent with the implementation outcomes framework by Proctor et al, which identifies sustainability as the most distal and difficult-to-achieve implementation outcome (<xref rid="R44" ref-type="bibr">44</xref>).</p><p>Moreover, community partnerships improve implementation outcomes by reducing the structural distance between intervention design and the delivery context, facilitating real-time adaptation without compromising core components, a process that Glasgow et al describe as “fit” within the RE-AIM framework (<xref rid="R7" ref-type="bibr">7</xref>). Flexible delivery accommodates the lived realities of low-income, hourly-wage, and caregiving populations for whom rigid scheduling constitutes a participation barrier independent of intervention quality (<xref rid="R2" ref-type="bibr">2</xref>).</p><p>Promotora-led models are effective because promotoras serve as cultural and epistemological agents, people who share the participants’ language, cultural frameworks, and social contexts and who, therefore, communicate health information through culturally resonant meaning systems (<xref rid="R22" ref-type="bibr">22</xref>). Family-centered approaches leverage <italic toggle="yes">familismo</italic>, a core Hispanic cultural value emphasizing collective family identity and interdependence, thereby transforming behavior change from an individual responsibility into a shared family commitment, a reframing that reduces stigma and increases social accountability (<xref rid="R44" ref-type="bibr">44</xref>). The qualitative review by Sanders Thompson et al similarly identified culturally grounded theoretical frameworks as essential to intervention engagement and retention among Hispanic adults (<xref rid="R43" ref-type="bibr">43</xref>).</p><sec><title>Implications for public health practice</title><p>Translating evidence-based diabetes prevention into sustainable community practice requires strategic implementation that addresses multilevel barriers (<xref rid="R27" ref-type="bibr">27</xref>). Community-based organizations demonstrated strong cultural alignment and trust but faced resource constraints that threatened continuity. Health care and public health workforces are well positioned to operationalize culturally tailored prevention strategies through partnerships with trusted community organizations, including faith-based settings (<xref rid="R45" ref-type="bibr">45</xref>), flexible delivery models that reduce structural barriers to participation, and the integration of cultural humility and language concordance into service delivery.</p><p>Addressing upstream factors, including stigma, gender norms, health literacy, and social determinants, is essential to improving reach and engagement. Persistent underrepresentation of Hispanic men across studies underscores the need for targeted outreach, including workplace-based programs, male-specific messaging, and interventions that address cultural expectations of masculine self-sufficiency. Rural communities face compounded access barriers related to geographic distance, transportation, and limited program availability, necessitating deliberate strategies such as telehealth adaptation, mobile delivery, and regional coordination.</p><p>The success of promotora-led models underscores the value of leveraging community health workers’ shared cultural backgrounds, existing trust relationships, and community embeddedness. However, workforce development must address recruitment challenges, limited career pathways, and the need for ongoing training and support. Hybrid models that pair community health workers with professional health educators optimize both cultural responsiveness and clinical quality while expanding workforce capacity.</p></sec><sec><title>Implications for policy and systems</title><p>Sustainable diabetes prevention requires structural support that extends beyond time-limited grant funding. Policy priorities include reimbursement for community health workers and promotoras, investment in bicultural workforce development, and incentives for health care–community partnerships (<xref rid="R1" ref-type="bibr">1</xref>,<xref rid="R2" ref-type="bibr">2</xref>). Without policy alignment, culturally tailored interventions risk remaining fragmented, short-term, and grant-dependent rather than embedded in health care and public health systems.</p><p>Integration into existing health care infrastructures demonstrated greater continuity than stand-alone initiatives. Programs aligned with NDPP reimbursement pathways were more likely to persist (<xref rid="R40" ref-type="bibr">40</xref>). Policy support for prevention services, workforce development, and health care–community integration is essential to achieving equitable access and sustained impact. Policies that address social determinants of health, which include immigration concerns, transportation barriers, childcare access, and inflexible work schedules, can reduce structural barriers that limit participation among populations at high risk of poor health outcomes.</p></sec><sec><title>Implications for the workforce</title><p>Implementation success depends on a culturally concordant, well-trained, and sustainably employed workforce. Findings from studies underline the need to equip public health and health care professionals with competencies in cultural adaptation, community-based participatory approaches, and implementation science frameworks. Educational programs should emphasize partnership development, health equity advocacy, and systems thinking to address multilevel barriers to diabetes prevention.</p><p>Public health workers, particularly those in community and public health settings, play essential roles in bridging evidence, culture, and community context. Their population-focused lens helps identify groups requiring targeted outreach, and their competencies in cultural humility, trust-building, and addressing social determinants position them to lead implementation efforts. However, successful workforce development extends beyond individual competencies to include career pathways for community health workers, continuing education and technical assistance, and organizational support for implementation fidelity and adaptation (<xref rid="R2" ref-type="bibr">2</xref>).</p><p>Integrating RE-AIM and similar implementation frameworks into workforce development strengthens the capacity to translate evidence-based interventions into equitable, sustainable community practice. Workforce planning must address bilingual/bicultural personnel shortages, which have emerged as a persistent implementation barrier to scalability and adoption across diverse settings (<xref rid="R24" ref-type="bibr">24</xref>).</p></sec><sec><title>Recommendations for future research</title><p>Research priorities that emerged from the synthesis of 37 studies include comparative implementation trials that identify which strategies work best in specific contexts (<xref rid="R45" ref-type="bibr">45</xref>), long-term maintenance studies extending beyond 12 months, cost-effectiveness analyses to inform sustainability decisions, tailored strategies to engage Hispanic men and underrepresented subgroups, and hybrid effectiveness–implementation designs that advance equitable, scalable prevention (<xref rid="R27" ref-type="bibr">27</xref>,<xref rid="R40" ref-type="bibr">40</xref>). </p><p>Inconsistent reporting of implementation outcomes, predominantly in the adoption and maintenance domains, limits evidence synthesis and cross-study comparisons. Future research should systematically measure and report RE-AIM outcomes using standardized metrics to strengthen the evidence base for implementation decision-making. Research examining workforce contributions to diabetes prevention implementation would inform workforce planning and educational preparation.</p></sec><sec><title>Limitations</title><p>Although comprehensive, the review had several limitations. These articles were limited to English-language studies conducted in the US, potentially excluding relevant international perspectives. The variability in study designs, intervention components, and outcome reporting across the 37 studies limited direct comparisons. Implementation outcomes were inconsistently reported, particularly in the adoption and maintenance domains, with only 2 studies examining maintenance beyond 12 months. The inclusion of study protocols and reviews alongside empirical studies broadened the implementation evidence but means that not all sources contributed outcome data; effectiveness findings are drawn from the empirical studies only.</p><p>Despite an equity focus, some studies may have excluded structurally marginalized people, including people who are undocumented or those with unstable housing. Persistent male underrepresentation limits generalizability to Hispanic men. Furthermore, quality appraisal and data extraction were conducted by a single reviewer, which is a methodological limitation. Although standardized Johns Hopkins Evidence-Based Practice criteria were applied consistently and the reviewer has expertise in diabetes and implementation science, the absence of a second independent appraiser increases the risk of bias and limits the confirmability of quality ratings. Future reviews should incorporate dual reviewers and inter-rater reliability calculations to strengthen methodological rigor.</p></sec><sec><title>Conclusion</title><p>This integrative review demonstrates that culturally tailored diabetes prevention interventions for Hispanic adults are effective, acceptable, and culturally resonant. Yet, their real-world impact is limited by implementation and sustainability challenges. The application of the RE-AIM framework to analyze 37 primary research studies indicated gaps beyond effectiveness, particularly in adoption, implementation, and maintenance, which hinders equitable benefits at the population level.</p><p>Evidence from studies supports cultural concordance, community-based delivery, promotora models, and family-centered approaches as foundational to successful diabetes prevention in Hispanic populations. However, persistent barriers that include workforce limitations, funding instability, male underrepresentation, and limited maintenance data highlight the need for intentional implementation planning and sustainability-focused research.</p><p>Advancing equitable diabetes prevention requires coordinated efforts across practice, education, research, and policy to ensure that interventions are culturally tailored, accessible, scalable, and sustainable. Addressing structural inequities through workforce development, sustainable funding mechanisms, and health care–community partnerships is essential to translating evidence into population-level impact.</p></sec></sec></body><back><ack><title>Acknowledgments</title><p>The author thanks the PhD faculty at Texas Woman’s University for their mentorship in nursing scholarship, as well as the colleagues and mentors who provided guidance and support during the development of this integrative review.</p><p>The author declares no potential conflicts of interest with respect to the research, authorship, and publication of this article. The author received no external financial support for the research, authorship, or publication of this article. This research received no specific grant from any funding agency in the public, commercial, or nonprofit sectors. No copyrighted material, surveys, instruments, or tools were used in the research described in this article. This integrative review analyzed published literature and did not involve human participants. Ethical approval was not required. Data extraction forms and analysis materials are available from the corresponding author upon reasonable request.</p></ack><fn-group><fn><p>The opinions expressed by authors contributing to this journal do not necessarily reflect the opinions of the U.S. Department of Health and Human Services, the Public Health Service, the Centers for Disease Control and Prevention, or the authors' affiliated institutions.</p></fn><fn><p>
+<italic toggle="yes">Suggested citation for this article:</italic> Nguyen R. Implementing Culturally Tailored Diabetes Prevention in Hispanic Communities: An Integrative Review Using the RE-AIM Framework. Prev Chronic Dis 2026;23:260050. DOI: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://doi.org/10.5888/pcd23.260050" ext-link-type="uri">https://doi.org/10.5888/pcd23.260050</ext-link>.</p></fn></fn-group><ref-list><title>References</title><ref id="R1"><label>1. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Joseph</surname>
+<given-names>JJ</given-names>
+</string-name>. <article-title>Advancing equity in diabetes prevention, treatment, and outcomes</article-title>. <source>
+<italic toggle="yes">Endocrinol Metab Clin North Am.</italic>
+</source>
+<year>2023</year>;<volume>52</volume>(<issue>4</issue>):<fpage>559</fpage>–<lpage>572</lpage>. <pub-id pub-id-type="doi">10.1016/j.ecl.2023.05.001</pub-id>
+<pub-id pub-id-type="pmid">37865473</pub-id>
+</mixed-citation></ref><ref id="R2"><label>2. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Burd</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gruss</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Albright</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zina</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schumacher</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alley</surname>
+<given-names>D</given-names>
+</string-name>. <article-title>Translating knowledge into action to prevent type 2 diabetes: Medicare expansion of the National Diabetes Prevention Program lifestyle intervention</article-title>. <source>
+<italic toggle="yes">Milbank Q.</italic>
+</source>
+<year>2020</year>;<volume>98</volume>(<issue>1</issue>):<fpage>172</fpage>–<lpage>196</lpage>. <pub-id pub-id-type="doi">10.1111/1468-0009.12443</pub-id>
+<pub-id pub-id-type="pmid">31994260</pub-id>
+<pub-id pub-id-type="pmcid">PMC7077780</pub-id></mixed-citation></ref><ref id="R3"><label>3. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Cannon</surname>
+<given-names>MJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Masalovich</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ng</surname>
+<given-names>BP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Soler</surname>
+<given-names>RE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jabrah</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ely</surname>
+<given-names>EK</given-names>
+</string-name>, <etal/>. <article-title>Retention among participants in the National Diabetes Prevention Program lifestyle change program, 2012–2017</article-title>. <source>
+<italic toggle="yes">Diabetes Care.</italic>
+</source>
+<year>2020</year>;<volume>43</volume>(<issue>9</issue>):<fpage>2042</fpage>–<lpage>2049</lpage>. <pub-id pub-id-type="doi">10.2337/dc19-2366</pub-id>
+<pub-id pub-id-type="pmid">32616617</pub-id>
+<pub-id pub-id-type="pmcid">PMC11000538</pub-id></mixed-citation></ref><ref id="R4"><label>4. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Gutierrez Chavez</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Parsons</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gutner</surname>
+<given-names>CA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Asnaani</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Baucom</surname>
+<given-names>KJW</given-names>
+</string-name>. <article-title>Investigating the delivery of the National Diabetes Prevention Program to Latines: coaches’ perspectives</article-title>. <source>
+<italic toggle="yes">Transl Behav Med.</italic>
+</source>
+<year>2025</year>;<volume>15</volume>(<issue>1</issue>):<elocation-id>ibaf024</elocation-id>. <pub-id pub-id-type="doi">10.1093/tbm/ibaf024</pub-id>
+<pub-id pub-id-type="pmid">40539602</pub-id>
+<pub-id pub-id-type="pmcid">PMC12204697</pub-id></mixed-citation></ref><ref id="R5"><label>5. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Johnston</surname>
+<given-names>CE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>MacPherson</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jung</surname>
+<given-names>ME</given-names>
+</string-name>. <article-title>Are diabetes prevention programs reaching those most at risk? A scoping review</article-title>. <source>
+<italic toggle="yes">Can J Diabetes.</italic>
+</source>
+<year>2025</year>;<volume>49</volume>(<issue>2</issue>):<fpage>104</fpage>–<lpage>113.e1</lpage>. <pub-id pub-id-type="doi">10.1016/j.jcjd.2024.11.006</pub-id>
+<pub-id pub-id-type="pmid">39617265</pub-id>
+</mixed-citation></ref><ref id="R6"><label>6. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Dineen</surname>
+<given-names>TE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bean</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jung</surname>
+<given-names>ME</given-names>
+</string-name>. <article-title>Implementation of a diabetes prevention program within two community sites: a qualitative assessment</article-title>. <source>
+<italic toggle="yes">Implement Sci Commun.</italic>
+</source>
+<year>2022</year>;<volume>3</volume>(<issue>1</issue>):<fpage>11</fpage>. <pub-id pub-id-type="doi">10.1186/s43058-022-00258-6</pub-id>
+<pub-id pub-id-type="pmid">35123582</pub-id>
+<pub-id pub-id-type="pmcid">PMC8817168</pub-id></mixed-citation></ref><ref id="R7"><label>7. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Glasgow</surname>
+<given-names>RE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harden</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaglio</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rabin</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Smith</surname>
+<given-names>ML</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Porter</surname>
+<given-names>GC</given-names>
+</string-name>, <etal/>. <article-title>RE-AIM planning and evaluation framework: adapting to new science and practice with a 20-year review</article-title>. <source>
+<italic toggle="yes">Front Public Health.</italic>
+</source>
+<year>2019</year>;<volume>7</volume>:<fpage>64</fpage>. <pub-id pub-id-type="doi">10.3389/fpubh.2019.00064</pub-id>
+<pub-id pub-id-type="pmid">30984733</pub-id>
+<pub-id pub-id-type="pmcid">PMC6450067</pub-id></mixed-citation></ref><ref id="R8"><label>8. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>McCurley</surname>
+<given-names>JL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gutierrez</surname>
+<given-names>AP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gallo</surname>
+<given-names>LC</given-names>
+</string-name>. <article-title>Diabetes prevention in U.S. Hispanic adults: a systematic review of culturally tailored interventions</article-title>. <source>
+<italic toggle="yes">Am J Prev Med.</italic>
+</source>
+<year>2017</year>;<volume>52</volume>(<issue>4</issue>):<fpage>519</fpage>–<lpage>529</lpage>. <pub-id pub-id-type="doi">10.1016/j.amepre.2016.10.028</pub-id>
+<pub-id pub-id-type="pmid">27989451</pub-id>
+<pub-id pub-id-type="pmcid">PMC5362335</pub-id></mixed-citation></ref><ref id="R9"><label>9. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Whittemore</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Knafl</surname>
+<given-names>K</given-names>
+</string-name>. <article-title>The integrative review: updated methodology</article-title>. <source>
+<italic toggle="yes">J Adv Nurs.</italic>
+</source>
+<year>2005</year>;<volume>52</volume>(<issue>5</issue>):<fpage>546</fpage>–<lpage>553</lpage>. <pub-id pub-id-type="doi">10.1111/j.1365-2648.2005.03621.x</pub-id>
+<pub-id pub-id-type="pmid">16268861</pub-id>
+</mixed-citation></ref><ref id="R10"><label>10. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Ariel-Donges</surname>
+<given-names>AH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gordon</surname>
+<given-names>EL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dixon</surname>
+<given-names>BN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eastman</surname>
+<given-names>AJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bauman</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ross</surname>
+<given-names>KM</given-names>
+</string-name>, <etal/>. <article-title>Rural/urban disparities in access to the National Diabetes Prevention Program</article-title>. <source>
+<italic toggle="yes">Transl Behav Med.</italic>
+</source>
+<year>2020</year>;<volume>10</volume>(<issue>6</issue>):<fpage>1554</fpage>–<lpage>1558</lpage>.<pub-id pub-id-type="pmid">31228199</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/tbm/ibz098</pub-id><pub-id pub-id-type="pmcid">PMC7796706</pub-id></mixed-citation></ref><ref id="R11"><label>11. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Balan</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gugerty</surname>
+<given-names>MC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shreve</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ayyagari</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brady</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Williams</surname>
+<given-names>J</given-names>
+</string-name>, <etal/>. <article-title>Advancing equity in diabetes prevention for both Black and Hispanic women: an executive summary of lessons learned and action steps</article-title>. <source>
+<italic toggle="yes">AJPM Focus.</italic>
+</source>
+<year>2025</year>;<volume>4</volume>(<issue>2</issue>):<elocation-id>100314</elocation-id>. <pub-id pub-id-type="doi">10.1016/j.focus.2025.100314</pub-id>
+<pub-id pub-id-type="pmid">40124257</pub-id>
+<pub-id pub-id-type="pmcid">PMC11928944</pub-id></mixed-citation></ref><ref id="R12"><label>12. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Brown</surname>
+<given-names>SA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Perkison</surname>
+<given-names>WB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>García</surname>
+<given-names>AA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cuevas</surname>
+<given-names>HE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Velasquez</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Winter</surname>
+<given-names>MA</given-names>
+</string-name>, <etal/>. <article-title>The Starr County Border Health Initiative: focus groups on diabetes prevention in Mexican Americans</article-title>. <source>
+<italic toggle="yes">Diabetes Educ.</italic>
+</source>
+<year>2018</year>;<volume>44</volume>(<issue>3</issue>):<fpage>293</fpage>–<lpage>306</lpage>. <pub-id pub-id-type="doi">10.1177/0145721718770143</pub-id>
+<pub-id pub-id-type="pmid">29644932</pub-id>
+<pub-id pub-id-type="pmcid">PMC6349423</pub-id></mixed-citation></ref><ref id="R13"><label>13. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Cranston</surname>
+<given-names>KD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>MacPherson</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sim</surname>
+<given-names>JAP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jung</surname>
+<given-names>ME</given-names>
+</string-name>. <article-title>Small steps towards an inclusive diabetes prevention program: how small steps for big changes is improving program equity and inclusion</article-title>. <source>
+<italic toggle="yes">Community Health Equity Res Policy.</italic>
+</source>
+<year>2025</year>;<volume>45</volume>(<issue>3</issue>):<fpage>227</fpage>–<lpage>236</lpage>. <pub-id pub-id-type="doi">10.1177/2752535X231189932</pub-id>
+<pub-id pub-id-type="pmid">37478867</pub-id>
+</mixed-citation></ref><ref id="R14"><label>14. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Fontil</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McDermott</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tieu</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rios</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gibson</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Castro Sweet</surname>
+<given-names>C</given-names>
+</string-name>, <etal/>. <article-title>Adaptation and feasibility study of a digital health program to prevent diabetes among low-income patients: results from a partnership between a digital health company and an academic research team</article-title>. <source>
+<italic toggle="yes">J Diabetes Res.</italic>
+</source>
+<year>2016</year>;<volume>2016</volume>:<elocation-id>8472391</elocation-id>. <pub-id pub-id-type="doi">10.1155/2016/8472391</pub-id>
+<pub-id pub-id-type="pmid">27868070</pub-id>
+<pub-id pub-id-type="pmcid">PMC5102733</pub-id></mixed-citation></ref><ref id="R15"><label>15. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Franklin</surname>
+<given-names>BE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Meulenberg</surname>
+<given-names>BL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Beaulieu</surname>
+<given-names>EZ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cisneros-Macias</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cao</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Carbajal-Salisbury</surname>
+<given-names>S</given-names>
+</string-name>, <etal/>. <article-title>“PrevenganT2,” a culturally responsive family-based diabetes prevention intervention for Hispanic or Latino adults at high risk for type 2 diabetes</article-title>. <source>
+<italic toggle="yes">JMIR Res Protoc.</italic>
+</source>
+<year>2025</year>;<volume>14</volume>:<elocation-id>e66317</elocation-id>. <pub-id pub-id-type="doi">10.2196/66317</pub-id>
+<pub-id pub-id-type="pmid">40811792</pub-id>
+<pub-id pub-id-type="pmcid">PMC12395107</pub-id></mixed-citation></ref><ref id="R16"><label>16. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Horowitz</surname>
+<given-names>CR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eckhardt</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Talavera</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goytia</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lorig</surname>
+<given-names>K</given-names>
+</string-name>. <article-title>Effectively translating diabetes prevention: a successful model in a historically underserved community</article-title>. <source>
+<italic toggle="yes">Transl Behav Med.</italic>
+</source>
+<year>2011</year>;<volume>1</volume>(<issue>3</issue>):<fpage>443</fpage>–<lpage>452</lpage>. <pub-id pub-id-type="doi">10.1007/s13142-011-0067-6</pub-id>
+<pub-id pub-id-type="pmid">22189897</pub-id>
+<pub-id pub-id-type="pmcid">PMC3242468</pub-id></mixed-citation></ref><ref id="R17"><label>17. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Joiner</surname>
+<given-names>KL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Adams</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Minehan</surname>
+<given-names>EB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>O’Brien</surname>
+<given-names>MJ</given-names>
+</string-name>. <article-title>Perceptions and experiences of developing prediabetes awareness and participating in the National Diabetes Prevention Program among Hispanic US adults: qualitative study</article-title>. <source>
+<italic toggle="yes">JMIR Form Res.</italic>
+</source>
+<year>2025</year>;<volume>9</volume>:<elocation-id>e66964</elocation-id>. <pub-id pub-id-type="doi">10.2196/66964</pub-id>
+<pub-id pub-id-type="pmid">39945459</pub-id>
+<pub-id pub-id-type="pmcid">PMC11835594</pub-id></mixed-citation></ref><ref id="R18"><label>18. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Kim</surname>
+<given-names>SE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Castro Sweet</surname>
+<given-names>CM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gibson</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Madero</surname>
+<given-names>EN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rubino</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morrison</surname>
+<given-names>J</given-names>
+</string-name>, <etal/>. <article-title>Evaluation of a digital diabetes prevention program adapted for the Medicaid population: study design and methods for a non-randomized, controlled trial</article-title>. <source>
+<italic toggle="yes">Contemp Clin Trials Commun.</italic>
+</source>
+<year>2018</year>;<volume>10</volume>:<fpage>161</fpage>–<lpage>168</lpage>. <pub-id pub-id-type="doi">10.1016/j.conctc.2018.05.007</pub-id>
+<pub-id pub-id-type="pmid">30035241</pub-id>
+<pub-id pub-id-type="pmcid">PMC6052649</pub-id></mixed-citation></ref><ref id="R19"><label>19. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Koh</surname>
+<given-names>LM</given-names>
+</string-name>. <article-title>Culturally tailoring plant-based nutrition interventions for Hispanic/Latino adults at risk for or with type 2 diabetes: an integrative review</article-title>. <source>
+<italic toggle="yes">Hisp Health Care Int.</italic>
+</source>
+<year>2023</year>;<volume>21</volume>(<issue>2</issue>):<fpage>89</fpage>–<lpage>103</lpage>. <pub-id pub-id-type="doi">10.1177/15404153221085696</pub-id>
+<pub-id pub-id-type="pmid">35257611</pub-id>
+<pub-id pub-id-type="pmcid">PMC11600662</pub-id></mixed-citation></ref><ref id="R20"><label>20. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Ling</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zambrana</surname>
+<given-names>RE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Echeverria</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>López</surname>
+<given-names>L</given-names>
+</string-name>. <article-title>Peer support to enhance type 2 diabetes prevention among African American and Latino adults</article-title>. <source>
+<italic toggle="yes">Endocrinol Metab Clin North Am.</italic>
+</source>
+<year>2023</year>;<volume>52</volume>(<issue>4</issue>):<fpage>573</fpage>–<lpage>583</lpage>. <pub-id pub-id-type="doi">10.1016/j.ecl.2023.05.012</pub-id>
+<pub-id pub-id-type="pmid">37865474</pub-id>
+</mixed-citation></ref><ref id="R21"><label>21. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Loya</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garcia</surname>
+<given-names>DO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Maldonado</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Villavicencio</surname>
+<given-names>E</given-names>
+</string-name>. <article-title>A culturally tailored physical activity intervention for Hispanic adults living with type 2 diabetes: pre–post pilot feasibility study</article-title>. <source>
+<italic toggle="yes">JMIR Diabetes.</italic>
+</source>
+<year>2025</year>;<volume>10</volume>:<elocation-id>e62876</elocation-id>. <pub-id pub-id-type="doi">10.2196/62876</pub-id>
+<pub-id pub-id-type="pmid">40493665</pub-id>
+<pub-id pub-id-type="pmcid">PMC12173091</pub-id></mixed-citation></ref><ref id="R22"><label>22. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>McCurley</surname>
+<given-names>JL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fortmann</surname>
+<given-names>AL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gutierrez</surname>
+<given-names>AP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gonzalez</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Euyoque</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clark</surname>
+<given-names>T</given-names>
+</string-name>, <etal/>. <article-title>Pilot test of a culturally appropriate diabetes prevention intervention for at-risk Latinos: Nuevo Amanecer-II</article-title>. <source>
+<italic toggle="yes">Diabetes Educ.</italic>
+</source>
+<year>2017</year>;<volume>43</volume>(<issue>6</issue>):<fpage>631</fpage>–<lpage>640</lpage>. <pub-id pub-id-type="doi">10.1177/0145721717738020</pub-id>
+<pub-id pub-id-type="pmid">29059040</pub-id>
+<pub-id pub-id-type="pmcid">PMC5849058</pub-id></mixed-citation></ref><ref id="R23"><label>23. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>McEwen</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pasvogel</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gallegos</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barrera</surname>
+<given-names>L</given-names>
+</string-name>. <article-title>Type 2 diabetes self-management social support intervention at the U.S.–Mexico border</article-title>. <source>
+<italic toggle="yes">Public Health Nurs.</italic>
+</source>
+<year>2010</year>;<volume>27</volume>(<issue>4</issue>):<fpage>310</fpage>–<lpage>319</lpage>. <pub-id pub-id-type="doi">10.1111/j.1525-1446.2010.00860.x</pub-id>
+<pub-id pub-id-type="pmid">20626831</pub-id>
+<pub-id pub-id-type="pmcid">PMC2917267</pub-id></mixed-citation></ref><ref id="R24"><label>24. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Meulenberg</surname>
+<given-names>BL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kim</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Diaz</surname>
+<given-names>JE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gutierrez Chavez</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Asnaani</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gutner</surname>
+<given-names>C</given-names>
+</string-name>, <etal/>. <article-title>Lifestyle coach perceptions of barriers and facilitators to participation and lifestyle change among Black and Latinx National Diabetes Prevention Program participants</article-title>. <source>
+<italic toggle="yes">Am J Health Educ.</italic>
+</source>
+<year>2025</year>;<volume>56</volume>(<issue>5</issue>):<fpage>423</fpage>–<lpage>437</lpage>. <pub-id pub-id-type="doi">10.1080/19325037.2024.2421541</pub-id>
+<pub-id pub-id-type="pmid">41019360</pub-id>
+<pub-id pub-id-type="pmcid">PMC12463402</pub-id></mixed-citation></ref><ref id="R25"><label>25. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Miranda</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sánchez</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garcia</surname>
+<given-names>DO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gonzalez</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guevara</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garcia</surname>
+<given-names>P</given-names>
+</string-name>, <etal/>. <article-title>Deciphering dichos for nutrition and health discussion: a qualitative study among men of Mexican origin with or at-risk of type 2 diabetes</article-title>. <source>
+<italic toggle="yes">J Nutr Educ Behav.</italic>
+</source>
+<year>2025</year>;<volume>57</volume>(<issue>1</issue>):<fpage>18</fpage>–<lpage>28</lpage>. <pub-id pub-id-type="doi">10.1016/j.jneb.2024.09.003</pub-id>
+<pub-id pub-id-type="pmid">39425723</pub-id>
+</mixed-citation></ref><ref id="R26"><label>26. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Ockene</surname>
+<given-names>IS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tellez</surname>
+<given-names>TL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rosal</surname>
+<given-names>MC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reed</surname>
+<given-names>GW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mordes</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Merriam</surname>
+<given-names>PA</given-names>
+</string-name>, <etal/>. <article-title>Outcomes of a Latino community-based intervention for the prevention of diabetes: the Lawrence Latino Diabetes Prevention Project</article-title>. <source>
+<italic toggle="yes">Am J Public Health.</italic>
+</source>
+<year>2012</year>;<volume>102</volume>(<issue>2</issue>):<fpage>336</fpage>–<lpage>342</lpage>. <pub-id pub-id-type="doi">10.2105/AJPH.2011.300357</pub-id>
+<pub-id pub-id-type="pmid">22390448</pub-id>
+<pub-id pub-id-type="pmcid">PMC3483988</pub-id></mixed-citation></ref><ref id="R27"><label>27. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Patel</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kornas</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gerstle</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Diemert</surname>
+<given-names>LM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rosella</surname>
+<given-names>LC</given-names>
+</string-name>. <article-title>Multilevel diabetes prevention interventions to address population inequities in diabetes risk: scoping review</article-title>. <source>
+<italic toggle="yes">JMIR Public Health Surveill.</italic>
+</source>
+<year>2025</year>;<volume>11</volume>:<elocation-id>e70267</elocation-id>. <pub-id pub-id-type="doi">10.2196/70267</pub-id>
+<pub-id pub-id-type="pmid">40854300</pub-id>
+<pub-id pub-id-type="pmcid">PMC12377877</pub-id></mixed-citation></ref><ref id="R28"><label>28. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Risica</surname>
+<given-names>PM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McCarthy</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barry</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oliverio</surname>
+<given-names>SP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>De Groot</surname>
+<given-names>AS</given-names>
+</string-name>. <article-title>Community clinic-based lifestyle change for prevention of metabolic syndrome: rationale, design and methods of the ‘Vida Sana/Healthy Life’ program</article-title>. <source>
+<italic toggle="yes">Contemp Clin Trials Commun.</italic>
+</source>
+<year>2018</year>;<volume>12</volume>:<fpage>123</fpage>–<lpage>128</lpage>. <pub-id pub-id-type="doi">10.1016/j.conctc.2018.10.002</pub-id>
+<pub-id pub-id-type="pmid">30417157</pub-id>
+<pub-id pub-id-type="pmcid">PMC6218840</pub-id></mixed-citation></ref><ref id="R29"><label>29. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Rosas</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lv</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiao</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lewis</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zavella</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>MK</given-names>
+</string-name>, <etal/>. <article-title>Evaluation of a culturally-adapted lifestyle intervention to treat elevated cardiometabolic risk of Latino adults in primary care (Vida Sana): a randomized controlled trial</article-title>. <source>
+<italic toggle="yes">Contemp Clin Trials.</italic>
+</source>
+<year>2016</year>;<volume>48</volume>:<fpage>30</fpage>–<lpage>40</lpage>. <pub-id pub-id-type="doi">10.1016/j.cct.2016.03.003</pub-id>
+<pub-id pub-id-type="pmid">26995280</pub-id>
+<pub-id pub-id-type="pmcid">PMC4886337</pub-id></mixed-citation></ref><ref id="R30"><label>30. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Rosas</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lv</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Azar</surname>
+<given-names>KM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiao</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hooker</surname>
+<given-names>SP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lewis</surname>
+<given-names>MA</given-names>
+</string-name>, <etal/>. <article-title>HOMBRE: a randomized controlled trial to compare two approaches to weight loss for overweight and obese Latino men</article-title>. <source>
+<italic toggle="yes">Contemp Clin Trials.</italic>
+</source>
+<year>2018</year>;<volume>68</volume>:<fpage>23</fpage>–<lpage>34</lpage>. <pub-id pub-id-type="doi">10.1016/j.cct.2018.02.019</pub-id>
+<pub-id pub-id-type="pmid">29505867</pub-id>
+</mixed-citation></ref><ref id="R31"><label>31. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Rosas</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lv</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lewis</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Venditti</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zavella</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Luna</surname>
+<given-names>V</given-names>
+</string-name>, <etal/>. <article-title>A Latino patient-centered, evidence-based approach to diabetes prevention</article-title>. <source>
+<italic toggle="yes">J Am Board Fam Med.</italic>
+</source>
+<year>2018</year>;<volume>31</volume>(<issue>3</issue>):<fpage>364</fpage>–<lpage>374</lpage>. <pub-id pub-id-type="doi">10.3122/jabfm.2018.03.170280</pub-id>
+<pub-id pub-id-type="pmid">29743220</pub-id>
+</mixed-citation></ref><ref id="R32"><label>32. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Rosas</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Perez</surname>
+<given-names>JA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chen</surname>
+<given-names>W-T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiao</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rodriguez Espinosa</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Venditti</surname>
+<given-names>EM</given-names>
+</string-name>, <etal/>. <article-title>Vida Sana y Completa: a randomized controlled trial to examine the effectiveness of diabetes prevention with and without medically supportive groceries among Latina women</article-title>. <source>
+<italic toggle="yes">Contemp Clin Trials.</italic>
+</source>
+<year>2024</year>;<volume>143</volume>:<elocation-id>107582</elocation-id>. <pub-id pub-id-type="doi">10.1016/j.cct.2024.107582</pub-id>
+<pub-id pub-id-type="pmid">38810932</pub-id>
+<pub-id pub-id-type="pmcid">PMC12499523</pub-id></mixed-citation></ref><ref id="R33"><label>33. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Sanchez</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bernstein</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Annameier</surname>
+<given-names>SK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clark</surname>
+<given-names>ELM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jimenez</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hanson</surname>
+<given-names>L</given-names>
+</string-name>, <etal/>. <article-title>Identification of facilitators and barriers of healthy living and type 2 diabetes prevention among Latinx families</article-title>. <source>
+<italic toggle="yes">J Lat Psychol.</italic>
+</source>
+<year>2022</year>;<volume>10</volume>(<issue>3</issue>):<fpage>225</fpage>–<lpage>240</lpage>. <pub-id pub-id-type="doi">10.1037/lat0000205</pub-id>
+<pub-id pub-id-type="pmid">36211633</pub-id>
+<pub-id pub-id-type="pmcid">PMC9536431</pub-id></mixed-citation></ref><ref id="R34"><label>34. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Saju</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Castellon-Lopez</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Turk</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moin</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mangione</surname>
+<given-names>CM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Norris</surname>
+<given-names>KC</given-names>
+</string-name>, <etal/>. <article-title>Differences in weight loss by race and ethnicity in the PRIDE trial: a qualitative analysis of participant perspectives</article-title>. <source>
+<italic toggle="yes">J Gen Intern Med.</italic>
+</source>
+<year>2022</year>;<volume>37</volume>(<issue>14</issue>):<fpage>3715</fpage>–<lpage>3722</lpage>. <pub-id pub-id-type="doi">10.1007/s11606-022-07521-5</pub-id>
+<pub-id pub-id-type="pmid">35469358</pub-id>
+<pub-id pub-id-type="pmcid">PMC9037581</pub-id></mixed-citation></ref><ref id="R35"><label>35. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Soltero</surname>
+<given-names>EG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ramos</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Williams</surname>
+<given-names>AN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hooker</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mendez</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wildy</surname>
+<given-names>H</given-names>
+</string-name>, <etal/>. <article-title>¡Viva Maryvale!: a multilevel, multisector model to community-based diabetes prevention</article-title>. <source>
+<italic toggle="yes">Am J Prev Med.</italic>
+</source>
+<year>2019</year>;<volume>56</volume>(<issue>1</issue>):<fpage>58</fpage>–<lpage>65</lpage>. <pub-id pub-id-type="doi">10.1016/j.amepre.2018.07.034</pub-id>
+<pub-id pub-id-type="pmid">30573148</pub-id>
+<pub-id pub-id-type="pmcid">PMC6815673</pub-id></mixed-citation></ref><ref id="R36"><label>36. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Vincent</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pasvogel</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barrera</surname>
+<given-names>L</given-names>
+</string-name>. <article-title>A feasibility study of a culturally tailored diabetes intervention for Mexican Americans</article-title>. <source>
+<italic toggle="yes">Biol Res Nurs.</italic>
+</source>
+<year>2007</year>;<volume>9</volume>(<issue>2</issue>):<fpage>130</fpage>–<lpage>141</lpage>. <pub-id pub-id-type="doi">10.1177/1099800407304980</pub-id>
+<pub-id pub-id-type="pmid">17909165</pub-id>
+</mixed-citation></ref><ref id="R37"><label>37. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Vincent</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McEwen</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hepworth</surname>
+<given-names>JT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stump</surname>
+<given-names>CS</given-names>
+</string-name>. <article-title>Challenges and success of recruiting and retention for a culturally tailored diabetes prevention program for adults of Mexican descent</article-title>. <source>
+<italic toggle="yes">Diabetes Educ.</italic>
+</source>
+<year>2013</year>;<volume>39</volume>(<issue>2</issue>):<fpage>222</fpage>–<lpage>230</lpage>. <pub-id pub-id-type="doi">10.1177/0145721713475842</pub-id>
+<pub-id pub-id-type="pmid">23439692</pub-id>
+<pub-id pub-id-type="pmcid">PMC6383721</pub-id></mixed-citation></ref><ref id="R38"><label>38. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Vincent</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McEwen</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hepworth</surname>
+<given-names>JT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stump</surname>
+<given-names>CS</given-names>
+</string-name>. <article-title>The effects of a community-based, culturally tailored diabetes prevention intervention for high-risk adults of Mexican descent</article-title>. <source>
+<italic toggle="yes">Diabetes Educ.</italic>
+</source>
+<year>2014</year>;<volume>40</volume>(<issue>2</issue>):<fpage>202</fpage>–<lpage>213</lpage>. <pub-id pub-id-type="doi">10.1177/0145721714521020</pub-id>
+<pub-id pub-id-type="pmid">24510942</pub-id>
+<pub-id pub-id-type="pmcid">PMC6383713</pub-id></mixed-citation></ref><ref id="R39"><label>39. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Joachim-Célestin</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gamboa-Maldonado</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dos Santos</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Montgomery</surname>
+<given-names>SB</given-names>
+</string-name>. <article-title>A qualitative study on the perspectives of Latinas enrolled in a diabetes prevention program: is the cost of prevention too high?</article-title>
+<source>
+<italic toggle="yes">J Prim Care Community Health.</italic>
+</source>
+<year>2020</year>;<volume>11</volume>:<elocation-id>2150132720945423</elocation-id>. <pub-id pub-id-type="doi">10.1177/2150132720945423</pub-id>
+<pub-id pub-id-type="pmid">32755275</pub-id>
+<pub-id pub-id-type="pmcid">PMC7543125</pub-id></mixed-citation></ref><ref id="R40"><label>40. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Lewis</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wagner</surname>
+<given-names>LK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rosas</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lv</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Venditti</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zavella</surname>
+<given-names>P</given-names>
+</string-name>, <etal/>. <article-title>Examining the potential public health impact of Vida Sana using the RE-AIM framework: a longitudinal qualitative study</article-title>. <source>
+<italic toggle="yes">Transl Behav Med.</italic>
+</source>
+<year>2025</year>;<volume>15</volume>(<issue>1</issue>):<elocation-id>ibaf067</elocation-id>. <pub-id pub-id-type="doi">10.1093/tbm/ibaf067</pub-id>
+<pub-id pub-id-type="pmid">41231199</pub-id>
+<pub-id pub-id-type="pmcid">PMC12613243</pub-id></mixed-citation></ref><ref id="R41"><label>41. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>O’Brien</surname>
+<given-names>MJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moran</surname>
+<given-names>MR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tang</surname>
+<given-names>JW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vargas</surname>
+<given-names>MC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Talen</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zimmermann</surname>
+<given-names>LJ</given-names>
+</string-name>, <etal/>. <article-title>Patient perceptions about prediabetes and preferences for diabetes prevention</article-title>. <source>
+<italic toggle="yes">Diabetes Educ.</italic>
+</source>
+<year>2016</year>;<volume>42</volume>(<issue>6</issue>):<fpage>667</fpage>–<lpage>677</lpage>. <pub-id pub-id-type="doi">10.1177/0145721716666678</pub-id>
+<pub-id pub-id-type="pmid">27621093</pub-id>
+<pub-id pub-id-type="pmcid">PMC5228412</pub-id></mixed-citation></ref><ref id="R42"><label>42. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Koh</surname>
+<given-names>LM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Iradukunda</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Martínez</surname>
+<given-names>AD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Caetano Schulz</surname>
+<given-names>KC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bielitz</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Walker</surname>
+<given-names>RK</given-names>
+</string-name>. <article-title>A remotely accessible plant-based culinary intervention for Latina/o/x adults at risk for diabetes: lessons learned</article-title>. <source>
+<italic toggle="yes">Front Nutr.</italic>
+</source>
+<year>2024</year>;<volume>11</volume>:<elocation-id>1298755</elocation-id>. <pub-id pub-id-type="doi">10.3389/fnut.2024.1298755</pub-id>
+<pub-id pub-id-type="pmid">38414490</pub-id>
+<pub-id pub-id-type="pmcid">PMC10896850</pub-id></mixed-citation></ref><ref id="R43"><label>43. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Sanders Thompson</surname>
+<given-names>VL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Johnson-Jennings</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bauman</surname>
+<given-names>AA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Proctor</surname>
+<given-names>E</given-names>
+</string-name>. <article-title>Use of culturally focused theoretical frameworks for adapting diabetes prevention programs: a qualitative review</article-title>. <source>
+<italic toggle="yes">Prev Chronic Dis.</italic>
+</source>
+<year>2015</year>;<volume>12</volume>:<elocation-id>E60</elocation-id>. <pub-id pub-id-type="doi">10.5888/pcd12.140421</pub-id>
+<pub-id pub-id-type="pmid">25950567</pub-id>
+<pub-id pub-id-type="pmcid">PMC4436044</pub-id></mixed-citation></ref><ref id="R44"><label>44. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Proctor</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Silmere</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Raghavan</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hovmand</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aarons</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bunger</surname>
+<given-names>A</given-names>
+</string-name>, <etal/>. <article-title>Outcomes for implementation research: conceptual distinctions, measurement challenges, and research agenda</article-title>. <source>
+<italic toggle="yes">Adm Policy Ment Health.</italic>
+</source>
+<year>2011</year>;<volume>38</volume>(<issue>2</issue>):<fpage>65</fpage>–<lpage>76</lpage>. <pub-id pub-id-type="doi">10.1007/s10488-010-0319-7</pub-id>
+<pub-id pub-id-type="pmid">20957426</pub-id>
+<pub-id pub-id-type="pmcid">PMC3068522</pub-id></mixed-citation></ref><ref id="R45"><label>45. </label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>McElfish</surname>
+<given-names>PA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Long</surname>
+<given-names>CR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kaholokula</surname>
+<given-names>JK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aitaoto</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bursac</surname>
+<given-names>Z</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Capelle</surname>
+<given-names>L</given-names>
+</string-name>, <etal/>. <article-title>Design of a comparative effectiveness randomized controlled trial testing a faith-based Diabetes Prevention Program (WORD DPP) vs. a Pacific culturally adapted Diabetes Prevention Program (PILI DPP) for Marshallese in the United States</article-title>. <source>
+<italic toggle="yes">Medicine (Baltimore).</italic>
+</source>
+<year>2018</year>;<volume>97</volume>(<issue>19</issue>):<elocation-id>e0677</elocation-id>. <pub-id pub-id-type="doi">10.1097/MD.0000000000010677</pub-id>
+<pub-id pub-id-type="pmid">29742712</pub-id>
+<pub-id pub-id-type="pmcid">PMC5959435</pub-id></mixed-citation></ref></ref-list></back></article>
