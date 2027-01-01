@@ -157,9 +157,15 @@ def build():
         )
     docs["credits.html"] = credits
     encoded = json.dumps(docs, ensure_ascii=False).replace("<", r"\u003c")
-    return embed("index").replace(
-        "</body>", VIEWER.replace("__PAGES__", encoded) + "</body>"
-    )
+    # Embedded JATS articles contain their own </body> tags. Insert the viewer
+    # only at the end of the host document, preserving the XML byte for byte.
+    head, end, tail = embed("index").rpartition("</body>")
+    if not end:
+        raise ValueError("Missing host body")
+    document = head + VIEWER.replace("__PAGES__", encoded) + end + tail
+    if document.count('<dialog id="bundle"') != 1:
+        raise ValueError("Expected one offline viewer")
+    return document
 
 
 if __name__ == "__main__":
